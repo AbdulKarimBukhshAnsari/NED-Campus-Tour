@@ -1,26 +1,25 @@
 # Progress
 ## Done
-- Plan, data formats, concept, features and acceptance checks
-- Layout: 135 buildings from open data (`data/check_layout.py` passes)
-- 79 places and 15 student tasks
-- Web engine: walking, running, bike, camera, collisions, routes, signs; 16 tests pass
-- 130 department and service buildings, 5 landmarks, 3 gates and the bike, built with Blender scripts
-- Map, search, place card, links, first-day route and phone version; 24 tests pass
+- Layout, places, tasks, map, search, place cards, first-day route, phone version
+- Realistic sky and light, weathered surfaces, people, buses, birds
+- Video study of 11 key videos: `research/video-notes.md`, `looks.json`, `details.json`, `locations.md`
+- Names, storeys and places corrected from the videos
+- Models rebuilt from footage: gates, mosque, admin, libraries, auditorium, avenue buildings, vaulted labs, CIS, cafeterias
 ## In progress
-- Realistic sky and light, surfaces and people, trees
-- Video study of the real buildings (`research/video-notes.md`, `looks.json`, `locations.md`)
+- Models, group 4: remaining buildings in `research/looks.json`, then unseen ones
+- Trees, props, boundary wall (`blender/environment/`)
+- Remaining videos (status table in `research/video-notes.md`) and the builder's questions
 ## Next
-- Rebuild building models with the real colours and shapes from `research/looks.json`
-- Wave 4: full check against docs/FEATURES.md with all models, performance, accuracy report, fixes, docs/MORNING-REPORT.md
-## Blocked, needs the owner
-- youtube.com is blocked in the built-in browser. The owner connected Claude in Chrome and asked for YouTube research there, so use only that, and only to watch.
-- campus.mohdabd.dev is still blocked. Do not work around it.
+1. Compare each landmark in the running app with the video notes; fix differences
+2. Full test run (`npx playwright test` in `web/`), then speed while charging
+3. Accuracy report and `docs/MORNING-REPORT.md`, with a list of places that need photos
 ## Direction from the owner
-- The first version looked too cartoon-like. The target is a photorealistic look with the real NED colours.
+- Photorealistic, true to the real NED, including small details. Not cartoon-like.
+- YouTube only through Claude in Chrome, only to watch, always muted.
+## Blocked
+- youtube.com and campus.mohdabd.dev in the built-in browser. Do not work around this.
 ## Known problems
-- Looks of most buildings are assumed; 53 buildings have no confirmed name
-- Auditorium, Electrical and Mechanical positions are approximate
-- J1 to J4 and several departments have no confirmed location
-- FPS: about 58 while charging, 30 on battery in Low Power Mode (headless Chrome, 1280x720)
-- No class codes in the data yet, so the class code finder only works in tests
-- Student Affairs building (bus pass) is approximate
+- South and KU gates not seen in any video yet
+- J1 to J4, Software, English, Physics and Chemistry have no confirmed building
+- Auditorium outline is a placeholder; the mosque's two-part block may be on the wrong side
+- On battery and overloaded, the Mac slows everything; keep one Blender and one test browser at a time
