@@ -214,6 +214,9 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
       for (const o of [...player.bike.root.children]) { o.removeFromParent(); if (o instanceof Mesh) o.geometry.dispose(); }
       model.matrixAutoUpdate = true;
       player.bike.root.add(model);
+      const wheels = ['wheel-front', 'wheel-rear'].flatMap(n => model.getObjectByName(n) ?? []);
+      for (const w of wheels) w.matrixAutoUpdate = true;
+      player.bike.wheels.splice(0, Infinity, ...wheels as typeof player.bike.wheels);
     });
     // One at a time: decoding many models at once makes the first minute stutter.
     for (const [name, { stand }] of near) await swap(name, model => {
