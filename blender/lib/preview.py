@@ -2,6 +2,7 @@
 
 blender/run.sh blender/lib/preview.py --ids cis-labs,chemical        one picture each, front side
 blender/run.sh blender/lib/preview.py --ids a,b --view back          back or top
+blender/run.sh blender/lib/preview.py --eye "gate:235,-330,1.7:222,-303,4"   from a point to a point, with everything near it
 blender/run.sh blender/lib/preview.py --overview [--around cis-labs --reach 150]
 """
 import argparse
@@ -28,7 +29,7 @@ def scene(width=960, height=540):
     s.render.image_settings.file_format = "PNG"
     s.view_settings.view_transform = "Standard"
     s.world = bpy.data.worlds.new("sky")
-    s.world.node_tree.nodes["Background"].inputs[0].default_value = (.62, .74, .9, 1)
+    s.world.node_tree.nodes["Background"].inputs[0].default_value = (.74, .8, .87, 1)
     s.world.node_tree.nodes["Background"].inputs[1].default_value = .75
     sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
     sun.data.energy, sun.data.angle = 2.6, .01
@@ -66,6 +67,7 @@ def main():
     a = argparse.ArgumentParser()
     a.add_argument("--ids", default="")
     a.add_argument("--view", default="front", choices=["front", "back", "top", "door"])
+    a.add_argument("--eye", action="append", default=[], help="name:x,y,z:x,y,z[:lens]")
     a.add_argument("--overview", action="store_true")
     a.add_argument("--around", default="")
     a.add_argument("--reach", type=float, default=0)
@@ -93,6 +95,22 @@ def main():
         aim(cam, (c[0] + n[0] * d + u[0] * side, c[1] + n[1] * d + u[1] * side, up), (*c, z))
         aim(sun, (n[0] - u[0] * 1.1, n[1] - u[1] * 1.1, 1.3), (0, 0, 0))
         shoot(s, f"{bid}-{a.view}")
+    for shot in a.eye:
+        name, pos, to, *lens = shot.split(":")
+        pos, to = ([float(v) for v in q.split(",")] for q in (pos, to))
+        s, cam, sun = scene(1200, 675)
+        cam.data.lens = float(lens[0]) if lens else 26
+        reach = math.dist(pos[:2], to[:2]) + 45
+        for k, q in info.items():
+            if min(math.dist(v, pos[:2]) for v in q["footprint"]) < reach:
+                load(k)
+        for g in campus.load()["gates"]:
+            if math.dist((g["x"], g["y"]), pos[:2]) < reach:
+                load(g["id"])
+        aim(cam, pos, to)
+        d = Vector((pos[0] - to[0], pos[1] - to[1], 0)).normalized()
+        aim(sun, (d.x - d.y * .9, d.y + d.x * .9, 1.4), (0, 0, 0))
+        shoot(s, "eye-" + name)
     if a.overview:
         s, cam, sun = scene(1600, 900)
         b = info.get(a.around)

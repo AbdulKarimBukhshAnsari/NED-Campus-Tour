@@ -36,6 +36,8 @@ def edges(poly):
 
 
 class Builder:
+    colours = None  # hex values that replace the shared palette for this model
+
     def __init__(self, name):
         self.name = name
         self.v, self.f, self.m, self.mats = [], [], [], []
@@ -171,7 +173,7 @@ class Builder:
         me = bpy.data.meshes.new(self.name)
         me.from_pydata([Vector(p) for p in self.v], [], self.f)
         for m in self.mats:
-            me.materials.append(materials.get(m))
+            me.materials.append(materials.get(m, self.colours))
         me.polygons.foreach_set("material_index", self.m)
         me.update()
         ob = bpy.data.objects.new(self.name, me)
