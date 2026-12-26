@@ -185,7 +185,7 @@
         "Computer Systems"
       ],
       "type": "department",
-      "buildingId": "cis-electrical-block",
+      "buildingId": "building-04",
       "floor": null,
       "room": null,
       "confidence": "likely",
@@ -193,10 +193,12 @@
         "https://cis.neduet.edu.pk/",
         "https://www.neduet.edu.pk/faculties_and_departments",
         "https://www.neduet.edu.pk/campus-map",
-        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Orientation%20Sessions%20Detail%202026.pdf"
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Orientation%20Sessions%20Detail%202026.pdf",
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=293s",
+        "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=29s"
       ],
       "checked": "2026-12-26",
-      "note": "Discipline code CS means Computer Systems here; Computer Science is CT, in the CSIT department. The campus map prints the CIS name beside this block. The office block is not confirmed."
+      "note": "The newer CIS building is reached by the lane between Electronics and Economics. Older CIS blocks are near the auditorium. Room codes: C classroom, L lab, O office, then floor G, F or S. For example, C-F2 is on the first floor."
     },
     {
       "id": "dept-csit",
@@ -490,17 +492,18 @@
         "Computational Finance"
       ],
       "type": "department",
-      "buildingId": null,
+      "buildingId": "csit",
       "floor": null,
       "room": null,
       "confidence": "approximate",
       "sources": [
         "https://dmt.neduet.edu.pk/",
         "https://www.neduet.edu.pk/faculties_and_departments",
-        "https://www.neduet.edu.pk/campus-map"
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=104s"
       ],
       "checked": "2026-12-26",
-      "note": "On the main campus, but its building is not confirmed. Ask at the department or check your timetable. The older campus map shows Maths and Basic Sciences next to CSIT (5), but this may have changed."
+      "note": "The printed campus board lists it with Computer Science and IT. The board is old, so it may have moved."
     },
     {
       "id": "dept-economics-management",
@@ -809,14 +812,16 @@
       "buildingId": "building-12",
       "floor": null,
       "room": null,
-      "confidence": "approximate",
+      "confidence": "likely",
       "sources": [
         "https://www.neduet.edu.pk/campus-map",
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
-        "https://www.neduet.edu.pk/students_affairs"
+        "https://www.neduet.edu.pk/students_affairs",
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=482s",
+        "https://www.youtube.com/watch?v=SqJ0lHejuaM&t=93s"
       ],
       "checked": "2026-12-26",
-      "note": "The campus map shows the Controller of Student Affairs near this building, between the Food Centre and the Admission Centre. The exact building is not confirmed."
+      "note": "A label in a campus tour shows the Controller of Student Affairs just before the Students Facilities Centre. The exact door is not confirmed."
     },
     {
       "id": "examinations",
@@ -1199,12 +1204,15 @@
     },
     {
       "id": "food-centre",
-      "name": "Food Centre for Girls",
+      "name": "Students Facilities Centre (SFC)",
       "aliases": [
-        "Food Centre",
-        "Girls canteen",
         "Canteen",
-        "Khana"
+        "Food Centre",
+        "Food Centre for Girls",
+        "Girls canteen",
+        "Industrial Liaison",
+        "Khana",
+        "SFC"
       ],
       "type": "food",
       "buildingId": "food-centre",
@@ -1214,10 +1222,11 @@
       "sources": [
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Access%20facility%20of%20female%20students.pdf",
-        "https://www.neduet.edu.pk/campus-map"
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=519s"
       ],
       "checked": "2026-12-26",
-      "note": "For female students only, according to Student Affairs. The map calls it \"Food Centre\"."
+      "note": "Has a canteen, a stationery shop and the Industrial Liaison office."
     },
     {
       "id": "cafeteria-students",
@@ -1241,22 +1250,24 @@
     },
     {
       "id": "cafeteria-sports",
-      "name": "Cafeteria (near the sports ground)",
+      "name": "DMS Cafeteria (near the sports ground)",
       "aliases": [
         "Cafeteria",
         "Canteen",
+        "DMS",
         "Khana"
       ],
       "type": "food",
       "buildingId": "sports-cafeteria",
       "floor": null,
       "room": null,
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
-        "https://www.neduet.edu.pk/campus-map"
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=608s"
       ],
       "checked": "2026-12-26",
-      "note": "The handbook also lists a \"Main Cafeteria Canteen\". Which building that is, is not confirmed."
+      "note": "By the roundabout and the cricket ground, with a fountain garden."
     },
     {
       "id": "staff-centre",
@@ -1286,17 +1297,18 @@
         "Ladies room"
       ],
       "type": "service",
-      "buildingId": "girls-common-room-1",
+      "buildingId": "building-03",
       "floor": null,
       "room": null,
-      "confidence": "approximate",
+      "confidence": "likely",
       "sources": [
         "https://www.neduet.edu.pk/campus-map",
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
-        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Access%20facility%20of%20female%20students.pdf"
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Access%20facility%20of%20female%20students.pdf",
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=599s"
       ],
       "checked": "2026-12-26",
-      "note": "Has a prayer area and a canteen for female students."
+      "note": "Number 7 on the campus board, between the auditorium and the Civil labs."
     },
     {
       "id": "boys-common-room",

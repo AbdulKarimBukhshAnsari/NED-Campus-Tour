@@ -203,7 +203,7 @@ def make_buildings(raw, names, osm_levels):
         known = n['levels'] or next((osm_levels[i] for i in (int(r[1:].split('@')[0]) for r in osm) if i in osm_levels), None)
         if known:
             lv, h = known, max(known * 3.8, HEIGHT[n['kind']][1] if HEIGHT[n['kind']][0] == known else 0)
-            note += (' Floor count is from %s.' % ('photos on official pages, see research/buildings.md' if n['id'] in ('admin-block', 'cis-labs') else 'the student handbook' if n['levels'] else 'OpenStreetMap')) + ' Height is assumed.'
+            note += (' Floor count is from %s.' % (n.get('levelsFrom', 'the student handbook') if n['levels'] else 'OpenStreetMap')) + ' Height is assumed.'
         else: note += ' Floors and height are assumed.'
         if n['merge']: fp = fp if area(fp) > 0 else fp[::-1]
         out.append({'id': n['id'], 'name': n['name'], 'kind': n['kind'], 'footprint': fp, 'levels': lv, 'height': round(h, 1),
