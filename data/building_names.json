@@ -1,0 +1,1915 @@
+{
+ "about": "Names for footprints, keyed by the record ID in the raw data. Edit here when a building is identified, then rerun build_layout.py. IDs must stay the same.",
+ "excluded": [
+  "7JP9W4M6+5QMV",
+  "7JP9W4M8+5C48",
+  "7JP9W4M7+8QG7",
+  "7JP9W4P6+9MH2"
+ ],
+ "buildings": [
+  {
+   "id": "admin-block",
+   "name": "Administration Block",
+   "kind": "landmark",
+   "records": [
+    "w376064879@2"
+   ],
+   "merge": false,
+   "position": "confirmed",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Named in OpenStreetMap and on the NED campus map (27). Real outline has wings and a courtyard; this footprint is simplified."
+  },
+  {
+   "id": "library",
+   "name": "Engr. Abul Kalam Library (Reference and Administration)",
+   "kind": "landmark",
+   "records": [
+    "w376064880@3"
+   ],
+   "merge": false,
+   "position": "confirmed",
+   "levels": 3,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+   ],
+   "note": "Named in OpenStreetMap. The handbook says it has three floors."
+  },
+  {
+   "id": "library-circulation",
+   "name": "Library, Circulation Section",
+   "kind": "landmark",
+   "records": [
+    "w532481361@1"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": 3,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+   ],
+   "note": "Second of the two adjoining library buildings in the handbook. Which one is which follows the NED campus map."
+  },
+  {
+   "id": "mosque",
+   "name": "Campus Mosque",
+   "kind": "mosque",
+   "records": [
+    "w542089517@2"
+   ],
+   "merge": false,
+   "position": "confirmed",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Mapped as a mosque in OpenStreetMap and shown as Masjid on the NED campus map."
+  },
+  {
+   "id": "chemical",
+   "name": "Department of Chemical Engineering",
+   "kind": "department",
+   "records": [
+    "r7312443@3"
+   ],
+   "merge": false,
+   "position": "confirmed",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Named in OpenStreetMap and on the NED campus map (24)."
+  },
+  {
+   "id": "polymer",
+   "name": "Department of Polymer and Petrochemical Engineering",
+   "kind": "department",
+   "records": [
+    "w542089507@3"
+   ],
+   "merge": false,
+   "position": "confirmed",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Named in OpenStreetMap and on the NED campus map (22)."
+  },
+  {
+   "id": "materials",
+   "name": "Department of Materials Engineering",
+   "kind": "department",
+   "records": [
+    "7JP9W4M6+RJQH"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (23)"
+  },
+  {
+   "id": "urban",
+   "name": "Department of Urban and Infrastructure Engineering",
+   "kind": "department",
+   "records": [
+    "w254643082@4"
+   ],
+   "merge": false,
+   "position": "confirmed",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Named in OpenStreetMap and on the NED campus map (3)."
+  },
+  {
+   "id": "civil-classrooms",
+   "name": "Civil Engineering Class Rooms",
+   "kind": "lecture",
+   "records": [
+    "w254643229@3"
+   ],
+   "merge": false,
+   "position": "confirmed",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Named in OpenStreetMap."
+  },
+  {
+   "id": "survey-lab",
+   "name": "Survey Lab (Civil Engineering)",
+   "kind": "department",
+   "records": [
+    "w254643320@2"
+   ],
+   "merge": false,
+   "position": "confirmed",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Named in OpenStreetMap."
+  },
+  {
+   "id": "csit",
+   "name": "Computer Science and Information Technology",
+   "kind": "department",
+   "records": [
+    "w560055761@6"
+   ],
+   "merge": false,
+   "position": "confirmed",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Named in OpenStreetMap as Computer System & Information Technology; also on the NED campus map (5)."
+  },
+  {
+   "id": "csit-labs",
+   "name": "CSIT Labs",
+   "kind": "department",
+   "records": [
+    "w560055762@6"
+   ],
+   "merge": false,
+   "position": "confirmed",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Named in OpenStreetMap and on the NED campus map (5A)."
+  },
+  {
+   "id": "csit-offices",
+   "name": "CSIT Offices",
+   "kind": "department",
+   "records": [
+    "w1327294201@2"
+   ],
+   "merge": false,
+   "position": "confirmed",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Named in OpenStreetMap. The NED campus map also places Maths and Basic Sciences around here (5)."
+  },
+  {
+   "id": "gymnasium",
+   "name": "Gymnasium",
+   "kind": "service",
+   "records": [
+    "w182032181@3"
+   ],
+   "merge": false,
+   "position": "confirmed",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Mapped as a sports centre in OpenStreetMap and shown on the NED campus map."
+  },
+  {
+   "id": "girls-gymnasium",
+   "name": "Girls Gymnasium",
+   "kind": "service",
+   "records": [
+    "7JP9W4M8+42WJ"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site."
+  },
+  {
+   "id": "students-cafeteria",
+   "name": "Students Cafeteria",
+   "kind": "food",
+   "records": [
+    "7JP9W4M6+VWJX"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site."
+  },
+  {
+   "id": "sports-cafeteria",
+   "name": "Cafeteria (near the sports ground)",
+   "kind": "food",
+   "records": [
+    "7JP9W4M7+2QF9"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site."
+  },
+  {
+   "id": "food-centre",
+   "name": "Food Centre",
+   "kind": "food",
+   "records": [
+    "7JP9W4J6+7R2V"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (26)"
+  },
+  {
+   "id": "admission-centre",
+   "name": "Admission Centre",
+   "kind": "service",
+   "records": [
+    "7JP9W4J7+2269"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (25)"
+  },
+  {
+   "id": "medical",
+   "name": "Medical Centre",
+   "kind": "service",
+   "records": [
+    "7JP9W4J6+R9QV"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (29)"
+  },
+  {
+   "id": "humanities",
+   "name": "Department of Humanities",
+   "kind": "department",
+   "records": [
+    "7JP9W4J6+PFQW"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (30)"
+  },
+  {
+   "id": "hpcc",
+   "name": "High Performance Computing Centre",
+   "kind": "service",
+   "records": [
+    "7JP9W4M6+GWQ2"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site."
+  },
+  {
+   "id": "metallurgy-1",
+   "name": "Department of Metallurgical Engineering, block 1",
+   "kind": "department",
+   "records": [
+    "7JP9W4M6+GPJ7"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (21)"
+  },
+  {
+   "id": "metallurgy-2",
+   "name": "Department of Metallurgical Engineering, block 2",
+   "kind": "department",
+   "records": [
+    "7JP9W4M6+FQ3J"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (21)"
+  },
+  {
+   "id": "industrial",
+   "name": "Department of Industrial and Manufacturing Engineering",
+   "kind": "department",
+   "records": [
+    "7JP9W4M6+9MJF"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (14)"
+  },
+  {
+   "id": "industrial-labs",
+   "name": "Industrial and Manufacturing Labs",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+7445"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (14A)"
+  },
+  {
+   "id": "telecom-labs",
+   "name": "Telecommunications Labs",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+6274"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (19B). Part of the footprint may be Mechanical labs (12A)."
+  },
+  {
+   "id": "mechanical-block",
+   "name": "Department of Mechanical Engineering, long block",
+   "kind": "department",
+   "records": [
+    "7JP9W4M6+8W5C"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (12)"
+  },
+  {
+   "id": "mechanical-labs-1",
+   "name": "Mechanical Engineering Labs, row 1",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+55H9",
+    "7JP9W4M7+46V4",
+    "7JP9W4M7+468X",
+    "7JP9W4M7+37RJ",
+    "7JP9W4M7+3744",
+    "7JP9W4M7+27HW",
+    "7JP9W4M7+282Q",
+    "7JP9W4J7+X8P6"
+   ],
+   "merge": true,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (12A). One outline drawn around 8 adjoining bays."
+  },
+  {
+   "id": "mechanical-labs-2",
+   "name": "Mechanical Engineering Labs, row 2",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+4397",
+    "7JP9W4M7+34M8",
+    "7JP9W4M7+3485",
+    "7JP9W4M7+25JR",
+    "7JP9W4M7+257J",
+    "7JP9W4J7+X5W7",
+    "7JP9W4J7+X5H4",
+    "7JP9W4J7+W6GC"
+   ],
+   "merge": true,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (12A). One outline drawn around 8 adjoining bays."
+  },
+  {
+   "id": "electrical-labs",
+   "name": "Electrical Engineering Labs",
+   "kind": "department",
+   "records": [
+    "7JP9W4M6+3XGV",
+    "7JP9W4M6+3X5G",
+    "7JP9W4M7+22FG",
+    "7JP9W4M7+2248",
+    "7JP9W4J7+X2HX",
+    "7JP9W4J7+X33J",
+    "7JP9W4J7+W3PF",
+    "7JP9W4J7+W398",
+    "7JP9W4J7+V4JW",
+    "7JP9W4J7+V48C"
+   ],
+   "merge": true,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (13A). One outline drawn around 10 adjoining bays."
+  },
+  {
+   "id": "cis-classrooms",
+   "name": "CIS Class Rooms",
+   "kind": "lecture",
+   "records": [
+    "7JP9W4M6+5V55"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (15)"
+  },
+  {
+   "id": "cis-labs",
+   "name": "Computer and Information Systems Labs",
+   "kind": "department",
+   "records": [
+    "7JP9W4M6+4JCX"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (15A)"
+  },
+  {
+   "id": "cis-lecture-hall",
+   "name": "CIS Lecture Hall",
+   "kind": "lecture",
+   "records": [
+    "7JP9W4M6+2VF4"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (15)"
+  },
+  {
+   "id": "electrical-lecture-hall",
+   "name": "Electrical Engineering Lecture Hall",
+   "kind": "lecture",
+   "records": [
+    "7JP9W4M6+4QQF"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (13). The map only numbers it as part of Electrical Engineering; use as a lecture hall is assumed from its shape."
+  },
+  {
+   "id": "cis-electrical-block",
+   "name": "CIS and Electrical Engineering block",
+   "kind": "department",
+   "records": [
+    "7JP9W4J6+XPMJ"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (12, 13 and 15 all meet here, so the split between departments is not known)"
+  },
+  {
+   "id": "mechanical-south",
+   "name": "Department of Mechanical Engineering, south block",
+   "kind": "department",
+   "records": [
+    "7JP9W4J6+WJXR"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (12)"
+  },
+  {
+   "id": "it-department",
+   "name": "Information Technology Department and Audio Visual",
+   "kind": "service",
+   "records": [
+    "7JP9W4J6+MX8C"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (8 and 9). A business listing also puts the National Center of Cyber Security here (not confirmed)."
+  },
+  {
+   "id": "staff-centre",
+   "name": "Staff Centre",
+   "kind": "service",
+   "records": [
+    "7JP9W4J6+HVGR"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (10)"
+  },
+  {
+   "id": "girls-common-room-1",
+   "name": "Girls Common Room and Canteen, part 1",
+   "kind": "service",
+   "records": [
+    "7JP9W4J7+Q6JP"
+   ],
+   "merge": false,
+   "position": "approximate",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Position on the NED campus map only roughly agrees with this footprint. (7)"
+  },
+  {
+   "id": "girls-common-room-2",
+   "name": "Girls Common Room and Canteen, part 2",
+   "kind": "service",
+   "records": [
+    "7JP9W4J7+M7RX"
+   ],
+   "merge": false,
+   "position": "approximate",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Position on the NED campus map only roughly agrees with this footprint. (7)"
+  },
+  {
+   "id": "civil-1",
+   "name": "Department of Civil Engineering, block 1",
+   "kind": "department",
+   "records": [
+    "7JP9W4J7+F7G8"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (4)"
+  },
+  {
+   "id": "civil-2",
+   "name": "Department of Civil Engineering, block 2",
+   "kind": "department",
+   "records": [
+    "7JP9W4J7+J88C"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (4)"
+  },
+  {
+   "id": "civil-labs-row",
+   "name": "Civil Engineering Labs, row",
+   "kind": "department",
+   "records": [
+    "7JP9W4J7+HCR9",
+    "7JP9W4J7+HCG2",
+    "7JP9W4J7+GCXV",
+    "7JP9W4J7+GFCG"
+   ],
+   "merge": true,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (4 and 4A). One outline drawn around 4 adjoining bays."
+  },
+  {
+   "id": "civil-labs-1",
+   "name": "Civil Engineering Lab 1",
+   "kind": "department",
+   "records": [
+    "7JP9W4J7+MGV7"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (4A)"
+  },
+  {
+   "id": "civil-labs-2",
+   "name": "Civil Engineering Lab 2",
+   "kind": "department",
+   "records": [
+    "7JP9W4J7+JHRX"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (4A)"
+  },
+  {
+   "id": "civil-labs-3",
+   "name": "Civil Engineering Lab 3",
+   "kind": "department",
+   "records": [
+    "7JP9W4J7+JH57"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (4A)"
+  },
+  {
+   "id": "materials-testing-lab",
+   "name": "Advanced Materials and Structural Testing Lab",
+   "kind": "department",
+   "records": [
+    "7JP9W4J7+993P"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (4B)"
+  },
+  {
+   "id": "video-conferencing",
+   "name": "Video Conferencing Hall",
+   "kind": "lecture",
+   "records": [
+    "7JP9W4J7+78F7"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (2). The footprint is larger than the hall on the map, so it probably includes a neighbour."
+  },
+  {
+   "id": "automotive",
+   "name": "Department of Automotive and Marine Engineering",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+98FM"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (18)"
+  },
+  {
+   "id": "central-store",
+   "name": "Central Store",
+   "kind": "service",
+   "records": [
+    "7JP9W4M7+6H4H"
+   ],
+   "merge": false,
+   "position": "approximate",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Position on the NED campus map only roughly agrees with this footprint. The map also puts an Automotive block (18A) beside it."
+  },
+  {
+   "id": "textile",
+   "name": "Department of Textile Engineering",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+CG3V"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (17)"
+  },
+  {
+   "id": "textile-2",
+   "name": "Department of Textile Engineering, block 2",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+GFCX"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (17)"
+  },
+  {
+   "id": "textile-labs-1",
+   "name": "Textile Labs 1",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+GMR8"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (17A)"
+  },
+  {
+   "id": "textile-labs-2",
+   "name": "Textile Labs 2",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+HPX8"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (17A)"
+  },
+  {
+   "id": "petroleum-labs",
+   "name": "Petroleum Engineering Labs",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+CVF5"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (16A)"
+  },
+  {
+   "id": "petroleum-1",
+   "name": "Department of Petroleum Engineering, block 1",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+9Q2P"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (16)"
+  },
+  {
+   "id": "petroleum-2",
+   "name": "Department of Petroleum Engineering, block 2",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+7PP4"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (16)"
+  },
+  {
+   "id": "petroleum-3",
+   "name": "Department of Petroleum Engineering, block 3",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+8MJV"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (16)"
+  },
+  {
+   "id": "petroleum-4",
+   "name": "Department of Petroleum Engineering, block 4",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+CM2H"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (16)"
+  },
+  {
+   "id": "electronic-1",
+   "name": "Department of Electronic Engineering, block 1",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+J7RW"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (19)"
+  },
+  {
+   "id": "electronic-2",
+   "name": "Department of Electronic Engineering, block 2",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+G8P7"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (19)"
+  },
+  {
+   "id": "electronic-labs",
+   "name": "Electronic Engineering Labs",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+JFPC"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (19A)"
+  },
+  {
+   "id": "environmental-1",
+   "name": "Department of Environmental Engineering, block 1",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+J4WV"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (20)"
+  },
+  {
+   "id": "environmental-2",
+   "name": "Department of Environmental Engineering, block 2",
+   "kind": "department",
+   "records": [
+    "7JP9W4M7+Q3C8"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (20)"
+  },
+  {
+   "id": "dean-offices-1",
+   "name": "Dean Offices, block 1",
+   "kind": "service",
+   "records": [
+    "7JP9W4J6+W5PW"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (28)"
+  },
+  {
+   "id": "dean-offices-2",
+   "name": "Dean Offices, block 2",
+   "kind": "service",
+   "records": [
+    "7JP9W4J6+V688"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (28)"
+  },
+  {
+   "id": "dean-offices-3",
+   "name": "Dean Offices, block 3",
+   "kind": "service",
+   "records": [
+    "7JP9W4J6+W877"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (28)"
+  },
+  {
+   "id": "dean-offices-4",
+   "name": "Dean Offices, block 4",
+   "kind": "service",
+   "records": [
+    "7JP9W4J6+X7MC"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (28)"
+  },
+  {
+   "id": "dean-offices-5",
+   "name": "Dean Offices, centre",
+   "kind": "service",
+   "records": [
+    "7JP9W4J6+W6HH"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (28)"
+  },
+  {
+   "id": "hostel-mbq",
+   "name": "M.B.Q. Hostel",
+   "kind": "hostel",
+   "records": [
+    "7JP9W4P7+45CJ"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. A business listing at the same spot also uses this name."
+  },
+  {
+   "id": "boys-hostel-1",
+   "name": "Boys Hostel, part 1",
+   "kind": "hostel",
+   "records": [
+    "7JP9W4P6+6QRR"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. The map draws one winged building; the footprint data splits it."
+  },
+  {
+   "id": "boys-hostel-2",
+   "name": "Boys Hostel, part 2",
+   "kind": "hostel",
+   "records": [
+    "7JP9W4P6+5P7R"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. The map draws one winged building; the footprint data splits it."
+  },
+  {
+   "id": "boys-hostel-3",
+   "name": "Boys Hostel, part 3",
+   "kind": "hostel",
+   "records": [
+    "7JP9W4P6+3QRX"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. The map draws one winged building; the footprint data splits it."
+  },
+  {
+   "id": "boys-hostel-4",
+   "name": "Boys Hostel, part 4",
+   "kind": "hostel",
+   "records": [
+    "7JP9W4P6+7M65"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. The map draws one winged building; the footprint data splits it."
+  },
+  {
+   "id": "boys-hostel-5",
+   "name": "Boys Hostel, part 5",
+   "kind": "hostel",
+   "records": [
+    "7JP9W4P6+8JPC"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. The map draws one winged building; the footprint data splits it."
+  },
+  {
+   "id": "bus-shed",
+   "name": "Bus Shed",
+   "kind": "service",
+   "records": [
+    "7JP9W4M5+RW3H"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map"
+   ],
+   "note": "Matched to the numbered building on the NED campus map; not checked on site."
+  },
+  {
+   "id": "bank-nbp",
+   "name": "National Bank of Pakistan, NED Branch",
+   "kind": "service",
+   "records": [
+    "7JP9W4J8+24WV"
+   ],
+   "merge": false,
+   "position": "confirmed",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map",
+    "osm:node/4773096218"
+   ],
+   "note": "Named in OpenStreetMap as a point next to this footprint and shown on the NED campus map (1)."
+  },
+  {
+   "id": "bank-habib-metro",
+   "name": "Habib Metro Bank",
+   "kind": "service",
+   "records": [
+    "7JP9W4J8+48C8"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [
+    "https://www.neduet.edu.pk/campus-map",
+    "osm:node/4773096219"
+   ],
+   "note": "Named in OpenStreetMap as a point about 20 m away and shown on the NED campus map (1)."
+  },
+  {
+   "id": "building-01",
+   "name": "Building 1 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4P7+38FJ"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Next to the M.B.Q. Hostel; not on the NED campus map. Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-02",
+   "name": "Building 2 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M6+X4V8"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Next to Polymer Engineering; not on the NED campus map. Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-03",
+   "name": "Building 3 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J7+R9C9"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Large building not on the NED campus map; a Civil lab (4A) is drawn near here. Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-04",
+   "name": "Building 4 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+R746"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Not on the NED campus map, so probably newer than it. Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-05",
+   "name": "Building 5 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4P6+5VH5"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Between the two hostels; not on the NED campus map. Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-06",
+   "name": "Building 6 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J8+CWW4"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "At the east end of the football ground; may be a stand or pavilion. Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-07",
+   "name": "Building 7 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J7+6576"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Not on the NED campus map, so probably newer than it. Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-08",
+   "name": "Building 8 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M6+XGQ8"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "The NED campus map shows parking here, so it may be a parking shed. Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-09",
+   "name": "Building 9 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J7+44G5"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Not on the NED campus map, so probably newer than it. Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-10",
+   "name": "Building 10 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+X2JQ"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-11",
+   "name": "Building 11 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M8+F3J3"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-12",
+   "name": "Building 12 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J6+4WC8"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "The NED campus map shows the Controller of Student Affairs near here. Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-13",
+   "name": "Building 13 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J7+77CM"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-14",
+   "name": "Building 14 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4P6+7RG8"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-15",
+   "name": "Building 15 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J7+C53M"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "The NED campus map shows an octagonal hall of Civil or Urban Engineering near here. Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-16",
+   "name": "Building 16 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+3VW7"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-17",
+   "name": "Building 17 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+VC4P"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-18",
+   "name": "Building 18 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M8+879Q"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-19",
+   "name": "Building 19 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+Q9MX"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-20",
+   "name": "Building 20 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J7+WQ53"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-21",
+   "name": "Building 21 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J6+MCVX"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-22",
+   "name": "Building 22 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J7+P389"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "The NED campus map shows the courtyard fountain near here. Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-23",
+   "name": "Building 23 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4P7+5694"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-24",
+   "name": "Building 24 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+8WHV"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-25",
+   "name": "Building 25 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+HXV8"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-26",
+   "name": "Building 26 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M6+8982"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-27",
+   "name": "Building 27 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J6+MF22"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-28",
+   "name": "Building 28 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J6+P9XC"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-29",
+   "name": "Building 29 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M6+9QGV"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-30",
+   "name": "Building 30 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M8+2J25"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-31",
+   "name": "Building 31 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M6+4P78"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-32",
+   "name": "Building 32 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+5R54"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-33",
+   "name": "Building 33 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M6+H754"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-34",
+   "name": "Building 34 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J6+5VFF"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "The NED campus map shows a store near here. Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-35",
+   "name": "Building 35 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+RH96"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-36",
+   "name": "Building 36 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J7+H4GC"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-37",
+   "name": "Building 37 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J6+3XMX"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-38",
+   "name": "Building 38 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M8+55J9"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-39",
+   "name": "Building 39 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J8+WF7G"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-40",
+   "name": "Building 40 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4P7+2FW3"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-41",
+   "name": "Building 41 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J7+R4W5"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-42",
+   "name": "Building 42 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J6+JJ7F"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-43",
+   "name": "Building 43 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M8+3HR6"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-44",
+   "name": "Building 44 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+2WXR"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-45",
+   "name": "Building 45 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+3GX7"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-46",
+   "name": "Building 46 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J8+G8CJ"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-47",
+   "name": "Building 47 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J8+57FM"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-48",
+   "name": "Building 48 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+XCG6"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-49",
+   "name": "Building 49 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+VJC3"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-50",
+   "name": "Building 50 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J6+3VWM"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-51",
+   "name": "Building 51 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4J8+WMQF"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-52",
+   "name": "Building 52 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+HRM3"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  },
+  {
+   "id": "building-53",
+   "name": "Building 53 (name not confirmed)",
+   "kind": "other",
+   "records": [
+    "7JP9W4M7+4F42"
+   ],
+   "merge": false,
+   "position": "likely",
+   "levels": null,
+   "sources": [],
+   "note": "Footprint is real data; name and use are unknown."
+  }
+ ]
+}
