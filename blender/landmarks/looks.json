@@ -1,0 +1,41 @@
+{
+  "_about": "What the hand-made models are based on. Sources and links: research/buildings.md. 'sourced' lists features seen in a source, 'assumed' lists features we invented.",
+  "admin-block": {
+    "look": "partly sourced",
+    "sourced": "3 storeys, white and pale grey walls, two grey panelled towers with tall green glass strips, small deep-set windows, flat-roofed car porch on square posts, wings around open courts, sloping shades on the side, tall round-topped outline on the side wall.",
+    "assumed": "Height, exact tower and wing positions, number of windows, larger windows over the porch, roof items and planting. The real outline is simplified to the layout footprint."
+  },
+  "library": {
+    "look": "partly sourced",
+    "sourced": "3 floors, cream walls with grey concrete, wide steps with metal handrails, deep grey concrete beam over the entrance, glass panels beside the door.",
+    "assumed": "Concrete fins, windows, roof and height. The name on the beam is left out."
+  },
+  "library-circulation": {
+    "look": "assumed",
+    "sourced": "A separate building next to the reference library; 3 storeys from an OpenStreetMap tag.",
+    "assumed": "Cream and grey colours follow the reference library. Window boxes, glazed entrance bay, roof and height are invented."
+  },
+  "auditorium": {
+    "look": "partly sourced",
+    "sourced": "Fan plan with a pointed front towards the fountain (campus map). Many-sided upper part leaning out over a glazed ground floor on slim columns (artist-style drawing, approximate).",
+    "assumed": "White panels, stage tower, wooden door frame, size and height. The footprint is a placeholder."
+  },
+  "mosque": {
+    "look": "assumed",
+    "sourced": "Building work started in 2015 and it holds 2,400 people. White walls, tall windows and small round-topped windows high up follow a photo of the inside.",
+    "assumed": "Everything seen outside: dome, minaret, arcade, colours and heights."
+  },
+  "gate-main": {
+    "look": "partly sourced",
+    "sourced": "Heavy square posts, one long flat beam, separate lanes and metal gates (artist-style drawing, approximate).",
+    "assumed": "Colours and sizes. Name and crest are left out."
+  },
+  "gate-south": {"look": "assumed", "sourced": "", "assumed": "A smaller copy of the main gate."},
+  "gate-ku": {"look": "assumed", "sourced": "", "assumed": "A smaller copy of the main gate."},
+  "environment": {
+    "look": "assumed",
+    "sourced": "A fountain in front of the auditorium (campus map). Roads, lawns, sports areas and boundary line come from data/layout.json.",
+    "assumed": "Every tree, hedge, lamp, bench and goal, the cricket pitch position, the fountain's shape and exact position, and the look of the wall."
+  },
+  "bike": {"look": "assumed", "sourced": "", "assumed": "Original design, not a real model."}
+}
