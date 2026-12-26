@@ -27,3 +27,6 @@ export interface Task {
   bring: string[]; note: string; sources: string[];
 }
 export interface Places { places: Place[]; tasks: Task[]; firstDay: string[] }
+
+/** Everything the app loads at build time; see vite.config.ts. */
+export interface CampusData { layout: Layout; places: Places; fixture: boolean; models: string[] }

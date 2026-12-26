@@ -1,0 +1,430 @@
+{
+ "meta": {
+  "origin": {
+   "lat": 0,
+   "lon": 0
+  },
+  "attribution": "FAKE FIXTURE, not a real campus",
+  "updated": "2000-01-01"
+ },
+ "boundary": [
+  [-200, -150],
+  [200, -150],
+  [200, 150],
+  [-200, 150]
+ ],
+ "buildings": [
+  {
+   "id": "fixture-hall",
+   "name": "Fixture Hall A",
+   "kind": "lecture",
+   "footprint": [
+    [20, 15],
+    [70, 15],
+    [70, 45],
+    [20, 45]
+   ],
+   "levels": 2,
+   "height": 8,
+   "entrances": [
+    {
+     "id": "fixture-hall-main",
+     "x": 45,
+     "y": 15,
+     "node": "n5"
+    }
+   ],
+   "confidence": {
+    "position": "approximate",
+    "look": "approximate"
+   },
+   "sources": [
+    "fixture"
+   ],
+   "note": "Fake test data"
+  },
+  {
+   "id": "fixture-lblock",
+   "name": "Fixture L Block",
+   "kind": "department",
+   "footprint": [
+    [20, 60],
+    [80, 60],
+    [80, 80],
+    [40, 80],
+    [40, 110],
+    [20, 110]
+   ],
+   "levels": 4,
+   "height": 15,
+   "entrances": [
+    {
+     "id": "fixture-lblock-main",
+     "x": 50,
+     "y": 60,
+     "node": "n15"
+    }
+   ],
+   "confidence": {
+    "position": "approximate",
+    "look": "approximate"
+   },
+   "sources": [
+    "fixture"
+   ],
+   "note": "Fake test data"
+  },
+  {
+   "id": "fixture-library",
+   "name": "Fixture Library",
+   "kind": "landmark",
+   "footprint": [
+    [-80, 20],
+    [-30, 20],
+    [-30, 60],
+    [-80, 60]
+   ],
+   "levels": 3,
+   "height": 12,
+   "entrances": [
+    {
+     "id": "fixture-library-main",
+     "x": -55,
+     "y": 20,
+     "node": "n12"
+    }
+   ],
+   "confidence": {
+    "position": "approximate",
+    "look": "approximate"
+   },
+   "sources": [
+    "fixture"
+   ],
+   "note": "Fake test data"
+  },
+  {
+   "id": "fixture-cafe",
+   "name": "Fixture Cafe",
+   "kind": "food",
+   "footprint": [
+    [-60, -50],
+    [-30, -50],
+    [-30, -25],
+    [-60, -25]
+   ],
+   "levels": 1,
+   "height": 4,
+   "entrances": [
+    {
+     "id": "fixture-cafe-main",
+     "x": -45,
+     "y": -25,
+     "node": "n10"
+    }
+   ],
+   "confidence": {
+    "position": "approximate",
+    "look": "approximate"
+   },
+   "sources": [
+    "fixture"
+   ],
+   "note": "Fake test data"
+  },
+  {
+   "id": "fixture-tower",
+   "name": "Fixture Tower",
+   "kind": "service",
+   "footprint": [
+    [118, -60],
+    [109, -44.41],
+    [91, -44.41],
+    [82, -60],
+    [91, -75.59],
+    [109, -75.59]
+   ],
+   "levels": 7,
+   "height": 25,
+   "entrances": [
+    {
+     "id": "fixture-tower-main",
+     "x": 100,
+     "y": -44.41,
+     "node": "n8"
+    }
+   ],
+   "confidence": {
+    "position": "approximate",
+    "look": "approximate"
+   },
+   "sources": [
+    "fixture"
+   ],
+   "note": "Fake test data"
+  },
+  {
+   "id": "fixture-angle",
+   "name": "Fixture Angled Block",
+   "kind": "department",
+   "footprint": [
+    [-132.32, -98.66],
+    [-97.68, -78.66],
+    [-107.68, -61.34],
+    [-142.32, -81.34]
+   ],
+   "levels": 2,
+   "height": 8,
+   "entrances": [
+    {
+     "id": "fixture-angle-main",
+     "x": -125,
+     "y": -71.34,
+     "node": "n18"
+    }
+   ],
+   "confidence": {
+    "position": "approximate",
+    "look": "approximate"
+   },
+   "sources": [
+    "fixture"
+   ],
+   "note": "Fake test data"
+  }
+ ],
+ "roads": [
+  {
+   "id": "r1",
+   "kind": "road",
+   "width": 8,
+   "points": [
+    [0, -150],
+    [0, 140]
+   ]
+  },
+  {
+   "id": "r2",
+   "kind": "road",
+   "width": 6,
+   "points": [
+    [-180, 0],
+    [180, 0]
+   ]
+  },
+  {
+   "id": "p1",
+   "kind": "path",
+   "width": 2.5,
+   "points": [
+    [45, 0],
+    [45, 15]
+   ]
+  },
+  {
+   "id": "p2",
+   "kind": "path",
+   "width": 2.5,
+   "points": [
+    [-55, 0],
+    [-55, 20]
+   ]
+  },
+  {
+   "id": "p3",
+   "kind": "path",
+   "width": 2.5,
+   "points": [
+    [-45, 0],
+    [-45, -25]
+   ]
+  },
+  {
+   "id": "p4",
+   "kind": "path",
+   "width": 2.5,
+   "points": [
+    [0, 53],
+    [50, 53],
+    [50, 60]
+   ]
+  },
+  {
+   "id": "p5",
+   "kind": "path",
+   "width": 2.5,
+   "points": [
+    [100, 0],
+    [100, -44]
+   ]
+  },
+  {
+   "id": "p6",
+   "kind": "path",
+   "width": 2.5,
+   "points": [
+    [-126, 0],
+    [-126, -70]
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "id": "fixture-gate-main",
+   "name": "Fixture Main Gate",
+   "x": 0,
+   "y": -150,
+   "node": "n1",
+   "confidence": "approximate"
+  }
+ ],
+ "areas": [
+  {
+   "id": "fixture-lawn",
+   "kind": "grass",
+   "polygon": [
+    [-100, 65],
+    [-10, 65],
+    [-10, 130],
+    [-100, 130]
+   ]
+  },
+  {
+   "id": "fixture-pitch",
+   "kind": "sports",
+   "polygon": [
+    [110, 30],
+    [180, 30],
+    [180, 120],
+    [110, 120]
+   ]
+  },
+  {
+   "id": "fixture-parking",
+   "kind": "parking",
+   "polygon": [
+    [15, -110],
+    [60, -110],
+    [60, -80],
+    [15, -80]
+   ]
+  },
+  {
+   "id": "fixture-plaza",
+   "kind": "plaza",
+   "polygon": [
+    [5, 4],
+    [18, 4],
+    [18, 45],
+    [5, 45]
+   ]
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "x": 0,
+    "y": -149
+   },
+   {
+    "id": "n2",
+    "x": 0,
+    "y": -60
+   },
+   {
+    "id": "n3",
+    "x": 0,
+    "y": 0
+   },
+   {
+    "id": "n4",
+    "x": 45,
+    "y": 0
+   },
+   {
+    "id": "n5",
+    "x": 45,
+    "y": 13
+   },
+   {
+    "id": "n7",
+    "x": 100,
+    "y": 0
+   },
+   {
+    "id": "n8",
+    "x": 100,
+    "y": -42
+   },
+   {
+    "id": "n9",
+    "x": -45,
+    "y": 0
+   },
+   {
+    "id": "n10",
+    "x": -45,
+    "y": -23
+   },
+   {
+    "id": "n11",
+    "x": -55,
+    "y": 0
+   },
+   {
+    "id": "n12",
+    "x": -55,
+    "y": 18
+   },
+   {
+    "id": "n13",
+    "x": 0,
+    "y": 53
+   },
+   {
+    "id": "n14",
+    "x": 50,
+    "y": 53
+   },
+   {
+    "id": "n15",
+    "x": 50,
+    "y": 58
+   },
+   {
+    "id": "n16",
+    "x": 0,
+    "y": 138
+   },
+   {
+    "id": "n17",
+    "x": -126,
+    "y": 0
+   },
+   {
+    "id": "n18",
+    "x": -126,
+    "y": -69.6
+   }
+  ],
+  "edges": [
+   ["n1", "n2"],
+   ["n2", "n3"],
+   ["n3", "n4"],
+   ["n4", "n5"],
+   ["n4", "n7"],
+   ["n7", "n8"],
+   ["n3", "n9"],
+   ["n9", "n10"],
+   ["n9", "n11"],
+   ["n11", "n12"],
+   ["n3", "n13"],
+   ["n13", "n14"],
+   ["n14", "n15"],
+   ["n13", "n16"],
+   ["n11", "n17"],
+   ["n17", "n18"]
+  ]
+ }
+}

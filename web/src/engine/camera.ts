@@ -1,0 +1,47 @@
+import { PerspectiveCamera } from 'three/webgpu';
+import type { Player } from './player';
+import type { Solids } from './solids';
+
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+
+/** Follows the player and moves in front of any building that would hide them. */
+export class FollowCamera {
+  readonly camera = new PerspectiveCamera(60, 1, 0.15, 1400);
+  /** Heading of the view, radians clockwise from north. */
+  yaw = 0;
+  pitch = 0.2;
+  zoom = 6;
+  private distance = 6;
+  private sinceLook = 9;
+
+  constructor(private solids: Solids) {}
+
+  look(dx: number, dy: number) {
+    this.yaw += dx * 0.0042;
+    this.pitch = clamp(this.pitch + dy * 0.0032, -0.7, 1.25);
+    this.sinceLook = 0;
+  }
+
+  update(dt: number, player: Player, steer: number, looking: boolean) {
+    this.sinceLook = looking ? 0 : this.sinceLook + dt;
+    if (player.mode === 'bike' && this.sinceLook > 1.2 && player.speed > 0.5) {
+      const off = player.heading - this.yaw;
+      this.yaw += Math.atan2(Math.sin(off), Math.cos(off)) * Math.min(1, dt * 2.6);
+    } else if (player.mode !== 'bike' && this.sinceLook > 0.4) this.yaw += steer * dt * 0.9; // turn without a mouse
+    const cp = Math.cos(this.pitch), eye = player.eye;
+    const back = [-Math.sin(this.yaw) * cp, -Math.cos(this.yaw) * cp, Math.sin(this.pitch)] as const;
+    let room = this.zoom;
+    if (back[2] < 0) room = Math.min(room, (eye - 0.35) / -back[2]);
+    const hit = this.solids.cast([player.x, player.y, eye], back, room + 0.4);
+    if (hit) room = Math.min(room, Math.max(0.15, hit.distance - 0.4));
+    // Come in at once so that no wall is ever crossed, and go back out gently.
+    this.distance = room < this.distance ? room : this.distance + (room - this.distance) * Math.min(1, dt * 5);
+    let x = player.x + back[0] * this.distance, y = player.y + back[1] * this.distance;
+    const z = eye + back[2] * this.distance;
+    [x, y] = this.solids.resolve(x, y, 0.28, z - 0.3 > 0 ? z - 0.3 : 0.01) ?? [x, y];
+    this.camera.position.set(x, z, -y);
+    this.camera.rotation.set(-this.pitch, -this.yaw, 0, 'YXZ');
+    this.camera.updateMatrixWorld();
+    player.setHidden(this.distance < 1);
+  }
+}

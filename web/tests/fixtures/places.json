@@ -1,0 +1,129 @@
+{
+ "places": [
+  {
+   "id": "fixture-library-desk",
+   "name": "Fixture Library Desk",
+   "aliases": [
+    "books"
+   ],
+   "type": "service",
+   "buildingId": "fixture-library",
+   "floor": 0,
+   "room": null,
+   "confidence": "approximate",
+   "sources": [
+    "https://example.invalid/fixture"
+   ],
+   "checked": "2000-01-01",
+   "note": "Fake test data"
+  },
+  {
+   "id": "fixture-room-x1",
+   "name": "Fixture Room X1",
+   "aliases": [
+    "X1",
+    "X-1"
+   ],
+   "type": "classroom",
+   "buildingId": "fixture-hall",
+   "floor": 1,
+   "room": "X1",
+   "confidence": "approximate",
+   "sources": [
+    "https://example.invalid/fixture"
+   ],
+   "checked": "2000-01-01",
+   "note": "Fake test data"
+  },
+  {
+   "id": "fixture-room-x10",
+   "name": "Fixture Room X10",
+   "aliases": [
+    "X10"
+   ],
+   "type": "classroom",
+   "buildingId": "fixture-hall",
+   "floor": 1,
+   "room": null,
+   "confidence": "approximate",
+   "sources": [
+    "https://example.invalid/fixture"
+   ],
+   "checked": "2000-01-01",
+   "note": "Fake test data"
+  },
+  {
+   "id": "fixture-cafe-food",
+   "name": "Fixture Cafe Counter",
+   "aliases": [
+    "tea"
+   ],
+   "type": "food",
+   "buildingId": "fixture-cafe",
+   "floor": null,
+   "room": null,
+   "confidence": "approximate",
+   "sources": [
+    "https://example.invalid/fixture"
+   ],
+   "checked": "2000-01-01",
+   "note": "Fake test data"
+  },
+  {
+   "id": "fixture-office",
+   "name": "Fixture Office",
+   "aliases": [
+    "forms"
+   ],
+   "type": "office",
+   "buildingId": "fixture-tower",
+   "floor": null,
+   "room": null,
+   "confidence": "approximate",
+   "sources": [
+    "https://example.invalid/fixture"
+   ],
+   "checked": "2000-01-01",
+   "note": "Fake test data"
+  },
+  {
+   "id": "fixture-lost",
+   "name": "Fixture Unknown Office",
+   "aliases": [
+    "mystery"
+   ],
+   "type": "office",
+   "buildingId": null,
+   "floor": null,
+   "room": null,
+   "confidence": "approximate",
+   "sources": [
+    "https://example.invalid/fixture"
+   ],
+   "checked": "2000-01-01",
+   "note": "Fake test data"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "fixture-pass",
+   "title": "Get a fixture pass",
+   "keywords": [
+    "pass"
+   ],
+   "placeId": "fixture-office",
+   "bring": [
+    "A fake form"
+   ],
+   "note": "",
+   "sources": [
+    "https://example.invalid/fixture"
+   ]
+  }
+ ],
+ "firstDay": [
+  "fixture-library-desk",
+  "fixture-lost",
+  "fixture-cafe-food"
+ ]
+}
