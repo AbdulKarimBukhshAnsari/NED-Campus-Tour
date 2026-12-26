@@ -1310,8 +1310,8 @@
   },
   {
    "id": "building-02",
-   "name": "Building 2 (name not confirmed)",
-   "kind": "other",
+   "name": "Department of Food Engineering",
+   "kind": "department",
    "records": [
     "7JP9W4M6+X4V8"
    ],
@@ -1319,9 +1319,11 @@
    "position": "likely",
    "levels": 4,
    "sources": [
-    "https://www.youtube.com/watch?v=fB3mJHh6Yk4&t=155s"
+    "https://www.youtube.com/watch?v=fB3mJHh6Yk4&t=155s",
+    "https://www.youtube.com/watch?v=o4qZFpq6RZA&t=134s",
+    "https://www.youtube.com/watch?v=do3oeiLiTHU&t=534s"
    ],
-   "note": "Next to Polymer Engineering; not on the NED campus map. Footprint is real data; name and use are unknown.",
+   "note": "Next to Polymer Engineering; not on the NED campus map. A sign and an on-screen label in two campus videos name it.",
    "levelsFrom": "videos"
   },
   {

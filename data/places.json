@@ -623,17 +623,19 @@
         "FED"
       ],
       "type": "department",
-      "buildingId": null,
+      "buildingId": "building-02",
       "floor": null,
       "room": null,
-      "confidence": "approximate",
+      "confidence": "likely",
       "sources": [
         "https://fed.neduet.edu.pk/",
         "https://fed.neduet.edu.pk/sites/default/files/TT_Fall26/FE-16sept26.pdf",
-        "https://www.neduet.edu.pk/faculties_and_departments"
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.youtube.com/watch?v=o4qZFpq6RZA&t=134s",
+        "https://www.youtube.com/watch?v=do3oeiLiTHU&t=534s"
       ],
-      "checked": "2026-12-26",
-      "note": "Campus not confirmed. An older university brochure is reported to place it at the LEJ Campus (we could not open it), but the department now gives the University Road address and its 2026 timetable uses main campus labs. Ask before you travel."
+      "checked": "2026-12-27",
+      "note": "Campus videos show its sign on the four-storey block next to Polymer Engineering. An older university brochure is reported to place it at the LEJ Campus (we could not open it), so check your timetable."
     },
     {
       "id": "tiest-civil",
@@ -980,16 +982,17 @@
         "Jobs"
       ],
       "type": "office",
-      "buildingId": null,
+      "buildingId": "food-centre",
       "floor": null,
       "room": null,
-      "confidence": "approximate",
+      "confidence": "likely",
       "sources": [
         "https://www.neduet.edu.pk/DIL",
-        "https://www.neduet.edu.pk/administrative-departments"
+        "https://www.neduet.edu.pk/administrative-departments",
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=505s"
       ],
-      "checked": "2026-12-26",
-      "note": "On-campus building not confirmed."
+      "checked": "2026-12-27",
+      "note": "A campus video shows its yellow sign at the Students Facilities Centre."
     },
     {
       "id": "library",
@@ -1338,16 +1341,17 @@
         "Copy shop"
       ],
       "type": "service",
-      "buildingId": null,
+      "buildingId": "food-centre",
       "floor": null,
       "room": null,
       "confidence": "approximate",
       "sources": [
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
-        "https://www.neduet.edu.pk/campus-map"
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=505s"
       ],
-      "checked": "2026-12-26",
-      "note": "On the main campus. The map shows a store beside the Food Centre, but it does not say it is this shop."
+      "checked": "2026-12-27",
+      "note": "A campus video shows a stationery shop in the court of the Students Facilities Centre. That it is this shop is not confirmed."
     },
     {
       "id": "photocopy-library",
