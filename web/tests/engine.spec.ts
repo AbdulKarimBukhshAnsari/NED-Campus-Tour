@@ -145,6 +145,14 @@ test('collisions keep a circle outside every building and inside the campus', ()
   }
 });
 
+test('the campus wall is found from both sides, at the right distance', () => {
+  const yard = new Solids([], [[0, 0], [20, 0], [20, 10], [0, 10]]);
+  expect(yard.fence(5, 4, 0, -1, 9)).toBeCloseTo(4);
+  expect(yard.fence(5, 4, 0, 1, 9)).toBeCloseTo(6);
+  expect(yard.fence(5, 4, 0.6, 0.8, 9)).toBeCloseTo(7.5);
+  expect(yard.fence(5, 4, 1, 0, 9)).toBe(9);
+});
+
 test('M8: loads cleanly, walks, runs and stays at a playable speed', async ({ page }) => {
   const { problems, urls } = watch(page);
   let bytes = 0;

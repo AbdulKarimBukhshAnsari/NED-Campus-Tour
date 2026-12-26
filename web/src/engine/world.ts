@@ -16,7 +16,7 @@ const WALLS: Record<string, string[]> = {
   other: ['#d4ccbb', '#cdc4b4'],
 };
 const AREAS: Record<string, [string, Kind]> = {
-  grass: ['#666644', KIND.turf], sports: ['#9c8263', KIND.court], parking: ['#77766f', KIND.asphalt], plaza: ['#aaa294', KIND.path],
+  grass: ['#5f7a34', KIND.turf], sports: ['#9c8263', KIND.court], parking: ['#77766f', KIND.asphalt], plaza: ['#aaa294', KIND.path],
 };
 const pick = (list: string[], id: string) => list[[...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % list.length];
 
@@ -158,7 +158,7 @@ function buildGround({ boundary, areas, roads }: Layout): { kind: Kind; below: n
     const below = 9 - Math.min(6, level);
     on(below, kind).polygon(p, height(below), hex);
   }
-  if (boundary.length > 2) on(10, KIND.turf).polygon(counterClockwise(boundary), height(10), '#77704f');
+  if (boundary.length > 2) on(10, KIND.turf).polygon(counterClockwise(boundary), height(10), '#66783a');
   on(11, KIND.soil).polygon([[-2000, -2000], [2000, -2000], [2000, 2000], [-2000, 2000]], height(11), '#958768');
   return layers.sort((a, b) => a.below - b.below).map(({ kind, below, mesher }) => ({ kind, below, geometry: mesher.build(true) }));
 }
@@ -218,7 +218,7 @@ function grassMask({ boundary, areas, roads, buildings }: Layout) {
   return { map: t, size: far * 2 };
 }
 
-const PATCH = 34, TUFTS = 15000;
+const PATCH = 34, TUFTS = 26000;
 /** Short grass around the player only. The tufts stay where they are on the ground: those left behind reappear in front. */
 function buildGrass(layout: Layout) {
   const mask = grassMask(layout), g = new InstancedBufferGeometry(), position: number[] = [];
@@ -235,12 +235,12 @@ function buildGrass(layout: Layout) {
   const m = new MeshStandardNodeMaterial({ roughness: 0.9, side: 2 }), middle = uniform(new Vector2()), sway = uniform(1);
   const spot = attribute<'vec4'>('spot', 'vec4'), base = spot.xy.mul(PATCH);
   const at = base.add(floor(middle.sub(base).div(PATCH).add(0.5)).mul(PATCH)) as unknown as Node<'vec2'>;
-  const ground = turf(at, vec3(0.13, 0.13, 0.06) as unknown as Node<"vec3">);
+  const ground = turf(at, vec3(0.115, 0.19, 0.042) as unknown as Node<"vec3">);
   const allowed = texture(mask.map, at.div(mask.size).add(0.5) as unknown as Node<'vec2'>).level(float(0)).r;
   const near = smoothstep(PATCH / 2, PATCH / 2 - 7, at.sub(middle).length());
   const grown = near.mul(smoothstep(0.5, 0.9, allowed)).mul(ground.bare.oneMinus());
   m.positionNode = Fn(() => {
-    const size = grown.mul(spot.z.mul(0.12).add(0.06)).toVar(), turn = spot.w.mul(6.283);
+    const size = grown.mul(spot.z.mul(0.13).add(0.08)).toVar(), turn = spot.w.mul(6.283);
     const p = positionGeometry, x = p.x.mul(cos(turn)).sub(p.z.mul(sin(turn))), z = p.x.mul(sin(turn)).add(p.z.mul(cos(turn)));
     const wind = sin(time.mul(1.7).add(at.x.mul(0.45)).add(at.y.mul(0.3))).mul(0.02).mul(p.y).mul(sway);
     const wide = smoothstep(0, 0.01, size);

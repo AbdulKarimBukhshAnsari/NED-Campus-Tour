@@ -9,3 +9,5 @@
 - The owner wants every useful NED main campus video studied, with audio always muted, and everything matched to the real place, gates included. The status table in `research/video-notes.md` shows what is left.
 - Small details matter as much as buildings: bins, light litter, road patches, painted kerbs, poles and wires, stains, signs. Real ones are recorded in `research/details.json` and marked "seen"; the rest are marked "typical".
 - Order after the video study: gates and main avenue first, then landmarks, then departments, each rebuilt from evidence and compared with the video frames.
+- The owner finds the campus too dry. Lawns and planting are now fresh yellow-green and colours richer, still realistic. This is greener than some footage; planting not seen in videos is marked "typical".
+- More interaction: F asks a student for a tip taken from the campus data, opens the nearest building, or pets a cat. Visited places are counted on the device only.

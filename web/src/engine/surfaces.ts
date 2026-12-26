@@ -13,7 +13,7 @@ import {
 } from 'three/tsl';
 import { colorStack, type Layer, LAYERS, METRES, reliefStack } from './textures';
 
-export const KIND = { plain: 0, plaster: 1, concrete: 2, glass: 3, metal: 4, wood: 5, roof: 6, leaf: 7, paving: 8, soil: 9, turf: 10, asphalt: 11, path: 12, court: 13, kerb: 14 } as const;
+export const KIND = { plain: 0, plaster: 1, concrete: 2, glass: 3, metal: 4, wood: 5, roof: 6, leaf: 7, paving: 8, soil: 9, turf: 10, asphalt: 11, path: 12, court: 13, kerb: 14, brick: 15 } as const;
 export type Kind = (typeof KIND)[keyof typeof KIND];
 
 /** Names come from blender/lib/materials.py and the landmark scripts. Blender may add ".001". */
@@ -26,6 +26,7 @@ export function kindOf(name: string): Kind {
   if (/^roof/.test(n)) return KIND.roof;
   if (/leaf|lawn|hedge/.test(n)) return KIND.leaf;
   if (/paving/.test(n)) return KIND.paving;
+  if (/^brick/.test(n)) return KIND.brick;
   if (/^tank/.test(n)) return KIND.plain;
   return KIND.plaster;
 }
@@ -102,14 +103,14 @@ const rim = (distance: F, width: number): F => {
   return smoothstep(float(width).add(w), float(width).sub(w.mul(0.5)), distance).mul(clamp(float(width).div(w), 0, 1));
 };
 
-/** Dry campus grass with bare soil. Also used by the grass blades, so that they match the ground they stand on. */
+/** Watered campus lawn, yellow-green to deep green, with a few worn spots. Also used by the grass blades, so that they match the ground they stand on. */
 export const turf = (xz: V2, base: V3): { color: V3; bare: F } => {
   const wide = noise(xz.div(61)).r, mid = noise(xz.yx.div(17.3)).r, small = noise(xz.div(4.7)).r;
   const lush = clamp(wide.mul(0.9).add(mid.mul(0.6)).sub(0.45), 0, 1);
-  const bare = smoothstep(0.44, 0.7, mid.mul(0.62).add(small.mul(0.36)).add(wide.oneMinus().mul(0.22)));
-  const grass = mix(vec3(0.235, 0.19, 0.105), vec3(0.115, 0.118, 0.052), lush).mul(small.mul(0.5).add(0.75));
-  const tinted = mix(grass, base, 0.15);
-  return { color: mix(tinted, vec3(0.3, 0.232, 0.152), bare.mul(0.92)), bare };
+  const bare = smoothstep(0.66, 0.86, mid.mul(0.62).add(small.mul(0.36)).add(wide.oneMinus().mul(0.22)));
+  const grass = mix(vec3(0.2, 0.235, 0.05), vec3(0.075, 0.165, 0.032), lush).mul(small.mul(0.5).add(0.75));
+  const tinted = mix(grass, base, 0.08);
+  return { color: mix(tinted, vec3(0.3, 0.232, 0.152), bare.mul(0.7)), bare };
 };
 
 /** Walls, roofs, windows and all other solid things. `moving` keeps the pattern fixed to an object that travels. */
@@ -144,7 +145,7 @@ function makeFacade(moving: boolean) {
 
   // Plaster and concrete have their own close-up detail; a paving slab on a roof or step uses the pavers.
   const layer = is(KIND.concrete).mul(number('concrete')).add(is(KIND.paving).mul(number('paving'))).add(is(KIND.roof).add(is(KIND.kerb)).mul(number('concrete'))) as unknown as F;
-  const textured = is(KIND.plaster).add(is(KIND.concrete)).add(is(KIND.kerb)).add(is(KIND.paving)).add(is(KIND.roof)) as unknown as F;
+  const textured = is(KIND.plaster).add(is(KIND.concrete)).add(is(KIND.kerb)).add(is(KIND.paving)).add(is(KIND.roof)).add(is(KIND.brick)) as unknown as F;
   const near = detail(at.div(METRES.plaster) as unknown as V2, layer);
 
   // How badly a place has been looked after. It changes slowly, so some walls are nearly clean and others are not.
@@ -157,7 +158,13 @@ function makeFacade(moving: boolean) {
   m.colorNode = Fn(() => {
     const c = paint.rgb.mul(mix(vec3(1), near.color, textured)).toVar();
     const plaster = is(KIND.plaster), concrete = is(KIND.concrete), glass = is(KIND.glass), metal = is(KIND.metal), wood = is(KIND.wood), roof = is(KIND.roof), leaf = is(KIND.leaf), paving = is(KIND.paving);
-    const rough = plaster.add(concrete).min(1);
+    const brick = is(KIND.brick), rough = plaster.add(concrete).add(brick).min(1);
+    // Brickwork: courses of 7.6 cm, every second one moved by half a brick. No two bricks were fired alike.
+    const course = floor(at.y.div(0.076)), lay = at.x.add(fract(course.mul(0.5)).mul(0.23)) as unknown as F;
+    const fired = hash(floor(lay.div(0.23)).add(course.mul(127)).add(6000)) as unknown as F, sharp = smoothstep(0.12, 0.03, fwidth(at.y)) as unknown as F;
+    const joint = seam(lay, 0.23, 0.011).max(seam(at.y as unknown as F, 0.076, 0.011)) as unknown as F;
+    const burnt = mix(paint.rgb, vec3(0.3, 0.17, 0.115), 0.45).mul(mix(float(1), fired.mul(0.5).add(0.75), sharp));
+    c.assign(mix(c, mix(burnt, vec3(0.4, 0.35, 0.28), joint.mul(0.8)).mul(near.color), brick));
     if (!moving) {
       // Repaired plaster: hand-made rectangles in a tone that does not quite match.
       const spot = vec2(at.x.div(5.7), at.y.div(3.3)), which = hash(floor(spot.x).add(floor(spot.y).mul(71)).add(floor(seed.mul(9)).mul(17)).add(2000)) as unknown as F, size = hash(which.mul(7717)) as unknown as F;

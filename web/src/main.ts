@@ -98,7 +98,7 @@ function showHint() {
   const hint = el('div', '', { id: 'hint' }), list = el('dl');
   hint.dataset.testid = 'start-hint';
   const controls = [
-    ['W A S D or arrows', 'move'], ['Shift', 'go faster'], ['E', 'get on or off the bike'],
+    ['W A S D or arrows', 'move'], ['Shift', 'go faster'], ['E', 'get on or off the bike'], ['F', 'talk, look or pet a cat'],
     ['Drag', 'look around'], ['Click a building', 'see what it is'], ['Click the ground', 'lock the mouse, Esc to free it'],
   ];
   for (const [key, action] of controls) {

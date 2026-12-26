@@ -7,6 +7,7 @@ import type { Building, CampusData, Gate } from '../types';
 import { FollowCamera } from './camera';
 import { mountDaytime, savedMode } from './daytime';
 import { Input } from './input';
+import { Interact } from './interact';
 import { Life } from './life';
 import { paint } from './mesher';
 import { createModelLoader, disposeTree } from './models';
@@ -152,6 +153,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
   ]);
   const life = new Life(scene, layout, graph, solids), plants = new Plants();
   scene.add(life.group);
+  const interact = new Interact(container, layout, data.places, store, life);
   const step = (dt: number) => {
     player.update(dt, input, view.yaw);
     view.update(dt, player, input.side, input.locked || input.dragging);
@@ -161,6 +163,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
     world.follow(player.x, player.y);
     plants.update(player.x, player.y);
     life.update(dt, player, view.camera, sky.night.value);
+    interact.update(dt, player.x, player.y);
     share();
   };
   const frame = (now: number) => {
@@ -291,6 +294,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
       night.dispose();
       guides.dispose();
       signs.dispose();
+      interact.dispose();
       life.dispose();
       loaded.forEach(disposeTree);
       player.dispose();

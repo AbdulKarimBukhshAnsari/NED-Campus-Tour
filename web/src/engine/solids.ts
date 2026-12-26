@@ -99,6 +99,18 @@ export class Solids {
     return [x, y];
   }
 
+  /** Metres along a level direction to the campus wall, or `max` if it is further away. */
+  fence(x: number, y: number, dx: number, dy: number, max: number): number {
+    let near = max;
+    this.boundary.forEach(([ax, ay], i) => {
+      const [bx, by] = this.boundary[(i + 1) % this.boundary.length], wx = bx - ax, wy = by - ay, det = dx * wy - dy * wx;
+      if (Math.abs(det) < 1e-9) return;
+      const t = ((ax - x) * wy - (ay - y) * wx) / det, u = ((ax - x) * dy - (ay - y) * dx) / det;
+      if (t >= 0 && t < near && u >= 0 && u <= 1) near = t;
+    });
+    return near;
+  }
+
   /** First building hit by a ray. `z` is height; the direction must be a unit vector for `distance` to be in metres. */
   cast(o: readonly [number, number, number], d: readonly [number, number, number], max: number): Hit | null {
     let hit: Hit | null = null;

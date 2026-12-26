@@ -1,4 +1,4 @@
-/** From light to screen: a filmic curve with a little more contrast than plain AgX, and the muted colours of a photo. */
+/** From light to screen: a filmic curve with a little more contrast than plain AgX, and slightly richer colours. */
 import { CustomToneMapping, type Node, Vector3, type WebGPURenderer } from 'three/webgpu';
 import { agxToneMapping, clamp, dot, Fn, mix, pow, renderGroup, uniform, vec3 } from 'three/tsl';
 
@@ -7,7 +7,7 @@ const balance = uniform(new Vector3(1, 1, 1)).setGroup(renderGroup) as unknown a
 
 const film = Fn(([color, exposure]: [Node<'vec3'>, Node<'float'>]) => {
   const c = pow(agxToneMapping(color.mul(balance), exposure) as Node<'vec3'>, vec3(1.36)).toVar();
-  return clamp(mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, 0.97), 0, 1);
+  return clamp(mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, 1.16), 0, 1);
 }) as unknown as (color: unknown, exposure: unknown) => unknown;
 
 /** Multiply by this to give something the same brightness on the screen at every time of day, such as signs and the route. */

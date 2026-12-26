@@ -4,7 +4,7 @@ import type { Solids } from './solids';
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-/** Follows the player and moves in front of any building that would hide them. */
+/** Follows the player and moves in front of any building or campus wall that would hide them. */
 export class FollowCamera {
   readonly camera = new PerspectiveCamera(60, 1, 0.15, 1400);
   /** Heading of the view, radians clockwise from north. */
@@ -34,6 +34,7 @@ export class FollowCamera {
     if (back[2] < 0) room = Math.min(room, (eye - 0.35) / -back[2]);
     const hit = this.solids.cast([player.x, player.y, eye], back, room + 0.4);
     if (hit) room = Math.min(room, Math.max(0.15, hit.distance - 0.4));
+    room = Math.min(room, Math.max(0.15, this.solids.fence(player.x, player.y, back[0], back[1], room + 0.4) - 0.4));
     // Come in at once so that no wall is ever crossed, and go back out gently.
     this.distance = room < this.distance ? room : this.distance + (room - this.distance) * Math.min(1, dt * 5);
     let x = player.x + back[0] * this.distance, y = player.y + back[1] * this.distance;

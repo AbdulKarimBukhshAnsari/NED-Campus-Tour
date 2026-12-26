@@ -155,12 +155,12 @@ function paintAll() {
     return { h: stone * 0.85 + crumb + c40[i] * 0.1 + s * 0.2, c: [v + s * 0.16 - stone * 0.05, v + s * 0.13, v * (1 - s * 0.05) + stone * 0.08], r: 0.96 };
   });
 
-  // Short trampled grass seen from above: straw on top of olive on top of dark gaps.
+  // Short trampled grass seen from above: a little straw among green blades, over dark gaps.
   const blade = new Float32Array(N * N), kind = new Float32Array(N * N);
   for (let pass = 0; pass < 3; pass++) strokes(4200, 26, (i, tone, along) => { blade[i] = 0.25 + pass * 0.25 + (1 - along) * 0.2; kind[i] = tone; });
   paint('turf', 0.6, i => {
-    const b = blade[i], k = kind[i], dry = k > 0.42 ? 1 : 0, v = (0.35 + b * 0.75) * (0.82 + (k * 7 % 1) * 0.36) * (1 + c16[i] * 0.12);
-    return { h: b, c: b ? [v * (dry ? 1.14 : 0.8), v * (dry ? 1.02 : 0.92), v * (dry ? 0.8 : 0.72)] : [0.42, 0.36, 0.26], r: 0.95 };
+    const b = blade[i], k = kind[i], dry = k > 0.86 ? 1 : 0, v = (0.35 + b * 0.75) * (0.82 + (k * 7 % 1) * 0.36) * (1 + c16[i] * 0.12);
+    return { h: b, c: b ? [v * (dry ? 1.14 : 0.94), v * (dry ? 1.04 : 1.02), v * (dry ? 0.8 : 0.8)] : [0.36, 0.42, 0.26], r: 0.95 };
   });
 
   // Damage is not a picture but three masks. r: a fine net of cracks. g: a few long cracks. b: flakes, to compare with a limit.

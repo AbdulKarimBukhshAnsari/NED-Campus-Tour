@@ -1,0 +1,10 @@
+.near {
+  position: absolute; z-index: 1; left: 50%; bottom: 84px; transform: translateX(-50%); display: grid; justify-items: center; gap: 8px;
+  max-width: min(440px, calc(100vw - 32px)); font: 500 15px/1.45 system-ui, sans-serif; color: var(--ink); pointer-events: none;
+}
+.near [hidden] { display: none; }
+.near-say { background: var(--paper); border: 1px solid var(--ink); border-radius: 8px; padding: 10px 14px; }
+.near-do { pointer-events: auto; min-height: 44px; padding: 0 16px; background: var(--ink); color: var(--paper); border: 0; border-radius: 8px; font: 600 15px/1.45 system-ui, sans-serif; cursor: pointer; }
+.near-do:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.found { position: absolute; z-index: 1; right: 16px; bottom: 68px; padding: 6px 12px; background: var(--paper); border: 1px solid var(--ink); border-radius: 8px; color: var(--ink); font: 600 14px/1.45 system-ui, sans-serif; pointer-events: none; }
+[data-map-open] :is(.near, .found), [data-view='2d'] :is(.near, .found) { display: none; }
