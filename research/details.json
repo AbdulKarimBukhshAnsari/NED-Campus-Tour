@@ -689,5 +689,341 @@
   "evidence": [
    "eAmoM-ba8C4@00:05"
   ]
+ },
+ {
+  "type": "direction sign",
+  "near": "medical",
+  "side": "roadside",
+  "count": 1,
+  "look": "dark blue plate, white capitals and arrow, white tube frame: Medical Department",
+  "confidence": "confirmed",
+  "evidence": [
+   "6c4yF5992KE@04:05"
+  ]
+ },
+ {
+  "type": "campus map board",
+  "near": "main avenue",
+  "side": "verge near the zebra crossing",
+  "count": 1,
+  "look": "white map under a small brown roof on two posts",
+  "confidence": "confirmed",
+  "evidence": [
+   "sWTYJgzXAvs@01:15"
+  ]
+ },
+ {
+  "type": "zebra crossing",
+  "near": "main avenue",
+  "side": "near the mechanical frontage",
+  "count": 1,
+  "look": "broad worn white bars, white stop lines both sides",
+  "confidence": "confirmed",
+  "evidence": [
+   "sWTYJgzXAvs@01:13"
+  ]
+ },
+ {
+  "type": "road marking",
+  "near": "main avenue",
+  "side": "curve at the parking street",
+  "count": 1,
+  "look": "white hatched median, solid white lines, short dashes on the straight",
+  "confidence": "confirmed",
+  "evidence": [
+   "6c4yF5992KE@03:38"
+  ]
+ },
+ {
+  "type": "parked cars",
+  "near": "mechanical-labs-2",
+  "side": "parking street, nose to the canopy",
+  "count": "about 15",
+  "look": "white and silver, one row on each side",
+  "confidence": "confirmed",
+  "evidence": [
+   "6c4yF5992KE@03:38"
+  ]
+ },
+ {
+  "type": "parked cars",
+  "near": "ned-ground",
+  "side": "sandy ground opposite csit",
+  "count": "dozens",
+  "look": "loose rows on bare yellow sand between small trees",
+  "confidence": "confirmed",
+  "evidence": [
+   "do3oeiLiTHU@12:33",
+   "3-xJQm9OsTI@03:03"
+  ]
+ },
+ {
+  "type": "concrete slab paving",
+  "near": "parking-civil-labs",
+  "side": "parking street",
+  "count": null,
+  "look": "large square slabs with dark joints and oil marks",
+  "confidence": "confirmed",
+  "evidence": [
+   "6c4yF5992KE@03:38",
+   "sWTYJgzXAvs@01:49"
+  ]
+ },
+ {
+  "type": "manhole or drain cover",
+  "near": "building-53",
+  "side": "bare ground beside the footpath",
+  "count": "about 5",
+  "look": "square and round concrete covers standing slightly proud of the sand",
+  "confidence": "confirmed",
+  "evidence": [
+   "6c4yF5992KE@03:38"
+  ]
+ },
+ {
+  "type": "dustbin",
+  "near": "polymer",
+  "side": "entrance footpath",
+  "count": 2,
+  "look": "one yellow metal bin, one small red and black bin",
+  "confidence": "confirmed",
+  "evidence": [
+   "o4qZFpq6RZA@02:05"
+  ]
+ },
+ {
+  "type": "dustbin",
+  "near": "environmental-1",
+  "side": "by the name wall",
+  "count": 1,
+  "look": "black bin with a red panel, white recycling mark",
+  "confidence": "confirmed",
+  "evidence": [
+   "o4qZFpq6RZA@01:25"
+  ]
+ },
+ {
+  "type": "dustbin",
+  "near": "avenue photocopy shop",
+  "side": "under a tree",
+  "count": 1,
+  "look": "dark bin with a red front",
+  "confidence": "confirmed",
+  "evidence": [
+   "dn_S70j1EtA@04:52"
+  ]
+ },
+ {
+  "type": "food stall",
+  "near": "avenue near environmental-1",
+  "side": "kerb side",
+  "count": 1,
+  "look": "photocopy and print shop: yellow sign with red letters, blue counter, sheet awning on thin posts",
+  "confidence": "confirmed",
+  "evidence": [
+   "dn_S70j1EtA@04:52"
+  ]
+ },
+ {
+  "type": "letters",
+  "near": "auditorium",
+  "side": "fountain base",
+  "count": "6 marks",
+  "look": "white block letters #I heart NED, heart in dark pink, on a stepped pink-red base",
+  "confidence": "confirmed",
+  "evidence": [
+   "sWTYJgzXAvs@02:32"
+  ]
+ },
+ {
+  "type": "wall colour",
+  "near": "old teaching corridors",
+  "side": "inside walls",
+  "count": null,
+  "look": "diagonal painted panels in blue, lime green and orange on cream walls",
+  "confidence": "confirmed",
+  "evidence": [
+   "sWTYJgzXAvs@02:46",
+   "sWTYJgzXAvs@02:37"
+  ]
+ },
+ {
+  "type": "fence",
+  "near": "ned-ground",
+  "side": "along University Road side",
+  "count": null,
+  "look": "thin dark pipe frame with wire mesh on a low kerb, small trees behind",
+  "confidence": "likely",
+  "evidence": [
+   "o4qZFpq6RZA@00:27"
+  ]
+ },
+ {
+  "type": "boundary wall",
+  "near": "building-04",
+  "side": "opposite the front",
+  "count": null,
+  "look": "plain grey concrete block wall with square piers, dry grass and scraps below",
+  "confidence": "confirmed",
+  "evidence": [
+   "dn_S70j1EtA@06:14"
+  ]
+ },
+ {
+  "type": "boundary wall",
+  "near": "sports-court",
+  "side": "road side",
+  "count": null,
+  "look": "tall cream rendered wall with grooved piers and metal mesh on top; low white wall across the road",
+  "confidence": "confirmed",
+  "evidence": [
+   "dn_S70j1EtA@10:22"
+  ]
+ },
+ {
+  "type": "sports court",
+  "near": "sports-court",
+  "side": "inside the wall",
+  "count": 1,
+  "look": "red and blue-green painted surface, faded, basketball posts with white boards, small goal frame",
+  "confidence": "confirmed",
+  "evidence": [
+   "dn_S70j1EtA@11:23",
+   "dn_S70j1EtA@11:44"
+  ]
+ },
+ {
+  "type": "running track",
+  "near": "football-ground",
+  "side": "around the pitch",
+  "count": 1,
+  "look": "red-pink track, bright green pitch with white lines, corner flags",
+  "confidence": "confirmed",
+  "evidence": [
+   "dn_S70j1EtA@12:47"
+  ]
+ },
+ {
+  "type": "sand heap",
+  "near": "sports-court",
+  "side": "kerb",
+  "count": 1,
+  "look": "orange-brown earth pile spilling onto the road",
+  "confidence": "confirmed",
+  "evidence": [
+   "dn_S70j1EtA@10:22"
+  ]
+ },
+ {
+  "type": "rubbish heap",
+  "near": "electronic-labs",
+  "side": "open land to the north-east",
+  "count": 1,
+  "look": "large grey-white dump of rubble and rubbish; 2017 video, may be cleared",
+  "confidence": "confirmed",
+  "evidence": [
+   "6c4yF5992KE@04:23"
+  ]
+ },
+ {
+  "type": "car shade",
+  "near": "bus-shed",
+  "side": "along the south-west boundary road",
+  "count": "long rows",
+  "look": "pale green and grey sheet roofs over parked cars",
+  "confidence": "confirmed",
+  "evidence": [
+   "6c4yF5992KE@04:23"
+  ]
+ },
+ {
+  "type": "car shade",
+  "near": "building-04",
+  "side": "opposite the front",
+  "count": 1,
+  "look": "pale blue sheet roof on blue posts, six bays",
+  "confidence": "confirmed",
+  "evidence": [
+   "A8XFuZhuknQ@05:59"
+  ]
+ },
+ {
+  "type": "bank kiosk",
+  "near": "main avenue",
+  "side": "near the roundabout",
+  "count": 1,
+  "look": "narrow purple ATM booth",
+  "confidence": "confirmed",
+  "evidence": [
+   "A8XFuZhuknQ@03:57",
+   "tzpDhLtVKkI@10:13"
+  ]
+ },
+ {
+  "type": "bus",
+  "near": "main avenue",
+  "side": "road",
+  "count": "2 or more",
+  "look": "old-style single-deck coach, white over dark brown, name in white capitals along the side, green front plate",
+  "confidence": "confirmed",
+  "evidence": [
+   "6c4yF5992KE@04:32",
+   "A8XFuZhuknQ@08:07"
+  ]
+ },
+ {
+  "type": "crow",
+  "near": "library",
+  "side": "lawn",
+  "count": 1,
+  "look": "black and grey house crow on dry grass",
+  "confidence": "confirmed",
+  "evidence": [
+   "A8XFuZhuknQ@02:10"
+  ]
+ },
+ {
+  "type": "dry leaves",
+  "near": "ned-ground",
+  "side": "footpath verge",
+  "count": null,
+  "look": "brown leaf litter on bare red-brown soil under small bent trees",
+  "confidence": "confirmed",
+  "evidence": [
+   "do3oeiLiTHU@01:05"
+  ]
+ },
+ {
+  "type": "garden",
+  "near": "building-42",
+  "side": "island inside the road loop",
+  "count": 1,
+  "look": "round island with trees and a bright blue and white flat-roofed shape in the middle, purpose not clear",
+  "confidence": "likely",
+  "evidence": [
+   "6c4yF5992KE@04:23"
+  ]
+ },
+ {
+  "type": "water tanks",
+  "near": "dean-offices-2",
+  "side": "roof",
+  "count": 1,
+  "look": "white tank",
+  "confidence": "confirmed",
+  "evidence": [
+   "6c4yF5992KE@00:40"
+  ]
+ },
+ {
+  "type": "whitewashed trunks",
+  "near": "west avenue",
+  "side": "both verges",
+  "count": "many",
+  "look": "lower trunk painted white",
+  "confidence": "confirmed",
+  "evidence": [
+   "6c4yF5992KE@02:41"
+  ]
  }
 ]

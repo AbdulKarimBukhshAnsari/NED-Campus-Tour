@@ -25,7 +25,7 @@
  },
  "admin-block": {
   "storeys": 3,
-  "wall": "#e2ded2",
+  "wall": "#dfe3e4",
   "trim": "#c9c6bd",
   "accent": "#5f87a3",
   "window": "#4a4f52",
@@ -37,15 +37,26 @@
    "small projecting porch on square posts at the centre",
    "large national flag hung over the centre when filmed",
    "blue panels on one corner seen from the air",
-   "forecourt drive with palms and dark conifers, kerbs in dark green and white as well as black and yellow"
+   "forecourt drive with palms and dark conifers, kerbs in dark green and white as well as black and yellow",
+   "CORRECTED from a front aerial: a square stair tower stands at each front corner, slightly higher than the roof, pale blue-white with a tall dark green glass strip",
+   "top floor has about ten small dark windows in a row; the middle floor has short pairs; a white ledge runs between them",
+   "open loggia with short posts in the middle of the top floor under four red letters",
+   "flat car porch on square posts in the centre, wide enough for one car",
+   "end wall has a tall round-topped niche covered by a climbing plant",
+   "roof: beige, with one large raised white stair block and AC units",
+   "green and white kerbs around lawn beds in the forecourt"
   ],
   "confidence": "confirmed",
   "evidence": [
    "tzpDhLtVKkI@06:23",
    "fB3mJHh6Yk4@02:50",
    "iaAcPn-oGZE@02:24",
-   "KzVWRctprKQ@19:28"
-  ]
+   "KzVWRctprKQ@19:28",
+   "6c4yF5992KE@00:13",
+   "6c4yF5992KE@00:17",
+   "o4qZFpq6RZA@02:22"
+  ],
+  "updated": true
  },
  "library": {
   "storeys": 3,
@@ -61,7 +72,10 @@
    "red-pink concrete frame sculpture or screen to the left of the door",
    "diamond metal grilles on windows",
    "long paved path from the avenue: grey blocks with red-pink edge bands, low kerbs, shrubs both sides",
-   "blue road sign with white letters"
+   "blue road sign with white letters",
+   "second and third floors step out over the ground floor",
+   "pairs of small windows with dark diamond grilles, thin white ledges",
+   "red-brown brick paving in front of the entrance steps"
   ],
   "confidence": "confirmed",
   "evidence": [
@@ -69,8 +83,12 @@
    "c3pmg8T911o@00:19",
    "c3pmg8T911o@02:27",
    "SqJ0lHejuaM@06:16",
-   "KzVWRctprKQ@19:28"
-  ]
+   "KzVWRctprKQ@19:28",
+   "6c4yF5992KE@01:27",
+   "6c4yF5992KE@01:31",
+   "A8XFuZhuknQ@02:36"
+  ],
+  "updated": true
  },
  "library-circulation": {
   "storeys": 2,
@@ -130,14 +148,21 @@
    "recessed glazed ground floor behind tall round columns (at least two in front)",
    "flat roof, pale grey",
    "open pale plaza in front with an eight-sided fountain basin edged in red-pink",
-   "#I heart NED letters: white block letters and a pink heart on a pink tiled base"
+   "#I heart NED letters: white block letters and a pink heart on a pink tiled base",
+   "front of the upper mass is cream (#d3c9a4) in good light, with one plain grey centre panel",
+   "two tall slim round columns, painted pale blue, hold the overhang",
+   "ground floor is white-framed glass on a low white wall behind clipped shrubs",
+   "plaza floor: large irregular eight-sided concrete slabs with pebble joints"
   ],
   "confidence": "confirmed",
   "evidence": [
    "tzpDhLtVKkI@09:28",
    "eAmoM-ba8C4@00:22",
-   "SqJ0lHejuaM@00:59"
-  ]
+   "SqJ0lHejuaM@00:59",
+   "6c4yF5992KE@01:09",
+   "o4qZFpq6RZA@03:10"
+  ],
+  "updated": true
  },
  "it-department": {
   "storeys": 3,
@@ -195,16 +220,22 @@
    "some vaults are weathered brown-grey (#958b80), others newer ribbed pale grey (#96929a)",
    "long flat concrete eave and covered walk on slim square posts at the end",
    "dense tree strip between the rows",
-   "peeling paint and dark rain stains on the beams"
+   "peeling paint and dark rain stains on the beams",
+   "exact form from the air: nine vaults side by side, each about as deep as the row is wide, curved ridge running across the row, white thin gable edges",
+   "first vaults from the parking street are brown-beige, the later ones pale grey ribbed",
+   "a flat ribbed concrete canopy on posts runs along the parking street in front of all three rows",
+   "MECHANICAL ENGINEERING DEPARTMENT in dark letters on the end beam nearest the main avenue"
   ],
-  "confidence": "likely",
+  "confidence": "confirmed",
   "evidence": [
    "eAmoM-ba8C4@00:29",
    "eAmoM-ba8C4@00:40",
    "eAmoM-ba8C4@00:22",
    "SqJ0lHejuaM@03:13",
-   "iaAcPn-oGZE@10:50"
-  ]
+   "iaAcPn-oGZE@10:50",
+   "6c4yF5992KE@03:38"
+  ],
+  "updated": true
  },
  "mechanical-labs-2": {
   "storeys": 1,
@@ -219,7 +250,8 @@
    "some vaults are weathered brown-grey (#958b80), others newer ribbed pale grey (#96929a)",
    "long flat concrete eave and covered walk on slim square posts at the end",
    "dense tree strip between the rows",
-   "peeling paint and dark rain stains on the beams"
+   "peeling paint and dark rain stains on the beams",
+   "about nine vaults, mixed white, pale grey and beige"
   ],
   "confidence": "likely",
   "evidence": [
@@ -227,8 +259,10 @@
    "eAmoM-ba8C4@00:40",
    "eAmoM-ba8C4@00:22",
    "SqJ0lHejuaM@03:13",
-   "iaAcPn-oGZE@10:50"
-  ]
+   "iaAcPn-oGZE@10:50",
+   "6c4yF5992KE@03:38"
+  ],
+  "updated": true
  },
  "survey-lab": {
   "storeys": 1,
@@ -352,17 +386,23 @@
   "features": [
    "L-shaped, clearly taller than its neighbours",
    "open corridors with concrete rails on the garden side",
-   "long narrow green court with one straight path"
+   "long narrow green court with one straight path",
+   "narrow hedge-walled path leads into the garden court",
+   "neighbouring white wall has green-tinted windows and exposed pipes"
   ],
-  "confidence": "likely",
+  "confidence": "confirmed",
   "evidence": [
    "fB3mJHh6Yk4@02:50",
-   "fB3mJHh6Yk4@02:54"
-  ]
+   "fB3mJHh6Yk4@02:54",
+   "do3oeiLiTHU@06:49",
+   "do3oeiLiTHU@06:54",
+   "dn_S70j1EtA@04:11"
+  ],
+  "updated": true
  },
  "metallurgy-1": {
   "storeys": 2,
-  "wall": "#d5cfc0",
+  "wall": "#d3c4a6",
   "trim": "#e4e0d4",
   "accent": "#7f9a90",
   "window": "#5a736c",
@@ -370,17 +410,25 @@
   "features": [
    "the two footprints look like one block around small inner courts",
    "even grid of green-grey windows in pale frames, two to three rows",
-   "crowded roof: tanks, vents, stair heads"
+   "crowded roof: tanks, vents, stair heads",
+   "CORRECTED: beige block with a folded corner entrance",
+   "two tall dark green glass strips on each side of a thick square corner pier",
+   "wide angled steps edged in red-brown, stone planter in the middle, steel handrails",
+   "upper floor has narrow windows between thin vertical fins",
+   "red and grey brick paving in front"
   ],
-  "confidence": "likely",
+  "confidence": "confirmed",
   "evidence": [
    "fB3mJHh6Yk4@02:50",
-   "eAmoM-ba8C4@00:29"
-  ]
+   "eAmoM-ba8C4@00:29",
+   "o4qZFpq6RZA@01:57",
+   "KzVWRctprKQ@05:28"
+  ],
+  "updated": true
  },
  "metallurgy-2": {
   "storeys": 2,
-  "wall": "#d5cfc0",
+  "wall": "#d3c4a6",
   "trim": "#e4e0d4",
   "accent": "#7f9a90",
   "window": "#5a736c",
@@ -388,13 +436,21 @@
   "features": [
    "the two footprints look like one block around small inner courts",
    "even grid of green-grey windows in pale frames, two to three rows",
-   "crowded roof: tanks, vents, stair heads"
+   "crowded roof: tanks, vents, stair heads",
+   "CORRECTED: beige block with a folded corner entrance",
+   "two tall dark green glass strips on each side of a thick square corner pier",
+   "wide angled steps edged in red-brown, stone planter in the middle, steel handrails",
+   "upper floor has narrow windows between thin vertical fins",
+   "red and grey brick paving in front"
   ],
   "confidence": "likely",
   "evidence": [
    "fB3mJHh6Yk4@02:50",
-   "eAmoM-ba8C4@00:29"
-  ]
+   "eAmoM-ba8C4@00:29",
+   "o4qZFpq6RZA@01:57",
+   "KzVWRctprKQ@05:28"
+  ],
+  "updated": true
  },
  "hpcc": {
   "storeys": 2,
@@ -406,17 +462,21 @@
   "features": [
    "simple box with a recessed entrance in the middle of the avenue side",
    "tan and grey patched roof with a stair head and tanks",
-   "camouflage F-86 Sabre jet on stands on the lawn at the north-west end"
+   "camouflage F-86 Sabre jet on stands on the lawn at the north-west end",
+   "white band across the front with blue letters: ... PERFORMANCE COMPUTING CENTRE",
+   "pale grey-white walls, tall windows in grey frames"
   ],
-  "confidence": "likely",
+  "confidence": "confirmed",
   "evidence": [
    "I1r23YNmXQs@04:06",
    "fB3mJHh6Yk4@02:50",
-   "eAmoM-ba8C4@00:29"
-  ]
+   "eAmoM-ba8C4@00:29",
+   "dn_S70j1EtA@06:55"
+  ],
+  "updated": true
  },
  "materials": {
-  "storeys": 2,
+  "storeys": 3,
   "wall": "#d6cfbe",
   "trim": "#e2ded2",
   "accent": "#2b62a5",
@@ -426,31 +486,42 @@
    "block around a planted court with a curved path",
    "white wall with tall narrow openings between vertical piers on the road side",
    "blue sign with white capitals",
-   "dense line of large trees between it and the road"
+   "dense line of large trees between it and the road",
+   "centre bay with three rows of blue-green windows",
+   "white porch slab with dark letters MATERIAL ENGINEERING over folding metal grille doors"
   ],
   "confidence": "confirmed",
   "evidence": [
    "fB3mJHh6Yk4@02:50",
-   "iaAcPn-oGZE@04:44"
-  ]
+   "iaAcPn-oGZE@04:44",
+   "o4qZFpq6RZA@02:01"
+  ],
+  "updated": true
  },
  "chemical": {
-  "storeys": 2,
-  "wall": "#d6cfbe",
-  "trim": "#e2ded2",
+  "storeys": 3,
+  "wall": "#ddd3ae",
+  "trim": "#b9ab94",
   "accent": "#a8a196",
-  "window": "#3c4244",
+  "window": "#2f6b52",
   "roof": "flat",
   "features": [
    "block around a green court, open towards the road",
    "large flat roof over the north-east half with a grid of small vents",
-   "deep-set window bays between piers"
+   "deep-set window bays between piers",
+   "taller three-row centre bay with green-tinted windows",
+   "entrance porch on tall round columns, beam with dark letters CHEMICAL ENGINEERING DEPARTMENT",
+   "flight of broad steps between side walls",
+   "AC units along the ground floor"
   ],
-  "confidence": "likely",
+  "confidence": "confirmed",
   "evidence": [
    "fB3mJHh6Yk4@02:35",
-   "fB3mJHh6Yk4@02:26"
-  ]
+   "fB3mJHh6Yk4@02:26",
+   "o4qZFpq6RZA@02:05",
+   "dn_S70j1EtA@03:52"
+  ],
+  "updated": true
  },
  "polymer": {
   "storeys": 2,
@@ -464,30 +535,39 @@
    "lower curved wings on both sides with recessed windows",
    "five wide grey steps between two broad side walls with metal rails",
    "blue-green sign: POLYMER & PETROCHEMICAL ENGG. DEPARTMENT",
-   "from the air: one curved half and one angular half with a small open court"
+   "from the air: one curved half and one angular half with a small open court",
+   "dark letters Polymer and Petrochemical Engineering on a pale band above the glass",
+   "one small round vent on top of the glass bay"
   ],
   "confidence": "confirmed",
   "evidence": [
    "KzVWRctprKQ@04:03",
-   "fB3mJHh6Yk4@02:47"
-  ]
+   "fB3mJHh6Yk4@02:47",
+   "o4qZFpq6RZA@02:05"
+  ],
+  "updated": true
  },
  "building-02": {
   "storeys": 4,
-  "wall": "#a89d90",
-  "trim": "#c9c0b2",
-  "accent": "#c9c0b2",
-  "window": "#4c4a47",
+  "wall": "#e2dbc0",
+  "trim": "#8f8a86",
+  "accent": "#8f8a86",
+  "window": "#4b3d3a",
   "roof": "flat",
   "features": [
-   "plain grey-brown box, unfinished-looking in this older video",
-   "open side bays",
-   "garden with a cross of white paths on its east side; buses parked on bare ground to the west"
+   "CORRECTED: finished building of the Food Engineering Department",
+   "cream panelled walls with a grey roof band and grey end panels",
+   "square brown-tinted windows in regular rows",
+   "deep glazed stair bay with balconies over a green name board",
+   "garden on the east side: lawn, clipped shrubs, grey and pink block path with low black lamp stubs"
   ],
-  "confidence": "likely",
+  "confidence": "confirmed",
   "evidence": [
-   "fB3mJHh6Yk4@02:35"
-  ]
+   "fB3mJHh6Yk4@02:35",
+   "o4qZFpq6RZA@02:14",
+   "do3oeiLiTHU@08:54"
+  ],
+  "updated": true
  },
  "bus-shed": {
   "storeys": 1,
@@ -553,7 +633,7 @@
  },
  "food-centre": {
   "storeys": 2,
-  "wall": "#b9ac98",
+  "wall": "#dcd9cc",
   "trim": "#8f8778",
   "accent": "#c98d6e",
   "window": "#33383a",
@@ -564,15 +644,23 @@
    "salmon-pink curved wall with round and square openings",
    "rough grey concrete side block with a strip of small windows",
    "yellow DIRECTORATE OF INDUSTRIAL LIAISON sign",
-   "paved court with a small flat-roofed stationery shop and canteen, red letter box, orange and yellow plastic chairs"
+   "paved court with a small flat-roofed stationery shop and canteen, red letter box, orange and yellow plastic chairs",
+   "the building curves around a round paved court and opens to the south-west",
+   "thin curved white beam on round columns closes the court, carrying the name in black capitals",
+   "twin white stairs climb from the court to a first-floor gallery",
+   "white and pale grey walls in the 2017 aerial, later footage looks beige; salmon curved walls were added later",
+   "blue drinks-brand canopy over a stall on the left; small flat-roofed kiosk beside it"
   ],
   "confidence": "confirmed",
   "evidence": [
    "tzpDhLtVKkI@08:39",
    "tzpDhLtVKkI@08:25",
    "tzpDhLtVKkI@08:34",
-   "tzpDhLtVKkI@08:43"
-  ]
+   "tzpDhLtVKkI@08:43",
+   "6c4yF5992KE@02:57",
+   "o4qZFpq6RZA@03:03"
+  ],
+  "updated": true
  },
  "urban": {
   "storeys": 4,
@@ -621,12 +709,18 @@
   "features": [
    "white blank end wall with large dark CSIT letters and the full department name",
    "one row of paired windows in projecting grey surrounds near the top",
-   "open corridor balconies on the side"
+   "open corridor balconies on the side",
+   "south side is stacked open corridors with solid white rails, looking over the road to the sandy car park",
+   "inside: cream walls with a grey lower band"
   ],
   "confidence": "confirmed",
   "evidence": [
-   "SqJ0lHejuaM@04:26"
-  ]
+   "SqJ0lHejuaM@04:26",
+   "3-xJQm9OsTI@02:08",
+   "3-xJQm9OsTI@03:03",
+   "b0wV7BCQTac@03:42"
+  ],
+  "updated": true
  },
  "building-04": {
   "storeys": 3,
@@ -642,19 +736,26 @@
    "tall dark glass strip over a recessed entrance with grey marble steps",
    "outdoor AC units at ground level, potted palms in black and gold pots",
    "wide concrete block paving in front",
-   "seen from the air as a long white block with many small windows and solar panels on the roof"
+   "seen from the air as a long white block with many small windows and solar panels on the roof",
+   "long four-bay front on a curved access road, grey end bays and white middle",
+   "large older neighbour with full-height patterned screen walls stands on the right",
+   "blue-roofed car shade opposite"
   ],
   "confidence": "likely",
   "evidence": [
    "tzpDhLtVKkI@00:36",
    "tzpDhLtVKkI@04:22",
    "eAmoM-ba8C4@00:29",
-   "SqJ0lHejuaM@04:04"
-  ]
+   "SqJ0lHejuaM@04:04",
+   "A8XFuZhuknQ@04:18",
+   "A8XFuZhuknQ@04:43",
+   "dn_S70j1EtA@05:35"
+  ],
+  "updated": true
  },
  "electronic-1": {
   "storeys": 3,
-  "wall": "#e3d59c",
+  "wall": "#e6d48c",
   "trim": "#9b9183",
   "accent": "#9b9183",
   "window": "#4b4a45",
@@ -663,32 +764,41 @@
    "cream-yellow walls crossed by grey concrete bands",
    "windows in pairs under sloping grey hoods",
    "side stair tower with vertical slats",
-   "brown sandy forecourt with hedges"
+   "brown sandy forecourt with hedges",
+   "entrance under a small blue sign beside a tall screen of patterned blocks",
+   "white tops on the window hoods, row of potted shrubs behind a low lattice rail"
   ],
   "confidence": "unsure",
   "evidence": [
    "iaAcPn-oGZE@09:12",
    "iaAcPn-oGZE@09:30",
-   "I1r23YNmXQs@05:35"
-  ]
+   "I1r23YNmXQs@05:35",
+   "o4qZFpq6RZA@01:16",
+   "dn_S70j1EtA@08:38"
+  ],
+  "updated": true
  },
  "environmental-1": {
   "storeys": 3,
-  "wall": "#dccf9f",
-  "trim": "#a49a8a",
+  "wall": "#e6d07a",
+  "trim": "#8f8880",
   "accent": "#7a4540",
-  "window": "#4b4a45",
+  "window": "#4a4540",
   "roof": "flat",
   "features": [
-   "cream walls, sloping window hoods",
-   "brown-red name wall with white letters ENVIRONMENTAL ENGINEERING among trees",
-   "blue-posted car shade beside it"
+   "stands at the site where the ECONOMICS AND MANAGEMENT SCIENCES DEPARTMENT block is filmed: strong cream-yellow walls, grey bands, black letters on the lower band",
+   "windows single or paired with projecting grey side frames",
+   "an older pale block with letters EMD is joined on the left",
+   "Environmental Engineering name wall (brown-red, white letters) is next to it, nearer the mosque road"
   ],
-  "confidence": "likely",
+  "confidence": "unsure",
   "evidence": [
    "iaAcPn-oGZE@07:35",
-   "iaAcPn-oGZE@08:04"
-  ]
+   "iaAcPn-oGZE@08:04",
+   "o4qZFpq6RZA@01:24",
+   "o4qZFpq6RZA@01:25"
+  ],
+  "updated": true
  },
  "automotive": {
   "storeys": 2,
@@ -710,7 +820,7 @@
  },
  "petroleum-2": {
   "storeys": 3,
-  "wall": "#dccfa4",
+  "wall": "#e3d6a0",
   "trim": "#8b867d",
   "accent": "#8b867d",
   "window": "#4b4f50",
@@ -718,13 +828,16 @@
   "features": [
    "cream block with a grey roof band and a dark centre window strip",
    "letters high on the avenue-side wall, two lines ending ACADEMIC BLOCK",
-   "faces the dual road opposite the DMS cafeteria"
+   "faces the dual road opposite the DMS cafeteria",
+   "seen from the ground: long blank cream wall, grey roof band, a grey centre strip with two stacked windows, small dark letters high on the left"
   ],
   "confidence": "likely",
   "evidence": [
    "eAmoM-ba8C4@00:22",
-   "eAmoM-ba8C4@00:14"
-  ]
+   "eAmoM-ba8C4@00:14",
+   "A8XFuZhuknQ@03:52"
+  ],
+  "updated": true
  },
  "petroleum-labs": {
   "storeys": 2,
@@ -792,19 +905,24 @@
  },
  "girls-gymnasium": {
   "storeys": 2,
-  "wall": "#d9cfad",
-  "trim": "#a8a294",
-  "accent": "#a8a294",
-  "window": "#3a3f42",
+  "wall": "#dfdda0",
+  "trim": "#8d8c8a",
+  "accent": "#8d8c8a",
+  "window": "#3f8f86",
   "roof": "flat",
   "features": [
    "tall cream hall, few windows, one narrow glazed door bay",
-   "large pale flat roof"
+   "large pale flat roof",
+   "entrance: pale yellow wall between two thick grey sloping piers",
+   "small dark letters GIRLS GYMNASIUM above a white folding grille",
+   "six narrow steps, blue-green glass above"
   ],
-  "confidence": "likely",
+  "confidence": "confirmed",
   "evidence": [
-   "eAmoM-ba8C4@00:14"
-  ]
+   "eAmoM-ba8C4@00:14",
+   "o4qZFpq6RZA@01:08"
+  ],
+  "updated": true
  },
  "gymnasium": {
   "storeys": 2,
@@ -859,23 +977,25 @@
   ]
  },
  "hostel-mbq": {
-  "storeys": 3,
-  "wall": "#b0563f",
-  "trim": "#e3d3ab",
-  "accent": "#d9a64a",
-  "window": "#4a4038",
+  "storeys": 4,
+  "wall": "#dfe4ec",
+  "trim": "#2f6fc4",
+  "accent": "#2f6fc4",
+  "window": "#6a5a4a",
   "roof": "flat",
   "features": [
-   "red brick panels inside a cream concrete frame",
-   "yellow-ochre bands and small sheet shades over windows",
-   "open corridors with patterned screen blocks, walls inside white above and grey below",
-   "bare ground and large trees in the court"
+   "CORRECTED: this is the white and blue hostel, not the brick one",
+   "white walls with bright blue horizontal bands at each floor and blue vertical edges",
+   "stepped, folded wings around a court",
+   "windows in pairs with brown frames",
+   "from the air: pale blue-grey, wings spreading like a star"
   ],
-  "confidence": "unsure",
+  "confidence": "likely",
   "evidence": [
-   "iaAcPn-oGZE@05:24",
-   "iaAcPn-oGZE@07:10"
-  ]
+   "6c4yF5992KE@04:27",
+   "6c4yF5992KE@04:23"
+  ],
+  "updated": true
  },
  "bank-habib-metro": {
   "storeys": 1,
@@ -920,14 +1040,251 @@
   "features": [
    "water tower: large eight-sided pinkish-tan tank, open at the top",
    "tall pale concrete frame with cross beams on every level and a zigzag stair",
-   "trees around the base; the tallest thing on the main avenue"
+   "trees around the base; the tallest thing on the main avenue",
+   "the frame stands on the south-west corner of a bare concrete pad",
+   "four main legs, about nine levels of beams, stairs folding up one side, eight-sided tank with a round opening and cage on the roof"
   ],
   "confidence": "likely",
   "evidence": [
    "tzpDhLtVKkI@00:20",
    "eAmoM-ba8C4@00:22",
-   "eAmoM-ba8C4@00:29"
-  ]
+   "eAmoM-ba8C4@00:29",
+   "6c4yF5992KE@03:38",
+   "6c4yF5992KE@04:23"
+  ],
+  "updated": true
+ },
+ "dean-offices-1": {
+  "storeys": 1,
+  "wall": "#dcd5ba",
+  "trim": "#ebe6d6",
+  "accent": "#6fa7a8",
+  "window": "#4a5a55",
+  "roof": "flat",
+  "features": [
+   "small square cream pavilion",
+   "thick pale roof slab that projects on all sides, with short square stubs at the corners",
+   "two small windows per side, each under a cream sheet hood",
+   "white water tank on the roof, some roofs also carry a rack of dark solar water-heater tubes",
+   "lawn, clipped round shrubs and diagonal paths around, large shade trees"
+  ],
+  "confidence": "likely",
+  "evidence": [
+   "6c4yF5992KE@00:40",
+   "6c4yF5992KE@00:43",
+   "6c4yF5992KE@04:23"
+  ],
+  "updated": true
+ },
+ "dean-offices-2": {
+  "storeys": 1,
+  "wall": "#dcd5ba",
+  "trim": "#ebe6d6",
+  "accent": "#6fa7a8",
+  "window": "#4a5a55",
+  "roof": "flat",
+  "features": [
+   "small square cream pavilion",
+   "thick pale roof slab that projects on all sides, with short square stubs at the corners",
+   "two small windows per side, each under a cream sheet hood",
+   "white water tank on the roof, some roofs also carry a rack of dark solar water-heater tubes",
+   "lawn, clipped round shrubs and diagonal paths around, large shade trees"
+  ],
+  "confidence": "likely",
+  "evidence": [
+   "6c4yF5992KE@00:40",
+   "6c4yF5992KE@00:43",
+   "6c4yF5992KE@04:23"
+  ],
+  "updated": true
+ },
+ "dean-offices-3": {
+  "storeys": 1,
+  "wall": "#dcd5ba",
+  "trim": "#ebe6d6",
+  "accent": "#6fa7a8",
+  "window": "#4a5a55",
+  "roof": "flat",
+  "features": [
+   "small square cream pavilion",
+   "thick pale roof slab that projects on all sides, with short square stubs at the corners",
+   "two small windows per side, each under a cream sheet hood",
+   "white water tank on the roof, some roofs also carry a rack of dark solar water-heater tubes",
+   "lawn, clipped round shrubs and diagonal paths around, large shade trees"
+  ],
+  "confidence": "likely",
+  "evidence": [
+   "6c4yF5992KE@00:40",
+   "6c4yF5992KE@00:43",
+   "6c4yF5992KE@04:23"
+  ],
+  "updated": true
+ },
+ "dean-offices-4": {
+  "storeys": 1,
+  "wall": "#dcd5ba",
+  "trim": "#ebe6d6",
+  "accent": "#6fa7a8",
+  "window": "#4a5a55",
+  "roof": "flat",
+  "features": [
+   "small square cream pavilion",
+   "thick pale roof slab that projects on all sides, with short square stubs at the corners",
+   "two small windows per side, each under a cream sheet hood",
+   "white water tank on the roof, some roofs also carry a rack of dark solar water-heater tubes",
+   "lawn, clipped round shrubs and diagonal paths around, large shade trees"
+  ],
+  "confidence": "likely",
+  "evidence": [
+   "6c4yF5992KE@00:40",
+   "6c4yF5992KE@00:43",
+   "6c4yF5992KE@04:23"
+  ],
+  "updated": true
+ },
+ "dean-offices-5": {
+  "storeys": 1,
+  "wall": "#dcd5ba",
+  "trim": "#ebe6d6",
+  "accent": "#6fa7a8",
+  "window": "#4a5a55",
+  "roof": "flat",
+  "features": [
+   "small square cream pavilion",
+   "thick pale roof slab that projects on all sides, with short square stubs at the corners",
+   "two small windows per side, each under a cream sheet hood",
+   "white water tank on the roof, some roofs also carry a rack of dark solar water-heater tubes",
+   "lawn, clipped round shrubs and diagonal paths around, large shade trees"
+  ],
+  "confidence": "likely",
+  "evidence": [
+   "6c4yF5992KE@00:40",
+   "6c4yF5992KE@00:43",
+   "6c4yF5992KE@04:23"
+  ],
+  "updated": true
+ },
+ "boys-hostel-1": {
+  "storeys": 3,
+  "wall": "#b0563f",
+  "trim": "#e3d3ab",
+  "accent": "#d9a64a",
+  "window": "#4a4038",
+  "roof": "flat",
+  "features": [
+   "red brick panels inside a cream concrete frame",
+   "yellow-ochre bands and small sheet shades over windows",
+   "open corridors with patterned screen blocks, walls inside white above and grey below",
+   "bare ground and large trees in the court"
+  ],
+  "confidence": "likely",
+  "evidence": [
+   "iaAcPn-oGZE@05:24",
+   "iaAcPn-oGZE@07:10",
+   "6c4yF5992KE@04:23"
+  ],
+  "updated": true
+ },
+ "boys-hostel-2": {
+  "storeys": 3,
+  "wall": "#b0563f",
+  "trim": "#e3d3ab",
+  "accent": "#d9a64a",
+  "window": "#4a4038",
+  "roof": "flat",
+  "features": [
+   "red brick panels inside a cream concrete frame",
+   "yellow-ochre bands and small sheet shades over windows",
+   "open corridors with patterned screen blocks, walls inside white above and grey below",
+   "bare ground and large trees in the court"
+  ],
+  "confidence": "likely",
+  "evidence": [
+   "iaAcPn-oGZE@05:24",
+   "iaAcPn-oGZE@07:10",
+   "6c4yF5992KE@04:23"
+  ],
+  "updated": true
+ },
+ "boys-hostel-3": {
+  "storeys": 3,
+  "wall": "#b0563f",
+  "trim": "#e3d3ab",
+  "accent": "#d9a64a",
+  "window": "#4a4038",
+  "roof": "flat",
+  "features": [
+   "red brick panels inside a cream concrete frame",
+   "yellow-ochre bands and small sheet shades over windows",
+   "open corridors with patterned screen blocks, walls inside white above and grey below",
+   "bare ground and large trees in the court"
+  ],
+  "confidence": "likely",
+  "evidence": [
+   "iaAcPn-oGZE@05:24",
+   "iaAcPn-oGZE@07:10",
+   "6c4yF5992KE@04:23"
+  ],
+  "updated": true
+ },
+ "boys-hostel-4": {
+  "storeys": 3,
+  "wall": "#b0563f",
+  "trim": "#e3d3ab",
+  "accent": "#d9a64a",
+  "window": "#4a4038",
+  "roof": "flat",
+  "features": [
+   "red brick panels inside a cream concrete frame",
+   "yellow-ochre bands and small sheet shades over windows",
+   "open corridors with patterned screen blocks, walls inside white above and grey below",
+   "bare ground and large trees in the court"
+  ],
+  "confidence": "likely",
+  "evidence": [
+   "iaAcPn-oGZE@05:24",
+   "iaAcPn-oGZE@07:10",
+   "6c4yF5992KE@04:23"
+  ],
+  "updated": true
+ },
+ "boys-hostel-5": {
+  "storeys": 3,
+  "wall": "#b0563f",
+  "trim": "#e3d3ab",
+  "accent": "#d9a64a",
+  "window": "#4a4038",
+  "roof": "flat",
+  "features": [
+   "red brick panels inside a cream concrete frame",
+   "yellow-ochre bands and small sheet shades over windows",
+   "open corridors with patterned screen blocks, walls inside white above and grey below",
+   "bare ground and large trees in the court"
+  ],
+  "confidence": "likely",
+  "evidence": [
+   "iaAcPn-oGZE@05:24",
+   "iaAcPn-oGZE@07:10",
+   "6c4yF5992KE@04:23"
+  ],
+  "updated": true
+ },
+ "girls-common-room-1": {
+  "storeys": 1,
+  "wall": "#cdbf9b",
+  "trim": "#a79c86",
+  "accent": "#a79c86",
+  "window": "#6b6552",
+  "roof": "flat",
+  "features": [
+   "low block on the edge of the fountain plaza with long panels of patterned screen blocks and a flat projecting roof",
+   "small blue and white name board, not readable"
+  ],
+  "confidence": "unsure",
+  "evidence": [
+   "do3oeiLiTHU@02:08"
+  ],
+  "updated": true
  },
  "_campus": {
   "asphalt": "#8f8b85",

@@ -31,6 +31,20 @@
 | Number 18 on the board covers the site of `central-store` | `central-store` may be an Automotive building | unsure | Board only |
 | National Incubation Center (NIC) | `admission-centre` or its neighbour | unsure | Board number 25 |
 
+## Added from the second batch
+
+| Place | Layout ID we think | How sure | Evidence |
+|---|---|---|---|
+| Brick hostel | `boys-hostel-1` to `-5` (beside Chemical and Materials) | likely | The whole-campus aerial shows red walls at that hostel only (6c4yF5992KE@04:23) |
+| White and blue hostel | `hostel-mbq` | likely | Same aerial shows pale blue there; ground view of the blue-banded hostel (6c4yF5992KE@04:27) |
+| Food Engineering Department | `building-02` | likely | Label and sign (o4qZFpq6RZA@02:14, do3oeiLiTHU@08:54); four storeys beside the garden with paths |
+| Dean Offices | `dean-offices-1` to `-5` | likely | Five small pavilions beside the admin block from the air (6c4yF5992KE@00:40, 04:23) |
+| Metallurgy | `metallurgy-1` | likely | Wall letters (o4qZFpq6RZA@01:57) |
+| Materials, Chemical, Polymer, Girls Gymnasium, HPCC | same IDs | confirmed names | o4qZFpq6RZA@02:01, 02:05, 01:08; dn_S70j1EtA@06:55 |
+| Water tower | `building-53` | likely, now with a second aerial | 6c4yF5992KE@03:38: the avenue passes on its south-west side, with a yard and the curved Automotive wing to the north |
+| Software Engineering | a block with open corridors reached from the covered walks beyond the plaza, near CSIT | unsure | Department poster on an upper floor (sWTYJgzXAvs@03:52); toured with CSIT (b0wV7BCQTac@00:58) |
+| Telecommunications Engineering | a cream block on the avenue side yard, not `telecom-labs` | unsure | Roof-level name board (do3oeiLiTHU@04:10) |
+
 ## CIS room codes
 
 First letter is the use: C classroom, L laboratory, O faculty office, W washroom. Second letter is the floor: G ground, F first, S second. Examples: C-F2 is on the first floor; C-S3 is Classroom 7 and C-S4 is Classroom 8, both on the second floor; the Seminar Hall is by the ground-floor stairs (tzpDhLtVKkI@01:20 to 03:46).
@@ -39,4 +53,3 @@ First letter is the use: C classroom, L laboratory, O faculty office, W washroom
 
 - **J1 to J4:** the video in iaAcPn-oGZE shows a large raked hall with a coffered concrete ceiling and a Mechanical lectern (00:24 to 01:24), but we saw no sign that ties a J number to a building. Its audio was not used.
 - Software, English, Physics and Chemistry: no sign seen yet.
-- Which hostel block has the red brick walls: MBQ 1 or 2.
