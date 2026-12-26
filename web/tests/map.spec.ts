@@ -157,6 +157,7 @@ test('M6 every card is honest and complete', async ({ browser, baseURL }) => {
     expect(got.links).toEqual(expect.arrayContaining(p.sources.map(s => (s.startsWith('osm:') ? s.replace('osm:', 'https://www.openstreetmap.org/') : s))));
     if (p.floor === null || p.room === null) expect(got.text).toContain('not confirmed');
     expect(got.route).toBe(!!b);
+    if (b) expect(got.text).toContain({ confirmed: 'modelled from campus videos', likely: 'probably this building', approximate: 'typical campus style' }[b.confidence.look]!);
     if (!b) expect(got.text).toContain('Location not confirmed');
     await expect(page.locator('[aria-current=true]')).toHaveCount(b ? 1 : 0);
   }

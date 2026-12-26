@@ -10,6 +10,11 @@ import { Nav } from './nav';
 import { icon, searchBox } from './searchbox';
 import { MapView, type Point } from './view';
 
+/** How the 3D model was made. This is apart from how sure we are of the place. */
+const EXTERIOR: Record<Confidence, string> = {
+  confirmed: 'modelled from campus videos', likely: 'modelled from videos of what is probably this building',
+  approximate: 'typical campus style, not checked against the real building',
+};
 const ACCURACY: Record<Confidence, [string, string]> = {
   confirmed: ['Confirmed', 'matches its sources'],
   likely: ['Likely', 'check the sign when you arrive'],
@@ -130,7 +135,7 @@ export function mountMap(container: HTMLElement, store: Store, { layout, places 
       copied === 'failed' && place && h('label', { class: 'tour-choice' }, h('span', {}, 'Copy this link'), h('input', { readonly: true, value: link(place.id), focus: e => (e.target as HTMLInputElement).select() })),
       task && task.bring.length > 0 && h('div', { 'data-testid': 'bring' }, h('h3', {}, 'What to bring'), h('ul', { class: 'tour-bring' }, ...task.bring.map(b => h('li', {}, b)))),
       task?.note && h('p', {}, task.note),
-      h('dl', {}, building && place && fact('Building', building.name), place && fact('Floor', place.floor === null ? 'not confirmed' : floorText(place.floor)), place && fact('Room', place.room ?? 'not confirmed')),
+      h('dl', {}, building && place && fact('Building', building.name), building && fact('Exterior', EXTERIOR[building.confidence.look]), place && fact('Floor', place.floor === null ? 'not confirmed' : floorText(place.floor)), place && fact('Room', place.room ?? 'not confirmed')),
       place?.note && h('p', {}, place.note),
       building && !place && isUnnamed(building) && h('p', {}, 'We have not matched this building to a name yet.'),
       !task && here.length > 0 && h('div', { class: 'tour-inside' }, h('h3', {}, 'What you can do here'),

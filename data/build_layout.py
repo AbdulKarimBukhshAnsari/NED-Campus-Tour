@@ -13,6 +13,10 @@ routed here through open ground and get IDs starting with "approx-path". Entranc
 """
 import datetime, heapq, json, math, os, sys
 
+# How sure we are that the filmed building is this one. Buildings nobody has filmed keep a typical look: approximate.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'research', 'looks.json'), encoding='utf-8') as f:
+    LOOK = {i: {'unsure': 'approximate'}.get(v['confidence'], v['confidence']) for i, v in json.load(f).items() if 'confidence' in v}
+
 LAT0, LON0 = 24.9327211, 67.1134025
 KX, KY = 111320 * math.cos(math.radians(LAT0)), 110574
 CAMPUS = 288310364
@@ -207,14 +211,14 @@ def make_buildings(raw, names, osm_levels):
         else: note += ' Floors and height are assumed.'
         if n['merge']: fp = fp if area(fp) > 0 else fp[::-1]
         out.append({'id': n['id'], 'name': n['name'], 'kind': n['kind'], 'footprint': fp, 'levels': lv, 'height': round(h, 1),
-                    'entrances': [], 'confidence': {'position': n['position'], 'look': 'approximate'},
+                    'entrances': [], 'confidence': {'position': n['position'], 'look': LOOK.get(n['id'], 'approximate')},
                     'sources': src + n['sources'], 'note': note + ' Entrance is assumed.'})
     u, v = GRID, (-GRID[1], GRID[0])
     for i, name, kind, c, a, b, lv, h in PLACED:
         shape = [(-a, -b), (a, -b * .55), (a, b * .55), (-a, b)] if i == 'auditorium' else [(-a, -b), (a, -b), (a, b), (-a, b)]
         fp = [(c[0] + s * u[0] + t * v[0], c[1] + s * u[1] + t * v[1]) for s, t in shape]
         out.append({'id': i, 'name': name, 'kind': kind, 'footprint': fp if area(fp) > 0 else fp[::-1], 'levels': lv, 'height': h,
-                    'entrances': [], 'confidence': {'position': 'approximate', 'look': 'approximate'},
+                    'entrances': [], 'confidence': {'position': 'approximate', 'look': LOOK.get(i, 'approximate')},
                     'sources': ['https://www.neduet.edu.pk/campus-map'],
                     'note': 'No open footprint exists. The position is estimated from its neighbours on the NED campus map and the '
                             'outline is a placeholder, so size, shape and height are all guesses. Entrance is assumed.'})
