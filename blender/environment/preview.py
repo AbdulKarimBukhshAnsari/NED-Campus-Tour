@@ -1,7 +1,9 @@
 """Pictures of the finished models in place, saved in .tmp/.
 
 blender/run.sh blender/environment/preview.py NAME EYE TARGET [ids or "near"] [reach]
-EYE and TARGET are x,y,z in campus metres. "near" loads every building within reach (default 90 m) of TARGET.
+EYE and TARGET are x,y,z in campus metres. "near" loads every building within reach (default 90 m) of TARGET,
+"far" does the same with the light trees of environment-far.glb.
+blender/run.sh blender/environment/preview.py lineup SPECIES[,SPECIES] [CLOSER]     every variant, detailed in front, light behind
 """
 import os
 import sys
@@ -37,24 +39,57 @@ def ground(layout):
     b.object()
 
 
-def painted(name):
+def painted(path):
     """Models written by glb.py: read the real file, copies included, with its vertex colours."""
-    path = os.path.join(campus.MODELS, name + ".glb")
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=path)
     for ob in set(bpy.data.objects) - before:
         if ob.type != "MESH":
             continue
         for m in ob.data.materials:
+            if m.get("painted"):
+                continue
+            m["painted"] = True
             t = m.node_tree
             v = t.nodes.new("ShaderNodeVertexColor")
             v.layer_name = ob.data.color_attributes[0].name
             t.links.new(v.outputs[0], t.nodes["Principled BSDF"].inputs["Base Color"])
 
 
+def lineup(species):
+    """Writes all variants to .tmp/lineup.glb and returns a view of them."""
+    import foliage
+    nodes, x = [], 0
+    for name in species.split(","):
+        make, count = foliage.NEAR_FAR[name]
+        for k in range(1, count + 1):
+            for near in (2, 1, 0):
+                mesh = make(k, near).arrays()
+                w = max(p[0] for p in mesh[0]) - min(p[0] for p in mesh[0])
+                if near == 2:
+                    x += w / 2 + .6
+                nodes.append(dict(name=f"{name}-{k}-{near}", mesh=mesh, double=True, copies=[(x, 14 * (2 - near), 0, 0, (1, 1, 1), (1, 1, 1))]))
+                print(name, k, ("far", "mid", "fine")[near], len(mesh[3]) // 3, "triangles")
+            x += w / 2 + .6
+    high = max(p[1] for n in nodes for p in n["mesh"][0])
+    path = os.path.join(campus.ROOT, ".tmp", "lineup.glb")
+    glb.write(path, "lineup", nodes)
+    back = max(x * .82, high * 1.9) * (float(sys.argv[-1]) if sys.argv[-1].replace('.', '').isdigit() else 1)
+    return path, (x / 2, -back, 1.7), (x / 2, 0, high * .52)
+
+
 def main():
     a = sys.argv[sys.argv.index("--") + 1:]
-    eye, to = (tuple(map(float, q.split(","))) for q in a[1:3])
+    line = a[0] in ("lineup", "file")
+    if a[0] == "file":  # file NAME.glb EYE TARGET: a model from .tmp on a plain lawn
+        path = os.path.join(campus.ROOT, ".tmp", a[1])
+        eye, to = (tuple(map(float, q.split(","))) for q in a[2:4])
+        a = [a[1].replace(".glb", "")]
+    elif line:
+        path, eye, to = lineup(a[1])
+        a = ["lineup-" + a[1].replace(",", "-")]
+    else:
+        eye, to = (tuple(map(float, q.split(","))) for q in a[1:3])
     ids = a[3] if len(a) > 3 else ""
     reach = float(a[4]) if len(a) > 4 else 90
     layout = campus.load()
@@ -78,14 +113,20 @@ def main():
     cam.location = eye
     cam.rotation_euler = (Vector(to) - Vector(eye)).to_track_quat("-Z", "Y").to_euler()
     sun.rotation_euler = Vector((.55, .6, -.9)).to_track_quat("-Z", "Y").to_euler()
-    ground(layout)
-    want = [b["id"] for b in layout["buildings"] if math.dist(b["footprint"][0], to[:2]) < reach] if ids == "near" else [i for i in ids.split(",") if i]
-    if ids == "near":
-        want += [g["id"] for g in layout["gates"]] + ["environment"]
+    if line:
+        b = Builder("ground")
+        b.polygon("_grass", [(-300, -100), (300, -100), (300, 400), (-300, 400)], 0)
+        b.object()
+        painted(path)
+    else:
+        ground(layout)
+    want = [b["id"] for b in layout["buildings"] if math.dist(b["footprint"][0], to[:2]) < reach] if ids in ("near", "far") else [i for i in ids.split(",") if i]
+    if ids in ("near", "far"):
+        want += [g["id"] for g in layout["gates"]] + ["environment-far" if ids == "far" else "environment"]
     for i in want:
         path = os.path.join(campus.MODELS, i + ".glb")
-        if i in ("environment", "bike"):
-            painted(i)
+        if i in ("environment", "environment-far", "bike"):
+            painted(path)
         elif os.path.exists(path):
             bpy.ops.import_scene.gltf(filepath=path)
     s.render.filepath = os.path.join(campus.ROOT, ".tmp", a[0] + ".png")

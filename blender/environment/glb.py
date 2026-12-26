@@ -5,6 +5,7 @@ Campus x, y, z become glTF x, z, -y.
 """
 import json
 import math
+import os
 import struct
 
 
@@ -45,9 +46,19 @@ def arrays(b, colours, shade=None):
     return pos, nor, col, idx
 
 
+def spin(q):
+    """glTF quaternion of a copy: turn round the vertical, then lean towards a direction."""
+    s, c = math.sin(q[3] / 2), math.cos(q[3] / 2)
+    lean, way = q[6] if len(q) > 6 else (0, 0)
+    k, w = math.sin(lean / 2), math.cos(lean / 2)
+    x, z = -math.sin(way) * k, -math.cos(way) * k  # axis is horizontal, square to the direction
+    return (x * c - z * s, w * s, z * c + x * s, w * c)
+
+
 def write(path, name, nodes):
-    """nodes: dicts with name, mesh (from arrays), and optionally at=(x, y, z), double=True and
-    copies=[(x, y, z, turn, (sx, sy, sz), (r, g, b))]. Nodes with the same mesh object share its data."""
+    """nodes: dicts with name, mesh (from arrays), and optionally at=(x, y, z), double=True (seen from both sides),
+    glow=True (material lamp-glow) and copies=[(x, y, z, turn, (sx, sy, sz), (r, g, b), (lean, direction))].
+    The lean is optional. Nodes with the same mesh object share its data. The file appears only when it is complete."""
     out, views, accs, meshes, made, tree = bytearray(), [], [], [], {}, []
 
     def add(fmt, rows, kind, comp, target=None, bounds=False, **more):
@@ -62,7 +73,8 @@ def write(path, name, nodes):
         return len(accs) - 1
 
     for n in nodes:
-        key = (id(n["mesh"]), n.get("double", False))
+        kind = 2 if n.get("glow") else int(n.get("double", False))
+        key = (id(n["mesh"]), kind)
         if key not in made:
             pos, nor, col, idx = n["mesh"]
             small = len(pos) < 65535
@@ -71,7 +83,7 @@ def write(path, name, nodes):
                 "POSITION": add("<3f", pos, "VEC3", 5126, 34962, True), "NORMAL": add("<3f", nor, "VEC3", 5126, 34962),
                 "COLOR_0": add("<4B", col, "VEC4", 5121, 34962, normalized=True)},
                 "indices": add("<H" if small else "<I", [(i,) for i in idx], "SCALAR", 5123 if small else 5125, 34963),
-                "material": int(n.get("double", False))}]})
+                "material": kind}]})
         node = {"name": n["name"], "mesh": made[key]}
         if n.get("at"):
             x, y, z = n["at"]
@@ -80,7 +92,7 @@ def write(path, name, nodes):
             c = n["copies"]
             node["extensions"] = {"EXT_mesh_gpu_instancing": {"attributes": {
                 "TRANSLATION": add("<3f", [(q[0], q[2], -q[1]) for q in c], "VEC3", 5126),
-                "ROTATION": add("<4f", [(0, math.sin(q[3] / 2), 0, math.cos(q[3] / 2)) for q in c], "VEC4", 5126),
+                "ROTATION": add("<4f", [spin(q) for q in c], "VEC4", 5126),
                 "SCALE": add("<3f", [(q[4][0], q[4][2], q[4][1]) for q in c], "VEC3", 5126),
                 "_COLOR_0": add("<3f", [q[5] for q in c], "VEC3", 5126)}}}
         tree.append(node)
@@ -88,15 +100,17 @@ def write(path, name, nodes):
     g = {"asset": {"version": "2.0", "generator": "NED Campus Tour"}, "scene": 0, "scenes": [{"nodes": [0]}],
          "nodes": [{"name": name, "children": list(range(1, len(tree) + 1))}, *tree], "meshes": meshes,
          "materials": [{"name": "painted", "pbrMetallicRoughness": flat},
-                       {"name": "painted-leaf", "pbrMetallicRoughness": flat, "doubleSided": True}],
+                       {"name": "painted-leaf", "pbrMetallicRoughness": flat, "doubleSided": True},
+                       {"name": "lamp-glow", "pbrMetallicRoughness": flat}],
          "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": len(out)}]}
     if any(n.get("copies") for n in nodes):
         g["extensionsUsed"] = g["extensionsRequired"] = ["EXT_mesh_gpu_instancing"]
     js = json.dumps(g, separators=(",", ":")).encode()
     js += b" " * (-len(js) % 4)
-    with open(path, "wb") as f:
+    with open(path + ".part", "wb") as f:
         f.write(struct.pack("<4sII", b"glTF", 2, 28 + len(js) + len(out)))
         f.write(struct.pack("<I4s", len(js), b"JSON") + js + struct.pack("<I4s", len(out), b"BIN\0") + out)
+    os.replace(path + ".part", path)
     drawn = sum(len(n["mesh"][3]) // 3 * len(n.get("copies") or [1]) for n in nodes)
     print(f"DONE {name}: {28 + len(js) + len(out)} bytes, {drawn} triangles drawn, {len(nodes)} draw calls, "
           f"{sum(len(n.get('copies') or [1]) for n in nodes)} objects", flush=True)
@@ -126,11 +140,13 @@ def read(path):
         t = node.get("translation", (0, 0, 0))
         ext = node.get("extensions", {}).get("EXT_mesh_gpu_instancing")
         copies = list(zip(*(rows(ext["attributes"][k]) for k in ("TRANSLATION", "ROTATION", "SCALE")))) if ext else [(t, (0, 0, 0, 1), (1, 1, 1))]
-        for m, q, s in copies:
-            turn = 2 * math.atan2(q[1], q[3])
-            c, k = math.cos(turn), math.sin(turn)
+        for m, (i, j, k, w), s in copies:
+            r = ((1 - 2 * (j * j + k * k), 2 * (i * j - k * w), 2 * (i * k + j * w)),
+                 (2 * (i * j + k * w), 1 - 2 * (i * i + k * k), 2 * (j * k - i * w)),
+                 (2 * (i * k - j * w), 2 * (j * k + i * w), 1 - 2 * (i * i + j * j)))
             v = []
-            for x, h, w in pos:
-                x, h, y = x * s[0], h * s[1], -w * s[2]
-                v.append((m[0] + x * c - y * k, -m[2] + x * k + y * c, m[1] + h))
+            for x, y, z in pos:
+                x, y, z = x * s[0], y * s[1], z * s[2]
+                q = [n[0] * x + n[1] * y + n[2] * z for n in r]
+                v.append((m[0] + q[0], -m[2] - q[2], m[1] + q[1]))
             yield node["name"], [(v[idx[i]], v[idx[i + 1]], v[idx[i + 2]]) for i in range(0, len(idx), 3)]
