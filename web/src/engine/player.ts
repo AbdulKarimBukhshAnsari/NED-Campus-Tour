@@ -1,8 +1,10 @@
-import { BufferAttribute, BufferGeometry, CapsuleGeometry, Color, CylinderGeometry, Group, Mesh, Quaternion, SphereGeometry, TorusGeometry, Vector3 } from 'three/webgpu';
+import { BufferAttribute, BufferGeometry, CapsuleGeometry, Color, CylinderGeometry, Group, Mesh, Quaternion, TorusGeometry, Vector3 } from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Mode } from '../state';
 import type { Input } from './input';
-import { paint } from './mesher';
+import { buildBody, JOINT, WEARS } from './body';
+import { type Look, makePeople, type Pose } from './figures';
+import { plainPaint as paint } from './mesher';
 import type { Solids } from './solids';
 
 const WALK = 3, RUN = 6.6, RIDE = 7.5, SPRINT = 11;
@@ -31,28 +33,15 @@ function mesh(parts: BufferGeometry[], parent: Group, x = 0, y = 0, z = 0) {
   return m;
 }
 
-function buildStudent() {
-  const root = new Group(), body = new Group();
-  root.add(body);
-  const skin = '#b67b56', shirt = '#2f7f86', trousers = '#34405a', shoe = '#f1ece2', bag = '#e0a03b';
-  mesh([
-    part(new CapsuleGeometry(0.19, 0.3, 3, 10).scale(1.12, 1, 0.78), shirt, 0, 1.17),
-    part(new CapsuleGeometry(0.165, 0.06, 2, 10).scale(1.05, 1, 0.8), trousers, 0, 0.92),
-    part(new CylinderGeometry(0.06, 0.07, 0.12, 8), skin, 0, 1.47),
-    part(new SphereGeometry(0.145, 12, 9).scale(0.95, 1.1, 1), skin, 0, 1.63),
-    part(new SphereGeometry(0.158, 12, 6, 0, Math.PI * 2, 0, Math.PI * 0.52).rotateX(0.35), '#2a211d', 0, 1.65, 0.012),
-    part(new CapsuleGeometry(0.13, 0.2, 3, 8).scale(1.1, 1, 0.7), bag, 0, 1.2, 0.2),
-    part(new CapsuleGeometry(0.08, 0.1, 2, 8).scale(1.1, 1, 0.6), '#c5862a', 0, 1.1, 0.29),
-  ], body);
-  const leg = (x: number) => mesh([
-    part(new CapsuleGeometry(0.082, 0.62, 2, 8), trousers, 0, -0.4),
-    part(new CapsuleGeometry(0.062, 0.13, 2, 8).rotateX(Math.PI / 2), shoe, 0, -0.85, -0.05),
-  ], body, x, 0.92);
-  const arm = (x: number) => mesh([
-    part(new CapsuleGeometry(0.066, 0.16, 2, 8), shirt, 0, -0.1),
-    part(new CapsuleGeometry(0.05, 0.3, 2, 8), skin, 0, -0.33),
-  ], body, x, 1.38);
-  return { root, body, legs: [leg(-0.1), leg(0.1)], arms: [arm(-0.235), arm(0.235)] };
+/** The visitor: an ordinary student in a plain shirt, dark trousers and a grey backpack. */
+const LOOK: Look = { wears: WEARS.sleeves | WEARS.trousers | WEARS.short | WEARS.bag, top: '#8b959c', bottom: '#2f343d', skin: '#94694d', scarf: '#000000', bag: '#34373b', shoes: '#3a2f28' };
+const HIP: [number, number] = [0.98, 0.25], CRANK: [number, number] = [0.31, 0.07];
+
+/** Bends one leg so that the foot stays on a pedal. Gives the angles of hip and knee. */
+function pedal(turn: number): [number, number] {
+  const thigh = JOINT.hip - JOINT.knee, shin = JOINT.knee - JOINT.ankle, y = CRANK[0] - 0.165 * Math.cos(turn) + 0.1, z = CRANK[1] - 0.165 * Math.sin(turn) + 0.05;
+  const down = HIP[0] - y, ahead = HIP[1] - z, d = Math.min(thigh + shin - 0.002, Math.hypot(down, ahead));
+  return [Math.atan2(ahead, down) + Math.acos((thigh ** 2 + d ** 2 - shin ** 2) / (2 * thigh * d)), Math.PI - Math.acos((thigh ** 2 + shin ** 2 - d ** 2) / (2 * thigh * shin))];
 }
 
 function buildBike() {
@@ -76,7 +65,8 @@ function buildBike() {
 export class Player {
   readonly group = new Group();
   readonly bike = buildBike();
-  private student = buildStudent();
+  private person = makePeople(1, buildBody(0.018, 0.0088, LOOK.wears));
+  private colours = this.person.colours(LOOK, 0);
   private phase = 0;
   private lean = 0;
   heading = 0;
@@ -84,7 +74,7 @@ export class Player {
   mode: Mode = 'walk';
 
   constructor(private solids: Solids, public x: number, public y: number) {
-    this.group.add(this.student.root, this.bike.root);
+    this.group.add(this.person.mesh, this.bike.root);
     this.place(x, y);
     this.parkBike();
   }
@@ -114,7 +104,7 @@ export class Player {
     this.bike.root.rotation.set(0, -this.heading, 0.12);
   }
 
-  setHidden(hidden: boolean) { this.student.root.visible = !hidden; }
+  setHidden(hidden: boolean) { this.person.mesh.visible = !hidden; }
 
   /** `view` is the camera heading; on foot, W walks into the view. */
   update(dt: number, input: Input, view: number) {
@@ -152,7 +142,7 @@ export class Player {
   }
 
   private pose(dt: number) {
-    const { root, body, legs, arms } = this.student, riding = this.mode === 'bike';
+    const root = this.person.mesh, riding = this.mode === 'bike', pose: Pose = { x: 0, y: 0, heading: 0, height: 1.01, phase: this.phase, pace: 0, sit: 0, fade: 1 };
     root.position.set(this.x, 0, -this.y);
     root.rotation.set(0, -this.heading, riding ? this.lean : 0, 'YXZ');
     if (riding) {
@@ -160,19 +150,17 @@ export class Player {
       this.bike.root.rotation.copy(root.rotation);
       for (const w of this.bike.wheels) w.rotation.x -= (this.speed * dt) / 0.36;
       this.phase += this.speed * dt * 1.3;
-      body.position.set(0, 0.09, 0.27);
-      body.rotation.x = -0.16;
-      legs.forEach((l, i) => { l.rotation.x = 0.55 + 0.34 * Math.sin(this.phase + i * Math.PI); l.scale.y = 0.86; });
-      arms.forEach((a, i) => { a.rotation.set(1.05, 0, i ? 0.05 : -0.05); });
-      return;
+      pose.ride = [...pedal(this.phase), ...pedal(this.phase + Math.PI)];
+    } else {
+      // The length of a step follows the speed, so that the feet do not slide.
+      const pace = Math.min(1, this.speed / 1.6), run = Math.min(1, Math.max(0, (this.speed - WALK * 1.15) / (RUN - WALK * 1.15)));
+      this.phase += this.speed * dt * (4.6 - run * 2.5) + (1 - pace) * dt * 0.8;
+      Object.assign(pose, { phase: this.phase, pace, run });
     }
-    const pace = Math.min(1, this.speed / WALK), fast = Math.max(0, (this.speed - WALK) / (RUN - WALK));
-    this.phase += dt * (pace * 7.5 + fast * 5);
-    const swing = Math.sin(this.phase) * pace * (0.55 + fast * 0.35);
-    body.position.set(0, Math.abs(Math.cos(this.phase)) * 0.035 * pace, 0);
-    body.rotation.x = -0.12 * fast;
-    legs.forEach((l, i) => { l.rotation.x = i ? -swing : swing; l.scale.y = 1; });
-    arms.forEach((a, i) => { a.rotation.set((i ? swing : -swing) * 0.9 + fast * 0.25, 0, i ? 0.1 : -0.1); });
+    const hidden = !root.visible;
+    this.person.set(0, pose, this.colours);
+    this.person.show(1);
+    root.visible = !hidden;
   }
 
   dispose() {
