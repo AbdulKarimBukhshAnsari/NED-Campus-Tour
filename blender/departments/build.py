@@ -16,10 +16,12 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "lib")]
 import campus  # noqa: E402
 import geom  # noqa: E402
 from block import SEEN, Site, shell  # noqa: E402
+from filmed import FILMED  # noqa: E402
 from specials import SPECIAL  # noqa: E402
 from specs import SPECS  # noqa: E402
 from typical import typical  # noqa: E402
 
+SPECIAL |= FILMED
 LOOKS = os.path.join(HERE, "looks.json")
 SEEN_LIMIT, OTHER_LIMIT = 12000, 4000
 

@@ -34,12 +34,17 @@ class Site:
         self.levels = max(1, (self.look["storeys"] if sure else b["levels"]))
         self.H = HEIGHT[self.levels] if sure else b["height"]
         self.scale, self.lod = scale, lod
-        self.doors = {}
-        for e in b["entrances"]:
-            i, s = geom.nearest_edge(self.poly, (e["x"], e["y"]))
+        self.at = [(e["x"], e["y"]) for e in b["entrances"]]
+        self.cut, self.taken = (0, 0), []
+        self.reshape(self.poly)
+
+    def reshape(self, poly):
+        """Use another outline, such as one with a court cut out, and find the doors on it."""
+        self.poly, self.doors = poly, {}
+        for q in self.at:
+            i, s = geom.nearest_edge(poly, q)
             self.doors.setdefault(i, []).append(s)
         self.front = next(iter(self.doors), 0)
-        self.cut, self.taken = (0, 0), []
 
     def start(self, colours, H=None, parapet=None):
         """colours: wall, trim, accent, window (hex)."""
@@ -102,6 +107,8 @@ def entrance(t, w, s, kind, i, spec):
         b.box(frame, w, s - side + .3, s + side - .3, 0, out, top, top + .55, "klr")
         parts.steps(b, "paving-steps", w, s - side + .35, s + side - .35, out - .3, PLINTH)
     else:
+        if spec.get("board"):  # plain name board; the app writes on it
+            b.box(spec["board"], w, s - side, s + side, 0, .1, top + .62, top + 1.2, "k")
         parts.steps(b, "paving-steps", w, s - side, s + side, out - .1 if kind == "posts" else out * .6, PLINTH)
         t0 = .12 if kind == "small" else .16
         b.box(trim, w, s - side - .1, s + side + .1, 0, out, top, top + t0, "k")
@@ -133,8 +140,10 @@ def windows(t, w, i, spec, doors):
     at = [s for s in at if s - ww / 2 > .35 and s + ww / 2 < w.L - .35 and not t.blocked(w, s - ww / 2, s + ww / 2)]
     step = at[1] - at[0] if len(at) > 1 else bay
     grille, open_side = spec.get("grille", ()), bool(at)
-    facade.window_wall(b, w, mat, 0, t.H, t.floors, at, ww, spec["sill"], wh, doors, spec["hood"], spec.get("sills", True),
+    near = [s + o * (ww / 2 + .09) for s in at for o in (-1, 1)] if spec.get("pair") else at
+    facade.window_wall(b, w, mat, 0, t.H, t.floors, near, ww, spec["sill"], wh, doors, spec["hood"], spec.get("sills", True),
                        ac=spec["ac"] if t.lod < 2 else spec["ac"] * .5, ajar=spec["ajar"], grille=grille, hood_out=spec.get("hood_out", .55),
+                       trim=spec.get("hood_mat", "concrete-trim"), depth=spec.get("depth", .18),
                        skip=lambda s, k: k == 0 and doors and t.cut[0] < s + ww / 2 and s - ww / 2 < t.cut[1])
     joints = [at[0] - step / 2] + [s + step / 2 for s in at] if at else []
     joints = [s for s in joints if .15 < s < w.L - .15]
@@ -180,6 +189,9 @@ def gallery(t, line, w, i, spec, setback):
         if t.lod < 1:
             for c in cols[1:-1:2]:  # drain spouts
                 b.box("metal-pipe", line, c - .4, c - .33, 0, .28, z + .02, z + .08, "k")
+        if spec.get("jali") and t.lod < 2:  # patterned blocks between some of the columns
+            for c0, c1 in list(zip(cols, cols[1:]))[1::3]:
+                parts.screen(b, trim, line, c0 + size / 2, c1 - size / 2, z + 1.0, z + t.fh - .38, .2, .62)
     for c in cols:
         b.box(trim, line, c - size / 2, c + size / 2, -size - .02, -.02, PLINTH, t.roof - .3, "tb")
     off = (line.a[0] - w.a[0]) * w.u[0] + (line.a[1] - w.a[1]) * w.u[1]
@@ -229,9 +241,12 @@ def shell(t, spec, roof=True):
             windows(t, w, i, spec, doors)
         if spec.get("band"):
             for z in t.floors[1:]:
-                b.box("concrete-trim", w, -.0, w.L, 0, .13, z - .36, z - .04, "k")
+                b.box(spec.get("band_mat", "concrete-trim"), w, 0, w.L, 0, .13, z - .36, z - .04, "k")
             if spec["band"] == "roof":
                 b.box("concrete-trim", w, 0, w.L, 0, .13, t.roof - .15, t.H - .14, "ktb")
+        if spec.get("corners"):  # painted upright edges
+            for s in (0, w.L - .3):
+                b.box("paint-accent", w, s, s + .3, 0, .05, PLINTH, t.H - .1, "kb")
         b.box("concrete-dark", w, 0, w.L, 0, .045, 0, PLINTH - .05, "kb")
     if roof:
         facade.flat_roof(b, spec.get("wall", "plaster-wall"), t.poly, t.roof, t.H, "concrete-trim", spec.get("rooftop", "roof-flat"))

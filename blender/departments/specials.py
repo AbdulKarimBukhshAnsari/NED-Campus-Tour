@@ -51,7 +51,7 @@ def vault_labs(t):
     rise = bw * .27
     long = [Wall(pl.pt(0, e), pl.pt(L, e)), Wall(pl.pt(L, D - e), pl.pt(0, D - e))]
     w0, deep = long[0], D - 2 * e
-    new = {k for k in range(n) if b.rng.random() < .35}
+    new = {k for k in range(n) if (k > 3 if t.id == "mechanical-labs-1" else b.rng.random() < .4)}  # the first vaults are the old brown ones
     trim, wall = "concrete-trim", "plaster-wall"
     for k in range(n):
         x0, x1 = a0 + k * bw + .2, a0 + (k + 1) * bw - .2
@@ -515,113 +515,7 @@ def garden(b):
 
 
 # --- Students Facilities Centre -------------------------------------------------------------------------
-def facilities_centre(t):
-    """Two storeys. Along the front a long curved concrete beam on round columns with an outside stair climbing behind
-    it, then a curved salmon wall with round and square openings; a rough grey block with a strip of small windows."""
-    b = t.start(t.seen_colours())
-    b.colours |= {"plaster-salmon": t.look["accent"], "concrete-beam": t.look["trim"]}
-    i = t.front
-    w = edges(t.poly)[i]
-    L, H = w.L, t.H
-    setback = 5.2
-    body = geom.shift_edge(t.poly, i, -setback)
-    t.taken = []
-    keep, t.poly = t.poly, body
-    doors, t.doors = t.doors, {}
-
-    def rough(t, f, k, d):
-        """Rough grey side block: a strip of small windows high up."""
-        ops, n = [], max(1, round((f.L - 1.6) / 1.5))
-        if not t.blocked(f, 1, f.L - 1):
-            for z, h in ((2.0, .7), (5.6, .8)):
-                ops += [dict(s0=.8 + (f.L - 1.6) * j / n + .12, s1=.8 + (f.L - 1.6) * (j + 1) / n - .12, z0=z, z1=z + h, depth=.25, cols=1, reveal="concrete-raw") for j in range(n)]
-        b.wall("concrete-raw", f, 0, t.H, ops)
-        for j in range(1, max(2, round(f.L / 2.4))):  # board marks
-            x = f.L * j / max(2, round(f.L / 2.4))
-            b.box("concrete-dark", f, x - .02, x + .02, 0, .012, .2, 1.9, "k")
-        if f.L > 6:
-            b.downpipe(f, .5, t.roof)
-            b.ac(f, f.L - 1.3, 3.0)
-            b.ac(f, f.L - 2.6, 3.0)
-
-    s0 = max(2, min(L - 2, doors[i][0]))
-    inner = edges(body)[i]
-    off = (w.a[0] - inner.a[0]) * inner.u[0] + (w.a[1] - inner.a[1]) * inner.u[1]
-    n = len(body)
-
-    def hall(t, f, k, d):
-        """Wall behind the beam: glass doors, wide windows, a door on the upper landing."""
-        c = s0 + off
-        ops = [dict(s0=c - 1.6, s1=c + 1.6, z0=PLINTH, z1=3.1, kind="door", fill="glass-window", cols=4, depth=.25, frame="metal-dark")]
-        for x in parts.bays(f, .8, .8, 3.3):
-            for q, z in enumerate(t.floors):
-                if q or abs(x - c) > 2.9:
-                    ops.append(dict(s0=x - 1.15, s1=x + 1.15, z0=z + (.05 if q else .9), z1=z + 2.5, depth=.2, frame="metal-dark"))
-        b.wall("plaster-wall", f, 0, t.H, ops)
-    shell(t, spec(bay=3.4, ww=1.9, hood="flat", band=True, vents=8, roof_ac=7, tanks=("lying", "lying"), ac=.25,
-                  walls={i: hall, (i + 1) % n: rough, (i - 1) % n: spec_side}))
-    t.poly, t.doors = keep, doors
-    fl = t.floors[1]
-    # Ground slab, upper walkway and roof slab of the open front.
-    b.box("paving-steps", w, 0, L, -setback, -.3, 0, PLINTH, "kb")
-    parts.steps(b, "paving-steps", w.out(-.3), s0 - 2.4, s0 + 2.4, .3, PLINTH)
-    b.box("concrete-trim", w, 0, L, -setback, -setback + 1.7, fl - .28, fl, "k")
-    b.rail(w, 6.2 if s0 > L / 2 else 0, L if s0 > L / 2 else L - 6.2, -setback + 1.65, fl, 1.0, "metal-pipe", bars=3)
-    # The curved beam: an arc in plan, touching the building line at both ends of the front.
-    sag, k = 2.2, 18
-
-    def d(s):  # depth of the outer face
-        x = 2 * s / L - 1
-        return -.1 - sag * x * x
-    P, z0, z1, th = w.p, 5.3, 6.9, .55
-    for j in range(k):
-        a, c = L * j / k, L * (j + 1) / k
-        da, dc = d(a), d(c)
-        m = "concrete-curved"
-        b.face(m, P(a, da, z0), P(c, dc, z0), P(c, dc, z1), P(a, da, z1))
-        b.face(m, P(c, dc - th, z0), P(a, da - th, z0), P(a, da - th, z1), P(c, dc - th, z1))
-        b.face(m, P(a, da, z1), P(c, dc, z1), P(c, dc - th, z1), P(a, da - th, z1))
-        b.face(m, P(a, da - th, z0), P(c, dc - th, z0), P(c, dc, z0), P(a, da, z0))
-    b.box("concrete-curved", w, -.001, 0, d(0) - th, d(0), z0, z1, "ktbrf")
-    b.box("concrete-curved", w, L, L + .001, d(0) - th, d(0), z0, z1, "ktblf")
-    for j in range(6):
-        s = 1.2 + (L - 2.4) * j / 5
-        if abs(s - s0) < 1.2:
-            s += 1.3
-        b.cylinder("plaster-round", w.xy(s, d(s) - th / 2), .24, PLINTH if d(s) < -.6 else 0, z0, 14, top=False)
-        b.beam("concrete-trim", P(s, d(s) - th, z1 - .25), P(s, -setback, z1 - .25), .12, .2)
-    # Stair climbing across the front, behind the columns.
-    going = 1 if s0 > L / 2 else -1
-    x0 = .9 if going > 0 else L - .9
-    b.flight(w, x0 + going * 6.0, x0, -setback + 1.7, -setback + 3.1, PLINTH, fl)
-    b.box("concrete-trim", w, min(x0, x0 - going * .9), max(x0, x0 - going * .9), -setback, -setback + 3.1, fl - .25, fl, "")
-    # Curved salmon wall at the end away from the stair, with round and square openings.
-    c0, r = (L - 3.4 if going > 0 else 3.4), 3.0
-    arc = [(c0 + r * math.sin(a), -setback + 1.8 + (2.3) * math.cos(a)) for a in (math.radians(-90 + 180 * j / 14) for j in range(15))]
-    for j, ((sa, da), (sc, dc)) in enumerate(zip(arc, arc[1:])):
-        f = Wall(w.xy(sa, da), w.xy(sc, dc))
-        q, ops, z = f.L / 2, [], fl + .1
-        if j in (3, 10):
-            ops.append(dict(s0=q - .22, s1=q + .22, z0=1.3, z1=1.75, depth=.2, cols=1, reveal="plaster-salmon"))
-        if j in (5, 8):
-            ops.append(dict(s0=q - .24, s1=q + .24, z0=4.25, z1=4.7, depth=.2, cols=1, reveal="plaster-salmon"))
-        b.wall("plaster-salmon", f, 0, 5.1, ops)
-        b.face("plaster-salmon", f.p(f.L, -.2, 0), f.p(0, -.2, 0), f.p(0, -.2, 5.1), f.p(f.L, -.2, 5.1))
-        b.face("concrete-trim", f.p(0, .04, 5.1), f.p(f.L, .04, 5.1), f.p(f.L, -.24, 5.1), f.p(0, -.24, 5.1))
-        if j == 6 or j == 2 or j == 11:  # round openings: dark discs in a raised ring
-            zc, rr = (2.6 if j != 6 else 3.1), (.34 if j != 6 else .46)
-            for m, ra, dd in (("concrete-trim", rr + .1, .03), ("glass-window", rr, .045)):
-                b.face(m, *(f.p((f.L if j == 6 else q) + ra * math.cos(2 * math.pi * x / 14), dd, zc + ra * math.sin(2 * math.pi * x / 14)) for x in range(14)))
-    # Orange and yellow plastic chairs in the shade.
-    for x in range(7):
-        s = s0 + (3.2 + x * .8) * (1 if s0 < L / 2 else -1)
-        if 1 < s < L - 1 and abs(s - c0) > r + .4:
-            chair(b, w, s, -1.6 - (x % 3) * .55 - .4, ("paint-orange", "paint-yellow")[x % 2])
-    return "curved beam, outside stair and salmon wall"
-
-
-def chair(b, w, s, d, mat):
-    z = PLINTH
+def chair(b, w, s, d, mat, z=PLINTH):
     for i in (-.2, .17):
         for j in (-.2, .17):
             b.box(mat, w, s + i, s + i + .03, d + j, d + j + .03, z, z + .43, "tb")
@@ -629,14 +523,9 @@ def chair(b, w, s, d, mat):
     b.box(mat, w, s - .2, s + .2, d - .24, d - .2, z + .46, z + .85, "b")
 
 
-def spec_side(t, f, k, d):
-    facade.window_wall(t.b, f, "plaster-wall", 0, t.H, t.floors, [s for s in parts.bays(f, .9, .9, 3.4) if not t.blocked(f, s - 1, s + 1)], 1.8, .95, 1.45, ac=.3)
-    t.b.downpipe(f, f.L - .4, t.roof)
-
-
 # --- Water tower ------------------------------------------------------------------------------------------
 def water_tower(t):
-    """Large eight-sided tan tank, open at the top, on a tall pale concrete frame with cross beams and a zigzag stair."""
+    """Large eight-sided tan tank on a tall pale concrete frame with cross beams and a zigzag stair."""
     wall, trim, accent, window = t.seen_colours()
     b = t.start((wall, trim, accent, window))
     b.colours |= {"concrete-tank": wall, "concrete-frame": trim}
@@ -644,7 +533,7 @@ def water_tower(t):
     c = (sum(q[0] for q in p) / 4, sum(q[1] for q in p) / 4)
     pl = edge_plan(t, t.front)
     w, u = pl.w, pl.w.u
-    half, top, m, step = 2.55, 18.0, "concrete-frame", 3.0
+    half, top, m, step = 2.55, 18.0, "concrete-frame", 2.0
     s0 = (c[0] - w.a[0]) * u[0] + (c[1] - w.a[1]) * u[1]
     d0 = (c[0] - w.a[0]) * w.n[0] + (c[1] - w.a[1]) * w.n[1]
     levels = [step * k for k in range(1, int(top / step) + 1)]
@@ -660,7 +549,7 @@ def water_tower(t):
     z = 0
     for k, z1 in enumerate(levels):
         a, e, y = (-1.6, 1.6, -.95) if k % 2 == 0 else (1.6, -1.6, .15)
-        b.flight(w, s0 + a, s0 + e, d0 + y, d0 + y + .8, z, z1, m, True, 14)
+        b.flight(w, s0 + a, s0 + e, d0 + y, d0 + y + .8, z, z1, m, True, 10)
         side = 1 if e > 0 else -1
         lo, hi = sorted((s0 + e, s0 + side * (half - .1)))
         b.box(m, w, lo, hi, d0 - .95, d0 + .95, z1 - .14, z1, "")
@@ -679,10 +568,16 @@ def water_tower(t):
         b.box("concrete-rib", f, 0, .22, 0, .1, zb, zc, "kb")
         b.box("concrete-rib", f, f.L - .22, f.L, 0, .1, zb, zc, "kb")
         b.box("concrete-rib", f, .22, f.L - .22, 0, .07, zb + 2.35, zb + 2.55, "klr")
-        g = Wall(*(ring(r1 - .25)[x] for x in (j, k)))
-        b.face("concrete-dark", g.p(0, 0, zb + 1), g.p(g.L, 0, zb + 1), g.p(g.L, 0, zc), g.p(0, 0, zc))
     b.ring("concrete-rib", hi, -.25, .16, zc, zc + .25, "")
-    b.polygon("concrete-dark", ring(r1 - .25), zb + 1)
+    b.polygon(mid, ring(r1 - .2), zc + .02)  # roof slab with a round opening under a cage
+    b.cylinder(mid, c, 1.25, zc + .02, zc + .4, 16, top=False)
+    b.cylinder("concrete-dark", c, 1.18, zc + .1, zc + .3, 16)
+    for k in range(8):
+        a = math.pi * k / 4
+        q = [(c[0] + x * math.cos(a), c[1] + x * math.sin(a), z) for x, z in ((1.2, zc + .4), (1.0, zc + 1.2), (0, zc + 1.6))]
+        b.beam("metal-pipe", q[0], q[1], .025)
+        b.beam("metal-pipe", q[1], q[2], .025)
+    b.prism("paving-steps", p, 0, .1)
     # Supply pipes down one side, and a ladder up the tank.
     for x in (-.3, .05):
         b.box("metal-pipe", w, s0 + x, s0 + x + .16, d0 - half - .05, d0 - half + .11, 0, top, "tb")
@@ -742,7 +637,7 @@ def csit(t):
             b.box("concrete-joint", w, 0, w.L, 0, .004, z - .03, z, "k")
         b.downpipe(w, .3, t.roof)
 
-    a, c = long_edges(t)[:2]
+    a, c = sorted(long_edges(t)[:2], key=lambda i: edge_plan(t, i).w.n[1])  # corridors on the south side
     ends = {i: end for i in range(len(t.poly)) if i not in (a, c)}
     shell(t, spec(bay=3.6, ww=1.8, hood="flat", band=True, gallery=[a], walls=ends, porch="slab", tanks=("lying", "lying"), vents=6, stairs=2, ac=.25))
     return "white with paired windows and corridors"
@@ -796,12 +691,16 @@ def academic_block(t):
 
     def front(t, w, i, doors):
         s = w.L / 2 if abs(w.L / 2 - t.doors[f][0]) > 4 else t.doors[f][0]
-        ops = [*doors, dict(s0=s - 1.7, s1=s + 1.7, z0=t.floors[1] + .1, z1=t.roof - .35, rows=6, depth=.25, frame="metal-dark", reveal="concrete-trim")]
-        at = [x for x in parts.bays(w, 1, 1, 3.3) if abs(x - s) > 2.7]
-        facade.window_wall(b, w, "plaster-wall", 0, t.H, t.floors, at, 1.5, .95, 1.45, ops, "flat", ac=.2,
-                           skip=lambda x, k: k == 0 and t.cut[0] < x + .8 and x - .8 < t.cut[1])
-        for x in (s - 2.0, s + 1.7):
-            b.box("concrete-trim", w, x, x + .3, 0, .3, t.floors[1] - .1, t.roof, "kb")
+        low = PLINTH + 3.4 if t.cut[0] < s + 1.6 and s - 1.6 < t.cut[1] else 0
+        ops = [*doors, *(dict(s0=s - 1.05, s1=s + 1.05, z0=z + .85, z1=z + 2.5, cols=2, rows=2, depth=.3, frame="metal-dark", reveal="concrete-trim") for z in t.floors[1:3])]
+        b.wall("plaster-wall", w, 0, t.H, ops)  # the rest is a long blank wall
+        for x0, x1 in ((s - 1.6, s - 1.05), (s + 1.05, s + 1.6)):
+            b.box("concrete-trim", w, x0, x1, 0, .16, low, t.roof - .1, "kb")
+        z = low
+        for a in t.floors[1:3]:
+            b.box("concrete-trim", w, s - 1.05, s + 1.05, 0, .16, z, a + .85, "klr")
+            z = a + 2.5
+        b.box("concrete-trim", w, s - 1.05, s + 1.05, 0, .16, z, t.roof - .1, "klr")
         facade.drains(b, w, [.4, w.L - .4], t.roof)
 
     shell(t, spec(bay=3.2, ww=1.6, hood="flat", band="roof", porch="portal", ac=.2, vents=7, walls={f: front}))
@@ -835,4 +734,4 @@ def ribbed_roof(t):
 
 SPECIAL = {"csit": csit, "mechanical": mechanical, "petroleum-2": academic_block, "building-16": ribbed_roof, "building-41": covered_walk, "electrical-labs": vault_labs, "mechanical-labs-1": vault_labs, "mechanical-labs-2": vault_labs, "survey-lab": vault_labs,
            "civil-labs-row": vault_labs, "cis-labs": cis_labs, "building-04": new_cis, "building-03": white_corner,
-           "sports-cafeteria": dms_cafeteria, "food-centre": facilities_centre, "building-53": water_tower}
+           "sports-cafeteria": dms_cafeteria, "building-53": water_tower}
