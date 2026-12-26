@@ -2,3 +2,6 @@
 
 - Commits go straight to `main` in small pieces.
 - Only the main campus is in scope for the first version.
+- The bike stays in the first version, because the owner asked for it. It is built after search, map and routes.
+- One state store drives the 3D world, 2D map, search and links. One routing function serves all of them.
+- "Submit documents" is split into separate tasks per office, since attestation and admission records are handled in different places.
