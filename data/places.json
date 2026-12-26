@@ -1,0 +1,1973 @@
+{
+  "places": [
+    {
+      "id": "dept-civil",
+      "name": "Department of Civil Engineering",
+      "aliases": [
+        "Civil",
+        "CE",
+        "CED",
+        "CN",
+        "Construction Engineering"
+      ],
+      "type": "department",
+      "buildingId": "civil-1",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://ced.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "The campus map shows several Civil blocks (4), labs (4A) and a testing lab (4B). Which block has the department office is not confirmed."
+    },
+    {
+      "id": "dept-urban",
+      "name": "Department of Urban and Infrastructure Engineering",
+      "aliases": [
+        "Urban",
+        "UE",
+        "UED",
+        "Urban Engineering"
+      ],
+      "type": "department",
+      "buildingId": "urban",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://ued.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "dept-petroleum",
+      "name": "Department of Petroleum Engineering",
+      "aliases": [
+        "Petroleum",
+        "PE",
+        "PED"
+      ],
+      "type": "department",
+      "buildingId": "petroleum-1",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://ped.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "Several blocks carry number 16 on the campus map. The office block is not confirmed."
+    },
+    {
+      "id": "dept-earthquake",
+      "name": "Department of Earthquake Engineering",
+      "aliases": [
+        "Earthquake",
+        "EQD",
+        "CESNED",
+        "Cowasjee Earthquake Study Centre"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://eqd.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/facilities"
+      ],
+      "checked": "2026-12-26",
+      "note": "On the main campus, but its building is not confirmed. Ask at the department or check your timetable. It runs the materials testing lab, which is listed separately."
+    },
+    {
+      "id": "dept-environmental",
+      "name": "Department of Environmental Engineering",
+      "aliases": [
+        "Environmental",
+        "EN",
+        "END"
+      ],
+      "type": "department",
+      "buildingId": "environmental-1",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://end.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "Two blocks are matched to number 20. The office block is not confirmed."
+    },
+    {
+      "id": "dept-electrical",
+      "name": "Department of Electrical Engineering",
+      "aliases": [
+        "Electrical",
+        "EE",
+        "EED"
+      ],
+      "type": "department",
+      "buildingId": "cis-electrical-block",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://eed.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "The campus map prints the department name south of the auditorium, among blocks shared with CIS and Mechanical. The exact office block is not confirmed."
+    },
+    {
+      "id": "dept-electronic",
+      "name": "Department of Electronic Engineering",
+      "aliases": [
+        "Electronics",
+        "Electronic",
+        "EL",
+        "ELD"
+      ],
+      "type": "department",
+      "buildingId": "electronic-1",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://eld.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "Two blocks and a lab block carry number 19. The office block is not confirmed."
+    },
+    {
+      "id": "dept-telecom",
+      "name": "Department of Telecommunications Engineering",
+      "aliases": [
+        "Telecom",
+        "TC",
+        "TCD",
+        "TE Telecom"
+      ],
+      "type": "department",
+      "buildingId": "telecom-labs",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://tcd.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "The campus map only names the Telecom labs (19B). The department office is not confirmed."
+    },
+    {
+      "id": "dept-cis",
+      "name": "Department of Computer and Information Systems Engineering",
+      "aliases": [
+        "CIS",
+        "CS",
+        "CISE",
+        "BE Computer Systems",
+        "Computer Systems"
+      ],
+      "type": "department",
+      "buildingId": "cis-electrical-block",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://cis.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Orientation%20Sessions%20Detail%202026.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "Discipline code CS means Computer Systems here; Computer Science is CT, in the CSIT department. The campus map prints the CIS name beside this block. The office block is not confirmed."
+    },
+    {
+      "id": "dept-csit",
+      "name": "Department of Computer Science and Information Technology",
+      "aliases": [
+        "CSIT",
+        "CT",
+        "CCT",
+        "Computer Science",
+        "BS Computer Science",
+        "BSCS"
+      ],
+      "type": "department",
+      "buildingId": "csit",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://cct.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Orientation%20Sessions%20Detail%202026.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "Discipline code CT. Do not confuse it with CIS (code CS)."
+    },
+    {
+      "id": "dept-software",
+      "name": "Department of Software Engineering",
+      "aliases": [
+        "Software",
+        "SE",
+        "SED",
+        "BE Software"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://se.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Orientation%20Sessions%20Detail%202026.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "On the main campus, but its building is not confirmed. Ask at the department or check your timetable. It is not on the campus map. In timetables \"SE\" can also mean Second Year."
+    },
+    {
+      "id": "dept-mechanical",
+      "name": "Department of Mechanical Engineering",
+      "aliases": [
+        "Mechanical",
+        "ME",
+        "MED",
+        "Mech"
+      ],
+      "type": "department",
+      "buildingId": "mechanical-south",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://med.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "Many blocks carry number 12. The map prints the department name at the south blocks; the office block is not confirmed."
+    },
+    {
+      "id": "dept-industrial",
+      "name": "Department of Industrial and Manufacturing Engineering",
+      "aliases": [
+        "Industrial",
+        "IM",
+        "IMD",
+        "Manufacturing"
+      ],
+      "type": "department",
+      "buildingId": "industrial",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://imd.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "dept-textile",
+      "name": "Department of Textile Engineering",
+      "aliases": [
+        "Textile",
+        "TE",
+        "TXD",
+        "TS",
+        "Textile Sciences"
+      ],
+      "type": "department",
+      "buildingId": "textile",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://txd.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "In timetables \"TE\" can also mean Third Year."
+    },
+    {
+      "id": "dept-automotive",
+      "name": "Department of Automotive and Marine Engineering",
+      "aliases": [
+        "Automotive",
+        "AU",
+        "ATD",
+        "Marine"
+      ],
+      "type": "department",
+      "buildingId": "automotive",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://atd.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "dept-chemical",
+      "name": "Department of Chemical Engineering",
+      "aliases": [
+        "Chemical",
+        "CH",
+        "DEC"
+      ],
+      "type": "department",
+      "buildingId": "chemical",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://dec.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "This is the engineering department. Chemistry is separate."
+    },
+    {
+      "id": "dept-polymer",
+      "name": "Department of Polymer and Petrochemical Engineering",
+      "aliases": [
+        "Polymer",
+        "PP",
+        "PPD",
+        "Petrochemical"
+      ],
+      "type": "department",
+      "buildingId": "polymer",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://ppd.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "dept-materials",
+      "name": "Department of Materials Engineering",
+      "aliases": [
+        "Materials",
+        "MM",
+        "MMD"
+      ],
+      "type": "department",
+      "buildingId": "materials",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://mmd.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "dept-metallurgy",
+      "name": "Department of Metallurgical Engineering",
+      "aliases": [
+        "Metallurgy",
+        "MY",
+        "MYD"
+      ],
+      "type": "department",
+      "buildingId": "metallurgy-1",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://myd.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "Two blocks carry number 21. The office block is not confirmed."
+    },
+    {
+      "id": "dept-physics",
+      "name": "Department of Physics",
+      "aliases": [
+        "Physics",
+        "PH",
+        "DPH"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://dph.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://dph.neduet.edu.pk/contact-us"
+      ],
+      "checked": "2026-12-26",
+      "note": "The department gives its address as the Capt. Naseem-ul-Haque Academic Block. Where that block stands on the map is not confirmed."
+    },
+    {
+      "id": "dept-chemistry",
+      "name": "Department of Chemistry",
+      "aliases": [
+        "Chemistry",
+        "CY",
+        "DCY",
+        "Kemia"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://dcy.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://fed.neduet.edu.pk/sites/default/files/TT_Fall26/FE-16sept26.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "A 2026 timetable puts Chemistry in the Capt. Naseem-ul-Haq Building. Where that block stands on the map is not confirmed."
+    },
+    {
+      "id": "dept-mathematics",
+      "name": "Department of Mathematics",
+      "aliases": [
+        "Maths",
+        "Math",
+        "MT",
+        "DMT",
+        "Computational Finance"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://dmt.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "On the main campus, but its building is not confirmed. Ask at the department or check your timetable. The older campus map shows Maths and Basic Sciences next to CSIT (5), but this may have changed."
+    },
+    {
+      "id": "dept-economics-management",
+      "name": "Department of Economics and Management Sciences",
+      "aliases": [
+        "EMD",
+        "Management Sciences",
+        "Economics",
+        "BBA",
+        "Economics and Finance"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://emd.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "On the main campus, but its building is not confirmed. Ask at the department or check your timetable. The older campus map shows a \"Humanities and Management\" building (30); whether this department is there now is not confirmed."
+    },
+    {
+      "id": "dept-english",
+      "name": "Department of English Linguistics and Allied Studies",
+      "aliases": [
+        "English",
+        "DEL",
+        "EG",
+        "English Linguistics"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://del.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments"
+      ],
+      "checked": "2026-12-26",
+      "note": "On the main campus, but its building is not confirmed. Ask at the department or check your timetable."
+    },
+    {
+      "id": "dept-essential-studies",
+      "name": "Department of Essential Studies",
+      "aliases": [
+        "Essential Studies",
+        "DES",
+        "Islamiat",
+        "Pakistan Studies"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://des.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://des.neduet.edu.pk/contact-us"
+      ],
+      "checked": "2026-12-26",
+      "note": "On the main campus, but its building is not confirmed. Ask at the department or check your timetable."
+    },
+    {
+      "id": "dept-architecture",
+      "name": "Department of Architecture and Planning",
+      "aliases": [
+        "Architecture",
+        "AR",
+        "ARD",
+        "B.Arch",
+        "City campus architecture"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://ard.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/contact-us"
+      ],
+      "checked": "2026-12-26",
+      "note": "NOT on the main campus. It is at the City Campus, Maulana Din Muhammad Wafai Road."
+    },
+    {
+      "id": "dept-biomedical",
+      "name": "Department of Biomedical Engineering",
+      "aliases": [
+        "Biomedical",
+        "BM",
+        "BMD",
+        "Bio-Medical"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://bmd.neduet.edu.pk/contact-us",
+        "https://www.neduet.edu.pk/contact-us"
+      ],
+      "checked": "2026-12-26",
+      "note": "NOT on the main campus. It is at the LEJ Campus, Memon Cooperative Housing Society. Some first-year classes have been held in Electrical Engineering on the main campus."
+    },
+    {
+      "id": "dept-food",
+      "name": "Department of Food Engineering",
+      "aliases": [
+        "Food Engineering",
+        "FD",
+        "FED"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://fed.neduet.edu.pk/",
+        "https://fed.neduet.edu.pk/sites/default/files/TT_Fall26/FE-16sept26.pdf",
+        "https://www.neduet.edu.pk/faculties_and_departments"
+      ],
+      "checked": "2026-12-26",
+      "note": "Campus not confirmed. An older university brochure is reported to place it at the LEJ Campus (we could not open it), but the department now gives the University Road address and its 2026 timetable uses main campus labs. Ask before you travel."
+    },
+    {
+      "id": "tiest-civil",
+      "name": "Civil Engineering (TIEST, Thar)",
+      "aliases": [
+        "TCE",
+        "TIEST Civil",
+        "Thar Civil"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://ced.tiest.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/contact-us"
+      ],
+      "checked": "2026-12-26",
+      "note": "NOT in Karachi. TIEST is on Police Road, Mithi, Tharparkar."
+    },
+    {
+      "id": "tiest-cs",
+      "name": "Computer Science and Technology (TIEST, Thar)",
+      "aliases": [
+        "TCT",
+        "TIEST CS",
+        "Thar Computer Science"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://cct.tiest.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/contact-us"
+      ],
+      "checked": "2026-12-26",
+      "note": "NOT in Karachi. TIEST is on Police Road, Mithi, Tharparkar."
+    },
+    {
+      "id": "tiest-sciences",
+      "name": "Sciences and Humanities (TIEST, Thar)",
+      "aliases": [
+        "TMG",
+        "TEG",
+        "TIEST Humanities"
+      ],
+      "type": "department",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.neduet.edu.pk/contact-us"
+      ],
+      "checked": "2026-12-26",
+      "note": "NOT in Karachi. Listed by the university after the TIEST departments. TIEST is on Police Road, Mithi, Tharparkar."
+    },
+    {
+      "id": "campus-city",
+      "name": "City Campus",
+      "aliases": [
+        "Old campus",
+        "City",
+        "Purana campus"
+      ],
+      "type": "other",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/contact-us",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "A separate campus on Maulana Din Muhammad Wafai Road. It has its own canteen, library and medical sub-centre."
+    },
+    {
+      "id": "campus-lej",
+      "name": "LEJ Campus",
+      "aliases": [
+        "LEJ",
+        "Latif Ebrahim Jamal"
+      ],
+      "type": "other",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/contact-us",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "A separate campus at 81-A, Block 3, Memon Cooperative Housing Society. It has its own canteen, library and medical sub-centre."
+    },
+    {
+      "id": "campus-tiest",
+      "name": "TIEST, Thar Campus",
+      "aliases": [
+        "TIEST",
+        "Thar campus",
+        "Mithi"
+      ],
+      "type": "other",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/contact-us"
+      ],
+      "checked": "2026-12-26",
+      "note": "A constituent college in Mithi, Tharparkar, not in Karachi."
+    },
+    {
+      "id": "registrar-office",
+      "name": "Registrar Office",
+      "aliases": [
+        "Registrar",
+        "Registrar daftar"
+      ],
+      "type": "office",
+      "buildingId": "admin-block",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/administrative-departments"
+      ],
+      "checked": "2026-12-26",
+      "note": "The campus map prints it in the west wing. Floor not confirmed. The campus map is undated, so check the sign at the building."
+    },
+    {
+      "id": "registrar-academic",
+      "name": "Academic Section, Registrar Office",
+      "aliases": [
+        "Academic Section",
+        "Records",
+        "Documents office",
+        "Kaghzat",
+        "Degree verification"
+      ],
+      "type": "office",
+      "buildingId": "admin-block",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/sites/default/files/users/registrar_department/Undergrad%20Registration/Fall_2026/Notice_correction_batch_2026.pdf",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "Part of the Registrar Office. Its exact room is not confirmed."
+    },
+    {
+      "id": "student-affairs",
+      "name": "Department of Students' Affairs (DSA)",
+      "aliases": [
+        "DSA",
+        "CSA",
+        "Student Affairs",
+        "Controller Student Affairs",
+        "Bus pass office",
+        "Scholarship office"
+      ],
+      "type": "office",
+      "buildingId": "building-12",
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/students_affairs"
+      ],
+      "checked": "2026-12-26",
+      "note": "The campus map shows the Controller of Student Affairs near this building, between the Food Centre and the Admission Centre. The exact building is not confirmed."
+    },
+    {
+      "id": "examinations",
+      "name": "Examinations Department",
+      "aliases": [
+        "Exams",
+        "Controller of Examinations",
+        "Transcript office",
+        "Imtihan",
+        "Exam department"
+      ],
+      "type": "office",
+      "buildingId": "admin-block",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/examination_department",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "The campus map prints it in the west wing. Floor not confirmed. Public dealing: 08:30 to 13:00 and 14:00 to 16:30; Friday 08:30 to 12:45 and 14:30 to 16:30."
+    },
+    {
+      "id": "admissions",
+      "name": "Admission Office (Admission Centre)",
+      "aliases": [
+        "Admissions",
+        "Admission Centre",
+        "Dakhla",
+        "Admission office"
+      ],
+      "type": "office",
+      "buildingId": "admission-centre",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/sites/default/files/Admissions-2026/ADMISSIONS_SCHEDULE_2026.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "finance",
+      "name": "Directorate of Finance",
+      "aliases": [
+        "Finance",
+        "Accounts",
+        "Fees office",
+        "Director Finance"
+      ],
+      "type": "office",
+      "buildingId": "admin-block",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/administrative-departments"
+      ],
+      "checked": "2026-12-26",
+      "note": "The campus map prints it in the east wing. Floor not confirmed. Fees are paid at the banks or online, not here."
+    },
+    {
+      "id": "vc-office",
+      "name": "Vice Chancellor Office",
+      "aliases": [
+        "VC office",
+        "Vice Chancellor"
+      ],
+      "type": "office",
+      "buildingId": "admin-block",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "Floor not confirmed."
+    },
+    {
+      "id": "dean-offices",
+      "name": "Dean Offices",
+      "aliases": [
+        "Deans",
+        "Dean office"
+      ],
+      "type": "office",
+      "buildingId": "dean-offices-5",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "Four small blocks around a centre. The campus map labels the blocks by faculty."
+    },
+    {
+      "id": "it-help-desk",
+      "name": "IT Department Help Desk",
+      "aliases": [
+        "ITD",
+        "IT",
+        "Wi-Fi",
+        "WiFi",
+        "Internet",
+        "Portal help",
+        "Main IT Building"
+      ],
+      "type": "office",
+      "buildingId": "it-department",
+      "floor": "Ground floor",
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://itd.neduet.edu.pk/",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "Office hours 08:30 to 16:30, Monday to Friday. Lunch 13:10 to 14:00."
+    },
+    {
+      "id": "ned-academy",
+      "name": "NED Academy",
+      "aliases": [
+        "CCEE",
+        "CMPP",
+        "Short courses",
+        "Diploma"
+      ],
+      "type": "office",
+      "buildingId": "admin-block",
+      "floor": "2nd floor",
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://academy.neduet.edu.pk/contact-us",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "The Academy gives its address as the 2nd floor of the Admin Building."
+    },
+    {
+      "id": "industrial-liaison",
+      "name": "Directorate of Industrial Liaison",
+      "aliases": [
+        "DIL",
+        "Internships",
+        "Placement",
+        "Jobs"
+      ],
+      "type": "office",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://www.neduet.edu.pk/DIL",
+        "https://www.neduet.edu.pk/administrative-departments"
+      ],
+      "checked": "2026-12-26",
+      "note": "On-campus building not confirmed."
+    },
+    {
+      "id": "library",
+      "name": "Engr. Abul Kalam Library, Reference and Administration Building",
+      "aliases": [
+        "Library",
+        "Central Library",
+        "Kutub khana",
+        "Reference Library",
+        "EAKL"
+      ],
+      "type": "service",
+      "buildingId": "library",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "Ground floor: Reference. First floor: Periodicals and Digital Library. Second floor: Non-Book Materials and Book Bank. Reference and Digital Library open 08:30 to 21:00. Show your University ID card."
+    },
+    {
+      "id": "library-digital",
+      "name": "Digital Library",
+      "aliases": [
+        "E-library",
+        "Library computers"
+      ],
+      "type": "service",
+      "buildingId": "library",
+      "floor": "First floor",
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "Open 08:30 to 21:00."
+    },
+    {
+      "id": "library-book-bank",
+      "name": "Library Book Bank",
+      "aliases": [
+        "Book Bank",
+        "Textbook rental",
+        "Kitab kiraya"
+      ],
+      "type": "service",
+      "buildingId": "library",
+      "floor": "Second floor",
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "Undergraduates can rent textbooks for a whole semester. Open 08:30 to 16:30."
+    },
+    {
+      "id": "library-circulation",
+      "name": "Library Circulation Section",
+      "aliases": [
+        "Circulation",
+        "Issue books",
+        "Borrow books",
+        "Lending"
+      ],
+      "type": "service",
+      "buildingId": "library-circulation",
+      "floor": "Ground floor",
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "In the building next to the Reference Library. Open 08:30 to 21:00."
+    },
+    {
+      "id": "auditorium",
+      "name": "Syed Mahmood Alam Auditorium",
+      "aliases": [
+        "Auditorium",
+        "Main Auditorium",
+        "Audi",
+        "NED Auditorium"
+      ],
+      "type": "other",
+      "buildingId": "auditorium",
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Orientation%20Sessions%20Detail%202026.pdf",
+        "https://www.neduet.edu.pk/facilities"
+      ],
+      "checked": "2026-12-26",
+      "note": "550 seats. The 2026 orientation was held here."
+    },
+    {
+      "id": "courtyard-fountain",
+      "name": "Courtyard Fountain",
+      "aliases": [
+        "Fountain",
+        "Fountain Area",
+        "Fawara"
+      ],
+      "type": "other",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Orientation%20Sessions%20Detail%202026.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "Open area in front of the auditorium. It is not a building."
+    },
+    {
+      "id": "bank-nbp",
+      "name": "National Bank of Pakistan, NED Branch",
+      "aliases": [
+        "NBP",
+        "Bank",
+        "Fee bank",
+        "Fees"
+      ],
+      "type": "service",
+      "buildingId": "bank-nbp",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/sites/default/files/users/registrar_department/Undergrad%20Registration/Spring_2027/n_ugspring2027.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "Takes semester fees."
+    },
+    {
+      "id": "bank-habib-metro",
+      "name": "Habib Metropolitan Bank, NED Branch",
+      "aliases": [
+        "HMB",
+        "HMBL",
+        "Habib Metro",
+        "Bank",
+        "Fees"
+      ],
+      "type": "service",
+      "buildingId": "bank-habib-metro",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/sites/default/files/users/registrar_department/Undergrad%20Registration/Spring_2027/n_ugspring2027.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "Takes semester fees."
+    },
+    {
+      "id": "medical-centre",
+      "name": "Medical Centre",
+      "aliases": [
+        "Doctor",
+        "Dispensary",
+        "Clinic",
+        "Medical Department",
+        "Hospital"
+      ],
+      "type": "service",
+      "buildingId": "medical",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "Open 08:30 to 16:30, Monday to Friday, with an evening clinic until 20:00. Also has an ambulance and a psychologist."
+    },
+    {
+      "id": "mosque",
+      "name": "Campus Mosque",
+      "aliases": [
+        "Masjid",
+        "Jamia Masjid",
+        "Prayer",
+        "Namaz",
+        "Juma"
+      ],
+      "type": "other",
+      "buildingId": "mosque",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/facilities"
+      ],
+      "checked": "2026-12-26",
+      "note": "Holds 2,400 people. Building work started in 2015."
+    },
+    {
+      "id": "food-centre",
+      "name": "Food Centre for Girls",
+      "aliases": [
+        "Food Centre",
+        "Girls canteen",
+        "Canteen",
+        "Khana"
+      ],
+      "type": "food",
+      "buildingId": "food-centre",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Access%20facility%20of%20female%20students.pdf",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "For female students only, according to Student Affairs. The map calls it \"Food Centre\"."
+    },
+    {
+      "id": "cafeteria-students",
+      "name": "Students Cafeteria (near the hostels)",
+      "aliases": [
+        "Cafeteria",
+        "Canteen",
+        "Khana",
+        "Hostel canteen"
+      ],
+      "type": "food",
+      "buildingId": "students-cafeteria",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "cafeteria-sports",
+      "name": "Cafeteria (near the sports ground)",
+      "aliases": [
+        "Cafeteria",
+        "Canteen",
+        "Khana"
+      ],
+      "type": "food",
+      "buildingId": "sports-cafeteria",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "The handbook also lists a \"Main Cafeteria Canteen\". Which building that is, is not confirmed."
+    },
+    {
+      "id": "staff-centre",
+      "name": "Staff Centre",
+      "aliases": [
+        "Teaching Staff Centre",
+        "Faculty canteen"
+      ],
+      "type": "food",
+      "buildingId": "staff-centre",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "The campus map labels it for faculty and administration staff."
+    },
+    {
+      "id": "girls-common-room",
+      "name": "Girls Common Room",
+      "aliases": [
+        "GCR",
+        "Girls prayer room",
+        "Ladies room"
+      ],
+      "type": "service",
+      "buildingId": "girls-common-room-1",
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Access%20facility%20of%20female%20students.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "Has a prayer area and a canteen for female students."
+    },
+    {
+      "id": "boys-common-room",
+      "name": "Boys Common Room",
+      "aliases": [
+        "BCR"
+      ],
+      "type": "service",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/facilities"
+      ],
+      "checked": "2026-12-26",
+      "note": "Location not confirmed."
+    },
+    {
+      "id": "stationery-store",
+      "name": "NED Stationery Store",
+      "aliases": [
+        "Stationery",
+        "University General Store",
+        "Photocopy",
+        "Copy shop"
+      ],
+      "type": "service",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "On the main campus. The map shows a store beside the Food Centre, but it does not say it is this shop."
+    },
+    {
+      "id": "photocopy-library",
+      "name": "Library Photocopy Shop",
+      "aliases": [
+        "Photocopy",
+        "PPC",
+        "Print",
+        "Copies"
+      ],
+      "type": "service",
+      "buildingId": "library",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "Listed as a library shop. Which library building or floor is not confirmed."
+    },
+    {
+      "id": "gymnasium",
+      "name": "Gymnasium",
+      "aliases": [
+        "Gym",
+        "Boys Gymnasium",
+        "Sports hall",
+        "Badminton"
+      ],
+      "type": "other",
+      "buildingId": "gymnasium",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/facilities"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "girls-gymnasium",
+      "name": "Girls Gymnasium",
+      "aliases": [
+        "Girls gym",
+        "Ladies gym"
+      ],
+      "type": "other",
+      "buildingId": "girls-gymnasium",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Access%20facility%20of%20female%20students.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "sports-ground",
+      "name": "Sports Grounds (cricket and football)",
+      "aliases": [
+        "Ground",
+        "Cricket ground",
+        "Football field",
+        "Soccer",
+        "NED Ground",
+        "Maidan"
+      ],
+      "type": "other",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/facilities"
+      ],
+      "checked": "2026-12-26",
+      "note": "Open grounds on the University Road side, so there is no building ID. See the areas in the map data."
+    },
+    {
+      "id": "bus-shed",
+      "name": "University Bus Shed",
+      "aliases": [
+        "Buses",
+        "Point",
+        "Shuttle parking"
+      ],
+      "type": "service",
+      "buildingId": "bus-shed",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "Where the map shows buses parked. Whether students board here is not confirmed."
+    },
+    {
+      "id": "shuttle-stop",
+      "name": "Shuttle and Point Bus Stop",
+      "aliases": [
+        "Point",
+        "Bus stop",
+        "Shuttle",
+        "Bus"
+      ],
+      "type": "service",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Shuttle_Route.pdf",
+        "https://www.neduet.edu.pk/facilities"
+      ],
+      "checked": "2026-12-26",
+      "note": "Routes start and end at the main campus. The boarding place is not confirmed. A small shuttle also carries students from the main gates."
+    },
+    {
+      "id": "hostel-mbq",
+      "name": "Muhammad Bin Qasim (MBQ) Hostel, Boys",
+      "aliases": [
+        "MBQ",
+        "MBQ-I",
+        "MBQ-II",
+        "MBQ1",
+        "MBQ2",
+        "Boys hostel",
+        "Hostel"
+      ],
+      "type": "other",
+      "buildingId": "hostel-mbq",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/facilities",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "MBQ is a hostel, not a class block. It has two blocks, MBQ-I and MBQ-II; which map building is which is not confirmed."
+    },
+    {
+      "id": "hostel-girls",
+      "name": "Girls Hostel",
+      "aliases": [
+        "Girls hostel",
+        "Hostel"
+      ],
+      "type": "other",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://www.neduet.edu.pk/facilities",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "The campus map shows it in the south-west corner. It is not matched to a building in our map data."
+    },
+    {
+      "id": "hpcc",
+      "name": "High Performance Computing Centre",
+      "aliases": [
+        "HPC",
+        "HPCC"
+      ],
+      "type": "lab",
+      "buildingId": "hpcc",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "materials-testing-lab",
+      "name": "Advanced Materials and Structural Testing Lab",
+      "aliases": [
+        "AMTL",
+        "Structures lab",
+        "Testing lab"
+      ],
+      "type": "lab",
+      "buildingId": "materials-testing-lab",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/facilities"
+      ],
+      "checked": "2026-12-26",
+      "note": "Run by Earthquake Engineering."
+    },
+    {
+      "id": "survey-lab",
+      "name": "Survey Lab (Civil)",
+      "aliases": [
+        "Survey lab"
+      ],
+      "type": "lab",
+      "buildingId": "survey-lab",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "osm:way/254643320"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "csit-labs",
+      "name": "CSIT Labs",
+      "aliases": [
+        "CT labs",
+        "Computer labs"
+      ],
+      "type": "lab",
+      "buildingId": "csit-labs",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "osm:way/560055762"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "civil-classrooms",
+      "name": "Civil Engineering Class Rooms",
+      "aliases": [
+        "Civil classes",
+        "CE classrooms"
+      ],
+      "type": "classroom",
+      "buildingId": "civil-classrooms",
+      "floor": null,
+      "room": null,
+      "confidence": "confirmed",
+      "sources": [
+        "osm:way/254643229"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "cis-classrooms",
+      "name": "CIS Class Rooms",
+      "aliases": [
+        "CIS classes"
+      ],
+      "type": "classroom",
+      "buildingId": "cis-classrooms",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "cis-lecture-hall",
+      "name": "CIS Lecture Hall",
+      "aliases": [
+        "CIS LH"
+      ],
+      "type": "classroom",
+      "buildingId": "cis-lecture-hall",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "cis-labs",
+      "name": "CIS Labs",
+      "aliases": [
+        "CIS computer labs"
+      ],
+      "type": "lab",
+      "buildingId": "cis-labs",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": ""
+    },
+    {
+      "id": "video-conferencing",
+      "name": "Civil Engineering Video Conferencing Hall",
+      "aliases": [
+        "VC Hall",
+        "Video hall",
+        "Civil AV hall"
+      ],
+      "type": "classroom",
+      "buildingId": "video-conferencing",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.neduet.edu.pk/annualreport/2022/annual_report.pdf"
+      ],
+      "checked": "2026-12-26",
+      "note": "\"VC Hall\" means video conferencing here, not Vice Chancellor."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "submit-admission-documents",
+      "title": "Submit admission documents",
+      "keywords": [
+        "admission documents",
+        "submit documents",
+        "new admission",
+        "dakhla",
+        "kaghzat jama",
+        "documents jama karwana"
+      ],
+      "placeId": "admissions",
+      "bring": [
+        "Printed admission application from the portal",
+        "SSC or equivalent certificate: 2 attested photocopies",
+        "HSC or equivalent marks certificate, if available: original and 2 attested photocopies",
+        "IBCC equivalence certificate, for foreign exams: original and 2 attested photocopies",
+        "Domicile: original and 1 attested photocopy",
+        "Affidavit of non-political activities: original",
+        "CNIC or B-Form: 1 attested photocopy",
+        "For the medical test: chest X-ray (PA view), 2 passport photos with light blue background, attested Matric certificate copy"
+      ],
+      "note": "This is the 2026 list. Some categories need more papers, such as a migration certificate. The university keeps the originals. Go at your scheduled time and check the notice for your own year.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/Admissions-2026/ADMISSIONS_SCHEDULE_2026.pdf"
+      ]
+    },
+    {
+      "id": "correct-record",
+      "title": "Correct your name or details in university records",
+      "keywords": [
+        "correction",
+        "wrong name",
+        "enrolment",
+        "naam ghalat",
+        "naam theek karwana",
+        "record durust"
+      ],
+      "placeId": "registrar-academic",
+      "bring": [],
+      "note": "Your portal details must match your SSC or O-Level certificate and your CNIC or B-Form. For Batch 2026 the last date was 31 December 2026; later corrections cost Rs. 5,000 or the revised enrolment fee.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/registrar_department/Undergrad%20Registration/Fall_2026/Notice_correction_batch_2026.pdf"
+      ]
+    },
+    {
+      "id": "pay-fees",
+      "title": "Pay semester fees",
+      "keywords": [
+        "fees",
+        "fee voucher",
+        "challan",
+        "pay fees",
+        "fees jama",
+        "fees kahan jama hoti hai",
+        "paise"
+      ],
+      "placeId": "bank-nbp",
+      "bring": [
+        "Printed fee voucher from the registration portal"
+      ],
+      "note": "Habib Metropolitan Bank on campus also takes fees, and you can pay online with KuickPay. Give the stamped department copy to your department.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/registrar_department/Undergrad%20Registration/Spring_2027/n_ugspring2027.pdf",
+        "https://www.neduet.edu.pk/sites/default/files/users/registrar_department/Undergrad%20Registration/Fall_2026/Notice_Fall_2026.pdf"
+      ]
+    },
+    {
+      "id": "get-bus-pass",
+      "title": "Get a bus or shuttle pass",
+      "keywords": [
+        "bus pass",
+        "shuttle pass",
+        "point",
+        "transport",
+        "bus ka pass",
+        "point ka card"
+      ],
+      "placeId": "student-affairs",
+      "bring": [],
+      "note": "The 2026 handbook gives the price as Rs. 600 a month. The papers needed are not confirmed.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Shuttle_Route.pdf"
+      ]
+    },
+    {
+      "id": "borrow-books",
+      "title": "Borrow library books",
+      "keywords": [
+        "borrow books",
+        "library card",
+        "library membership",
+        "kitab",
+        "kitabein leni hain",
+        "library card banwana"
+      ],
+      "placeId": "library-circulation",
+      "bring": [
+        "2 passport-size photographs, for first membership",
+        "Library borrower card, each time you borrow"
+      ],
+      "note": "1st to 4th semester: 2 books for 21 days. Late books cost Rs. 10 per book per day.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ]
+    },
+    {
+      "id": "rent-textbooks",
+      "title": "Rent textbooks for the semester",
+      "keywords": [
+        "book bank",
+        "rent books",
+        "textbooks",
+        "course books",
+        "kitab kiraye par",
+        "semester ki kitabein"
+      ],
+      "placeId": "library-book-bank",
+      "bring": [
+        "2 passport-size photographs, for first membership"
+      ],
+      "note": "For undergraduates. Up to 6 books for the whole semester.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ]
+    },
+    {
+      "id": "see-doctor",
+      "title": "See a doctor",
+      "keywords": [
+        "doctor",
+        "sick",
+        "medical",
+        "emergency",
+        "ambulance",
+        "bukhar",
+        "tabiyat kharab",
+        "bimar",
+        "dawai"
+      ],
+      "placeId": "medical-centre",
+      "bring": [],
+      "note": "Open 08:30 to 16:30 on weekdays, with an evening clinic until 20:00. A psychologist is also available.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ]
+    },
+    {
+      "id": "attest-documents",
+      "title": "Get academic documents attested",
+      "keywords": [
+        "attestation",
+        "attested",
+        "PEC registration",
+        "attest",
+        "tasdeeq",
+        "documents attest karwana"
+      ],
+      "placeId": "student-affairs",
+      "bring": [],
+      "note": "Student Affairs attests academic documents for PEC registration and higher studies.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://www.neduet.edu.pk/students_affairs"
+      ]
+    },
+    {
+      "id": "get-transcript",
+      "title": "Get a transcript or marks certificate",
+      "keywords": [
+        "transcript",
+        "marks sheet",
+        "marksheet",
+        "result",
+        "number sheet",
+        "transcript nikalwana"
+      ],
+      "placeId": "examinations",
+      "bring": [
+        "Bank-stamped transcript form (pay the fee first)",
+        "Clearance Certificate: original",
+        "Enrolment Card: photocopy",
+        "All marks certificates: photocopies"
+      ],
+      "note": "This list is for the official transcript form after you finish your degree. Current results are on the student portal.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/examination_department/Forms/Transcript_Form.pdf",
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ]
+    },
+    {
+      "id": "get-clearance",
+      "title": "Get a clearance certificate",
+      "keywords": [
+        "clearance",
+        "no dues",
+        "caution money",
+        "degree clearance",
+        "clearance karwana"
+      ],
+      "placeId": "student-affairs",
+      "bring": [
+        "Final transcript: copy",
+        "University ID card: copy"
+      ],
+      "note": "Needed for your provisional certificate or degree. The signed certificate is ready the next working day.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Clearance%20Certiicate.pdf"
+      ]
+    },
+    {
+      "id": "apply-scholarship",
+      "title": "Apply for a scholarship",
+      "keywords": [
+        "scholarship",
+        "financial help",
+        "need based",
+        "wazifa",
+        "fees maaf",
+        "maali madad"
+      ],
+      "placeId": "student-affairs",
+      "bring": [
+        "Scholarship form, recommended by your Class Advisor"
+      ],
+      "note": "Apply when a scholarship is announced on the notice boards.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ]
+    },
+    {
+      "id": "get-internet",
+      "title": "Get Wi-Fi or reset a password",
+      "keywords": [
+        "wifi",
+        "internet",
+        "eduroam",
+        "portal password",
+        "password bhool gaya",
+        "net nahi chal raha"
+      ],
+      "placeId": "it-help-desk",
+      "bring": [
+        "Account Opening Form, for a new internet account"
+      ],
+      "note": "The form costs Rs. 75 at the desk or can be downloaded. Portal logins come from your department's Portal Focal Person.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
+        "https://itd.neduet.edu.pk/"
+      ]
+    },
+    {
+      "id": "get-bonafide",
+      "title": "Get a bonafide or character certificate, or a duplicate ID card",
+      "keywords": [
+        "bonafide",
+        "character certificate",
+        "lost ID card",
+        "duplicate ID",
+        "ID card gum gaya",
+        "certificate banwana"
+      ],
+      "placeId": "registrar-academic",
+      "bring": [],
+      "note": "Apply online first at onewindow.neduet.edu.pk. The collection counter is not confirmed.",
+      "sources": [
+        "https://www.neduet.edu.pk/application_and_other_forms",
+        "https://onewindow.neduet.edu.pk/"
+      ]
+    },
+    {
+      "id": "exam-query",
+      "title": "Ask about an admit card or exam schedule",
+      "keywords": [
+        "admit card",
+        "exam schedule",
+        "date sheet",
+        "paper kab hai",
+        "admit card nahi mila",
+        "imtihan"
+      ],
+      "placeId": "examinations",
+      "bring": [],
+      "note": "Admit cards are issued or uploaded to the student portal. You need at least 75% attendance, and you must carry the card in the exam.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ]
+    },
+    {
+      "id": "travel-concession",
+      "title": "Get a train or air fare concession",
+      "keywords": [
+        "railway concession",
+        "student discount",
+        "train ticket",
+        "air ticket",
+        "ticket mein riayat",
+        "sasta ticket"
+      ],
+      "placeId": "student-affairs",
+      "bring": [],
+      "note": "Student Affairs issues the concession certificate. The papers needed are not confirmed.",
+      "sources": [
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf"
+      ]
+    }
+  ],
+  "firstDay": [
+    "auditorium",
+    "courtyard-fountain",
+    "it-help-desk",
+    "student-affairs",
+    "medical-centre",
+    "registrar-academic",
+    "library",
+    "library-circulation",
+    "mosque"
+  ]
+}
