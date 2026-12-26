@@ -3,16 +3,16 @@
 - Layout, places, tasks, map, search, place cards, first-day route, phone version
 - Realistic sky and light, weathered surfaces, people, buses, birds
 - Video study of 11 key videos: `research/video-notes.md`, `looks.json`, `details.json`, `locations.md`
-- Names, storeys and places corrected from the videos
-- Models rebuilt from footage: gates, mosque, admin, libraries, auditorium, avenue buildings, vaulted labs, CIS, cafeterias
-## In progress
-- Models, group 4: remaining buildings in `research/looks.json`, then unseen ones
-- Trees, props, boundary wall (`blender/environment/`)
-- Remaining videos (status table in `research/video-notes.md`) and the builder's questions
+- All filmed buildings rebuilt from footage; unseen ones have a typical campus style
+- Trees, props, wires, boundary wall; the placement check passes
+- F key interactions, visited places, brickwork, exterior label on cards
+- Main buildings compared with the video notes in the running app
+- Full test run, accuracy report (`docs/ACCURACY.md`) and `docs/MORNING-REPORT.md`
 ## Next
-1. Compare each landmark in the running app with the video notes; fix differences
-2. Full test run (`npx playwright test` in `web/`), then speed while charging
-3. Accuracy report and `docs/MORNING-REPORT.md`, with a list of places that need photos
+1. Watch the remaining videos (status table in `research/video-notes.md`), if Claude in Chrome is available
+2. Compare the auditorium front, SFC court, CSIT front and STEM Center front with the notes: these sides were not checked
+3. Give all other models a second look, and bring `hostel-mbq` back under its triangle budget (14,076 of 12,000)
+4. Update `docs/MORNING-REPORT.md` if anything changes
 ## Direction from the owner
 - Photorealistic, true to the real NED, including small details. Not cartoon-like.
 - YouTube only through Claude in Chrome, only to watch, always muted.

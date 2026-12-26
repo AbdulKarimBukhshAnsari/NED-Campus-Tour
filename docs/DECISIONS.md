@@ -11,3 +11,6 @@
 - Order after the video study: gates and main avenue first, then landmarks, then departments, each rebuilt from evidence and compared with the video frames.
 - The owner finds the campus too dry. Lawns and planting are now fresh yellow-green and colours richer, still realistic. This is greener than some footage; planting not seen in videos is marked "typical".
 - More interaction: F asks a student for a tip taken from the campus data, opens the nearest building, or pets a cat. Visited places are counted on the device only.
+- Food Engineering and Industrial Liaison are placed as "likely" because their signs are visible in videos. The stationery shop is "approximate": a shop was seen, but not its name.
+- Cards show the accuracy of the location and of the exterior separately, since a building can be in the right place and still look typical.
+- The placement check ignores gate parts under 8 cm, because the gate stops lie flat in the road on purpose. It now needs numpy.
