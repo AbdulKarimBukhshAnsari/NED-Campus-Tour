@@ -1,0 +1,550 @@
+# Video notes
+
+What the real campus looks like, from public YouTube videos. Notes are in our own words; no frames, video or audio are saved. Times are `videoId@mm:ss`. Building IDs match `data/layout.json`. Colours and small objects are also in `looks.json` and `details.json`.
+
+**Confidence**
+- **confirmed:** a sign or on-screen label names it.
+- **likely:** its place in an aerial view, or on the campus map board, matches the layout.
+- **unsure:** seen, but the match is weak.
+
+Storeys are counted by eye. Hex values are estimates of daylight colour, not measurements.
+
+## Status
+
+| Video | Title | Status | Light |
+|---|---|---|---|
+| tzpDhLtVKkI | CIS Community tour | done | overcast, slightly warm. Captions hold only music noise; the on-screen labels carry the information |
+| fB3mJHh6Yk4 | IBA and NED birds eye | done, NED from 2:04 | hazy daylight, cool. A few years old |
+| eAmoM-ba8C4 | Drone visit | done; best aerial of the main avenue | edited look; 0:17 to 0:24 is warm late light |
+| I1r23YNmXQs | HPCC aerial | sampled every 22 s | dusk: no wall colours taken, only shapes and 4:00 to 4:30 overhead |
+| V6_uXQGVT2Q | Glimpses (official) | partly sampled to 3:21; mostly people and indoor scenes. Second half to do | edited |
+| SqJ0lHejuaM | 8 Bit Chaos vlog | sampled every 11 s | natural, some late sun. Best recent colours |
+| KzVWRctprKQ | Muhammad Saad 22 min tour | sampled every 15 to 22 s; footage repeats itself | strongly over-saturated: colours corrected by comparison |
+| Z5CK3V6GbfI | Main gate | done | red-shifted filter; yellow kerbs look orange. About 6 years old |
+| c3pmg8T911o | Library | sampled every 16 s | natural, overcast |
+| iaAcPn-oGZE | Part 2: lecture hall, J1 to J4, MBQ | sampled every 20 s plus key frames | natural, strong sun, low resolution |
+| 0QHkmXZ3i9Y | Cafeterias and post office | sampled every 12 s | early or late sun |
+| dn_S70j1EtA | see videos.json | to do | |
+| cNk8GJL1KIU | see videos.json | to do | |
+| sWTYJgzXAvs | see videos.json | to do | |
+| A8XFuZhuknQ | see videos.json | to do | |
+| b0wV7BCQTac | see videos.json | to do | |
+| 3-xJQm9OsTI | see videos.json | to do | |
+| KKaAEgqjQMo | see videos.json | to do | |
+| kPHRvM69JCk | see videos.json | to do | |
+| nm6RfJ2_JHs | see videos.json | to do | |
+| YokZykGWstg | see videos.json | to do | |
+| wkETAZuj5L0 | see videos.json | to do | |
+| do3oeiLiTHU | see videos.json | to do | |
+| 6c4yF5992KE | see videos.json | to do | |
+| o4qZFpq6RZA | see videos.json | to do | |
+| (search) | open days, department tours, vlogs, convocation, drone clips | to do | |
+
+## General look
+
+- **Main avenue:** two carriageways near the roundabout with a narrow planted median of small trees. Light, dusty asphalt. Kerbs in black and yellow blocks everywhere. Wide pale concrete footpaths (tzpDhLtVKkI@00:17, eAmoM-ba8C4@00:05).
+- **Ground:** bare sandy brown soil is as common as grass. Lawns are only in gardens: DMS cafeteria, STEM centre, library, polymer garden (fB3mJHh6Yk4@02:35).
+- **Trees:** dense dark green canopies, probably neem and similar shade trees; pale-trunked eucalyptus on the west avenue; date palms at the mosque; small fan palms at the DMS garden. Species are our reading, not named in the videos (tzpDhLtVKkI@07:33, 06:10).
+- **Roofs:** nearly all flat, pale grey-beige and stained, with vents, tanks, stair heads and some solar panels. The exceptions are the barrel-vaulted laboratories and the mosque dome (eAmoM-ba8C4@00:29).
+- **Walls:** three families. Older blocks: cream with grey concrete bands and hooded windows. Newer blocks: white with beige strips. Walkways: cream walls, square grey posts, flat concrete roof.
+- **Courts:** low covered walks link the old departments, with hedges and trees in the courts between (tzpDhLtVKkI@09:14, 09:32).
+- **Lamps:** tall slim grey poles, one arm, some with small flags (tzpDhLtVKkI@00:20).
+- **Boundary:** green steel railings on a low wall beside the main gate; dense trees to its left; raw grey block wall on the KU side (Z5CK3V6GbfI@00:17, tzpDhLtVKkI@05:34).
+- **Sky:** hazy pale blue, or flat grey-white in the monsoon season.
+
+## Gates
+
+- **gate-main:** see the table. University Road runs in front with two carriageways and a planted median. A line of trees and waiting rickshaws is on the left. Habib Metro Bank is directly to the right, behind green railings (Z5CK3V6GbfI@00:03 to 00:17, 00:47).
+- **gate-south, gate-ku:** not seen yet. A small side door to the KU side is shown near a lane with a raw block wall, but its place is not clear (tzpDhLtVKkI@05:29 to 05:38).
+
+## Typical wear and clutter, by area
+
+- **Main gate and University Road:** hanging cables, dusty road edge, broken kerb pieces, small litter, parked rickshaws and cars.
+- **Main avenue:** clean road with sand at the edges, thick shrubs, few bins, parked cars on sandy strips.
+- **Old teaching blocks (Mechanical, Electrical, Civil):** rain streaks, flaking cream paint, patched floors, taped posters, felt notice boards, bare soil courts.
+- **West avenue (library, medical, SFC):** yellow bins, blue direction signs, motorbikes under trees, swept paving with a few dry leaves.
+- **North side (Environmental, Electronic, CIS lane):** sandy yards full of motorbikes, AC drip stains, loose cables, rubble at the lane end.
+- **Sports side:** bare earth, timber heaps beside building sites, floodlight masts.
+
+## Buildings
+
+### `gate-main`
+
+- Storeys: not applicable. Roof: flat. Confidence: confirmed.
+- Colours: wall #b5a898, trim #d6d0c4, accent #8f9298, windows #33363a.
+- One very long flat concrete beam carried on square posts, about one storey high opening.
+- Raised pale metal capitals and small capitals on the beam: NED UNIVERSITY OF ENGINEERING & TECHNOLOGY.
+- Thick centre pier with a round gear-shaped crest in dull blue-grey metal.
+- Concrete panel joints and rain streaks on the beam.
+- White metal grid gates in the openings.
+- Pale posts, darker beige-grey panels between.
+- Narrow foot opening at the right end, then a slim end post.
+- Seen at: tzpDhLtVKkI@00:14, Z5CK3V6GbfI@00:03, Z5CK3V6GbfI@00:07, Z5CK3V6GbfI@00:17.
+
+### `admin-block`
+
+- Storeys: 3. Roof: flat. Confidence: confirmed.
+- Colours: wall #e2ded2, trim #c9c6bd, accent #5f87a3, windows #4a4f52.
+- Known as the White House.
+- Long plain front, centre part slightly raised above the roof line.
+- Two rows of small dark windows above a ground row.
+- Small projecting porch on square posts at the centre.
+- Large national flag hung over the centre when filmed.
+- Blue panels on one corner seen from the air.
+- Forecourt drive with palms and dark conifers, kerbs in dark green and white as well as black and yellow.
+- Seen at: tzpDhLtVKkI@06:23, fB3mJHh6Yk4@02:50, iaAcPn-oGZE@02:24, KzVWRctprKQ@19:28.
+
+### `library`
+
+- Storeys: 3. Roof: flat. Confidence: confirmed.
+- Colours: wall #ddd3ad, trim #b4ada1, accent #9c4a48, windows #6f756c.
+- Cream painted walls.
+- Wide pale grey concrete beam over the entrance with raised letters ENGR. ABUL KALAM LIBRARY.
+- Glass front with slim pale frames, about 4 wide low steps, metal handrail and a ramp on the right.
+- Red-pink concrete frame sculpture or screen to the left of the door.
+- Diamond metal grilles on windows.
+- Long paved path from the avenue: grey blocks with red-pink edge bands, low kerbs, shrubs both sides.
+- Blue road sign with white letters.
+- Seen at: tzpDhLtVKkI@06:37, c3pmg8T911o@00:19, c3pmg8T911o@02:27, SqJ0lHejuaM@06:16, KzVWRctprKQ@19:28.
+
+### `library-circulation`
+
+- Storeys: 2. Roof: flat. Confidence: likely.
+- Colours: wall #d6d0c2, trim #b7b0a3, accent #b7b0a3, windows #4c5150.
+- Large plain flat roof with rows of small vents.
+- Long horizontal bands of windows on the north side.
+- Bare sandy lot in front, facing the mosque road.
+- Seen at: fB3mJHh6Yk4@02:50, fB3mJHh6Yk4@02:54.
+
+### `mosque`
+
+- Storeys: 2. Roof: dome. Confidence: confirmed.
+- Colours: wall #e6e5de, trim #d3cfc2, accent #4f8fb0, windows #3a4247.
+- Name on screen: Jama Masjid Bait al Ma'moor.
+- One large white ribbed dome with small openings at its base, near the south-west half of a flat square roof.
+- Four slim white minarets with stepped, pointed tops at the corners of the main hall.
+- A separate square cream tower with vertical ribs and a flat cap beside the road side wing.
+- Low front arcade with dark pointed arches along the road.
+- Blue glass pyramid skylights in two rows on the link roof.
+- Dark steel pergola along the front.
+- Clipped green arch over the garden path, date palms, round clipped shrubs, clipped hedge.
+- Small two-part white flat-roofed block on the south-west side.
+- Seen at: tzpDhLtVKkI@06:01, tzpDhLtVKkI@06:10, fB3mJHh6Yk4@02:50, iaAcPn-oGZE@04:04, iaAcPn-oGZE@04:40.
+
+### `auditorium`
+
+- Storeys: 2. Roof: flat. Confidence: confirmed.
+- Colours: wall #c3b39c, trim #a99a8a, accent #c98f86, windows #474b4d.
+- Large many-sided plain beige upper mass that leans out and overhangs.
+- Grey-mauve sloping soffit under it.
+- Recessed glazed ground floor behind tall round columns (at least two in front).
+- Flat roof, pale grey.
+- Open pale plaza in front with an eight-sided fountain basin edged in red-pink.
+- #I heart NED letters: white block letters and a pink heart on a pink tiled base.
+- Seen at: tzpDhLtVKkI@09:28, eAmoM-ba8C4@00:22, SqJ0lHejuaM@00:59.
+
+### `it-department`
+
+- Storeys: 3. Roof: flat. Confidence: likely.
+- Colours: wall #b9b1a2, trim #9c958a, accent #9c958a, windows #3f4549.
+- Long block on the left of the plaza when facing the auditorium.
+- Rows of windows split by closely spaced vertical concrete fins.
+- Open ground level on square columns with a deep flat canopy.
+- Seen at: tzpDhLtVKkI@09:28, eAmoM-ba8C4@00:22, KzVWRctprKQ@03:12, KzVWRctprKQ@14:04.
+
+### `electrical-labs`
+
+- Storeys: 1. Roof: barrel vaults. Confidence: confirmed.
+- Colours: wall #c9bea6, trim #b3a994, accent #a98f82, windows #4a4d4a.
+- End wall facing the plaza has raised dark letters ELECTRICAL ENGINEERING DEPARTMENT.
+- A line of low concrete barrel vaults side by side, each with a curved white end gable.
+- Some vaults are weathered brown-grey (#958b80), others newer ribbed pale grey (#96929a).
+- Long flat concrete eave and covered walk on slim square posts at the end.
+- Dense tree strip between the rows.
+- Peeling paint and dark rain stains on the beams.
+- Seen at: eAmoM-ba8C4@00:29, eAmoM-ba8C4@00:40, eAmoM-ba8C4@00:22, KzVWRctprKQ@00:39.
+
+### `mechanical-labs-1`
+
+- Storeys: 1. Roof: barrel vaults. Confidence: likely.
+- Colours: wall #c9bea6, trim #b3a994, accent #a98f82, windows #4a4d4a.
+- Row beside the main avenue, about nine vaults seen.
+- A line of low concrete barrel vaults side by side, each with a curved white end gable.
+- Some vaults are weathered brown-grey (#958b80), others newer ribbed pale grey (#96929a).
+- Long flat concrete eave and covered walk on slim square posts at the end.
+- Dense tree strip between the rows.
+- Peeling paint and dark rain stains on the beams.
+- Seen at: eAmoM-ba8C4@00:29, eAmoM-ba8C4@00:40, eAmoM-ba8C4@00:22, SqJ0lHejuaM@03:13, iaAcPn-oGZE@10:50.
+
+### `mechanical-labs-2`
+
+- Storeys: 1. Roof: barrel vaults. Confidence: likely.
+- Colours: wall #c9bea6, trim #b3a994, accent #a98f82, windows #4a4d4a.
+- Second row, end faces the parking street; dark painted letters MECHANICAL ENGINEERING DEPARTMENT on a stained beam.
+- A line of low concrete barrel vaults side by side, each with a curved white end gable.
+- Some vaults are weathered brown-grey (#958b80), others newer ribbed pale grey (#96929a).
+- Long flat concrete eave and covered walk on slim square posts at the end.
+- Dense tree strip between the rows.
+- Peeling paint and dark rain stains on the beams.
+- Seen at: eAmoM-ba8C4@00:29, eAmoM-ba8C4@00:40, eAmoM-ba8C4@00:22, SqJ0lHejuaM@03:13, iaAcPn-oGZE@10:50.
+
+### `survey-lab`
+
+- Storeys: 1. Roof: barrel vaults. Confidence: likely.
+- Colours: wall #c9bea6, trim #b3a994, accent #958b80, windows #4a4d4a.
+- Several low concrete barrel vaults in a row, brown-grey and weathered.
+- Trees close on the car-park side.
+- Seen at: eAmoM-ba8C4@00:22.
+
+### `civil-labs-row`
+
+- Storeys: 1. Roof: barrel vaults. Confidence: likely.
+- Colours: wall #c9bea6, trim #b3a994, accent #958b80, windows #4a4d4a.
+- Several low concrete barrel vaults in a row, brown-grey and weathered.
+- Trees close on the car-park side.
+- Seen at: eAmoM-ba8C4@00:22.
+
+### `mechanical`
+
+- Storeys: 2. Roof: flat. Confidence: confirmed.
+- Colours: wall #d3c69f, trim #b7ad97, accent #2b62a5, windows #4a4d4a.
+- Entrance from the avenue is a wide concrete ramped walk with two low steps.
+- Covered walkway on square posts under a deep ochre-cream beam with peeling paint.
+- Blue sign with white capitals: MECHANICAL ENGG. DEPTT..
+- Tall clipped hedge beside the walk.
+- Posters taped to the front posts.
+- Seen at: tzpDhLtVKkI@07:40, SqJ0lHejuaM@03:02.
+
+### `mechanical-block`
+
+- Storeys: 1. Roof: flat. Confidence: likely.
+- Colours: wall #c8b8a2, trim #b3a994, accent #b3a994, windows #4a4d4a.
+- Very long low block with a brown-pink flat roof.
+- Rows of solar panels and white water tanks on the roof.
+- Seen at: eAmoM-ba8C4@00:29, fB3mJHh6Yk4@02:50.
+
+### `cis-labs`
+
+- Storeys: 2. Roof: flat. Confidence: likely.
+- Colours: wall #6f9b3c, trim #ecebe4, accent #9ec46a, windows #33383a.
+- West end now reads as the Asma M. Hashmi STEM Center.
+- Bright green front with tall white vertical fins over the whole upper part.
+- White-framed recessed ground floor with white panels and dark glass.
+- Ramp with dark metal railing, white benches, lawn in front.
+- Pale green side wall with green doors along the side lane.
+- Longer cream-grey block behind, two rows of windows, with a slanting line of solar panels on the roof.
+- Seen at: tzpDhLtVKkI@06:50, tzpDhLtVKkI@06:55, fB3mJHh6Yk4@02:54.
+
+### `medical`
+
+- Storeys: 1. Roof: flat. Confidence: confirmed.
+- Colours: wall #d9cba4, trim #8d8579, accent #3f7fa6, windows #2f4a46.
+- Plain cream walls.
+- Blue and white name board over a dark glass door.
+- Wide low steps.
+- Deep paved forecourt with trees in small square pits.
+- Campus map board on brown posts near the kerb.
+- Seen at: tzpDhLtVKkI@07:11, KzVWRctprKQ@18:45, KzVWRctprKQ@19:12.
+
+### `industrial`
+
+- Storeys: 4. Roof: flat. Confidence: likely.
+- Colours: wall #cfcabd, trim #b5afa3, accent #b5afa3, windows #4a5052.
+- L-shaped, clearly taller than its neighbours.
+- Open corridors with concrete rails on the garden side.
+- Long narrow green court with one straight path.
+- Seen at: fB3mJHh6Yk4@02:50, fB3mJHh6Yk4@02:54.
+
+### `metallurgy-1`
+
+- Storeys: 2. Roof: flat. Confidence: likely.
+- Colours: wall #d5cfc0, trim #e4e0d4, accent #7f9a90, windows #5a736c.
+- The two footprints look like one block around small inner courts.
+- Even grid of green-grey windows in pale frames, two to three rows.
+- Crowded roof: tanks, vents, stair heads.
+- Seen at: fB3mJHh6Yk4@02:50, eAmoM-ba8C4@00:29.
+
+### `metallurgy-2`
+
+- Storeys: 2. Roof: flat. Confidence: likely.
+- Colours: wall #d5cfc0, trim #e4e0d4, accent #7f9a90, windows #5a736c.
+- The two footprints look like one block around small inner courts.
+- Even grid of green-grey windows in pale frames, two to three rows.
+- Crowded roof: tanks, vents, stair heads.
+- Seen at: fB3mJHh6Yk4@02:50, eAmoM-ba8C4@00:29.
+
+### `hpcc`
+
+- Storeys: 2. Roof: flat. Confidence: likely.
+- Colours: wall #d6cfb8, trim #a39b8e, accent #7d8f97, windows #454b4e.
+- Simple box with a recessed entrance in the middle of the avenue side.
+- Tan and grey patched roof with a stair head and tanks.
+- Camouflage F-86 Sabre jet on stands on the lawn at the north-west end.
+- Seen at: I1r23YNmXQs@04:06, fB3mJHh6Yk4@02:50, eAmoM-ba8C4@00:29.
+
+### `materials`
+
+- Storeys: 2. Roof: flat. Confidence: confirmed.
+- Colours: wall #d6cfbe, trim #e2ded2, accent #2b62a5, windows #3f5a4e.
+- Block around a planted court with a curved path.
+- White wall with tall narrow openings between vertical piers on the road side.
+- Blue sign with white capitals.
+- Dense line of large trees between it and the road.
+- Seen at: fB3mJHh6Yk4@02:50, iaAcPn-oGZE@04:44.
+
+### `chemical`
+
+- Storeys: 2. Roof: flat. Confidence: likely.
+- Colours: wall #d6cfbe, trim #e2ded2, accent #a8a196, windows #3c4244.
+- Block around a green court, open towards the road.
+- Large flat roof over the north-east half with a grid of small vents.
+- Deep-set window bays between piers.
+- Seen at: fB3mJHh6Yk4@02:35, fB3mJHh6Yk4@02:26.
+
+### `polymer`
+
+- Storeys: 2. Roof: flat. Confidence: confirmed.
+- Colours: wall #d2c1a6, trim #b9b2a6, accent #2f6f66, windows #1f5a52.
+- Tall green glass curtain-wall entrance, slightly tapered.
+- Lower curved wings on both sides with recessed windows.
+- Five wide grey steps between two broad side walls with metal rails.
+- Blue-green sign: POLYMER & PETROCHEMICAL ENGG. DEPARTMENT.
+- From the air: one curved half and one angular half with a small open court.
+- Seen at: KzVWRctprKQ@04:03, fB3mJHh6Yk4@02:47.
+
+### `building-02`
+
+- Storeys: 4. Roof: flat. Confidence: likely.
+- Colours: wall #a89d90, trim #c9c0b2, accent #c9c0b2, windows #4c4a47.
+- Plain grey-brown box, unfinished-looking in this older video.
+- Open side bays.
+- Garden with a cross of white paths on its east side; buses parked on bare ground to the west.
+- Seen at: fB3mJHh6Yk4@02:35.
+
+### `bus-shed`
+
+- Storeys: 1. Roof: pitched sheet. Confidence: likely.
+- Colours: wall #cac8c5, trim #8b8b88, accent #8b8b88, windows #8b8b88.
+- Long open shed with a pale metal roof in narrow bays.
+- White and dark buses parked in the open beside it.
+- Seen at: fB3mJHh6Yk4@02:35, fB3mJHh6Yk4@02:40.
+
+### `sports-cafeteria`
+
+- Storeys: 2. Roof: flat. Confidence: confirmed.
+- Colours: wall #c3b9a3, trim #e3dfd6, accent #e2a012, windows #2f3436.
+- DMS Cafeteria: tall plain beige box with a projecting white roof edge.
+- Deep yellow ribbed band below it.
+- Yellow square entrance frame, blue DMS letters on a dark slatted panel, dark CAFETERIA letters below.
+- Low white canopy and dark windows at ground level.
+- Yellow-cream lean-to roof along the south-east side.
+- Front steps and a pale tiled porch.
+- Garden: lawn, wavy paved path, round blue-rimmed fountain, palms in ring kerbs.
+- Paved terrace with giant chessboard and a coloured snakes-and-ladders style board, picnic tables.
+- White spiral stair on the back annex.
+- Seen at: tzpDhLtVKkI@10:08, eAmoM-ba8C4@00:05, eAmoM-ba8C4@00:14.
+
+### `students-cafeteria`
+
+- Storeys: 2. Roof: flat. Confidence: likely.
+- Colours: wall #e9e4d6, trim #8d867c, accent #e8b21a, windows #2f5a44.
+- Newer DMS cafeteria: white tower part with dark grey fascia.
+- Slanted yellow and pale panels around the door, blue sign.
+- Low cream wing with grey fascia and green-tinted windows.
+- Brick-paved terrace, white terrazzo tables and curved benches, low grey stone wall, black planters with flowers.
+- Seen at: tzpDhLtVKkI@05:25, 0QHkmXZ3i9Y@02:09, SqJ0lHejuaM@06:27.
+
+### `food-centre`
+
+- Storeys: 2. Roof: flat. Confidence: confirmed.
+- Colours: wall #b9ac98, trim #8f8778, accent #c98d6e, windows #33383a.
+- ENGR. WAHAB SHAIKH STUDENTS FACILITIES CENTRE: name on a long curved concrete beam on round columns.
+- Outside stair climbing across the front.
+- Salmon-pink curved wall with round and square openings.
+- Rough grey concrete side block with a strip of small windows.
+- Yellow DIRECTORATE OF INDUSTRIAL LIAISON sign.
+- Paved court with a small flat-roofed stationery shop and canteen, red letter box, orange and yellow plastic chairs.
+- Seen at: tzpDhLtVKkI@08:39, tzpDhLtVKkI@08:25, tzpDhLtVKkI@08:34, tzpDhLtVKkI@08:43.
+
+### `urban`
+
+- Storeys: 4. Roof: flat. Confidence: likely.
+- Colours: wall #e6e0d2, trim #c9c2b4, accent #5b8fae, windows #4c5352.
+- White end wall, long open corridors with solid rails on each floor.
+- Entrance beam with blue letters, begins DEPARTMENT OF U....
+- Stands beside the hedged walk that leads to the Civil entrance.
+- Seen at: KzVWRctprKQ@04:03, tzpDhLtVKkI@09:05, KzVWRctprKQ@04:37.
+
+### `civil-classrooms`
+
+- Storeys: 1. Roof: flat. Confidence: likely.
+- Colours: wall #cfc39f, trim #a79f92, accent #2b62a5, windows #3f403c.
+- Covered walk on square posts behind a flat beam with blue letters DEPARTMENT OF CIVIL ENGINEERING.
+- Dark horizontal metal grilles.
+- Planted courts on both sides, orange-red flowering shrub at the entrance.
+- Seen at: tzpDhLtVKkI@09:10, SqJ0lHejuaM@07:00.
+
+### `csit`
+
+- Storeys: 4. Roof: flat. Confidence: confirmed.
+- Colours: wall #ebe7dc, trim #8b8479, accent #2b2b2b, windows #5f7886.
+- White blank end wall with large dark CSIT letters and the full department name.
+- One row of paired windows in projecting grey surrounds near the top.
+- Open corridor balconies on the side.
+- Seen at: SqJ0lHejuaM@04:26.
+
+### `building-04`
+
+- Storeys: 3. Roof: flat. Confidence: likely.
+- Colours: wall #e4e0d3, trim #c8b68f, accent #a8a097, windows #2f2d2d.
+- New Computer and Information Systems building.
+- White bays with beige vertical strips.
+- Projecting grey bay with deep square windows, CIS letters and full name.
+- Tall dark glass strip over a recessed entrance with grey marble steps.
+- Outdoor AC units at ground level, potted palms in black and gold pots.
+- Wide concrete block paving in front.
+- Seen from the air as a long white block with many small windows and solar panels on the roof.
+- Seen at: tzpDhLtVKkI@00:36, tzpDhLtVKkI@04:22, eAmoM-ba8C4@00:29, SqJ0lHejuaM@04:04.
+
+### `electronic-1`
+
+- Storeys: 3. Roof: flat. Confidence: unsure.
+- Colours: wall #e3d59c, trim #9b9183, accent #9b9183, windows #4b4a45.
+- Cream-yellow walls crossed by grey concrete bands.
+- Windows in pairs under sloping grey hoods.
+- Side stair tower with vertical slats.
+- Brown sandy forecourt with hedges.
+- Seen at: iaAcPn-oGZE@09:12, iaAcPn-oGZE@09:30, I1r23YNmXQs@05:35.
+
+### `environmental-1`
+
+- Storeys: 3. Roof: flat. Confidence: likely.
+- Colours: wall #dccf9f, trim #a49a8a, accent #7a4540, windows #4b4a45.
+- Cream walls, sloping window hoods.
+- Brown-red name wall with white letters ENVIRONMENTAL ENGINEERING among trees.
+- Blue-posted car shade beside it.
+- Seen at: iaAcPn-oGZE@07:35, iaAcPn-oGZE@08:04.
+
+### `automotive`
+
+- Storeys: 2. Roof: flat. Confidence: likely.
+- Colours: wall #d9d3bd, trim #b9b4a6, accent #b9b4a6, windows #474c4c.
+- Curved wing sweeping around a small green court.
+- Solar panels on the straight wing.
+- Sandy yard with trees to the south-east.
+- Seen at: eAmoM-ba8C4@00:29, eAmoM-ba8C4@00:40.
+
+### `petroleum-2`
+
+- Storeys: 3. Roof: flat. Confidence: likely.
+- Colours: wall #dccfa4, trim #8b867d, accent #8b867d, windows #4b4f50.
+- Cream block with a grey roof band and a dark centre window strip.
+- Letters high on the avenue-side wall, two lines ending ACADEMIC BLOCK.
+- Faces the dual road opposite the DMS cafeteria.
+- Seen at: eAmoM-ba8C4@00:22, eAmoM-ba8C4@00:14.
+
+### `petroleum-labs`
+
+- Storeys: 2. Roof: flat. Confidence: likely.
+- Colours: wall #d5ccb4, trim #c0b8a6, accent #c0b8a6, windows #4b4f50.
+- Long two-storey block with a covered upper corridor facing the road.
+- Seen at: eAmoM-ba8C4@00:14.
+
+### `building-24`
+
+- Storeys: 2. Roof: flat. Confidence: likely.
+- Colours: wall #e8e6e0, trim #77746e, accent #77746e, windows #3a3f42.
+- Small white cube with a grey ground level.
+- Seen at: eAmoM-ba8C4@00:14.
+
+### `building-32`
+
+- Storeys: 2. Roof: flat. Confidence: likely.
+- Colours: wall #cfc49e, trim #b9b2a2, accent #b9b2a2, windows #3f4240.
+- Small cream box, two rows of tiny square windows.
+- Roof tanks or vents in a line.
+- Seen at: eAmoM-ba8C4@00:05, eAmoM-ba8C4@00:14.
+
+### `building-16`
+
+- Storeys: 2. Roof: flat with raised beams. Confidence: likely.
+- Colours: wall #cfc7b2, trim #7f7c76, accent #7f7c76, windows #2e3234.
+- Cream block with a grey band and one slanted dark window.
+- Pale ribs across the roof.
+- Broken timber stacked beside it.
+- Seen at: eAmoM-ba8C4@00:14.
+
+### `girls-gymnasium`
+
+- Storeys: 2. Roof: flat. Confidence: likely.
+- Colours: wall #d9cfad, trim #a8a294, accent #a8a294, windows #3a3f42.
+- Tall cream hall, few windows, one narrow glazed door bay.
+- Large pale flat roof.
+- Seen at: eAmoM-ba8C4@00:14.
+
+### `gymnasium`
+
+- Storeys: 2. Roof: flat. Confidence: unsure.
+- Colours: wall #c9c2ae, trim #a8a294, accent #a8a294, windows #3a3f42.
+- Large hall with a grey roof in two tones.
+- Row of piers along the side.
+- Seen at: eAmoM-ba8C4@00:14.
+
+### `central-store`
+
+- Storeys: 2. Roof: flat. Confidence: likely.
+- Colours: wall #ded7c2, trim #a7a094, accent #7f8a92, windows #3a3f42.
+- Long flat-roofed hall, pale walls, roof with rows of vent stubs.
+- Open concrete frame without a roof beside it on the road side.
+- Seen at: eAmoM-ba8C4@00:05, eAmoM-ba8C4@00:29.
+
+### `building-03`
+
+- Storeys: 3. Roof: flat. Confidence: likely.
+- Colours: wall #e9e6de, trim #c9c4b8, accent #2f6f93, windows #2f3436.
+- White L-shaped block with small square windows.
+- Tall blue glass strip on the corner by the roundabout.
+- Paved parking street between it and the mechanical labs.
+- Seen at: eAmoM-ba8C4@00:22, iaAcPn-oGZE@10:12, iaAcPn-oGZE@10:50.
+
+### `hostel-mbq`
+
+- Storeys: 3. Roof: flat. Confidence: unsure.
+- Colours: wall #b0563f, trim #e3d3ab, accent #d9a64a, windows #4a4038.
+- Red brick panels inside a cream concrete frame.
+- Yellow-ochre bands and small sheet shades over windows.
+- Open corridors with patterned screen blocks, walls inside white above and grey below.
+- Bare ground and large trees in the court.
+- Seen at: iaAcPn-oGZE@05:24, iaAcPn-oGZE@07:10.
+
+### `bank-habib-metro`
+
+- Storeys: 1. Roof: flat. Confidence: confirmed.
+- Colours: wall #e6e3da, trim #1f5b3c, accent #1f5b3c, windows #2f4a3c.
+- White box with a deep dark-green fascia.
+- Green steel railings in front.
+- Seen at: Z5CK3V6GbfI@00:11, Z5CK3V6GbfI@00:17.
+
+### `building-07`
+
+- Storeys: 3. Roof: unfinished. Confidence: unsure.
+- Colours: wall #aaa59b, trim #8f8b83, accent #8f8b83, windows #6a6761.
+- Bare concrete frame under construction, open floors, one curved part with round columns.
+- Sheet fence and rubble along the kerb.
+- Seen at: tzpDhLtVKkI@08:47.
+
+### `building-53`
+
+- Storeys: not applicable. Roof: eight-sided tank. Confidence: likely.
+- Colours: wall #c9a88f, trim #ded5c4, accent #ded5c4, windows #5a5048.
+- Water tower: large eight-sided pinkish-tan tank, open at the top.
+- Tall pale concrete frame with cross beams on every level and a zigzag stair.
+- Trees around the base; the tallest thing on the main avenue.
+- Seen at: tzpDhLtVKkI@00:20, eAmoM-ba8C4@00:22, eAmoM-ba8C4@00:29.
+
+## Seen but not matched to a building
+
+- Beige two-storey block with a corner entrance, tall green glass strips, pink-edged steps and brick paving (KzVWRctprKQ@05:28).
+- Block with a name beam that starts "DEPARTMENT OF F...", beside a road-hump sign (KzVWRctprKQ@17:50).
+- "NED LAB, powered by KE": dark grey panel wall with metal letters (SqJ0lHejuaM@05:10).
+- White and blue low building behind the SFC court (tzpDhLtVKkI@08:20).

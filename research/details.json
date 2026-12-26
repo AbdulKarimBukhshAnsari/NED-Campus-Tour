@@ -1,0 +1,693 @@
+[
+ {
+  "type": "painted kerb",
+  "near": "main avenue and campus roads",
+  "side": "both sides, islands and median",
+  "count": "continuous",
+  "look": "blocks painted alternately black #24282b and yellow #d79a24, faded and chipped in places",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@00:17",
+   "tzpDhLtVKkI@07:11",
+   "eAmoM-ba8C4@00:05"
+  ]
+ },
+ {
+  "type": "painted kerb",
+  "near": "admin-block",
+  "side": "forecourt",
+  "count": "some",
+  "look": "dark green and white blocks beside black and yellow ones",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@06:23"
+  ]
+ },
+ {
+  "type": "road surface",
+  "near": "main avenue",
+  "side": "whole road",
+  "count": null,
+  "look": "dusty light grey asphalt, faint tyre tracks, sand along the edges, single worn yellow edge line",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@00:20"
+  ]
+ },
+ {
+  "type": "dashed centre line",
+  "near": "sports-cafeteria",
+  "side": "road by the roundabout",
+  "count": null,
+  "look": "short white dashes",
+  "confidence": "confirmed",
+  "evidence": [
+   "eAmoM-ba8C4@00:05"
+  ]
+ },
+ {
+  "type": "zebra crossing",
+  "near": "medical",
+  "side": "avenue",
+  "count": 1,
+  "look": "worn white bars",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@07:17"
+  ]
+ },
+ {
+  "type": "speed bump",
+  "near": "mosque",
+  "side": "road junction",
+  "count": 1,
+  "look": "low hump with yellow diagonal stripes, worn",
+  "confidence": "confirmed",
+  "evidence": [
+   "fB3mJHh6Yk4@02:50",
+   "iaAcPn-oGZE@04:40"
+  ]
+ },
+ {
+  "type": "speed bump",
+  "near": "food-centre",
+  "side": "road",
+  "count": 1,
+  "look": "low hump with yellow and blue-grey slanted stripes",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@08:47"
+  ]
+ },
+ {
+  "type": "road sign",
+  "near": "west avenue",
+  "side": "near the medical side",
+  "count": 1,
+  "look": "red-edged white triangle showing a hump, slim pole",
+  "confidence": "confirmed",
+  "evidence": [
+   "KzVWRctprKQ@17:50"
+  ]
+ },
+ {
+  "type": "manhole or drain cover",
+  "near": "roads near the library",
+  "side": "in the asphalt",
+  "count": 1,
+  "look": "square concrete cover set in the road",
+  "confidence": "likely",
+  "evidence": [
+   "c3pmg8T911o@01:55"
+  ]
+ },
+ {
+  "type": "dustbin",
+  "near": "west avenue",
+  "side": "footpath, both sides",
+  "count": "several",
+  "look": "tall square yellow-orange metal bin with a pointed or slotted top, scuffed",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@07:40",
+   "tzpDhLtVKkI@08:02",
+   "KzVWRctprKQ@19:28",
+   "KzVWRctprKQ@17:32"
+  ]
+ },
+ {
+  "type": "letter box",
+  "near": "food-centre",
+  "side": "paved court",
+  "count": 1,
+  "look": "dull red round pillar box",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@08:29"
+  ]
+ },
+ {
+  "type": "direction sign",
+  "near": "mechanical",
+  "side": "start of the walk",
+  "count": 4,
+  "look": "blue plates with white capitals on a white tube frame: Mechanical Engg. Dept., Electrical Engg. Dept., Auditorium, Staff Centre",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@07:40"
+  ]
+ },
+ {
+  "type": "direction sign",
+  "near": "electronic-1",
+  "side": "avenue",
+  "count": 1,
+  "look": "dark blue board, white letters, white post frame: Economics & Management Sc.",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@04:58"
+  ]
+ },
+ {
+  "type": "campus map board",
+  "near": "medical",
+  "side": "forecourt by the kerb",
+  "count": 1,
+  "look": "large white printed map on brown metal posts",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@07:11",
+   "KzVWRctprKQ@19:20"
+  ]
+ },
+ {
+  "type": "grey sign slab",
+  "near": "cis-labs",
+  "side": "avenue corner",
+  "count": 1,
+  "look": "tall grey panel with a small blue arrow: Asma M. Hashmi STEM Center",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@06:59"
+  ]
+ },
+ {
+  "type": "lamp post",
+  "near": "main avenue",
+  "side": "both sides",
+  "count": "many",
+  "look": "tall slim galvanised pole, one curved or flat arm, some with small national flags",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@00:20",
+   "tzpDhLtVKkI@05:43"
+  ]
+ },
+ {
+  "type": "garden lamp",
+  "near": "west avenue",
+  "side": "small paved garden near the bank kiosk",
+  "count": "at least 2",
+  "look": "short black post with a tapered glass lantern",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@06:27"
+  ]
+ },
+ {
+  "type": "floodlight mast",
+  "near": "sports-cafeteria",
+  "side": "cricket ground edge",
+  "count": "at least 2",
+  "look": "very tall blue-grey pole, small NED plate, caged base box",
+  "confidence": "confirmed",
+  "evidence": [
+   "eAmoM-ba8C4@00:14"
+  ]
+ },
+ {
+  "type": "telecom mast",
+  "near": "petroleum-labs",
+  "side": "far north-east edge",
+  "count": 1,
+  "look": "steel lattice tower",
+  "confidence": "likely",
+  "evidence": [
+   "eAmoM-ba8C4@00:14",
+   "I1r23YNmXQs@05:35"
+  ]
+ },
+ {
+  "type": "bank kiosk",
+  "near": "west avenue",
+  "side": "near the library and admin side",
+  "count": 1,
+  "look": "small glass and grey box with dark green posters, Habib Metro ATM",
+  "confidence": "likely",
+  "evidence": [
+   "tzpDhLtVKkI@06:27"
+  ]
+ },
+ {
+  "type": "electric poles and overhead wires",
+  "near": "gate-main",
+  "side": "University Road, both sides",
+  "count": "several",
+  "look": "concrete and steel poles, sagging bundles of black cable across the gate front",
+  "confidence": "confirmed",
+  "evidence": [
+   "Z5CK3V6GbfI@00:14",
+   "Z5CK3V6GbfI@00:26"
+  ]
+ },
+ {
+  "type": "litter and broken kerb",
+  "near": "gate-main",
+  "side": "right side by the bank",
+  "count": null,
+  "look": "crumbled kerb, dust, small paper litter and stones; older video, may have been repaired",
+  "confidence": "confirmed",
+  "evidence": [
+   "Z5CK3V6GbfI@00:11",
+   "Z5CK3V6GbfI@00:17"
+  ]
+ },
+ {
+  "type": "auto-rickshaws",
+  "near": "gate-main",
+  "side": "left of the gate",
+  "count": "about 5",
+  "look": "parked in a line, black tops with cream-yellow or blue bodies",
+  "confidence": "confirmed",
+  "evidence": [
+   "Z5CK3V6GbfI@00:26",
+   "tzpDhLtVKkI@00:14"
+  ]
+ },
+ {
+  "type": "air-conditioner units",
+  "near": "building-04",
+  "side": "front wall, ground level",
+  "count": "at least 4",
+  "look": "white outdoor units on the wall beside the windows",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@00:36"
+  ]
+ },
+ {
+  "type": "air-conditioner units",
+  "near": "rear lane to building-04",
+  "side": "long white wall",
+  "count": "at least 5",
+  "look": "white units under every window, brown drip stains below",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@05:11"
+  ]
+ },
+ {
+  "type": "rubble",
+  "near": "rear lane to building-04",
+  "side": "end of the lane",
+  "count": null,
+  "look": "heap of broken blocks, boards and bags by three concrete steps",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@05:07"
+  ]
+ },
+ {
+  "type": "construction material",
+  "near": "main avenue",
+  "side": "right side soon after the main gate",
+  "count": null,
+  "look": "pile of timber props behind a low wall",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@00:17"
+  ]
+ },
+ {
+  "type": "construction material",
+  "near": "building-16",
+  "side": "beside it",
+  "count": null,
+  "look": "large heap of broken timber on bare earth, sand heap nearby",
+  "confidence": "confirmed",
+  "evidence": [
+   "eAmoM-ba8C4@00:05"
+  ]
+ },
+ {
+  "type": "rubble",
+  "near": "food-centre",
+  "side": "kerb outside the side block",
+  "count": null,
+  "look": "grey concrete rubble and sand",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@08:11"
+  ]
+ },
+ {
+  "type": "peeling paint and stains",
+  "near": "mechanical-labs-2",
+  "side": "name beam",
+  "count": null,
+  "look": "dark rain marks, flaking cream paint, grey patches",
+  "confidence": "confirmed",
+  "evidence": [
+   "SqJ0lHejuaM@03:13",
+   "SqJ0lHejuaM@03:02"
+  ]
+ },
+ {
+  "type": "cables on walls",
+  "near": "electronic-1",
+  "side": "avenue-side front",
+  "count": null,
+  "look": "loose black cables strung along the concrete band, one AC unit",
+  "confidence": "confirmed",
+  "evidence": [
+   "iaAcPn-oGZE@09:50"
+  ]
+ },
+ {
+  "type": "wall crack",
+  "near": "cream building on the west side",
+  "side": "corner",
+  "count": 1,
+  "look": "long hairline crack, dust along the base",
+  "confidence": "likely",
+  "evidence": [
+   "0QHkmXZ3i9Y@01:07"
+  ]
+ },
+ {
+  "type": "water tanks",
+  "near": "mechanical-block",
+  "side": "roof",
+  "count": "about 5",
+  "look": "white rounded plastic tanks in a row",
+  "confidence": "confirmed",
+  "evidence": [
+   "eAmoM-ba8C4@00:29"
+  ]
+ },
+ {
+  "type": "water tanks",
+  "near": "sports-cafeteria",
+  "side": "roof",
+  "count": 2,
+  "look": "white horizontal tanks with pipes",
+  "confidence": "confirmed",
+  "evidence": [
+   "eAmoM-ba8C4@00:05"
+  ]
+ },
+ {
+  "type": "water tanks",
+  "near": "central-store",
+  "side": "roof",
+  "count": 1,
+  "look": "white horizontal tank",
+  "confidence": "confirmed",
+  "evidence": [
+   "eAmoM-ba8C4@00:14"
+  ]
+ },
+ {
+  "type": "solar panels",
+  "near": "mechanical-block",
+  "side": "roof",
+  "count": "two long rows",
+  "look": "dark blue panels",
+  "confidence": "confirmed",
+  "evidence": [
+   "eAmoM-ba8C4@00:29"
+  ]
+ },
+ {
+  "type": "solar panels",
+  "near": "automotive",
+  "side": "roof",
+  "count": "several short rows",
+  "look": "dark panels, tilted",
+  "confidence": "confirmed",
+  "evidence": [
+   "eAmoM-ba8C4@00:29"
+  ]
+ },
+ {
+  "type": "posters",
+  "near": "mechanical",
+  "side": "front posts of the walk",
+  "count": "at least 2",
+  "look": "small colour sheets taped at head height",
+  "confidence": "confirmed",
+  "evidence": [
+   "SqJ0lHejuaM@03:02"
+  ]
+ },
+ {
+  "type": "notice boards",
+  "near": "covered walks",
+  "side": "inside walls",
+  "count": "several",
+  "look": "green or blue felt boards in brown frames with white sheets",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@09:23"
+  ]
+ },
+ {
+  "type": "hedge",
+  "near": "urban",
+  "side": "both sides of the walk to Civil",
+  "count": "2 long runs",
+  "look": "dense clipped green hedge, taller than head height on one side",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@07:58",
+   "tzpDhLtVKkI@09:01"
+  ]
+ },
+ {
+  "type": "hedge and shrubs",
+  "near": "main avenue",
+  "side": "both verges",
+  "count": "continuous",
+  "look": "bushy dark green shrubs about waist to head height, bare soil between",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@00:20"
+  ]
+ },
+ {
+  "type": "dry leaves",
+  "near": "lane to the KU side door",
+  "side": "path edges",
+  "count": null,
+  "look": "brown leaf litter drifted along an old concrete path",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@05:38"
+  ]
+ },
+ {
+  "type": "boundary wall",
+  "near": "lane near students-cafeteria",
+  "side": "one side",
+  "count": null,
+  "look": "unplastered grey concrete blocks, some large panels stained dark",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@05:34",
+   "0QHkmXZ3i9Y@00:04"
+  ]
+ },
+ {
+  "type": "bamboo canopy",
+  "near": "mechanical",
+  "side": "left of the walk start",
+  "count": 1,
+  "look": "round roof on clusters of thick bamboo poles flaring upward from ring-shaped brick bases; staff canteen",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@07:44",
+   "tzpDhLtVKkI@10:17"
+  ]
+ },
+ {
+  "type": "car shade",
+  "near": "materials",
+  "side": "lane and road edge",
+  "count": "several",
+  "look": "blue steel posts with pale sheet or net roof",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@04:44",
+   "iaAcPn-oGZE@07:35"
+  ]
+ },
+ {
+  "type": "food stall",
+  "near": "avenue near environmental-1",
+  "side": "kerb side",
+  "count": 1,
+  "look": "small shop with a bright blue counter and a sloping sheet awning",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@04:44"
+  ]
+ },
+ {
+  "type": "food stall",
+  "near": "west avenue, called Mech Corner",
+  "side": "corner",
+  "count": 1,
+  "look": "open shade with blue posts and net, benches, trees",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@07:26"
+  ]
+ },
+ {
+  "type": "food stall",
+  "near": "building-03",
+  "side": "GCR Canteen",
+  "count": 1,
+  "look": "pink-brown counter under a pale blue sign with red letters",
+  "confidence": "likely",
+  "evidence": [
+   "tzpDhLtVKkI@09:59"
+  ]
+ },
+ {
+  "type": "parked motorbikes",
+  "near": "medical",
+  "side": "under the trees",
+  "count": "about 5 to 10",
+  "look": "mostly red and black small motorbikes",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@07:11",
+   "KzVWRctprKQ@18:45"
+  ]
+ },
+ {
+  "type": "parked motorbikes",
+  "near": "electronic-1",
+  "side": "sandy yard",
+  "count": "about 10 to 15",
+  "look": "close rows under a tree",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@05:04"
+  ]
+ },
+ {
+  "type": "parked cars",
+  "near": "building-03",
+  "side": "parking street, both sides",
+  "count": "about 15 to 20",
+  "look": "mostly white and silver small cars, nose in",
+  "confidence": "confirmed",
+  "evidence": [
+   "iaAcPn-oGZE@11:04"
+  ]
+ },
+ {
+  "type": "buses",
+  "near": "bus-shed",
+  "side": "open ground",
+  "count": "4 or 5",
+  "look": "long white and dark coaches side by side",
+  "confidence": "confirmed",
+  "evidence": [
+   "fB3mJHh6Yk4@02:35"
+  ]
+ },
+ {
+  "type": "bus",
+  "near": "students-cafeteria",
+  "side": "road",
+  "count": 1,
+  "look": "older single-deck bus, white over dark lower half, roof rack",
+  "confidence": "confirmed",
+  "evidence": [
+   "0QHkmXZ3i9Y@02:59"
+  ]
+ },
+ {
+  "type": "display aircraft",
+  "near": "hpcc",
+  "side": "lawn at the road corner",
+  "count": 1,
+  "look": "F-86 Sabre, grey, black and white camouflage, green and white roundel, on short stands",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@05:47",
+   "I1r23YNmXQs@04:06"
+  ]
+ },
+ {
+  "type": "dog",
+  "near": "students-cafeteria",
+  "side": "brick terrace",
+  "count": 1,
+  "look": "tan short-haired street dog",
+  "confidence": "confirmed",
+  "evidence": [
+   "0QHkmXZ3i9Y@03:12"
+  ]
+ },
+ {
+  "type": "cat",
+  "near": "covered walk court",
+  "side": "stone bench",
+  "count": 1,
+  "look": "white and grey cat",
+  "confidence": "likely",
+  "evidence": [
+   "KzVWRctprKQ@09:09"
+  ]
+ },
+ {
+  "type": "stone bench square",
+  "near": "court in the older teaching area",
+  "side": "round a tree",
+  "count": 1,
+  "look": "four pale concrete planks on bricks around a whitewashed trunk, bare soil",
+  "confidence": "confirmed",
+  "evidence": [
+   "KzVWRctprKQ@09:09"
+  ]
+ },
+ {
+  "type": "whitewashed trunks",
+  "near": "roadside trees",
+  "side": "lower metre",
+  "count": "many",
+  "look": "white or faded red paint band",
+  "confidence": "confirmed",
+  "evidence": [
+   "KzVWRctprKQ@15:32",
+   "0QHkmXZ3i9Y@03:37"
+  ]
+ },
+ {
+  "type": "planters",
+  "near": "building-04",
+  "side": "front",
+  "count": "about 6",
+  "look": "black round pots with gold rings, small palms",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@00:36"
+  ]
+ },
+ {
+  "type": "flower bed",
+  "near": "lane near students-cafeteria",
+  "side": "by the car park",
+  "count": 1,
+  "look": "white pebble swirl, small lawn, rows of pink and orange potted flowers",
+  "confidence": "likely",
+  "evidence": [
+   "0QHkmXZ3i9Y@03:37"
+  ]
+ },
+ {
+  "type": "cricket nets",
+  "near": "sports-cafeteria",
+  "side": "east side",
+  "count": 1,
+  "look": "grey mesh cage on thin posts over bare earth",
+  "confidence": "confirmed",
+  "evidence": [
+   "eAmoM-ba8C4@00:05"
+  ]
+ }
+]
