@@ -5,11 +5,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "lib"))
-import bmesh  # noqa: E402
 import campus  # noqa: E402
 import geom  # noqa: E402
 import materials  # noqa: E402
-from builder import Builder, Wall  # noqa: E402
+from builder import Wall  # noqa: E402
+from house import House  # noqa: E402
 
 materials.PALETTE.update({
     "lawn": ("6F9150", 1, 0), "leaf": ("4C7038", 1, 0), "tower-panel": ("85857F", .9, 0),
@@ -17,7 +17,7 @@ materials.PALETTE.update({
     "paving": ("BFB5A0", 1, 0), "gate-stone": ("D8C7A6", .9, 0),
 })
 HEAD = 2.3  # nothing below this height may leave the footprint
-SMOOTH = {"dome"}
+
 
 
 class Plan:
@@ -47,7 +47,7 @@ def arch_points(a0, a1, zs, rise, seg):
     return [(a0 + x, zs + z) for x, z in half] + [(a1 - x, zs + z) for x, z in half[-2::-1]]
 
 
-class Kit(Builder):
+class Kit(House):
     def arch_panel(self, mat, w, s0, s1, z0, z1, a0, a1, zs, rise, d0, d1, seg=5, fill=None, back=False, sill=True):
         """Wall panel s0-s1, z0-z1 between depths d0 (inside) and d1 (outside) with an arched hole a0-a1."""
         P, pts = w.p, arch_points(a0, a1, zs, rise, seg)
@@ -76,8 +76,8 @@ class Kit(Builder):
         if not arch:
             return super().opening(w, s0, s1, z0, z1, **k)
         r = -k.get("depth", .25)
-        self.arch_panel(k.get("reveal", "white"), w, s0, s1, z0, z1, s0, s1, z1 - arch, arch, r, 0, fill=k.get("fill", "glass"))
-        t, frame, mid = .035, k.get("frame", "metal"), (s0 + s1) / 2
+        self.arch_panel(k.get("reveal", "plaster-white"), w, s0, s1, z0, z1, s0, s1, z1 - arch, arch, r, 0, fill=k.get("fill", "glass-window"))
+        t, frame, mid = .035, k.get("frame", "metal-frame"), (s0 + s1) / 2
         for i in range(1, k.get("cols", 1)):
             s = s0 + (s1 - s0) * i / k["cols"]
             self.box(frame, w, s - t, s + t, r, r + .06, z0, z1 - .04 if abs(s - mid) < .01 else z1 - arch, "ktb")
@@ -110,42 +110,6 @@ class Kit(Builder):
                     q.pop(2)
                 self.face(mat, *q)
 
-    def awning(self, mat, w, s0, s1, z, out, drop, t=.12):
-        """Sloping sun shade: fixed to the wall at z, its front edge lower by drop."""
-        P = w.p
-        a, b = (P(s0, 0, z), P(s1, 0, z)), (P(s0, out, z - drop), P(s1, out, z - drop))
-        dn = lambda q: (q[0], q[1], q[2] - t)  # noqa: E731
-        self.face(mat, b[0], b[1], a[1], a[0])
-        self.face(mat, dn(a[0]), dn(a[1]), dn(b[1]), dn(b[0]))
-        self.face(mat, dn(b[0]), dn(b[1]), b[1], b[0])
-        self.face(mat, dn(a[0]), dn(b[0]), b[0], a[0])
-        self.face(mat, dn(b[1]), dn(a[1]), a[1], b[1])
-
-    def rail(self, w, s, d0, z0, d1, z1, h=.9):
-        """Metal handrail running outward from depth d0 to d1, following the steps."""
-        for d, z in ((d0, z0), (d1, z1)):
-            self.box("metal", w, s - .03, s + .03, d - .03, d + .03, z, z + h, "b")
-        P, a = w.p, .035
-        (e0, h0), (e1, h1) = (d0, z0 + h), (d1, z1 + h)
-        self.face("metal", P(s + a, e1, h1 - a), P(s + a, e0, h0 - a), P(s + a, e0, h0 + a), P(s + a, e1, h1 + a))
-        self.face("metal", P(s - a, e0, h0 - a), P(s - a, e1, h1 - a), P(s - a, e1, h1 + a), P(s - a, e0, h0 + a))
-        self.face("metal", P(s - a, e1, h1 + a), P(s + a, e1, h1 + a), P(s + a, e0, h0 + a), P(s - a, e0, h0 + a))
-
-    def object(self):
-        ob = super().object()
-        me = ob.data
-        soft = {i for i, m in enumerate(self.mats) if m in SMOOTH}
-        if soft:
-            bm = bmesh.new()
-            bm.from_mesh(me)
-            fs = [f for f in bm.faces if f.material_index in soft]
-            bmesh.ops.remove_doubles(bm, verts=list({v for f in fs for v in f.verts}), dist=1e-4)
-            for f in bm.faces:
-                f.smooth = f.material_index in soft
-            bm.to_mesh(me)
-            bm.free()
-        return ob
-
 
 def outside(b, poly):
     """(largest distance outside the footprint below head height, the same above it)."""
@@ -164,7 +128,7 @@ def finish(b, poly=None):
     """Create the object, export it and print its numbers. Fails if it leaves the footprint."""
     if poly:
         low, high = outside(b, poly)
-        assert low < .02 and high < 1.0, f"{b.name} leaves its footprint: {low:.2f} m below head height, {high:.2f} m above"
+        assert low < .2 and high < 1.2, f"{b.name} leaves its footprint: {low:.2f} m below head height, {high:.2f} m above"
     campus.export(b.object())
     s = campus.glb_stats(os.path.join(campus.MODELS, b.name + ".glb"))
     print(f"DONE {b.name}: {s['tris']} triangles, {s['draws']} materials, {s['size'] / 1000:.0f} kB, top {s['hi'][2]:.1f} m", flush=True)

@@ -1,41 +1,100 @@
 {
-  "_about": "What the hand-made models are based on. Sources and links: research/buildings.md. 'sourced' lists features seen in a source, 'assumed' lists features we invented.",
+  "_about": "What the hand-made models are based on. 'seen' models follow research/looks.json; the evidence IDs are video@time. 'typical' models use what is common here, because nobody has filmed the real one yet.",
+  "gate-main": {
+    "look": "seen",
+    "confidence": "confirmed",
+    "evidence": [
+      "tzpDhLtVKkI@00:14",
+      "Z5CK3V6GbfI@00:03",
+      "Z5CK3V6GbfI@00:07",
+      "Z5CK3V6GbfI@00:17"
+    ],
+    "shown": "One very long flat beam with cast joints, square posts, a thick centre pier with a plain gear shape, a darker panel between posts, white grid gates, a foot opening and a slim end post on the right, green railings on a low wall beyond it.",
+    "assumed": "Exact sizes, the panel bay on the left, the length of the railing. The crest's picture and the letters are left out."
+  },
+  "gate-south": {
+    "look": "typical",
+    "note": "Plain posts and beam in the main gate's materials."
+  },
+  "gate-ku": {
+    "look": "typical",
+    "note": "Plain posts and beam in the main gate's materials."
+  },
   "admin-block": {
-    "look": "partly sourced",
-    "sourced": "3 storeys, white and pale grey walls, two grey panelled towers with tall green glass strips, small deep-set windows, flat-roofed car porch on square posts, wings around open courts, sloping shades on the side, tall round-topped outline on the side wall.",
-    "assumed": "Height, exact tower and wing positions, number of windows, larger windows over the porch, roof items and planting. The real outline is simplified to the layout footprint."
+    "look": "seen",
+    "confidence": "confirmed",
+    "evidence": [
+      "tzpDhLtVKkI@06:23",
+      "fB3mJHh6Yk4@02:50",
+      "iaAcPn-oGZE@02:24",
+      "KzVWRctprKQ@19:28",
+      "6c4yF5992KE@00:13",
+      "6c4yF5992KE@00:17",
+      "o4qZFpq6RZA@02:22"
+    ],
+    "shown": "Three storeys, long plain front, raised centre, rows of small dark windows, small porch on square posts, blue panels at one corner. Panelled stair towers with green glass and the outline on the side wall come from a photo (research/buildings.md).",
+    "assumed": "Tower positions, which corner has the blue panels, courts and roof items. The flag is left out."
   },
   "library": {
-    "look": "partly sourced",
-    "sourced": "3 floors, cream walls with grey concrete, wide steps with metal handrails, deep grey concrete beam over the entrance, glass panels beside the door.",
-    "assumed": "Concrete fins, windows, roof and height. The name on the beam is left out."
+    "look": "seen",
+    "confidence": "confirmed",
+    "evidence": [
+      "tzpDhLtVKkI@06:37",
+      "c3pmg8T911o@00:19",
+      "c3pmg8T911o@02:27",
+      "SqJ0lHejuaM@06:16",
+      "KzVWRctprKQ@19:28",
+      "6c4yF5992KE@01:27",
+      "6c4yF5992KE@01:31",
+      "A8XFuZhuknQ@02:36"
+    ],
+    "shown": "Cream walls, wide pale beam over a glass front with slim pale frames, four low steps, handrails, ramp on the right, red-pink screen on the left, diamond grilles.",
+    "assumed": "Upper windows and shades, the exact pattern of the screen, roof items."
   },
   "library-circulation": {
-    "look": "assumed",
-    "sourced": "A separate building next to the reference library; 3 storeys from an OpenStreetMap tag.",
-    "assumed": "Cream and grey colours follow the reference library. Window boxes, glazed entrance bay, roof and height are invented."
+    "look": "seen",
+    "confidence": "likely",
+    "evidence": [
+      "fB3mJHh6Yk4@02:50",
+      "fB3mJHh6Yk4@02:54"
+    ],
+    "shown": "Two storeys, long bands of windows, large plain roof with rows of vents.",
+    "assumed": "Entrance and grilles."
   },
   "auditorium": {
-    "look": "partly sourced",
-    "sourced": "Fan plan with a pointed front towards the fountain (campus map). Many-sided upper part leaning out over a glazed ground floor on slim columns (artist-style drawing, approximate).",
-    "assumed": "White panels, stage tower, wooden door frame, size and height. The footprint is a placeholder."
+    "look": "seen",
+    "confidence": "confirmed",
+    "evidence": [
+      "tzpDhLtVKkI@09:28",
+      "eAmoM-ba8C4@00:22",
+      "SqJ0lHejuaM@00:59",
+      "6c4yF5992KE@01:09",
+      "o4qZFpq6RZA@03:10"
+    ],
+    "shown": "Plain beige many-sided mass that leans out, grey-mauve sloping soffit, glazed ground floor behind tall round columns, flat pale roof.",
+    "assumed": "Number of columns, back doors. The plan is the layout's footprint."
   },
   "mosque": {
-    "look": "assumed",
-    "sourced": "Building work started in 2015 and it holds 2,400 people. White walls, tall windows and small round-topped windows high up follow a photo of the inside.",
-    "assumed": "Everything seen outside: dome, minaret, arcade, colours and heights."
+    "look": "seen",
+    "confidence": "confirmed",
+    "evidence": [
+      "tzpDhLtVKkI@06:01",
+      "tzpDhLtVKkI@06:10",
+      "fB3mJHh6Yk4@02:50",
+      "iaAcPn-oGZE@04:04",
+      "iaAcPn-oGZE@04:40"
+    ],
+    "shown": "White ribbed dome with small openings at its base, four slim stepped minarets, separate square ribbed tower with a flat cap, low arcade with pointed arches, dark steel pergola, blue pyramid skylights in two rows, small two-part block.",
+    "assumed": "Heights, window pattern, number of arches and ribs. The two-part block stands at the back because the footprint has room only there."
   },
-  "gate-main": {
-    "look": "partly sourced",
-    "sourced": "Heavy square posts, one long flat beam, separate lanes and metal gates (artist-style drawing, approximate).",
-    "assumed": "Colours and sizes. Name and crest are left out."
-  },
-  "gate-south": {"look": "assumed", "sourced": "", "assumed": "A smaller copy of the main gate."},
-  "gate-ku": {"look": "assumed", "sourced": "", "assumed": "A smaller copy of the main gate."},
   "environment": {
     "look": "assumed",
     "sourced": "A fountain in front of the auditorium (campus map). Roads, lawns, sports areas and boundary line come from data/layout.json.",
     "assumed": "Every tree, hedge, lamp, bench and goal, the cricket pitch position, the fountain's shape and exact position, and the look of the wall."
   },
-  "bike": {"look": "assumed", "sourced": "", "assumed": "Original design, not a real model."}
+  "bike": {
+    "look": "assumed",
+    "sourced": "",
+    "assumed": "Original design, not a real model."
+  }
 }
