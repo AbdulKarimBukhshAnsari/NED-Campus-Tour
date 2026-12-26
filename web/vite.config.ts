@@ -1,0 +1,8 @@
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  base: './',
+  server: { host: '127.0.0.1', port: 5199, fs: { allow: ['..'] } },
+  preview: { host: '127.0.0.1', port: 5198 },
+  build: { target: 'es2022', chunkSizeWarningLimit: 2000 },
+});
