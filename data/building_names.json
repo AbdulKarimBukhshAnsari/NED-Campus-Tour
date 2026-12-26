@@ -16,7 +16,7 @@
    ],
    "merge": false,
    "position": "confirmed",
-   "levels": null,
+   "levels": 3,
    "sources": [
     "https://www.neduet.edu.pk/campus-map"
    ],
@@ -521,7 +521,7 @@
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
+   "levels": 3,
    "sources": [
     "https://www.neduet.edu.pk/campus-map"
    ],
