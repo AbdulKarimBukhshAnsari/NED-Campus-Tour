@@ -1,12 +1,13 @@
 import {
   AdditiveBlending, BufferAttribute, BufferGeometry, CanvasTexture, CylinderGeometry, DoubleSide, Group, Mesh, MeshBasicNodeMaterial,
-  type PerspectiveCamera, SRGBColorSpace, Sprite, SpriteMaterial,
+  type PerspectiveCamera, SRGBColorSpace, Sprite, SpriteNodeMaterial,
 } from 'three/webgpu';
-import { color, fract, mix, smoothstep, time, uv } from 'three/tsl';
+import { color, fract, mix, smoothstep, texture, time, uv, vec4 } from 'three/tsl';
 import type { Graph } from '../graph';
 import type { Store } from '../state';
 import type { Building, Layout, Vec2 } from '../types';
 import { closestEdge, counterClockwise, inside, type Solids } from './solids';
+import { steady } from './tone';
 
 /** A flat strip with mitred corners. uv.x is metres along it, uv.y runs across from 0 to 1. */
 function ribbon(points: Vec2[], width: number, height: number): BufferGeometry {
@@ -64,13 +65,13 @@ export class Guides {
     const across = uv().y.sub(0.5).abs().mul(2);
     const pulse = smoothstep(0.55, 1, fract(uv().x.add(across.mul(0.9)).div(5).sub(time.mul(0.8))));
     const core = smoothstep(0.5, 0.36, across);
-    this.line.material.colorNode = mix(color('#0a8dff'), color('#ffffff'), core.mul(pulse).mul(0.9));
+    this.line.material.colorNode = steady.mul(mix(color('#0a8dff'), color('#ffffff'), core.mul(pulse).mul(0.9)));
     this.line.material.opacityNode = core.mul(0.95).add(smoothstep(1, 0.4, across).mul(0.4)).min(1);
-    this.outline.material.colorNode = color('#ffb52e');
+    this.outline.material.colorNode = steady.mul(color('#ffb52e'));
     this.outline.material.opacityNode = uv().y.oneMinus().pow(1.6).mul(0.85);
     const light = glow();
     light.blending = AdditiveBlending;
-    light.colorNode = color('#12a5ff');
+    light.colorNode = steady.mul(color('#12a5ff'));
     light.opacityNode = uv().y.oneMinus().pow(2).mul(0.55);
     this.beacon = new Mesh(new CylinderGeometry(0.9, 0.9, 9, 24, 1, true).translate(0, 4.5, 0), light);
     [this.outline, this.line, this.beacon].forEach((m, i) => { m.renderOrder = 5 + i; m.frustumCulled = false; m.visible = false; });
@@ -161,7 +162,7 @@ export class Signs {
     canvas.width = Math.min(1024, Math.ceil(g.measureText(sign.name).width) + 56);
     canvas.height = 72;
     sign.aspect = canvas.width / canvas.height;
-    g.fillStyle = 'rgba(20, 38, 48, 0.9)';
+    g.fillStyle = 'rgba(20, 38, 48, 0.96)';
     g.beginPath();
     g.roundRect(0, 0, canvas.width, canvas.height, 16);
     g.fill();
@@ -173,7 +174,9 @@ export class Signs {
     const map = new CanvasTexture(canvas);
     map.colorSpace = SRGBColorSpace;
     // Hidden signs are found with rays, so a sign is never half sunk into its own wall.
-    const sprite = new Sprite(new SpriteMaterial({ map, depthTest: false, depthWrite: false, fog: false, toneMapped: false }));
+    const material = new SpriteNodeMaterial({ map, depthTest: false, depthWrite: false, fog: false, toneMapped: false });
+    material.colorNode = texture(map).mul(vec4(steady, 1));
+    const sprite = new Sprite(material);
     sprite.renderOrder = 10;
     this.group.add(sprite);
     return sprite;

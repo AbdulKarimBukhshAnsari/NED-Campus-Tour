@@ -1,24 +1,29 @@
 import {
-  ACESFilmicToneMapping, Color, DirectionalLight, Fog, type Group, HemisphereLight, Mesh, PCFShadowMap, Scene, Vector3, WebGPURenderer,
+  type Group, Mesh, PCFShadowMap, Scene, Vector3, WebGPURenderer,
 } from 'three/webgpu';
-import { color, mix, normalize, positionWorldDirection, vec3 } from 'three/tsl';
 import { buildGraph, nearestNode, shortestPath } from '../graph';
 import { mainGate, type Store } from '../state';
 import type { Building, CampusData, Gate } from '../types';
 import { FollowCamera } from './camera';
+import { mountDaytime, savedMode } from './daytime';
 import { Input } from './input';
+import { Life } from './life';
 import { paint } from './mesher';
 import { createModelLoader, disposeTree } from './models';
+import { NightLights } from './night';
 import { Guides, Signs } from './overlays';
+import { Plants } from './plants';
 import { Player } from './player';
+import { Quality } from './quality';
+import { Sky, type SkyState } from './sky';
+import { useFilm } from './tone';
+import { View } from './view';
 import { Solids } from './solids';
 import { buildBlocks, buildGate, buildWorld } from './world';
 
-const HAZE = '#c3d8e2';
-const SUN = new Vector3(-0.52, 0.74, 0.43).normalize();
-const SHADOW_REACH = 60, SHADOW_SIZE = 2048, MAX_RATIO = 1.5;
+const MAX_RATIO = 1.5;
 
-export interface EngineStats { backend: 'webgpu' | 'webgl2'; fps: number; worst: number; ratio: number; calls: number; triangles: number; modelsLeft: number }
+export interface EngineStats { backend: 'webgpu' | 'webgl2'; fps: number; worst: number; ratio: number; calls: number; triangles: number; modelsLeft: number; sky: SkyState; quality: number; lamps: number }
 export interface Engine {
   teleport(x: number, y: number): void;
   /** Sends a pointer event to the building, turning the camera to it if needed. False if it cannot be seen from here. */
@@ -42,26 +47,15 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
   renderer.setPixelRatio(ratio);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
-  renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  useFilm(renderer);
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-label', '3D view of the campus');
   container.append(canvas);
 
   options.progress(0.6, 'Building the campus');
   const scene = new Scene();
-  scene.fog = new Fog(HAZE, 140, 900);
-  const up = positionWorldDirection.y.max(0), sunward = positionWorldDirection.dot(normalize(vec3(SUN.x, SUN.y, SUN.z))).max(0);
-  scene.backgroundNode = mix(color(HAZE), color('#2f78bd'), up.pow(0.55))
-    .add(color('#fff0cf').mul(sunward.pow(700).mul(3).add(sunward.pow(12).mul(0.22))));
-  scene.add(new HemisphereLight(new Color('#d8ebfa'), new Color('#a8936c'), 1.7));
-  const sun = new DirectionalLight('#fff0d6', 3);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(SHADOW_SIZE, SHADOW_SIZE);
-  Object.assign(sun.shadow.camera, { left: -SHADOW_REACH, right: SHADOW_REACH, top: SHADOW_REACH, bottom: -SHADOW_REACH, near: 10, far: 320 });
-  sun.shadow.bias = -0.0006;
-  sun.shadow.normalBias = 0.05;
-  scene.add(sun, sun.target);
+  const night = new NightLights(layout.buildings), sky = new Sky(scene, renderer, night, savedMode());
+  scene.add(night.group);
 
   const world = buildWorld(layout);
   scene.add(world.group);
@@ -135,6 +129,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
     view.camera.aspect = w / h;
     view.camera.updateProjectionMatrix();
   };
+  const closeDaytime = mountDaytime(container, sky.mode, mode => sky.set(mode));
   const observer = new ResizeObserver(resize);
   observer.observe(container);
   resize();
@@ -145,16 +140,27 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
       store.set({ player: { x: player.x, y: player.y, heading: player.heading }, mode: player.mode });
     }
   };
+  const picture = new View(renderer, scene, view.camera);
   const times: number[] = [];
-  let last = 0, slow = 0, hoverTick = 0;
+  let last = 0, hoverTick = 0;
+  const sharpness = (by: number) => { ratio = Math.min(devicePixelRatio, Math.max(0.6, ratio * by)); renderer.setPixelRatio(ratio); };
+  const quality = new Quality([
+    { down: () => sky.shadow.simplify(true), up: () => sky.shadow.simplify(false) },
+    { down: () => sharpness(0.8), up: () => sharpness(1 / 0.8) },
+    { down: () => { picture.occlusion = false; }, up: () => { picture.occlusion = true; } },
+    { down: () => sharpness(0.8), up: () => sharpness(1 / 0.8) },
+  ]);
+  const life = new Life(scene, layout, graph, solids), plants = new Plants();
+  scene.add(life.group);
   const step = (dt: number) => {
     player.update(dt, input, view.yaw);
     view.update(dt, player, input.side, input.locked || input.dragging);
-    // Whole shadow pixels only, so that shadow edges do not crawl while walking.
-    const texel = (SHADOW_REACH * 2) / SHADOW_SIZE * 8;
-    sun.target.position.set(Math.round(player.x / texel) * texel, 0, Math.round(-player.y / texel) * texel);
-    sun.position.copy(sun.target.position).addScaledVector(SUN, 160);
+    sky.update(dt, player.x, player.y, view.camera);
+    night.update(player.x, player.y, sky.night.value);
     signs.update(player.x, player.y, view.camera);
+    world.follow(player.x, player.y);
+    plants.update(player.x, player.y);
+    life.update(dt, player, view.camera, sky.night.value);
     share();
   };
   const frame = (now: number) => {
@@ -162,22 +168,16 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
     last = now;
     times.push(gap);
     if (times.length > 240) times.shift();
-    // Trade sharpness for speed on slow machines: three slow seconds lower the resolution one step.
-    slow = gap > 34 ? slow + gap : Math.max(0, slow - gap * 2);
-    if (slow > 3000 && ratio > 0.75) {
-      ratio = Math.max(0.75, ratio - 0.25);
-      renderer.setPixelRatio(ratio);
-      slow = 0;
-    }
+    if (modelsLeft) quality.reset(); else quality.frame(gap);
     step(Math.min(0.1, Math.max(0.001, gap / 1000)));
     if (++hoverTick % 6 === 0) canvas.style.cursor = input.dragging ? 'grabbing' : input.hover && pick(input.hover) ? 'pointer' : '';
-    renderer.render(scene, view.camera);
+    picture.render();
   };
   step(0.016);
   options.progress(0.8, 'Preparing the view');
-  await renderer.compileAsync(scene, view.camera);
+  await picture.compile();
 
-  const run = () => { last = 0; renderer.setAnimationLoop(document.hidden ? null : frame); };
+  const run = () => { last = 0; quality.reset(); renderer.setAnimationLoop(document.hidden ? null : frame); };
   document.addEventListener('visibilitychange', run);
   run();
 
@@ -197,7 +197,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
       try {
         const model = await loader.load(name, waiting.has(name));
         // Compile first, otherwise the first frame with a new material freezes the picture.
-        if (!disposed) await renderer.compileAsync(model, view.camera, scene);
+        if (!disposed) await picture.compile(model);
         if (disposed) return disposeTree(model);
         loaded.push(model);
         done(model);
@@ -207,10 +207,12 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
       modelsLeft--;
     };
     const near = [...waiting].sort(([, a], [, b]) => Math.hypot(a.x - player.x, a.y - player.y) - Math.hypot(b.x - player.x, b.y - player.y));
-    const extra = ['environment', 'bike'].filter(m => has.has(m));
+    const extra = ['environment', 'environment-far', 'bike'].filter(m => has.has(m));
     modelsLeft = near.length + extra.length;
     for (const name of extra) await swap(name, model => {
-      if (name === 'environment') { scene.add(model); disposeKeepingPaint(world.campus); return; }
+      if (name.startsWith('environment')) plants.add(model);
+      if (name === 'environment-far') { scene.add(model); return; }
+      if (name === 'environment') { night.add(model); scene.add(model); disposeKeepingPaint(world.campus); return; }
       for (const o of [...player.bike.root.children]) { o.removeFromParent(); if (o instanceof Mesh) o.geometry.dispose(); }
       model.matrixAutoUpdate = true;
       player.bike.root.add(model);
@@ -274,6 +276,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
         backend: 'isWebGPUBackend' in renderer.backend ? 'webgpu' : 'webgl2',
         fps: total ? (1000 * times.length) / total : 0, worst: sorted[Math.floor(sorted.length * 0.99)] ?? 0,
         ratio, calls: renderer.info.render.drawCalls, triangles: renderer.info.render.triangles, modelsLeft,
+        sky: sky.state(), quality: quality.level, lamps: night.count,
       };
     },
     dispose() {
@@ -282,8 +285,13 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
       document.removeEventListener('visibilitychange', run);
       observer.disconnect();
       input.dispose();
+      closeDaytime();
+      picture.dispose();
+      sky.dispose();
+      night.dispose();
       guides.dispose();
       signs.dispose();
+      life.dispose();
       loaded.forEach(disposeTree);
       player.dispose();
       disposeKeepingPaint(world.group);

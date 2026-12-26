@@ -1,0 +1,51 @@
+import { type Group, InstancedMesh } from 'three/webgpu';
+
+const DETAIL = 55, STEP = 5;
+
+/**
+ * Shows trees and shrubs in full detail near the player and as light copies farther away.
+ * environment.glb and environment-far.glb hold the same plants in the same order; see blender/environment/build.py.
+ */
+export class Plants {
+  private near = new Map<string, InstancedMesh>();
+  private pairs: { near: InstancedMesh; far: InstancedMesh; all: Float32Array }[] = [];
+  private x = NaN;
+  private y = NaN;
+
+  add(model: Group) {
+    model.traverse(o => {
+      if (!(o instanceof InstancedMesh)) return;
+      if (o.name.includes('-near-')) this.near.set(o.name, o);
+      else if (o.name.includes('-far-')) {
+        const near = this.near.get(o.name.replace('-far-', '-near-'));
+        // Without its detailed twin the light copy would stand inside another tree.
+        if (!near || near.count !== o.count) { o.visible = false; return; }
+        this.pairs.push({ near, far: o, all: Float32Array.from(near.instanceMatrix.array) });
+      }
+    });
+    this.x = NaN;
+  }
+
+  update(x: number, y: number) {
+    if (!this.pairs.length || Math.hypot(x - this.x, y - this.y) < STEP) return;
+    this.x = x;
+    this.y = y;
+    for (const { near, far, all } of this.pairs) {
+      let n = 0, f = 0;
+      for (let i = 0; i < all.length; i += 16) {
+        const close = Math.hypot(all[i + 12] - x, -all[i + 14] - y) < DETAIL, one = all.subarray(i, i + 16);
+        if (close) near.instanceMatrix.array.set(one, n++ * 16);
+        else far.instanceMatrix.array.set(one, f++ * 16);
+      }
+      for (const [mesh, count] of [[near, n], [far, f]] as const) {
+        const before = mesh.count;
+        mesh.count = count;
+        mesh.visible = count > 0;
+        // An area that stays completely near or far needs no new data.
+        if (before === count && (n === 0 || f === 0)) continue;
+        mesh.instanceMatrix.needsUpdate = true;
+        if (count) mesh.computeBoundingSphere();
+      }
+    }
+  }
+}
