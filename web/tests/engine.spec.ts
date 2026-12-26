@@ -169,7 +169,8 @@ test('M8: loads cleanly, walks, runs and stays at a playable speed', async ({ pa
   expect(stats.fps).toBeGreaterThan(28);
   expect(bytes).toBeLessThan(30e6);
   expect(problems).toEqual([]);
-  expect(urls.filter(u => !/^(http:\/\/127\.0\.0\.1:5197\/|blob:|data:)/.test(u))).toEqual([]);
+  const home = new URL(page.url()).origin + '/';
+  expect(urls.filter(u => !u.startsWith(home) && !/^(blob:|data:)/.test(u))).toEqual([]);
 });
 
 test('M8: a building stops the player on foot and on the bike', async ({ page }) => {
