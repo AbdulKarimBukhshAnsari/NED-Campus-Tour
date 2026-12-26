@@ -778,6 +778,28 @@
   ],
   "updated": true
  },
+ "electronic-2": {
+  "storeys": 2,
+  "wall": "#e9dfc0",
+  "trim": "#d3cab4",
+  "accent": "#a79f92",
+  "window": "#3f4040",
+  "roof": "flat",
+  "features": [
+   "two storeys of open corridors round a garden court, behind square openings",
+   "slim full-height piers between the openings, pale sills",
+   "solid cream rails on the upper floor",
+   "corridor walls cream above and grey-beige below, brown doors",
+   "dry court with clipped yellow-green shrubs and one small spreading tree",
+   "side door with four broad pale steps, one steel handrail and motorbikes beside it"
+  ],
+  "confidence": "unsure",
+  "evidence": [
+   "KKaAEgqjQMo@00:12",
+   "KKaAEgqjQMo@00:52",
+   "KKaAEgqjQMo@02:10"
+  ]
+ },
  "environmental-1": {
   "storeys": 3,
   "wall": "#e6d07a",

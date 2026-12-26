@@ -25,12 +25,12 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 | iaAcPn-oGZE | Part 2: lecture hall, J1 to J4, MBQ | sampled every 20 s plus key frames | natural, strong sun, low resolution |
 | 0QHkmXZ3i9Y | Cafeterias and post office | sampled every 12 s | early or late sun |
 | dn_S70j1EtA | Muhammad Saad 13 min tour | sampled every 21 s plus key frames | pale teal filter; colours not taken |
-| cNk8GJL1KIU | see videos.json | to do | |
+| cNk8GJL1KIU | CIS and Environmental tour | sampled every 2 minutes; mostly the presenter and indoor scenes | natural, strong sun |
 | sWTYJgzXAvs | Software department | sampled plus key frames | natural |
 | A8XFuZhuknQ | CIS department | sampled every 25 s | natural |
 | b0wV7BCQTac | CSIT and Software | sampled every 27 s | natural, warm |
 | 3-xJQm9OsTI | CSIT vlog | sampled plus key frames; mostly people | natural |
-| KKaAEgqjQMo | see videos.json | to do | |
+| KKaAEgqjQMo | Electronics department | sampled every 20 to 35 s | natural, warm; some shots edited |
 | kPHRvM69JCk | see videos.json | to do | |
 | nm6RfJ2_JHs | see videos.json | to do | |
 | YokZykGWstg | see videos.json | to do | |
@@ -471,6 +471,18 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 - White tops on the window hoods, row of potted shrubs behind a low lattice rail.
 - Seen at: iaAcPn-oGZE@09:12, iaAcPn-oGZE@09:30, I1r23YNmXQs@05:35, o4qZFpq6RZA@01:16, dn_S70j1EtA@08:38.
 
+### `electronic-2`
+
+- Storeys: 2. Roof: flat. Confidence: unsure. The video title names the department, but no sign ties it to block 1 or 2.
+- Colours: wall #e9dfc0, trim #d3cab4, accent #a79f92, windows #3f4040.
+- Two storeys of open corridors round a garden court, behind square openings.
+- Slim full-height piers between the openings, pale sills.
+- Solid cream rails on the upper floor.
+- Corridor walls cream above and grey-beige below, brown doors.
+- Dry court with clipped yellow-green shrubs and one small spreading tree.
+- Side door with four broad pale steps, one steel handrail and motorbikes beside it.
+- Seen at: KKaAEgqjQMo@00:12, KKaAEgqjQMo@00:52, KKaAEgqjQMo@02:10.
+
 ### `environmental-1` (updated)
 
 - Storeys: 3. Roof: flat. Confidence: unsure.
@@ -723,3 +735,4 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 - Block with a name beam that starts "DEPARTMENT OF F...", beside a road-hump sign (KzVWRctprKQ@17:50).
 - "NED LAB, powered by KE": dark grey panel wall with metal letters (SqJ0lHejuaM@05:10).
 - White and blue low building behind the SFC court (tzpDhLtVKkI@08:20).
+- Three-storey cream block with full-height patterned screen walls between concrete bands, at the right-hand end of the paved yard in front of CIS (cNk8GJL1KIU@02:00, 04:00, 08:00). It could be `electronic-1`, `electronic-labs` or `building-19`.

@@ -2,15 +2,15 @@
 ## Done
 - Layout, places, tasks, map, search, place cards, first-day route, phone version
 - Realistic sky and light, weathered surfaces, people, buses, birds
-- Video study of 11 key videos: `research/video-notes.md`, `looks.json`, `details.json`, `locations.md`
+- Video study of 11 key videos and samples of others: `research/video-notes.md`, `looks.json`, `details.json`, `locations.md`
 - All filmed buildings rebuilt from footage; unseen ones have a typical campus style
 - Trees, props, wires, boundary wall; the placement check passes
 - F key interactions, visited places, brickwork, exterior label on cards
 - Main buildings compared with the video notes in the running app
 - Full test run, accuracy report (`docs/ACCURACY.md`) and `docs/MORNING-REPORT.md`
 ## Next
-1. Watch the remaining videos (status table in `research/video-notes.md`), if Claude in Chrome is available
-2. Compare the auditorium front, SFC court, CSIT front and STEM Center front with the notes: these sides were not checked
+1. Watch the remaining videos (status table in `research/video-notes.md`) through Claude in Chrome. Mute the tab before the page opens
+2. Compare the auditorium front with the notes: other buildings hid it. Find which block beside CIS has the patterned screen walls
 3. Give all other models a second look, and bring `hostel-mbq` back under its triangle budget (14,076 of 12,000)
 4. Update `docs/MORNING-REPORT.md` if anything changes
 ## Direction from the owner

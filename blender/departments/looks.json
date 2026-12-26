@@ -87,7 +87,7 @@
   "electrical-labs": {"look": "seen", "confidence": "confirmed", "evidence": ["eAmoM-ba8C4@00:29", "eAmoM-ba8C4@00:40", "eAmoM-ba8C4@00:22", "KzVWRctprKQ@00:39"], "style": "barrel vaults", "storeys": 1},
   "electrical-lecture-hall": {"look": "typical", "style": "older block", "storeys": 1},
   "electronic-1": {"look": "seen", "confidence": "unsure", "evidence": ["iaAcPn-oGZE@09:12", "iaAcPn-oGZE@09:30", "I1r23YNmXQs@05:35", "o4qZFpq6RZA@01:16", "dn_S70j1EtA@08:38"], "style": "yellow block with a patterned screen", "storeys": 2},
-  "electronic-2": {"look": "typical", "style": "older block", "storeys": 2},
+  "electronic-2": {"look": "seen", "confidence": "unsure", "evidence": ["KKaAEgqjQMo@00:12", "KKaAEgqjQMo@00:52", "KKaAEgqjQMo@02:10"], "style": "filmed", "storeys": 2},
   "electronic-labs": {"look": "typical", "style": "older block", "storeys": 2},
   "environmental-1": {"look": "seen", "confidence": "unsure", "evidence": ["iaAcPn-oGZE@07:35", "iaAcPn-oGZE@08:04", "o4qZFpq6RZA@01:24", "o4qZFpq6RZA@01:25"], "style": "filmed", "storeys": 3},
   "environmental-2": {"look": "typical", "style": "older block", "storeys": 2},

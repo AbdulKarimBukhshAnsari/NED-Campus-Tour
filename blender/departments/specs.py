@@ -29,6 +29,7 @@ SPECS = {
     "mechanical-block": spec(bay=4.2, ww=2.0, sill=1.1, wh=1.3, hood="flat", band=False, porch="posts", stairs=0, vents=16, solar=8,
                              tanks=("lying",) * 5, rooftop="roof-pink", ac=.1),
     # North and hostels
+    "electronic-2": spec(bay=3.4, ww=1.5, sill=1.0, wh=1.5, hood=None, piers=(.3, .2), band=False, gallery=2, room=3.4, porch="slab", vents=5, ac=.08),
     "medical": spec(bay=4.0, ww=1.7, hood="flat", porch="wide", band=False, board="paint-blue", stairs=0, vents=5, ac=.3),
     "hostel-mbq": spec(bay=4.0, ww=1.0, wh=1.35, pair=True, hood="flat", hood_out=.4, band=True, band_mat="paint-accent", corners=True, porch="posts", stairs=2, vents=12,
                        tanks=("lying", "lying", "box"), roof_ac=0, ac=.03),
