@@ -108,7 +108,7 @@ export class Signs {
   private tick = 0;
 
   constructor(layout: Layout, private solids: Solids) {
-    this.signs = layout.buildings.filter(b => b.footprint.length > 2).map(b => {
+    this.signs = layout.buildings.filter(b => b.footprint.length > 2 && !/name not confirmed/i.test(b.name)).map(b => {
       const p = counterClockwise(b.footprint), z = Math.min(4.3, Math.max(3.4, b.height * 0.8));
       const at = (e: { x: number; y: number; nx: number; ny: number }): Anchor => ({ x: e.x + e.nx * 0.9, y: e.y + e.ny * 0.9, z, nx: e.nx, ny: e.ny });
       const walls = p.flatMap(([ax, ay], i) => {

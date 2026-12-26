@@ -33,10 +33,11 @@
 .tour-names text { font: 600 12.5px system-ui, sans-serif; text-anchor: middle; fill: var(--ink); stroke: var(--land); stroke-width: 3.5px; stroke-linejoin: round; paint-order: stroke; }
 .tour-names .tour-chosen { font-weight: 750; stroke: #fff; stroke-width: 5px; }
 .tour-gate { fill: var(--ink); stroke: #fff; stroke-width: 2; }
-.tour-route, .tour-route-edge { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+/* The same blue as the route on the ground in 3D. */
+.tour-route, .tour-route-edge { fill: none; stroke: #0a74d8; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .tour-route-edge { stroke: #fff; stroke-width: 9; }
 .tour-pin { fill: var(--accent); stroke: #fff; stroke-width: 2; }
-.tour-start { fill: #fff; stroke: var(--accent); stroke-width: 4; }
+.tour-start { fill: #fff; stroke: #0a74d8; stroke-width: 4; }
 .tour-player { fill: var(--ink); stroke: #fff; stroke-width: 2; }
 .tour-zoom { position: absolute; right: 12px; bottom: 44px; display: grid; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .tour-zoom .tour-icon { border-radius: 0; }

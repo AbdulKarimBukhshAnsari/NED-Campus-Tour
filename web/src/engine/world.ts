@@ -132,7 +132,7 @@ function grain() {
   return t;
 }
 
-/** `campus` holds what an environment model replaces; the far ground always stays. */
+/** `campus` holds what an environment model replaces (the boundary wall); ground, roads and paths always stay. */
 export function buildWorld(layout: Layout) {
   const noise = grain(), group = new Group(), campus = new Group();
   const flat = () => {
@@ -153,7 +153,7 @@ export function buildWorld(layout: Layout) {
   const sand = new Mesher();
   sand.polygon([[-2000, -2000], [2000, -2000], [2000, 2000], [-2000, 2000]], 0, '#a89b78');
   add(group, sand.build(), flat(), -10);
-  add(campus, buildGround(layout), flat(), -9);
+  add(group, buildGround(layout), flat(), -9);
   add(campus, buildWall(layout), paint, 0).castShadow = true;
   group.add(campus);
   return { group, campus, noise };

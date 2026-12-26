@@ -74,7 +74,8 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
     scene.add(mesh);
     return mesh;
   };
-  block(layout.buildings.filter(b => !has.has(b.id)));
+  const plain = layout.buildings.filter(b => !has.has(b.id));
+  if (plain.length) block(plain);
   // Buildings that have a model get their own block, which goes away when the model arrives.
   const waiting = new Map<string, { x: number; y: number; stand?: Mesh }>();
   for (const b of layout.buildings) if (has.has(b.id)) waiting.set(b.id, { x: b.footprint[0][0], y: b.footprint[0][1], stand: block([b]) });

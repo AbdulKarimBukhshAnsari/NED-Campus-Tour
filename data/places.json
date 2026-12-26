@@ -268,6 +268,23 @@
       "note": "Many blocks carry number 12. The map prints the department name at the south blocks; the office block is not confirmed."
     },
     {
+      "id": "dept-humanities",
+      "name": "Department of Humanities",
+      "aliases": [
+        "Humanities"
+      ],
+      "type": "department",
+      "buildingId": "humanities",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-26",
+      "note": "Named on the NED campus map. Not checked on site."
+    },
+    {
       "id": "dept-industrial",
       "name": "Department of Industrial and Manufacturing Engineering",
       "aliases": [
