@@ -1,0 +1,12 @@
+# NED Campus Tour
+
+An unofficial 3D tour of the NED University main campus that runs in the browser. Walk or cycle around, search for a place and follow the route.
+
+**Status:** in development. See [the plan](docs/PLAN.md) and [progress](docs/PROGRESS.md).
+
+- `data/`: campus layout and places, shared by Blender and the app
+- `blender/`: Python scripts that generate the models
+- `web/`: the Three.js app
+- `research/`: notes and sources
+
+Locations are labelled confirmed, likely or approximate. This project is not affiliated with NED University. Map data © OpenStreetMap contributors.
