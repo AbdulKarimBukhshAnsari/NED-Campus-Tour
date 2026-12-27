@@ -10,11 +10,12 @@ import { Input } from './input';
 import { Interact } from './interact';
 import { Life } from './life';
 import { paint } from './mesher';
-import { createModelLoader, disposeTree } from './models';
+import { corners, createModelLoader, disposeTree } from './models';
 import { NightLights } from './night';
 import { Guides, Signs } from './overlays';
 import { Plants } from './plants';
 import { Player } from './player';
+import { Props, standing } from './props';
 import { Quality } from './quality';
 import { Sky, type SkyState } from './sky';
 import { useFilm } from './tone';
@@ -94,7 +95,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
   const n = Math.max(1, layout.boundary.length);
   const middle = layout.boundary.reduce((s, p) => [s[0] + p[0] / n, s[1] + p[1] / n], [0, 0]);
   const gate = mainGate(layout), start = gate ? [gate.x, gate.y] : middle;
-  const player = new Player(solids, start[0], start[1]);
+  const props = new Props(solids), player = new Player(props, start[0], start[1]);
   // Look along the way into the campus, not at the nearest wall.
   const inward = shortestPath(graph, gate?.node ?? '', nearestNode(graph, middle[0], middle[1]) ?? '')?.nodes.map(id => graph.get(id)!);
   const ahead = inward?.find(p => Math.hypot(p.x - player.x, p.y - player.y) > 25) ?? { x: middle[0], y: middle[1] };
@@ -151,7 +152,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
     { down: () => { picture.occlusion = false; }, up: () => { picture.occlusion = true; } },
     { down: () => sharpness(0.8), up: () => sharpness(1 / 0.8) },
   ]);
-  const life = new Life(scene, layout, graph, solids), plants = new Plants();
+  const life = new Life(layout, graph, solids, props), plants = new Plants();
   scene.add(life.group);
   const interact = new Interact(container, layout, data.places, store, life);
   const step = (dt: number) => {
@@ -213,6 +214,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
     const extra = ['environment', 'environment-far', 'bike'].filter(m => has.has(m));
     modelsLeft = near.length + extra.length;
     for (const name of extra) await swap(name, model => {
+      if (name === 'environment') life.learn(model);
       if (name.startsWith('environment')) plants.add(model);
       if (name === 'environment-far') { scene.add(model); return; }
       if (name === 'environment') { night.add(model); scene.add(model); disposeKeepingPaint(world.campus); return; }
@@ -226,6 +228,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
     // One at a time: decoding many models at once makes the first minute stutter.
     for (const [name, { stand }] of near) await swap(name, model => {
       scene.add(model);
+      if (layout.gates.some(g => g.id === name)) props.put(name, standing(corners(model)));
       if (stand) { stand.removeFromParent(); stand.geometry.dispose(); }
     });
   };

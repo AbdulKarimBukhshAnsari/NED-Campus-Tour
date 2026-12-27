@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, Color, Group, InstancedMesh, Material, Mesh, type Object3D, SkinnedMesh, Texture } from 'three/webgpu';
+import { BufferAttribute, BufferGeometry, Color, Group, InstancedMesh, Material, Mesh, type Object3D, SkinnedMesh, Texture, Vector3 } from 'three/webgpu';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -58,6 +58,18 @@ export function createModelLoader() {
     },
     dispose: () => draco.dispose(),
   };
+}
+
+/** Corners of all triangles under an object, three numbers each. */
+export function corners(root: Object3D): number[] {
+  const out: number[] = [], v = new Vector3();
+  root.updateMatrixWorld(true);
+  root.traverse(o => {
+    if (!(o instanceof Mesh)) return;
+    const p = o.geometry.getAttribute('position'), index = o.geometry.index;
+    for (let i = 0; i < (index?.count ?? p.count); i++) out.push(...v.fromBufferAttribute(p, index ? index.getX(i) : i).applyMatrix4(o.matrixWorld).toArray());
+  });
+  return out;
 }
 
 export function disposeTree(root: Object3D) {

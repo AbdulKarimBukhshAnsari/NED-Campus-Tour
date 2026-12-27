@@ -66,6 +66,9 @@ export class Interact {
 
   update(dt: number, x: number, y: number) {
     if (this.quiet > 0 && (this.quiet -= dt) <= 0) this.say.hidden = true;
+    // Someone who was bumped does not interrupt a tip.
+    const line = this.life.heard();
+    if (line && this.quiet <= 0) this.speak(line, 2.2);
     if ((this.wait -= dt) > 0) return;
     this.wait = 0.2;
     const away = (o: { x: number; y: number }) => Math.hypot(o.x - x, o.y - y), { people, cats } = this.life.state();

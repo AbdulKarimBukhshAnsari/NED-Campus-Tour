@@ -5,7 +5,7 @@ import type { Input } from './input';
 import { buildBody, JOINT, WEARS } from './body';
 import { type Look, makePeople, type Pose } from './figures';
 import { plainPaint as paint } from './mesher';
-import type { Solids } from './solids';
+import { box, detour, gap, type Mover, type Props, round, type Shape } from './props';
 
 const WALK = 3, RUN = 6.6, RIDE = 7.5, SPRINT = 11;
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -62,18 +62,25 @@ function buildBike() {
   return { root, wheels };
 }
 
-export class Player {
+export class Player implements Mover {
   readonly group = new Group();
   readonly bike = buildBike();
   private person = makePeople(1, buildBody(0.018, 0.0088, LOOK.wears));
   private colours = this.person.colours(LOOK, 0);
   private phase = 0;
   private lean = 0;
+  /** How fast the body really moves, which is slower than `speed` when something is in the way. */
+  private going = 0;
+  private sinceTouch = 9;
+  readonly shape = round(0, 0, 0.4);
+  touch: Shape | null = null;
+  round = detour();
+  stuck = 0;
   heading = 0;
   speed = 0;
   mode: Mode = 'walk';
 
-  constructor(private solids: Solids, public x: number, public y: number) {
+  constructor(private props: Props, public x: number, public y: number) {
     this.group.add(this.person.mesh, this.bike.root);
     this.place(x, y);
     this.parkBike();
@@ -83,8 +90,10 @@ export class Player {
   get eye() { return this.mode === 'bike' ? 1.75 : 1.6; }
 
   place(x: number, y: number) {
-    [this.x, this.y] = this.solids.freeSpot(x, y, this.radius);
-    this.speed = 0;
+    this.shape.r = this.radius;
+    [this.x, this.y] = this.props.freeSpot(x, y, this.radius, this.shape);
+    this.speed = this.going = this.stuck = 0;
+    this.touch = null;
     this.pose(0);
   }
 
@@ -93,15 +102,20 @@ export class Player {
     const riding = this.mode === 'bike';
     this.mode = riding ? 'walk' : 'bike';
     this.speed = Math.min(this.speed, riding ? WALK : RIDE);
+    this.shape.r = this.radius;
+    this.props.put('bike', []);
     if (riding) this.parkBike();
     else this.place(this.x, this.y);
   }
 
   private parkBike() {
     const side = this.heading + Math.PI / 2;
-    const [x, y] = this.solids.move(this.x, this.y, Math.sin(side) * 0.8, Math.cos(side) * 0.8, 0.3);
+    const [x, y] = this.props.walls.move(this.x, this.y, Math.sin(side) * 0.85, Math.cos(side) * 0.85, 0.3);
     this.bike.root.position.set(x, 0, -y);
     this.bike.root.rotation.set(0, -this.heading, 0.12);
+    const bike = box(x, y, -this.heading, 0.28, 0.88);
+    // Between a wall and the rider there may be no room for it.
+    this.props.put('bike', gap(bike, this.x, this.y).d > this.radius ? [bike] : []);
   }
 
   setHidden(hidden: boolean) { this.person.mesh.visible = !hidden; }
@@ -131,17 +145,22 @@ export class Player {
       this.mode = moving && run ? 'run' : 'walk';
       this.lean = 0;
     }
-    if (this.speed) {
-      const step = this.speed * dt;
-      const [x, y] = this.solids.move(this.x, this.y, Math.sin(direction) * step, Math.cos(direction) * step, this.radius);
-      const went = Math.hypot(x - this.x, y - this.y) / dt;
-      [this.x, this.y] = [x, y];
-      if (this.mode === 'bike') this.speed = Math.sign(this.speed) * Math.min(Math.abs(this.speed), went + 0.6);
+    const { x, y } = this, step = this.speed * dt;
+    this.props.slide(this, Math.sin(direction) * step, Math.cos(direction) * step, dt);
+    const went = Math.hypot(this.x - x, this.y - y) / dt;
+    this.going += (Math.min(this.speed, went) - this.going) * Math.min(1, dt * 14);
+    if (this.mode === 'bike') {
+      // A bump costs most of the speed.
+      if (this.touch && this.sinceTouch > 0.4) this.speed *= 0.45;
+      this.speed = Math.sign(this.speed) * Math.min(Math.abs(this.speed), went + 0.6);
     }
+    this.sinceTouch = this.touch ? 0 : this.sinceTouch + dt;
     this.pose(dt);
   }
 
   private pose(dt: number) {
+    this.shape.x = this.x;
+    this.shape.y = this.y;
     const root = this.person.mesh, riding = this.mode === 'bike', pose: Pose = { x: 0, y: 0, heading: 0, height: 1.01, phase: this.phase, pace: 0, sit: 0, fade: 1 };
     root.position.set(this.x, 0, -this.y);
     root.rotation.set(0, -this.heading, riding ? this.lean : 0, 'YXZ');
@@ -153,8 +172,8 @@ export class Player {
       pose.ride = [...pedal(this.phase), ...pedal(this.phase + Math.PI)];
     } else {
       // The length of a step follows the speed, so that the feet do not slide.
-      const pace = Math.min(1, this.speed / 1.6), run = Math.min(1, Math.max(0, (this.speed - WALK * 1.15) / (RUN - WALK * 1.15)));
-      this.phase += this.speed * dt * (4.6 - run * 2.5) + (1 - pace) * dt * 0.8;
+      const pace = Math.min(1, this.going / 1.6), run = Math.min(1, Math.max(0, (this.going - WALK * 1.15) / (RUN - WALK * 1.15)));
+      this.phase += this.going * dt * (4.6 - run * 2.5) + (1 - pace) * dt * 0.8;
       Object.assign(pose, { phase: this.phase, pace, run });
     }
     const hidden = !root.visible;

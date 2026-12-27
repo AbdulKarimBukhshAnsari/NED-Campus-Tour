@@ -43,6 +43,7 @@ export interface Pose {
   x: number; y: number; heading: number; height: number; phase: number; pace: number; sit: number; fade: number;
   /** 0 walking to 1 running. */ run?: number;
   /** Bent legs on a bicycle: left hip, left knee, right hip, right knee. */ ride?: [number, number, number, number];
+  /** For those who do not ride: shoulders pushed to the right and backwards in metres, and the head turned right in radians. */ nudge?: [number, number, number];
 }
 export interface Look { wears: number; top: string; bottom: string; skin: string; scarf: string; bag: string; shoes: string }
 
@@ -105,7 +106,13 @@ export function makePeople(count: number, body: BufferGeometry) {
     p.assign(face(p as unknown as V3, twist as unknown as F));
     const lean = high.mul(run.mul(0.17).mul(pace).add(pace.mul(0.025)).add(ride.mul(0.5)).sub(sit.mul(0.06)));
     turnAt(0.96, lean.negate() as unknown as F);
+    // The head turns to look at someone, and a bump pushes the upper body.
+    const free = ride.oneMinus();
+    p.assign(face(p as unknown as V3, smoothstep(1.47, 1.57, rest.y).mul(arm.oneMinus()).mul(cycle.z).mul(free) as unknown as F));
     if (point) {
+      const pushed = smoothstep(0.5, 1.5, rest.y).max(arm).mul(free);
+      p.x.addAssign(cycle.x.mul(pushed));
+      p.z.addAssign(cycle.y.mul(pushed));
       const swayed = sin(phase.mul(0.5)).mul(0.016).mul(p.y).mul(still).mul(sit.oneMinus()).mul(ride.oneMinus());
       p.x.addAssign(swayed.add(cos(phase).mul(0.014).mul(pace).mul(smoothstep(0.2, 0.9, rest.y))));
       // The body sinks when the legs are apart, so that the feet keep touching the ground.
@@ -166,7 +173,7 @@ export function makePeople(count: number, body: BufferGeometry) {
   return {
     mesh, colours,
     set(i: number, p: Pose, look: Float32Array) {
-      now.data.set([p.x, -p.y, p.heading, p.height, p.phase, p.pace, p.sit, p.fade, p.run ?? 0, p.ride ? 1 : 0, 0, 0, ...(p.ride ?? [0, 0, 0, 0])], i * now.stride);
+      now.data.set([p.x, -p.y, p.heading, p.height, p.phase, p.pace, p.sit, p.fade, p.run ?? 0, p.ride ? 1 : 0, 0, 0, ...(p.ride ?? p.nudge ?? [0, 0, 0]), 0].slice(0, now.stride), i * now.stride);
       fixed.data.set(look, i * fixed.stride);
     },
     show(n: number) { g.instanceCount = n; mesh.visible = n > 0; now.changed(); fixed.changed(); },
@@ -226,6 +233,7 @@ function bit(g: BufferGeometry, limb: number, slot: number, show: number, x = 0,
 
 // ---- Cats ------------------------------------------------------------------------------------------------------------
 
+/** A negative `sit` is the height of a jump. */
 export function makeCats(count: number, coats: string[]) {
   const legs = [[-0.05, -0.14], [0.05, -0.14], [-0.05, 0.13], [0.05, 0.13]];
   const parts = [
@@ -242,7 +250,7 @@ export function makeCats(count: number, coats: string[]) {
   const now = packed(g, count, ['at', 'act'], true), c = new Color();
   g.setAttribute('coat', new InstancedBufferAttribute(new Float32Array(coats.slice(0, count).flatMap(h => [...c.set(h).toArray(), 1])), 4));
   const at = attribute<'vec4'>('at', 'vec4') as unknown as V4, act = attribute<'vec4'>('act', 'vec4') as unknown as V4, coat = attribute<'vec4'>('coat', 'vec4') as unknown as V4;
-  const part = attribute<'vec3'>('bit', 'vec3') as unknown as V3, sit = act.z;
+  const part = attribute<'vec3'>('bit', 'vec3') as unknown as V3, sit = max(act.z, 0), hop = max(act.z.negate(), 0);
   const pose = (point: boolean) => Fn(() => {
     const p = vec3((point ? positionGeometry : normalGeometry) as unknown as V3).toVar(), k = part.x;
     const leg = step(0.5, k).mul(step(k, 4.5)), front = step(k, 2.5).mul(leg), tail = step(4.5, k);
@@ -257,7 +265,7 @@ export function makeCats(count: number, coats: string[]) {
     // Sitting tips the back down over folded hind legs; the front legs stay upright.
     const tipped = swing((point ? p.sub(vec3(0, 0.2, -0.14)) : p) as unknown as V3, sit.mul(-0.62).mul(front.oneMinus()) as unknown as F);
     p.assign(point ? tipped.add(vec3(0, 0.2, -0.14)) : tipped);
-    if (point) { p.y.assign(max(p.y.add(sit.mul(front.oneMinus()).mul(0.025)), 0.012)); p.mulAssign(at.w.mul(step(0.004, act.w))); }
+    if (point) { p.y.assign(max(p.y.add(sit.mul(front.oneMinus()).mul(0.025)), 0.012).add(hop)); p.mulAssign(at.w.mul(step(0.004, act.w))); }
     p.assign(face(p as unknown as V3, at.z as F));
     if (point) p.addAssign(vec3(at.x, 0, at.y));
     return p;

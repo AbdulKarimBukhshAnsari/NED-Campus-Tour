@@ -8,9 +8,13 @@ import type { Graph } from '../graph';
 import type { Building, Layout, Vec2 } from '../types';
 import { buildBody, WEARS } from './body';
 import { bicycle, BUS, type Look, makeBirds, makeBus, makeCats, makePeople, motorbike, parked, type Pose } from './figures';
+import type { Player } from './player';
+import { box, gap, type Props, round, type Shape, shapesOf } from './props';
 import { closestEdge, counterClockwise, inside, type Solids } from './solids';
+import trunks from '../../../blender/environment/trunks.json';
 
 const WALKERS = 30, SEATED = 22, CATS = 2, NEAR = 9, FAR = 105, GONE = 125, FINE = 4, FINE_REACH = 9, KEEP = 0.62;
+const PERSON = 0.27, CAT = 0.17, FLEE = 3.6;
 
 // Cotton that has been washed many times: nothing bright.
 const TOPS = ['#c9c6bd', '#3a4350', '#7c8794', '#5c3b38', '#575c4b', '#a89d86', '#7f8284', '#2a2d32', '#8a6b56', '#aeb4b6', '#4d5560', '#4a5a58'];
@@ -23,7 +27,11 @@ const BAGS = ['#25272b', '#3b4350', '#4b3a36', '#474a3e', '#5f564a'];
 const SHOES = ['#2a2522', '#1d1d1f', '#54483c', '#8d8a83', '#3b322b'];
 
 interface Segment { a: string; b: string; ax: number; ay: number; ux: number; uy: number; length: number; side: number }
-interface Walker { segment: Segment; along: number; speed: number; x: number; y: number; dodge: Vec2; keep: number; pose: Pose; rest: number; gone: boolean }
+/** How someone reacts to a bump: steps aside, sways, and looks at the visitor for a while. `flee` is for cats. */
+interface Nerves { shape: Shape; aside: Vec2; sway: Vec2; swing: Vec2; look: number; cool: number; flee: number }
+interface Walker extends Nerves { cat: boolean; segment: Segment; along: number; speed: number; x: number; y: number; dodge: Vec2; keep: number; pose: Pose; rest: number; gone: boolean; lag: number; held: number }
+interface Seat extends Nerves { spot: Spot | null; pose: Pose }
+interface Bus { mesh: Mesh; s: number; speed: number; x: number; y: number; heading: number; shape: Shape; waited: number }
 interface Spot { x: number; y: number; heading: number; sit: number; seed: number }
 
 function dress(random: () => number): Look {
@@ -44,6 +52,9 @@ function dress(random: () => number): Look {
 /** Repeatable, so that the same campus appears on every visit. */
 const dice = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 const turn = (from: number, to: number, share: number) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from)) * share;
+
+const nerves = (r: number): Nerves => ({ shape: round(0, 0, r), aside: [0, 0], sway: [0, 0], swing: [0, 0], look: 0, cool: 0, flee: 0 });
+const SAY = { person: ['Careful!', 'Sorry!', 'Oh, excuse me!', 'No problem!', 'After you.'], ride: ['Careful with the bike!', 'Slow down a little, please!'], cat: ['Meow!'] };
 
 /** A line that can be followed by distance. */
 class Track {
@@ -84,7 +95,10 @@ function busTrack(layout: Layout): Track | null {
   return new Track(points);
 }
 
-export interface LifeState { people: { x: number; y: number; fade: number }[]; buses: { x: number; y: number }[]; cats: { x: number; y: number }[] }
+export interface LifeState {
+  people: { x: number; y: number; fade: number; sit: number; heading: number; look: number }[];
+  buses: { x: number; y: number; heading: number; speed: number }[]; cats: { x: number; y: number; flee: number }[];
+}
 
 export class Life {
   readonly group = new Group();
@@ -97,20 +111,23 @@ export class Life {
   private segments: Segment[] = [];
   private from = new Map<string, Segment[]>();
   private spots: Spot[] = [];
-  private seats: { spot: Spot | null; pose: Pose }[] = [];
-  private buses: { mesh: Mesh; s: number; speed: number; x: number; y: number; heading: number }[] = [];
+  private seats: Seat[] = [];
+  private buses: Bus[] = [];
   private track: Track | null;
   private bikes: Mesh | null = null;
   private birds: Mesh;
-  private trunks = new Map<string, { x: number; y: number; r: number }[]>();
   private random = dice(2024);
   private boxes: { b: Building; p: Vec2[]; x0: number; y0: number; x1: number; y1: number }[];
   private last: Vec2 = [NaN, NaN];
   private calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   private tick = 0;
-  private known = false;
+  private settle = true;
+  private line: string | null = null;
+  private silent = 0;
+  private since = 0;
+  private visitor!: Player;
 
-  constructor(private scene: Object3D, private layout: Layout, private graph: Graph, private solids: Solids) {
+  constructor(private layout: Layout, private graph: Graph, private solids: Solids, private props: Props) {
     this.boxes = layout.buildings.filter(b => b.footprint.length > 2).map(b => {
       const xs = b.footprint.map(p => p[0]), ys = b.footprint.map(p => p[1]);
       return { b, p: counterClockwise(b.footprint), x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
@@ -118,18 +135,18 @@ export class Life {
     this.findSegments();
     for (let i = 0; i < WALKERS + SEATED; i++) this.looks.push(this.people.colours(dress(this.random), this.random() < 0.7 ? 1 : 0));
     this.findSpots();
-    for (let i = 0; i < SEATED; i++) this.seats.push({ spot: null, pose: { x: 0, y: 0, heading: 0, height: 0.93 + this.random() * 0.13, phase: this.random() * 40, pace: 0, sit: 0, fade: 0 } });
+    for (let i = 0; i < SEATED; i++) this.seats.push({ ...nerves(PERSON), spot: null, pose: { x: 0, y: 0, heading: 0, height: 0.93 + this.random() * 0.13, phase: this.random() * 40, pace: 0, sit: 0, fade: 0 } });
     this.track = busTrack(layout);
     if (this.track) for (const [i, stripe] of ['#4c625a', '#4b5868'].entries()) {
       const mesh = makeBus(stripe);
-      this.buses.push({ mesh, s: this.track.length * (0.2 + i * 0.5), speed: 0, x: 0, y: 0, heading: 0 });
+      this.buses.push({ mesh, s: this.track.length * (0.2 + i * 0.5), speed: 0, x: 0, y: 0, heading: 0, shape: box(0, 0, 0, BUS.width / 2, BUS.length / 2, 0.1), waited: 0 });
       this.group.add(mesh);
     }
     this.birds = makeBirds(this.flocks(), this.calm);
     this.group.add(this.close.mesh, this.people.mesh, this.cats.mesh, this.birds);
     this.park();
     // For tests only; removed from normal builds.
-    if (import.meta.env.DEV || import.meta.env.MODE === 'test') Object.assign(window, { __life: () => this.state() });
+    if (import.meta.env.DEV || import.meta.env.MODE === 'test') Object.assign(window, { __life: () => this.state(), __crowd: this });
   }
 
   // ---- Places --------------------------------------------------------------------------------------------------------
@@ -184,7 +201,7 @@ export class Life {
       const t = l2 ? Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / l2)) : 0;
       if (Math.hypot(ax + dx * t - x, ay + dy * t - y) < r.width / 2 + off) return false;
     }
-    return !this.near(x, y).some(t => Math.hypot(t.x - x, t.y - y) < t.r + 0.45);
+    return this.props.clear(x, y, 0.95, null, false);
   }
 
   private findSpots() {
@@ -218,6 +235,7 @@ export class Life {
 
   /** Motorbikes and bicycles in short rows beside entrances. */
   private park() {
+    this.props.put('parked', []);
     const random = dice(31), items: Parameters<typeof parked>[0] = [], rows: Vec2[] = [];
     const shapes = [motorbike('#5a2523'), motorbike('#1d2126'), motorbike('#2f3f52'), bicycle('#3c4a43'), bicycle('#4d3432')];
     for (const { b, p } of this.boxes) for (const e of b.entrances) {
@@ -234,39 +252,37 @@ export class Life {
     if (this.bikes) { this.bikes.removeFromParent(); this.bikes.geometry.dispose(); }
     this.bikes = items.length ? parked(items) : null;
     if (this.bikes) this.group.add(this.bikes);
+    this.props.put('parked', items.map(i => box(i.x, i.y, -i.heading, 0.3, 0.92)));
     shapes.forEach(s => s.dispose());
   }
 
-  /** Trees, lamps and benches come with a model. Once it is there, people walk round the trunks and sit on the benches. */
-  private learn(root: Object3D) {
-    const m = new Matrix4(), at = new Vector3(), ahead = new Vector3(), benches: Spot[] = [], random = dice(5);
+  /** Trees, lamps and benches come with a model, which must still have all its copies. From then on they are solid, and people sit on the benches. */
+  learn(root: Object3D) {
+    const m = new Matrix4(), at = new Vector3(), ahead = new Vector3(), benches: Spot[] = [], random = dice(5), solid = trunks.map(t => round(t.x, t.y, t.r));
     root.updateMatrixWorld(true);
     root.traverse(o => {
       if (!(o instanceof InstancedMesh)) return;
-      const name = o.name || o.parent?.name || '', bench = /bench/.test(name), wide = /^(bush|shrub|hedge)/.test(name);
-      if (/glow|litter-[a-d]|goal/.test(name)) return;
+      const name = o.name || o.parent?.name || '', points = o.geometry.getAttribute('position'), low: number[] = [];
+      for (let i = 0; i < points.count; i++) low.push(points.getX(i), points.getY(i), points.getZ(i));
+      const shapes = shapesOf(name, low);
       for (let i = 0; i < o.count; i++) {
         o.getMatrixAt(i, m);
         m.premultiply(o.matrixWorld);
+        solid.push(...shapes(m.elements));
+        if (!/bench/.test(name) || random() < 0.35) continue;
         at.setFromMatrixPosition(m);
-        const cell = `${Math.floor(at.x / 6)},${Math.floor(-at.z / 6)}`;
-        this.trunks.set(cell, [...(this.trunks.get(cell) ?? []), { x: at.x, y: -at.z, r: bench ? 0.75 : wide ? 0.8 : 0.35 }]);
-        if (!bench || random() < 0.35) continue;
         ahead.set(0, 0, -1).transformDirection(m);
         const heading = Math.atan2(ahead.x, -ahead.z), both = random() < 0.6;
         for (const s of both ? [-0.4, 0.4] : [random() - 0.5]) benches.push({ x: at.x + Math.cos(heading) * s, y: -at.z - Math.sin(heading) * s, heading: heading - s * 0.4, sit: 1, seed: random() * 40 });
       }
     });
+    this.props.put('campus', solid);
+    this.park();
     this.findSpots();
     this.spots.push(...benches.filter(b => this.clearance(b.x, b.y, 1) > 0.3));
     for (const s of this.seats) s.spot = null;
-    this.park();
-  }
-
-  private near(x: number, y: number) {
-    const i = Math.floor(x / 6), j = Math.floor(y / 6), out: { x: number; y: number; r: number }[] = [];
-    for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const c = this.trunks.get(`${i + a},${j + b}`); if (c) out.push(...c); }
-    return out;
+    this.settle = true;
+    this.since = this.tick;
   }
 
   // ---- Movement ------------------------------------------------------------------------------------------------------
@@ -284,130 +300,257 @@ export class Life {
       if (d < close || d > far) continue;
       // Nobody appears in front of the visitor's eyes.
       if (view && d < 60 && (px - x) * view[0] + (py - y) * view[1] > 0) continue;
-      Object.assign(w, { segment: s, along, x: px - s.uy * s.side * w.keep, y: py + s.ux * s.side * w.keep, dodge: [0, 0], gone: false, rest: 0 });
+      const free = this.props.resolve(px - s.uy * s.side * w.keep, py + s.ux * s.side * w.keep, w.shape.r, w.shape);
+      if (!free || Math.hypot(free[0] - px, free[1] - py) > 3) continue;
+      Object.assign(w, { segment: s, along, x: free[0], y: free[1], dodge: [0, 0], aside: [0, 0], sway: [0, 0], swing: [0, 0], look: 0, flee: 0, lag: 0, held: 0, gone: false, rest: 0 });
+      [w.shape.x, w.shape.y] = free;
       w.pose.heading = Math.atan2(s.ux, s.uy);
       w.pose.fade = 0;
       return;
     }
   }
 
-  private walk(w: Walker, dt: number, player: { x: number; y: number }, show: boolean) {
-    const p = w.pose;
-    w.rest -= dt;
-    const moving = !this.calm && w.rest <= 0, step = moving ? w.speed * dt : 0;
-    w.along += step;
-    while (w.along > w.segment.length) {
-      w.along -= w.segment.length;
-      const all = this.from.get(w.segment.b) ?? [], on = all.filter(s => s.b !== w.segment.a);
-      // Mostly straight on; back only at the end of a path.
-      const list = on.length ? on : all;
-      if (!list.length) { w.gone = true; return; }
-      const straight = list.reduce((a, b) => (b.ux * w.segment.ux + b.uy * w.segment.uy > a.ux * w.segment.ux + a.uy * w.segment.uy ? b : a));
-      w.segment = this.random() < 0.6 ? straight : list[Math.floor(this.random() * list.length)];
-    }
-    const s = w.segment, tx = s.ax + s.ux * w.along - s.uy * s.side * w.keep, ty = s.ay + s.uy * w.along + s.ux * s.side * w.keep;
-    // Step aside for the player, trees and lamps.
-    let ox = 0, oy = 0;
-    const avoid = (x: number, y: number, room: number) => {
-      const dx = w.x - x, dy = w.y - y, d = Math.hypot(dx, dy);
-      if (d > room || d < 1e-4) return;
-      const push = room - d, sideways = dx * -s.uy + dy * s.ux >= 0 ? 1 : -1;
-      ox += (dx / d) * push * 0.5 - s.uy * sideways * push;
-      oy += (dy / d) * push * 0.5 + s.ux * sideways * push;
-    };
-    const d = Math.hypot(w.x - player.x, w.y - player.y);
-    avoid(player.x, player.y, 1.5);
-    if (d < 70) for (const t of this.near(w.x, w.y)) avoid(t.x, t.y, t.r + 0.5);
-    const quick = Math.min(1, dt * 4);
-    w.dodge[0] += (ox - w.dodge[0]) * quick;
-    w.dodge[1] += (oy - w.dodge[1]) * quick;
-    const follow = Math.min(1, dt * 3.2), x0 = w.x, y0 = w.y;
-    let x = w.x + (tx + w.dodge[0] - w.x) * follow, y = w.y + (ty + w.dodge[1] - w.y) * follow;
-    [x, y] = this.solids.resolve(x, y, 0.34) ?? [x0, y0];
-    [w.x, w.y] = [x, y];
-    const went = Math.hypot(x - x0, y - y0), speed = went / Math.max(dt, 1e-3);
-    if (speed > 0.25) p.heading = turn(p.heading, Math.atan2(x - x0, y - y0), Math.min(1, dt * 6));
-    p.pace += (Math.min(1, speed / 1.1) - p.pace) * Math.min(1, dt * 7);
-    p.phase += (went * 5.1) / p.height + (1 - p.pace) * dt * 0.9 * (this.calm ? 0 : 1);
-    p.x = x; p.y = y;
-    const goal = show && d < GONE - 8 ? Math.min(1, Math.max(0.12, (d - 0.35) / 0.4)) : 0;
-    p.fade += Math.sign(goal - p.fade) * Math.min(Math.abs(goal - p.fade), dt * 1.6);
+  /** Where a walker should be: beside the middle of the path. */
+  private goal(w: Walker): Vec2 {
+    const s = w.segment;
+    return [s.ax + s.ux * w.along - s.uy * s.side * w.keep, s.ay + s.uy * w.along + s.ux * s.side * w.keep];
   }
 
-  private drive(dt: number, player: { x: number; y: number }) {
+  /** The nearest path for a cat that ran off. */
+  private rejoin(w: Walker) {
+    let best = Infinity;
+    for (const s of this.segments) {
+      const t = Math.min(s.length, Math.max(0, (w.x - s.ax) * s.ux + (w.y - s.ay) * s.uy)), d = Math.hypot(s.ax + s.ux * t - w.x, s.ay + s.uy * t - w.y);
+      if (d < best) { best = d; w.segment = s; w.along = t; }
+    }
+  }
+
+  /** Moves someone to a point as far as there is room, at `most` metres. Never into the visitor. */
+  private shift(o: { x: number; y: number }, shape: Shape, x: number, y: number, most: number) {
+    const p = this.props.resolve(x, y, shape.r, shape);
+    if (!p) return;
+    const dx = p[0] - o.x, dy = p[1] - o.y, k = Math.min(1, most / (Math.hypot(dx, dy) || 1)), nx = o.x + dx * k, ny = o.y + dy * k, v = this.visitor;
+    const now = Math.hypot(nx - v.x, ny - v.y);
+    if (now < v.shape.r + shape.r && now < Math.hypot(o.x - v.x, o.y - v.y)) return;
+    // Cut short, the step may end in a wall.
+    const q = k < 1 ? this.solids.resolve(nx, ny, shape.r) : p;
+    if (q) [o.x, o.y] = [shape.x, shape.y] = q;
+  }
+
+  private walk(w: Walker, dt: number, player: Player, show: boolean) {
+    const p = w.pose, d = Math.hypot(w.x - player.x, w.y - player.y), x0 = w.x, y0 = w.y;
+    w.rest -= dt;
+    if (w.flee > 0) {
+      if ((w.flee -= dt) <= 0) this.rejoin(w);
+      const l = Math.hypot(...w.aside) || 1, step = FLEE * dt;
+      this.shift(w, w.shape, w.x + (w.aside[0] / l) * step, w.y + (w.aside[1] / l) * step, step * 1.2);
+      // Blocked: try another way, still away from the visitor.
+      if (Math.hypot(w.x - x0, w.y - y0) < step * 0.4) {
+        const a = Math.atan2(w.x - player.x, w.y - player.y) + (this.random() - 0.5) * 3;
+        w.aside = [Math.sin(a), Math.cos(a)];
+      }
+      if (w.flee <= 0) w.aside = [0, 0];
+    } else {
+      const moving = !this.calm && w.rest <= 0;
+      // Someone who is held up does not leave their place on the path behind.
+      if (moving && w.lag < 1.7) w.along += w.speed * dt;
+      while (w.along > w.segment.length) {
+        w.along -= w.segment.length;
+        const all = this.from.get(w.segment.b) ?? [], on = all.filter(s => s.b !== w.segment.a);
+        // Mostly straight on; back only at the end of a path.
+        const list = on.length ? on : all;
+        if (!list.length) { w.gone = true; return; }
+        const straight = list.reduce((a, b) => (b.ux * w.segment.ux + b.uy * w.segment.uy > a.ux * w.segment.ux + a.uy * w.segment.uy ? b : a));
+        w.segment = this.random() < 0.6 ? straight : list[Math.floor(this.random() * list.length)];
+      }
+      const s = w.segment, [tx, ty] = this.goal(w);
+      // Step aside for the visitor, trees, lamps, buses and each other.
+      let ox = 0, oy = 0;
+      if (d < 70) this.props.near(w.x, w.y, 0.9, w.shape, (o, gap, nx, ny) => {
+        const push = (o === player.shape ? 0.9 : 0.62) + (w.cat ? 0 : 0.1) - gap;
+        if (push <= 0) return;
+        const sideways = nx * -s.uy + ny * s.ux >= 0 ? 1 : -1;
+        ox += nx * push * 0.5 - s.uy * sideways * push;
+        oy += ny * push * 0.5 + s.ux * sideways * push;
+      });
+      const long = Math.max(1, Math.hypot(ox, oy) / 1.1), quick = Math.min(1, dt * 4);
+      w.dodge[0] += (ox / long - w.dodge[0]) * quick;
+      w.dodge[1] += (oy / long - w.dodge[1]) * quick;
+      const follow = Math.min(1, dt * 3.2), most = (w.look > 0 ? 1.9 : w.speed * 1.5 + 0.2) * dt;
+      if (!this.calm) this.shift(w, w.shape, w.x + (tx + w.dodge[0] + w.aside[0] - w.x) * follow, w.y + (ty + w.dodge[1] + w.aside[1] - w.y) * follow, most);
+      w.lag = Math.hypot(tx - w.x, ty - w.y);
+      // Held up for long: turn round, and if that does not help either, start somewhere else.
+      w.held = moving && w.lag > 1.6 && Math.hypot(w.x - x0, w.y - y0) < 0.25 * dt ? w.held + dt : Math.max(0, w.held - dt * 0.5);
+      if (w.held > 3 && w.held < 3 + dt) {
+        const back = this.segments.find(o => o.a === s.b && o.b === s.a);
+        if (back) { w.along = Math.min(back.length, Math.max(0, (w.x - back.ax) * back.ux + (w.y - back.ay) * back.uy)); w.segment = back; }
+      }
+    }
+    const went = Math.hypot(w.x - x0, w.y - y0), speed = went / Math.max(dt, 1e-3);
+    if (w.look > 0 && !w.cat) p.heading = turn(p.heading, Math.atan2(player.x - w.x, player.y - w.y), Math.min(1, dt * 5));
+    else if (speed > 0.25) p.heading = turn(p.heading, Math.atan2(w.x - x0, w.y - y0), Math.min(1, dt * (w.flee > 0 ? 12 : 6)));
+    p.pace += (Math.min(1, speed / 1.1) - p.pace) * Math.min(1, dt * 7);
+    p.phase += (went * 5.1) / p.height + (1 - p.pace) * dt * 0.9 * (this.calm ? 0 : 1);
+    p.x = w.x; p.y = w.y;
+    const goal = show && d < GONE - 8 && w.held < 9 ? 1 : 0;
+    p.fade += Math.sign(goal - p.fade) * Math.min(Math.abs(goal - p.fade), dt * 1.6);
+    if (w.held >= 9 && p.fade <= 0) w.gone = true;
+  }
+
+  /** The visitor touched someone. */
+  private bump(o: Nerves, player: Player, who: 'person' | 'cat', at: { x: number; y: number }, seated = false) {
+    if (o.cool > 0) return;
+    const away = Math.atan2(at.x - player.x, at.y - player.y), way = player.speed < 0 ? player.heading + Math.PI : player.heading, ux = Math.sin(way), uy = Math.cos(way);
+    // To the other side than the visitor, who can then go on.
+    const side = -player.round.side || (Math.sin(away - way) >= 0 ? 1 : -1), hard = Math.min(1, Math.abs(player.speed) / 6);
+    o.cool = 0.9;
+    o.look = 1.8;
+    if (!this.calm) {
+      if (who === 'cat') { o.flee = 1.5; o.aside = [Math.sin(away) + uy * side * 0.8, Math.cos(away) - ux * side * 0.8]; }
+      else {
+        o.swing = [o.swing[0] + Math.sin(away) * (0.6 + hard * 0.7), o.swing[1] + Math.cos(away) * (0.6 + hard * 0.7)];
+        if (!seated) o.aside = [uy * side * 0.8 + ux * 0.15, -ux * side * 0.8 + uy * 0.15];
+      }
+    }
+    if (this.silent > 0) return;
+    this.silent = 9;
+    const lines = who === 'cat' ? SAY.cat : player.mode === 'bike' ? SAY.ride : SAY.person;
+    this.line = lines[Math.floor(this.random() * lines.length)];
+  }
+  /** What someone just said, once. */
+  heard(): string | null { const line = this.line; this.line = null; return line; }
+
+  /** Lets a bump die away, and turns the head to the visitor meanwhile. */
+  private calmDown(o: Nerves, pose: Pose, player: Player, dt: number) {
+    o.cool -= dt;
+    o.look -= dt;
+    for (const k of [0, 1] as const) {
+      o.swing[k] += (-o.sway[k] * 70 - o.swing[k] * 7) * Math.min(dt, 0.03);
+      o.sway[k] = Math.min(0.12, Math.max(-0.12, o.sway[k] + o.swing[k] * Math.min(dt, 0.03)));
+    }
+    if (o.look <= 0 && Math.hypot(pose.x - player.x, pose.y - player.y) > 1.3) { const k = Math.min(1, dt * 1.5); o.aside[0] -= o.aside[0] * k; o.aside[1] -= o.aside[1] * k; }
+    const off = o.look > 0 ? turn(0, Math.atan2(player.x - pose.x, player.y - pose.y) - pose.heading, 1) : 0, s = Math.sin(pose.heading), c = Math.cos(pose.heading), old = pose.nudge?.[2] ?? 0;
+    pose.nudge = [o.sway[0] * c - o.sway[1] * s, -(o.sway[0] * s + o.sway[1] * c), old + (Math.max(-1.15, Math.min(1.15, off)) - old) * Math.min(1, dt * 7)];
+  }
+
+  /** Where a bus is when it has gone `s` metres: its two axles are on the way. */
+  private axles(s: number) {
+    const track = this.track!, f = track.point(Math.min(track.length, s - BUS.front)), r = track.point(Math.max(0, s - BUS.rear)), span = BUS.rear - BUS.front, heading = Math.atan2(f[0] - r[0], f[1] - r[1]);
+    const k = BUS.rear * (Math.hypot(f[0] - r[0], f[1] - r[1]) / span);
+    return { x: r[0] + Math.sin(heading) * k, y: r[1] + Math.cos(heading) * k, heading };
+  }
+
+  private drive(dt: number, player: Player) {
     const track = this.track;
     if (!track) return;
+    const crowd = [...this.walkers.filter(w => !w.gone), ...this.seats.filter(s => s.spot && !s.pose.sit)].map(w => w.shape);
     this.buses.forEach((b, i) => {
-      const nose = track.point(Math.min(track.length, b.s + 2.75 + 1.6)), dx = player.x - nose[0], dy = player.y - nose[1], ux = Math.sin(b.heading), uy = Math.cos(b.heading);
-      const ahead = dx * ux + dy * uy, beside = Math.abs(dx * uy - dy * ux), other = this.buses[1 - i], gap = other ? (other.s - b.s + track.length) % track.length : Infinity;
-      // Slower in bends; stops for the visitor and behind the other bus.
+      const other = this.buses[1 - i], space = other ? (other.s - b.s + track.length) % track.length : Infinity;
+      // Slower in bends; stops for the visitor, for anyone on the road, and behind the other bus.
       const bend = Math.abs(turn(0, Math.atan2(track.point(b.s + 9)[0] - b.x, track.point(b.s + 9)[1] - b.y) - b.heading, 1));
-      let goal = Math.max(2.2, 6.2 - bend * 9);
-      if ((ahead > -1.5 && ahead < 11 && beside < 1.9) || gap < 16) goal = 0;
-      if (this.calm) goal = 0;
-      b.speed += Math.max(-4.5 * dt, Math.min(1.1 * dt, goal - b.speed));
-      b.s = (b.s + Math.max(0, b.speed) * dt) % track.length;
-      const f = track.point(Math.min(track.length, b.s - BUS.front)), r = track.point(Math.max(0, b.s - BUS.rear)), span = BUS.rear - BUS.front, h = Math.atan2(f[0] - r[0], f[1] - r[1]);
-      b.heading = h;
-      b.x = r[0] + Math.sin(h) * BUS.rear * (Math.hypot(f[0] - r[0], f[1] - r[1]) / span);
-      b.y = r[1] + Math.cos(h) * BUS.rear * (Math.hypot(f[0] - r[0], f[1] - r[1]) / span);
+      let goal = Math.max(2.2, 6.2 - bend * 9), left = Infinity;
+      const near = (o: { x: number; y: number }) => Math.hypot(o.x - b.x, o.y - b.y) < 18, front = b.s + BUS.length / 2;
+      const way = near(player) || crowd.some(near) ? Array.from({ length: 13 }, (_, k) => track.point(Math.min(track.length, front - 1 + k))) : [];
+      const room = (o: Shape, side: number) => way.forEach(([x, y], k) => { if (Math.hypot(o.x - x, o.y - y) < BUS.width / 2 + o.r + side) left = Math.min(left, k - 1); });
+      if (way.length) {
+        room(player.shape, 0.35);
+        // Someone who does not move on is passed at walking pace after a while; they are pushed to the side.
+        if (b.waited < 7) for (const o of crowd) if (near(o)) room(o, 0.05);
+      }
+      goal = Math.min(goal, Math.sqrt(5 * Math.max(0, left - 1.6)));
+      if (space < 16 || this.calm) goal = 0;
+      b.waited = goal < 0.3 && b.speed < 0.3 ? b.waited + dt : Math.max(0, b.waited - dt * 2);
+      if (b.waited >= 7) goal = Math.min(goal, 1);
+      b.speed += Math.max(-(left < 3 ? 12 : 5) * dt, Math.min(1.1 * dt, goal - b.speed));
+      const next = (b.s + Math.max(0, b.speed) * dt) % track.length, at = this.axles(next), to = { ...b.shape, x: at.x, y: at.y, ux: Math.cos(at.heading), uy: -Math.sin(at.heading) };
+      const v = player.shape, close = gap(to, v.x, v.y).d;
+      // Whatever happens, never into the visitor.
+      if (b.x && close < v.r + 0.05 && close < gap(b.shape, v.x, v.y).d) b.speed = 0;
+      else { b.s = next; Object.assign(b, at); Object.assign(b.shape, to); }
       b.mesh.position.set(b.x, 0, -b.y);
-      b.mesh.rotation.y = -h;
+      b.mesh.rotation.y = -b.heading;
       // The ends of the way lie on the public road, more than 100 m from the gate.
       b.mesh.visible = b.s > 6 && b.s < track.length - 6;
     });
   }
 
-  private rest(dt: number, x: number, y: number, share: number) {
+  private rest(dt: number, player: Player, share: number) {
+    const { x, y } = player;
     if (this.tick % 20 === 0) {
       const count = Math.round(SEATED * share), wanted = this.spots.map(s => ({ s, d: Math.hypot(s.x - x, s.y - y) })).filter(e => e.d < FAR).sort((a, b) => a.d - b.d).slice(0, count);
       const free = new Set(wanted.map(e => e.s));
       for (const seat of this.seats) if (seat.spot && !free.delete(seat.spot)) seat.spot = null;
       for (const seat of this.seats) {
         if (seat.spot || seat.pose.fade > 0) continue;
-        const [next] = free;
+        // Nobody appears on top of the visitor, nor beside them except on arrival.
+        const next = [...free].find(s => Math.hypot(s.x - x, s.y - y) > (this.settle ? 1.6 : 9));
         if (!next) break;
         free.delete(next);
         seat.spot = next;
+        Object.assign(seat, nerves(PERSON));
         Object.assign(seat.pose, { x: next.x, y: next.y, heading: next.heading, sit: next.sit, phase: next.seed });
       }
+      // A new place is taken once the person has faded away from the old one.
+      if (this.seats.every(s => s.spot) || this.tick > this.since + 90) this.settle = false;
     }
-    for (const { spot, pose } of this.seats) {
-      const d = Math.hypot(pose.x - x, pose.y - y), goal = spot ? Math.min(1, Math.max(0.12, (d - 0.35) / 0.4)) : 0;
+    for (const seat of this.seats) {
+      const { spot, pose, shape } = seat, goal = spot ? 1 : 0;
+      if (spot?.sit) {
+        // The knees of a seated person stick out in front of the bench.
+        pose.heading = turn(pose.heading, spot.heading + (seat.look > 0 ? turn(0, Math.atan2(x - pose.x, y - pose.y) - spot.heading, 0.2) : 0), Math.min(1, dt * 4));
+        shape.x = pose.x + Math.sin(pose.heading) * 0.26;
+        shape.y = pose.y + Math.cos(pose.heading) * 0.26;
+      } else if (spot) {
+        const [x0, y0] = [pose.x, pose.y];
+        shape.x = x0; shape.y = y0;
+        const tx = spot.x + seat.aside[0], ty = spot.y + seat.aside[1], k = Math.min(1, dt * 4);
+        if (!this.calm && Math.hypot(tx - x0, ty - y0) > 0.02) this.shift(pose, shape, x0 + (tx - x0) * k, y0 + (ty - y0) * k, 1.8 * dt);
+        const went = Math.hypot(pose.x - x0, pose.y - y0);
+        pose.pace += (Math.min(1, went / dt / 1.1) - pose.pace) * Math.min(1, dt * 8);
+        pose.phase += went * 5.1;
+        pose.heading = turn(pose.heading, seat.look > 0 ? Math.atan2(x - pose.x, y - pose.y) : spot.heading, Math.min(1, dt * 4));
+      }
+      this.calmDown(seat, pose, player, dt);
       pose.fade += Math.sign(goal - pose.fade) * Math.min(Math.abs(goal - pose.fade), dt * 1.6);
       if (!this.calm) pose.phase += dt * 0.9;
     }
   }
 
   /** `night` goes from 0 by day to 1 at night, when fewer people are about. */
-  update(dt: number, player: { x: number; y: number }, camera: PerspectiveCamera, night = 0) {
+  update(dt: number, player: Player, camera: PerspectiveCamera, night = 0) {
     const { x, y } = player, first = !(Math.hypot(x - this.last[0], y - this.last[1]) < 40);
-    if (!this.known && this.tick % 30 === 0) {
-      const found = this.scene.getObjectByName('environment');
-      if (found) { this.known = true; this.learn(found); }
-    }
+    this.visitor = player;
+    this.silent -= dt;
+    if (first) { this.settle = true; this.since = this.tick; }
     this.last = [x, y];
     const share = 1 - night * 0.72, e = camera.matrixWorld.elements, view: Vec2 = [-e[8], e[10]];
     while (this.walkers.length < WALKERS + CATS && this.segments.length) {
       const cat = this.walkers.length >= WALKERS;
-      this.walkers.push({ segment: this.segments[0], along: 0, speed: cat ? 0.75 : 1.05 + this.random() * 0.5, x: 0, y: 0, dodge: [0, 0], keep: cat ? 1 : 0.55 + this.random() * 0.45, rest: 0, gone: true,
+      this.walkers.push({ ...nerves(cat ? CAT : PERSON), cat, lag: 0, held: 0, segment: this.segments[0], along: 0, speed: cat ? 0.75 : 1.05 + this.random() * 0.5, x: 0, y: 0, dodge: [0, 0], keep: cat ? 1 : 0.55 + this.random() * 0.45, rest: 0, gone: true,
         pose: { x: 0, y: 0, heading: 0, height: cat ? 1 + this.random() * 0.15 : 0.92 + this.random() * 0.15, phase: this.random() * 40, pace: 1, sit: 0, fade: 0 } });
+    }
+    const met = player.touch;
+    if (met) {
+      const w = this.walkers.find(w => w.shape === met), s = this.seats.find(s => s.shape === met);
+      if (w) { this.bump(w, player, w.cat ? 'cat' : 'person', w); if (!w.cat) w.rest = Math.max(w.rest, 1.5); else if (!this.calm) w.rest = 0; }
+      else if (s) this.bump(s, player, 'person', s.pose, s.pose.sit > 0.5);
     }
     const drawn: { pose: Pose; look: Float32Array }[] = [];
     this.walkers.forEach((w, i) => {
       const cat = i >= WALKERS, show = cat || i < WALKERS * share, far = Math.hypot(w.x - x, w.y - y) > (cat ? 60 : GONE);
       if (first || (w.gone && this.tick % 15 === i % 15) || (far && !w.gone && (w.pose.fade <= 0 || far))) this.send(w, x, y, first ? (cat ? 5 : NEAR) : cat ? 25 : 45, cat ? 45 : FAR, first ? null : view);
-      if (w.gone) { w.pose.fade = 0; w.pose.x = x; w.pose.y = y; } else this.walk(w, dt, player, show);
+      if (w.gone) { w.pose.fade = 0; w.pose.x = x; w.pose.y = y; } else { this.walk(w, dt, player, show); this.calmDown(w, w.pose, player, dt); }
       if (first && !w.gone && show) w.pose.fade = 1;
       if (cat) {
         // Cats walk a little, then sit down for a while.
         if (w.rest < -5 && this.random() < dt * 0.25) w.rest = 6 + this.random() * 14;
-        w.pose.sit += ((w.rest > 0.4 || this.calm ? 1 : 0) - w.pose.sit) * Math.min(1, dt * 4);
+        // A startled one jumps first.
+        w.pose.sit = w.flee > 1.15 ? -0.26 * Math.sin(((1.5 - w.flee) / 0.35) * Math.PI) : Math.max(0, w.pose.sit) + ((w.rest > 0.4 || this.calm ? 1 : 0) - Math.max(0, w.pose.sit)) * Math.min(1, dt * 4);
         w.pose.phase += w.pose.pace * dt * 6;
         this.cats.set(i - WALKERS, w.pose);
       } else drawn.push({ pose: w.pose, look: this.looks[i] });
     });
-    this.rest(first ? 1 : dt, x, y, share);
+    this.rest(first ? 1 : dt, player, share);
     this.seats.forEach((s, i) => drawn.push({ pose: s.pose, look: this.looks[WALKERS + i] }));
     // Those behind the camera are left out, except near ones, whose shadow may fall into the picture.
     const c = camera.position, ahead = (p: Pose, far: number) => far < 14 || ((p.x - c.x) * view[0] + (p.y + c.z) * view[1]) / Math.hypot(view[0], view[1]) > far * 0.5;
@@ -419,15 +562,16 @@ export class Life {
     this.people.show(order.length - fine);
     this.cats.changed();
     this.drive(dt, player);
+    this.props.movers = [player.shape, ...this.walkers.filter(w => !w.gone && w.pose.fade > 0.3).map(w => w.shape), ...this.seats.filter(s => s.pose.fade > 0.3).map(s => s.shape), ...this.buses.filter(b => b.mesh.visible).map(b => b.shape)];
     this.birds.visible = night < 0.5;
     this.tick++;
   }
 
   state(): LifeState {
-    const at = ({ x, y, fade }: Pose) => ({ x, y, fade });
+    const at = ({ x, y, fade, sit, heading }: Pose, look: number) => ({ x, y, fade, sit, heading, look });
     return {
-      people: [...this.walkers.slice(0, WALKERS).filter(w => !w.gone).map(w => at(w.pose)), ...this.seats.filter(s => s.spot).map(s => at(s.pose))],
-      buses: this.buses.map(({ x, y }) => ({ x, y })), cats: this.walkers.slice(WALKERS).filter(w => !w.gone).map(w => at(w.pose)),
+      people: [...this.walkers.slice(0, WALKERS).filter(w => !w.gone).map(w => at(w.pose, w.look)), ...this.seats.filter(s => s.spot).map(s => at(s.pose, s.look))],
+      buses: this.buses.map(({ x, y, heading, speed }) => ({ x, y, heading, speed })), cats: this.walkers.slice(WALKERS).filter(w => !w.gone).map(w => ({ x: w.x, y: w.y, flee: w.flee })),
     };
   }
 
