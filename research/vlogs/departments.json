@@ -1,0 +1,1091 @@
+[
+ {
+  "id": "environmental-2",
+  "problem": "Only the north wing exists in the layout. The real block is a U round a grass court; the long wing beside CIS and the wing on the avenue side are missing.",
+  "correct": "One 3-storey U: north wing (the present footprint), a wing about 9 m wide and 50 m long on the CIS side, and a shorter wing of about 27 m on the avenue side. Open to the south-east, where environmental-1 now closes it. This is Environmental Engineering: a dark red-brown name board with white capitals stands in the planted verge at its avenue corner. Avenue side: cream piers, grey bands, windows under white hoods. CIS side: three bands of patterned concrete screens. Outline drawn from the 2017 aerial fitted to our footprints (about 4 m error).",
+  "position": [
+   -64,
+   182
+  ],
+  "outline": [
+   [
+    -88.6,
+    187.6
+   ],
+   [
+    -72.5,
+    161.0
+   ],
+   [
+    -64.8,
+    165.7
+   ],
+   [
+    -75.8,
+    183.8
+   ],
+   [
+    -64.8,
+    190.6
+   ],
+   [
+    -43.8,
+    156.6
+   ],
+   [
+    -36.1,
+    161.3
+   ],
+   [
+    -62.2,
+    203.9
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "I1r23YNmXQs@00:05",
+   "I1r23YNmXQs@04:16",
+   "iaAcPn-oGZE@07:40",
+   "iaAcPn-oGZE@07:50",
+   "eAmoM-ba8C4@00:23",
+   "GVx59qI3cH4@01:44",
+   "fB3mJHh6Yk4@02:21",
+   "ZzIet10X98Y@09:00",
+   "ZzIet10X98Y@01:58"
+  ],
+  "confidence": "confirmed",
+  "storeys": 3
+ },
+ {
+  "id": "environmental-1",
+  "problem": "Named Environmental Engineering, block 1.",
+  "correct": "This is the newer Economics and Management Sciences block, built after 2017, not Environmental. 3 storeys, flat roof with a strong dark grey parapet band all round and a cream stair box on top. The south-east end facing the car yard is blank cream-yellow either side of a recessed grey centre strip with paired windows. Avenue side has narrow windows in deep grey hoods and a recessed stair. Sits almost against the older Environmental wing to its north.",
+  "position": [
+   -57,
+   154
+  ],
+  "outline": null,
+  "evidence": [
+   "I1r23YNmXQs@00:03",
+   "I1r23YNmXQs@04:16",
+   "I1r23YNmXQs@05:20",
+   "eAmoM-ba8C4@00:29",
+   "iaAcPn-oGZE@08:15",
+   "iaAcPn-oGZE@08:35"
+  ],
+  "confidence": "likely",
+  "storeys": 3,
+  "wall": "#e6d58f",
+  "trim": "#77736c"
+ },
+ {
+  "id": "electronic-1",
+  "problem": "The three Electronic outlines stand apart. The real department is one joined complex round two courts; the west link, middle spine and north range are missing.",
+  "correct": "Join electronic-1, electronic-2 and electronic-labs. Add (1) a west link about 9 m wide from electronic-1 to electronic-2, facing the car yard: 3 storeys, sloping window hoods, DEPARTMENT OF ELECTRONIC ENGINEERING in black on the band above the ground floor; (2) a low middle spine about 12 m wide between the small west court and the large east court; (3) a 2-storey north range along the CIS side of the large court. The large court is a lawn split in four by a cross path with a round centre, with 2-storey open corridors on all sides.",
+  "position": [
+   -26,
+   132
+  ],
+  "outline": [
+   [
+    -38.8,
+    152.5
+   ],
+   [
+    -23.3,
+    126.3
+   ],
+   [
+    -15.6,
+    131.1
+   ],
+   [
+    -31.0,
+    157.4
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "eAmoM-ba8C4@00:29",
+   "eAmoM-ba8C4@00:38",
+   "do3oeiLiTHU@04:26",
+   "do3oeiLiTHU@04:35",
+   "iaAcPn-oGZE@08:47",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "confirmed",
+  "storeys": 3
+ },
+ {
+  "id": "electronic-1",
+  "problem": "Middle spine between the two courts is missing.",
+  "correct": "Low flat-roofed link running north-west to south-east between the small and large courts, 2 storeys at most.",
+  "position": [
+   3,
+   140
+  ],
+  "outline": [
+   [
+    -19.5,
+    171.3
+   ],
+   [
+    -11.7,
+    173.4
+   ],
+   [
+    10.0,
+    132.8
+   ],
+   [
+    9.3,
+    124.6
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "eAmoM-ba8C4@00:38",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "confirmed",
+  "storeys": 2
+ },
+ {
+  "id": "electronic-labs",
+  "problem": "The north range of the large court is missing.",
+  "correct": "2-storey range with open corridors and white piers closing the court on the CIS side, joined to the top of the east wing. Its CIS side runs close to building-19, which may be part of the same range.",
+  "position": [
+   4,
+   173
+  ],
+  "outline": [
+   [
+    -13.1,
+    174.2
+   ],
+   [
+    14.4,
+    191.5
+   ],
+   [
+    20.0,
+    182.5
+   ],
+   [
+    -7.7,
+    164.7
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "eAmoM-ba8C4@00:38",
+   "GVx59qI3cH4@01:44",
+   "fB3mJHh6Yk4@02:21"
+  ],
+  "confidence": "confirmed",
+  "storeys": 2
+ },
+ {
+  "id": "electronic-labs",
+  "problem": "No filmed look.",
+  "correct": "Partly seen (roof and court side). 2 storeys, L-shaped, flat pale roof with a cream stair head at the north corner. Court side: white-cream piers, wide dark openings on both floors, pale sills. The outer side facing the bare ground was not seen at ground level.",
+  "position": [
+   24,
+   152
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "eAmoM-ba8C4@00:23",
+   "eAmoM-ba8C4@00:38",
+   "KKaAEgqjQMo@00:22"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: court side and roof",
+  "storeys": 2,
+  "wall": "#e3dcc6",
+  "trim": "#cfc8b4",
+  "window": "#3f4040"
+ },
+ {
+  "id": "electronic-2",
+  "problem": "Shown as an unnamed Electronic block; Telecommunications is placed at telecom-labs.",
+  "correct": "Its south-west end is the Department of Telecommunications Engineering. 3 storeys of cream wall with sloping hooded windows and grey bands, a taller blank stair block at the right-hand end, the name in dark capitals in a framed panel beside the door, steps with a steel rail, and a white banner along the roof edge. Faces the sandy car yard. The south-east side has two or three rows of paired square windows and solar panels on the roof.",
+  "position": [
+   -8,
+   121
+  ],
+  "outline": null,
+  "evidence": [
+   "iaAcPn-oGZE@08:57",
+   "do3oeiLiTHU@04:15",
+   "do3oeiLiTHU@04:18",
+   "eAmoM-ba8C4@00:38"
+  ],
+  "confidence": "confirmed",
+  "storeys": 3,
+  "wall": "#e9dfc0",
+  "trim": "#a79f92"
+ },
+ {
+  "id": "telecom-labs",
+  "problem": "May be taken for the Telecommunications Department.",
+  "correct": "Labs only (19B on the board). Seen from above: 2-storey flat grey-roofed cream block at the north-west end of the second vault row, wider than the vaults, with square windows in pairs along the upper floor, AC units along the roof edge, and a white raised roof stair with a curved wall at its south end. The vaults start directly against it.",
+  "position": [
+   -86,
+   34
+  ],
+  "outline": null,
+  "evidence": [
+   "V6_uXQGVT2Q@04:22",
+   "eAmoM-ba8C4@00:38",
+   "6c4yF5992KE@04:23"
+  ],
+  "confidence": "likely",
+  "storeys": 2,
+  "wall": "#cfcdc4",
+  "trim": "#e6e4dc",
+  "roof": "#a9a29c"
+ },
+ {
+  "id": "industrial-labs",
+  "problem": "No filmed look.",
+  "correct": "Partly seen (from above, south and east sides). 2 storeys, large plain grey-beige flat roof with a thin parapet. At the south corner a sunken open terrace holds a concrete stair with solid white walls; below it a one-storey flat roof with a water tank links to the first vault. White-cream walls, few windows. Joined to mechanical-block on the north side.",
+  "position": [
+   -57,
+   45
+  ],
+  "outline": null,
+  "evidence": [
+   "V6_uXQGVT2Q@04:22",
+   "eAmoM-ba8C4@00:38",
+   "6c4yF5992KE@04:23",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: roof, south corner",
+  "storeys": 2,
+  "wall": "#d5d2c8",
+  "trim": "#e6e4dc",
+  "roof": "#b5a79f"
+ },
+ {
+  "id": "building-04",
+  "problem": "Check the order of bays, the forecourt and what is opposite.",
+  "correct": "Walking up the curved lane from the avenue, the screened Environmental block is first on the right, then CIS. CIS front, from the near (west) end: white bays, grey-brown CIS bay with the name, white bays with yellow-beige pilasters, tall dark-glass entrance bay with grey marble steps, then a second plain grey-brown bay at the far east end. Paved forecourt about 8 to 10 m deep in grey blocks with thin red-pink lines, then a grass strip, a concrete footpath, lamp posts and the lane. The hall runs right through to a back door facing the Electronic range. The strip behind CIS, between it and the Electronic north range, was rough rubble ground with shrubs and stacked branches in 2022; the plain white back wall has small windows with sun hoods and AC units.",
+  "position": [
+   -20,
+   197
+  ],
+  "outline": null,
+  "evidence": [
+   "A8XFuZhuknQ@04:16",
+   "A8XFuZhuknQ@04:24",
+   "A8XFuZhuknQ@04:34",
+   "A8XFuZhuknQ@04:40",
+   "A8XFuZhuknQ@05:00",
+   "do3oeiLiTHU@05:23",
+   "fB3mJHh6Yk4@02:11",
+   "ZzIet10X98Y@08:55",
+   "ZzIet10X98Y@10:20"
+  ],
+  "confidence": "confirmed",
+  "storeys": 3
+ },
+ {
+  "id": "hostel-mbq",
+  "problem": "Modelled as a 4-storey white and bright blue hostel.",
+  "correct": "The hostel facing CIS is 3 storeys, pale cream and unpainted-brick panels in a cream frame, with patterned screen panels, open corridors and dark window slots. A wall of buff concrete-block panels between posts, about 2 m high, runs along the lane with a grass strip, young trees and a low kerb. From the air its folded wings look pale grey, not blue. This is number 45 on the campus board (MBQ-II). The white and blue facade at 6c4yF5992KE@04:27 (about 2017) carries no name, so do not put bright blue on this side.",
+  "position": [
+   -55,
+   285
+  ],
+  "outline": null,
+  "evidence": [
+   "A8XFuZhuknQ@04:36",
+   "A8XFuZhuknQ@04:37",
+   "A8XFuZhuknQ@04:39",
+   "do3oeiLiTHU@00:44",
+   "6c4yF5992KE@04:23"
+  ],
+  "confidence": "likely",
+  "storeys": 3,
+  "wall": "#d9cda6",
+  "trim": "#cbbd97"
+ },
+ {
+  "id": "boys-hostel-1",
+  "problem": "Five parts named only Boys Hostel.",
+  "correct": "Number 44 on the campus board: MBQ Hostel I. 3 storeys, brick-red panels, cream frame, ochre bands; two folded wings round a bare earth court with a row of tall trees. Low one-storey pale outbuildings and a block wall behind.",
+  "position": [
+   -150,
+   320
+  ],
+  "outline": null,
+  "evidence": [
+   "do3oeiLiTHU@00:44",
+   "iaAcPn-oGZE@05:20",
+   "iaAcPn-oGZE@05:50",
+   "iaAcPn-oGZE@07:10",
+   "6c4yF5992KE@04:23"
+  ],
+  "confidence": "likely",
+  "storeys": 3
+ },
+ {
+  "id": "textile",
+  "problem": "Modelled 2 storeys and alone. The west link and the east wing of the court are missing.",
+  "correct": "3 storeys. Cream-yellow, grey-brown bands at each floor, windows in pairs inside sloping grey hoods. The entrance is at the left (north-west) end: a small blue sign DEPARTMENT OF TEXTILE ENGINEERING over a recessed door, a tall panel of diamond screen blocks above it, a paved ramp between planted beds and red clay pots. Left of it a stair box with close upright grey slats. A big round tree hides the corner.",
+  "position": [
+   40,
+   88
+  ],
+  "outline": [
+   [
+    14.4,
+    112.1
+   ],
+   [
+    20.7,
+    115.7
+   ],
+   [
+    29.4,
+    101.7
+   ],
+   [
+    24.8,
+    95.7
+   ]
+  ],
+  "evidence": [
+   "iaAcPn-oGZE@09:18",
+   "iaAcPn-oGZE@09:10",
+   "iaAcPn-oGZE@09:23",
+   "6c4yF5992KE@04:23",
+   "LrZ50JNndf0@00:09",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "confirmed",
+  "storeys": 3,
+  "wall": "#e9d9a0",
+  "trim": "#958b80",
+  "outline_note": "the missing west link only, 3 storeys; it joins the end of textile-2 to the front block"
+ },
+ {
+  "id": "textile-2",
+  "problem": "Missing parts: this is only the north range of a court.",
+  "correct": "Found (court side). 3 storeys of open corridor: slim cream posts, two grey rails per floor, dark doors, thick grey roof band, white water tank on top. The court in front has a straight path from this range to the front block, with a small round bed in the middle, clipped shrubs on both sides, grass left and right, and one tall dark tree at the left corner. East wing (missing): 3 storeys, pairs of deep sloping grey hoods between cream piers, AC units. The front block's court side has open landings with grey sloping rails and rises one level above the rest.",
+  "position": [
+   48,
+   109
+  ],
+  "outline": [
+   [
+    35.8,
+    127.4
+   ],
+   [
+    41.3,
+    131.3
+   ],
+   [
+    66.6,
+    87.0
+   ],
+   [
+    60.7,
+    81.6
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "eAmoM-ba8C4@00:23",
+   "LrZ50JNndf0@00:09",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "confirmed",
+  "status": "found: court side",
+  "storeys": 3,
+  "wall": "#dccfa4",
+  "outline_note": "the missing east wing, 3 storeys",
+  "trim": "#8d8a86",
+  "window": "#2f2d2b"
+ },
+ {
+  "id": "textile-labs-1",
+  "problem": "No filmed look.",
+  "correct": "Partly seen (roof and south-east end). One big flat-roofed workshop hall, tall single volume, cream walls, small lower office strip across the north-west end. The roof is now covered in six wide bands of blue-grey solar panels with a line of small vents down the middle; bare beige in 2017. Dense trees between it and textile-labs-2. The north-west end wall is blank cream, about two storeys high.",
+  "position": [
+   72,
+   133
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:23",
+   "6c4yF5992KE@04:23",
+   "GVx59qI3cH4@01:44",
+   "fB3mJHh6Yk4@02:14",
+   "fB3mJHh6Yk4@02:07"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: roof and south-east end",
+  "storeys": 1,
+  "wall": "#dcd2b4",
+  "roof": "#8f97a3"
+ },
+ {
+  "id": "textile-labs-2",
+  "problem": "No filmed look.",
+  "correct": "Partly seen (roof). Twin of textile-labs-1: one tall hall with six roof bays divided by thin ridges and white vents, stained grey-beige, no solar panels when filmed, small lower strip at the north-west end. Bare ground and the boundary wall lie beyond it. The north-west end wall is blank cream, about two storeys high.",
+  "position": [
+   94,
+   147
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:23",
+   "6c4yF5992KE@04:23",
+   "GVx59qI3cH4@01:44",
+   "fB3mJHh6Yk4@02:14",
+   "fB3mJHh6Yk4@02:07"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: roof",
+  "storeys": 1,
+  "wall": "#d5ccb2",
+  "roof": "#b5aa9a"
+ },
+ {
+  "id": "petroleum-1",
+  "problem": "No filmed look.",
+  "correct": "Found. Long narrow 3-storey wing on the east side of the Petroleum court. The side facing petroleum-labs is a cream concrete grid filled on every floor with grey-beige patterned screen panels, with a narrow outside stair on one bay. A lawn with a few round trees lies between it and petroleum-labs, closed at the far end by a blank cream wall. Road end: cream bands with dark recessed openings. Flat pale roof with a white tank. Which side the camera faced is judged from the neighbours, not from a sign.",
+  "position": [
+   100,
+   74
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:22",
+   "6c4yF5992KE@04:23",
+   "agaomcWQd1A@00:02",
+   "agaomcWQd1A@00:16",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "likely",
+  "status": "found: garden side, road end, roof",
+  "storeys": 3,
+  "wall": "#d9cda8",
+  "trim": "#dcd6c6"
+ },
+ {
+  "id": "petroleum-3",
+  "problem": "No filmed look.",
+  "correct": "Partly seen (roof; west front likely). West wing of the Petroleum court, joined to petroleum-2 at the road end. The west side is probably the 3-storey cream-yellow front with grey bands and hooded window pairs passed after Textile, with a clipped hedge, a yellow bin and a recessed entrance at its left end. Its court side shows two or three rows of small dark windows.",
+  "position": [
+   76,
+   68
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "iaAcPn-oGZE@09:30",
+   "iaAcPn-oGZE@09:46",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "unsure",
+  "status": "partly seen: roof, probable west side",
+  "storeys": 3,
+  "wall": "#e9d9a0",
+  "trim": "#958b80"
+ },
+ {
+  "id": "petroleum-4",
+  "problem": "No filmed look.",
+  "correct": "Partly seen (roof only). Low range closing the north side of the Petroleum court, plain beige flat roof, joined to petroleum-1 and petroleum-3. About 2 storeys.",
+  "position": [
+   76,
+   88
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "eAmoM-ba8C4@00:23",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: roof",
+  "storeys": 2,
+  "wall": "#d8cfb6"
+ },
+ {
+  "id": "petroleum-2",
+  "problem": "Check the front.",
+  "correct": "Newer 3-storey block closing the road side of the Petroleum court. Road face: blank cream left and right, dark recessed grey centre strip with paired windows on each floor, grey roof band, small dark two-line name high at the left. A white stair box stands on the roof behind.",
+  "position": [
+   95,
+   53
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:22",
+   "6c4yF5992KE@04:23",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "likely",
+  "storeys": 3
+ },
+ {
+  "id": "petroleum-labs",
+  "problem": "Side facing the Petroleum court is plain.",
+  "correct": "A row of tall slanted concrete fins or struts stands along the south-west side, under a deep roof edge, with a sunken yard at the foot. The roof is one large flat plane. A small white 2-storey stair annex stands at the road end. Garden front, very likely this block: 2 storeys, pale yellow walls set back behind open corridors on both floors, round grey columns, white solid balustrades with grey undersides, grey plinth, grey double doors with white steps, a straight white outside stair, and a brick-edged path between shrubs. Labs have small dark red name boards.",
+  "position": [
+   129,
+   91
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:22",
+   "6c4yF5992KE@04:23",
+   "fZx2orfPzCo@00:01",
+   "fZx2orfPzCo@00:04",
+   "fZx2orfPzCo@00:07",
+   "fZx2orfPzCo@00:10",
+   "agaomcWQd1A@00:35",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "likely",
+  "storeys": 2
+ },
+ {
+  "id": "automotive",
+  "problem": "The south wing that joins it to central-store is missing.",
+  "correct": "A 2-storey flat wing about 10 m wide runs from the stair block to central-store. Order from the avenue: low square block with a name on its yard side, a one-storey curved wing on columns round a small lawn, then a tall blank cream stair block of 3 to 4 storeys, then this wing. The workshop has wide full-height doors onto a yard. The mapped yard road crosses this wing at about (25, 59): there is no gap in the aerials, so end the road at the wing or treat it as unconfirmed.",
+  "position": [
+   31,
+   50
+  ],
+  "outline": [
+   [
+    17.0,
+    60.0
+   ],
+   [
+    28.5,
+    67.5
+   ],
+   [
+    44.0,
+    37.5
+   ],
+   [
+    34.0,
+    30.5
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "eAmoM-ba8C4@00:29",
+   "eAmoM-ba8C4@00:38",
+   "do3oeiLiTHU@11:42",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "confirmed",
+  "storeys": 2
+ },
+ {
+  "id": "csit-offices",
+  "problem": "Named CSIT Offices only; Mathematics and Chemistry are unplaced.",
+  "correct": "The Mathematics and Chemistry boards hang over this block's north-west door, reached by the covered walk. A central corridor runs the full length to a second door with steps at the south-east end, which opens on the south campus road opposite the sandy car park. CSIT, white and 4 storeys, is the next block to the north-east. 3 storeys, cream; bands of screens with rounded upright holes beside the door.",
+  "position": [
+   33,
+   -194
+  ],
+  "outline": null,
+  "evidence": [
+   "b0wV7BCQTac@00:59",
+   "b0wV7BCQTac@01:47",
+   "b0wV7BCQTac@02:07",
+   "b0wV7BCQTac@02:15",
+   "b0wV7BCQTac@02:17",
+   "do3oeiLiTHU@12:24"
+  ],
+  "confidence": "likely",
+  "storeys": 3,
+  "wall": "#e6dfca",
+  "trim": "#cfc7b2",
+  "window": "#5a4a3a"
+ },
+ {
+  "id": "it-department",
+  "problem": "Software Engineering is unplaced.",
+  "correct": "The Software Engineering department vlog crosses the plaza from the roundabout side, enters the ground-floor corridor of this block (white walls with green, orange, blue and yellow painted panels, a red double door to an AV hall), then climbs to an upper open corridor whose room carries the Software Engineering poster. So Software uses the upper floors here.",
+  "position": [
+   -97,
+   -116
+  ],
+  "outline": null,
+  "evidence": [
+   "sWTYJgzXAvs@02:32",
+   "sWTYJgzXAvs@02:41",
+   "sWTYJgzXAvs@02:50",
+   "sWTYJgzXAvs@03:15",
+   "sWTYJgzXAvs@03:39",
+   "sWTYJgzXAvs@03:55"
+  ],
+  "confidence": "likely",
+  "storeys": 3
+ },
+ {
+  "id": "building-07",
+  "problem": "One-storey unnamed box.",
+  "correct": "The long wing of the unfinished block: 3 storeys, raw grey concrete, open bays with solid rails, square columns, flat roof with low upstands. It is parallel to the west avenue but set back behind the drum. Paved forecourt and steps face north-west. No sign gives its use.",
+  "position": [
+   -50,
+   -242
+  ],
+  "outline": null,
+  "evidence": [
+   "-PHchS8sGPg@06:12",
+   "-PHchS8sGPg@06:14",
+   "-PHchS8sGPg@06:17"
+  ],
+  "confidence": "likely",
+  "storeys": 3,
+  "wall": "#a9a69e",
+  "roof": "unfinished"
+ },
+ {
+  "id": "building-09",
+  "problem": "One-storey unnamed box.",
+  "correct": "The avenue end of the same unfinished block: a round concrete drum, 3 storeys, with a flat ring roof and a round opening, an outer curved beam frame on columns, a curved ramp wall on the avenue side and a wide round step at the entrance facing north-west.",
+  "position": [
+   -57,
+   -267
+  ],
+  "outline": null,
+  "evidence": [
+   "-PHchS8sGPg@06:14",
+   "-PHchS8sGPg@06:15"
+  ],
+  "confidence": "likely",
+  "storeys": 3,
+  "wall": "#a9a69e"
+ },
+ {
+  "id": "hpcc",
+  "problem": "Minor shape.",
+  "correct": "Plain rectangle about 47 by 22 m with one open recess in the middle of the avenue side, a raised roof slab behind it, paved entry, and the jet on a lawn at the north-west end.",
+  "position": [
+   -106,
+   122
+  ],
+  "outline": null,
+  "evidence": [
+   "I1r23YNmXQs@04:16"
+  ],
+  "confidence": "confirmed",
+  "storeys": 2
+ },
+ {
+  "id": null,
+  "problem": "The avenue north-west of the roundabout is 6 m wide in the layout.",
+  "correct": "Seen straight down beside HPCC it is about 11 m of asphalt, scaled from the HPCC footprint. The small road behind HPCC is about 7 m, not 4 m.",
+  "position": [
+   -80,
+   131
+  ],
+  "outline": null,
+  "evidence": [
+   "I1r23YNmXQs@04:16"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "building-01",
+  "problem": "No filmed look.",
+  "correct": "Partly seen (from above). A roofless or unfinished compound directly against the east side of the MBQ-II hostel: low pale walls round an open middle, rubble and scrub at the edges. It looked the same in 2017 and in the later aerial. Not a finished building.",
+  "position": [
+   -19,
+   276
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "eAmoM-ba8C4@00:22",
+   "GVx59qI3cH4@01:44",
+   "fB3mJHh6Yk4@02:11"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: from above",
+  "storeys": 1,
+  "wall": "#c9c0ab",
+  "roof": "none or broken"
+ },
+ {
+  "id": "building-10",
+  "problem": "No filmed look.",
+  "correct": "Partly seen (from above). Long narrow flat-roofed block, one storey with a higher box at the far end, pale cream, grey roof, small white annex at its north-west end. Trees both sides.",
+  "position": [
+   -88,
+   249
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "eAmoM-ba8C4@00:38",
+   "GVx59qI3cH4@01:44",
+   "fB3mJHh6Yk4@02:11"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: roof and south end",
+  "storeys": 1,
+  "wall": "#ddd6c6",
+  "roof": "#c9c5bc"
+ },
+ {
+  "id": "building-40",
+  "problem": "No filmed look.",
+  "correct": "Partly seen (from above, south side). Small single-storey hut, cream, flat roof, against the boundary wall at the edge of the bare red ground.",
+  "position": [
+   30,
+   263
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "eAmoM-ba8C4@00:22",
+   "GVx59qI3cH4@01:44",
+   "fB3mJHh6Yk4@02:11"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: south side",
+  "storeys": 1,
+  "wall": "#d8cdb4"
+ },
+ {
+  "id": "building-48",
+  "problem": "No filmed look.",
+  "correct": "Partly seen (from above, south side). Small single-storey cream hut with two dark openings and a flat roof, beside building-40 on the bare red ground.",
+  "position": [
+   17,
+   245
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "eAmoM-ba8C4@00:22",
+   "GVx59qI3cH4@01:44",
+   "fB3mJHh6Yk4@02:11"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: south side",
+  "storeys": 1,
+  "wall": "#d8cdb4",
+  "window": "#4a4038"
+ },
+ {
+  "id": "building-11",
+  "problem": "No filmed look.",
+  "correct": "Not found in any video watched.",
+  "position": [
+   175,
+   108
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "fB3mJHh6Yk4@02:11"
+  ],
+  "confidence": "unsure",
+  "status": "not found"
+ },
+ {
+  "id": "building-14",
+  "problem": "No filmed look.",
+  "correct": "Not found. Only trees show at this spot. A yard with a bright green roof and a small blue one stands about 40 m to the north-east, near (-105, 350).",
+  "position": [
+   -134,
+   330
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "unsure",
+  "status": "not found"
+ },
+ {
+  "id": "building-18",
+  "problem": "No filmed look.",
+  "correct": "Not found in any video watched.",
+  "position": [
+   237,
+   63
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23"
+  ],
+  "confidence": "unsure",
+  "status": "not found"
+ },
+ {
+  "id": "building-23",
+  "problem": "No filmed look.",
+  "correct": "Not found as a separate building. The spot falls on the MBQ-II hostel wings or the roofless compound (building-01) beside them.",
+  "position": [
+   -30,
+   295
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "unsure",
+  "status": "not found"
+ },
+ {
+  "id": "building-35",
+  "problem": "No filmed look.",
+  "correct": "Not found in any video. This spot is open rubble ground in every aerial, including one filmed after CIS was built, so any building is newer or wrong.",
+  "position": [
+   56,
+   202
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "GVx59qI3cH4@01:44",
+   "fB3mJHh6Yk4@02:07"
+  ],
+  "confidence": "unsure",
+  "status": "not found"
+ },
+ {
+  "id": "building-49",
+  "problem": "No filmed look.",
+  "correct": "Not found in any video. This spot is open rubble ground in every aerial, including one filmed after CIS was built, so any building is newer or wrong.",
+  "position": [
+   62,
+   216
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "GVx59qI3cH4@01:44",
+   "fB3mJHh6Yk4@02:07"
+  ],
+  "confidence": "unsure",
+  "status": "not found"
+ },
+ {
+  "id": "building-52",
+  "problem": "No filmed look.",
+  "correct": "Not found as a separate building. It lies against the far side of textile-labs-2; the low white part of building-25 is the nearest thing seen.",
+  "position": [
+   115,
+   136
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "fB3mJHh6Yk4@02:11"
+  ],
+  "confidence": "unsure",
+  "status": "not found"
+ },
+ {
+  "id": "building-17",
+  "problem": "Shown as a grey building.",
+  "correct": "Found: it is the car shade at the north-east end of CIS, not a building. Long curved canopy of translucent blue-white sheets on blue steel frames with Y-shaped props, open on all sides, cars underneath, running north-west to south-east. Sandy open ground beyond it. The paved CIS forecourt runs up to it.",
+  "position": [
+   18,
+   212
+  ],
+  "outline": null,
+  "evidence": [
+   "fB3mJHh6Yk4@02:14",
+   "ZzIet10X98Y@09:10",
+   "ZzIet10X98Y@09:31",
+   "ZzIet10X98Y@10:20",
+   "eAmoM-ba8C4@00:22"
+  ],
+  "confidence": "confirmed",
+  "status": "found",
+  "storeys": 1,
+  "roof": "#8fa9c0",
+  "trim": "#2f6386"
+ },
+ {
+  "id": "building-19",
+  "problem": "Shown as a separate building.",
+  "correct": "Not seen as a building. Its south-east edge falls on the edge of the missing Electronic north range, and the strip between that range and CIS was rough open ground in 2022. Remove it, or fold it into the north range, unless newer proof appears.",
+  "position": [
+   3,
+   193
+  ],
+  "outline": null,
+  "evidence": [
+   "GVx59qI3cH4@01:44",
+   "fB3mJHh6Yk4@02:21",
+   "ZzIet10X98Y@09:00"
+  ],
+  "confidence": "likely",
+  "status": "not found as a separate building",
+  "storeys": null
+ },
+ {
+  "id": "building-08",
+  "problem": "Shown as a finished building.",
+  "correct": "Found: a building under construction between Materials and Chemical. Paved car park in 2017; later foundation trenches with timber shuttering on bare earth; later still a raw grey concrete frame of about two open floors with bare column rods standing above, behind the avenue hedge. The latest state was not seen, so model an unfinished frame. The link from the last clip to this spot is by surroundings (seen across the avenue from a cream block with green glazing).",
+  "position": [
+   -210,
+   244
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "fB3mJHh6Yk4@02:45",
+   "kPHRvM69JCk@03:50",
+   "kPHRvM69JCk@04:00"
+  ],
+  "confidence": "likely",
+  "status": "found: under construction",
+  "storeys": 2,
+  "wall": "#8f8b83"
+ },
+ {
+  "id": "building-05",
+  "problem": "Shown as one storey.",
+  "correct": "Found (from above, north-west side). 3 storeys, plain pale cream block, long in the north-west to south-east direction, with a narrow open light well down the middle, small square dark windows, small roof boxes along the edges. An open concrete frame stands against its south-east end. It touches the red-brick MBQ hostel wings, so it reads as a newer hostel block; no sign seen.",
+  "position": [
+   -117,
+   299
+  ],
+  "outline": null,
+  "evidence": [
+   "fB3mJHh6Yk4@02:11",
+   "fB3mJHh6Yk4@02:14",
+   "eAmoM-ba8C4@00:38"
+  ],
+  "confidence": "likely",
+  "status": "found: from above",
+  "storeys": 3,
+  "wall": "#ddd3bd",
+  "window": "#4a4540",
+  "roof": "#b8b2a6"
+ },
+ {
+  "id": "building-25",
+  "problem": "No filmed look.",
+  "correct": "Found (from far, north-west side). A small white block of 2 storeys with a lower white part on its right, small dark windows and a pale blue-grey band, standing at the boundary beyond the textile halls on open rough ground. Placed by fitting the aerial (about 10 m error).",
+  "position": [
+   154,
+   140
+  ],
+  "outline": null,
+  "evidence": [
+   "fB3mJHh6Yk4@02:07",
+   "fB3mJHh6Yk4@02:11",
+   "fB3mJHh6Yk4@02:14"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: north-west side",
+  "storeys": 2,
+  "wall": "#e8e8e6",
+  "window": "#50555a"
+ },
+ {
+  "id": "building-33",
+  "problem": "Grey box with no detail.",
+  "correct": "Found (from above). Two small one-storey cream huts beside each other, about 2 m apart, south-east of the mosque: the longer one has three small vent boxes on a flat pale roof and a row of small windows; the other has a plain flat roof. Hedge towards the avenue, bare earth behind.",
+  "position": [
+   -269,
+   128
+  ],
+  "outline": null,
+  "evidence": [
+   "fB3mJHh6Yk4@02:45",
+   "fB3mJHh6Yk4@02:52",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "confirmed",
+  "status": "found: from above",
+  "storeys": 1,
+  "wall": "#ddd6c2",
+  "roof": "#cfcac0"
+ },
+ {
+  "id": "building-29",
+  "problem": "Unnamed box.",
+  "correct": "A small pale brown tent-like roof with four slopes stands here in 2017.",
+  "position": [
+   -147,
+   80
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:23",
+   "GVx59qI3cH4@01:44"
+  ],
+  "confidence": "likely",
+  "storeys": 1,
+  "roof": "#c2a58c"
+ },
+ {
+  "id": "humanities",
+  "problem": "English is unplaced.",
+  "correct": "The two-line lettering over the porch reads DEPARTMENT OF ENGLISH ... AND ALLIED STUDIES, so English uses this building. Black motorbike-and-car forecourt, black and yellow kerb, a road hump sign at the footpath.",
+  "position": [
+   -220,
+   -98
+  ],
+  "outline": null,
+  "evidence": [
+   "KzVWRctprKQ@17:44",
+   "do3oeiLiTHU@07:29"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "civil-1",
+  "problem": "Entrance detail.",
+  "correct": "DEPARTMENT OF CIVIL ENGINEERING in dark letters over a dark door, reached from the covered walk. The university plan shown in the Civil tour gives Civil all the rows between Urban and the parking area, the eight-sided hall, and the Advanced Materials and Structural Engineering Laboratory beside CSIT, which matches the layout.",
+  "position": [
+   -21,
+   -172
+  ],
+  "outline": null,
+  "evidence": [
+   "do3oeiLiTHU@01:40",
+   "OJ0Vxj4-234@00:38"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": null,
+  "problem": "Lecture halls J1 to J4 are unplaced.",
+  "correct": "Still unknown. Only a covered corridor with doors and a raked hall with a coffered ceiling, used by Mechanical, were seen; no J sign.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "iaAcPn-oGZE@00:02",
+   "iaAcPn-oGZE@01:10"
+  ],
+  "confidence": "unsure"
+ },
+ {
+  "id": null,
+  "problem": "Physics is unplaced.",
+  "correct": "Still unknown. The campus board lists a Physics Department (42) and Physics Labs (42A), but their numbers on the plan could not be read.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "do3oeiLiTHU@00:43"
+  ],
+  "confidence": "unsure"
+ }
+]
