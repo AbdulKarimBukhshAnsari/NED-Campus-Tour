@@ -45,6 +45,9 @@
 | Software Engineering | a block with open corridors reached from the covered walks beyond the plaza, near CSIT | unsure | Department poster on an upper floor (sWTYJgzXAvs@03:52); toured with CSIT (b0wV7BCQTac@00:58) |
 | Telecommunications Engineering | a cream block on the avenue side yard, not `telecom-labs` | unsure | Roof-level name board (do3oeiLiTHU@04:10) |
 
+| Block with patterned screen walls beside CIS | `environmental-2` | likely | On the curved road from the avenue, the screen wall comes first and CIS next, both on the right (A8XFuZhuknQ@04:16). It stands at the right-hand end of the CIS front, across the yard (cNk8GJL1KIU@08:00), and CIS is seen through one of its holes (cNk8GJL1KIU@00:04). This also means the CIS front faces north-west |
+| Lane inside the Karachi University side entrance | road from `gate-ku` towards `building-02` and `bus-shed` | likely | A walk along a lane between a raw grey block wall and a low cream wall comes out beside bare ground, with the long cream block and the parked coaches across it (kPHRvM69JCk@00:20 to 02:05). The gate itself is not shown |
+
 ## CIS room codes
 
 First letter is the use: C classroom, L laboratory, O faculty office, W washroom. Second letter is the floor: G ground, F first, S second. Examples: C-F2 is on the first floor; C-S3 is Classroom 7 and C-S4 is Classroom 8, both on the second floor; the Seminar Hall is by the ground-floor stairs (tzpDhLtVKkI@01:20 to 03:46).

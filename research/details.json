@@ -1025,5 +1025,128 @@
   "evidence": [
    "6c4yF5992KE@02:41"
   ]
+ },
+ {
+  "type": "crow",
+  "near": "near mosque and west avenue",
+  "side": "lawn",
+  "count": 2,
+  "look": "house crows beside a crumpled white plastic bag on patchy grass",
+  "confidence": "likely",
+  "evidence": [
+   "kPHRvM69JCk@03:24"
+  ]
+ },
+ {
+  "type": "construction soil",
+  "near": "unplaced road junction",
+  "side": "verge",
+  "count": null,
+  "look": "heaps of dug red-brown soil and rubble under trees beside the footpath",
+  "confidence": "unsure",
+  "evidence": [
+   "kPHRvM69JCk@02:17"
+  ]
+ },
+ {
+  "type": "round table seats",
+  "near": "canteen, unplaced",
+  "side": "open side",
+  "count": null,
+  "look": "long blue-painted benches and blue posts facing a sandy yard with buses",
+  "confidence": "likely",
+  "evidence": [
+   "kPHRvM69JCk@08:57",
+   "kPHRvM69JCk@10:03"
+  ]
+ },
+ {
+  "type": "letter box",
+  "near": "food-centre",
+  "side": "court",
+  "count": 1,
+  "look": "dull red pillar box beside the canteen kiosk",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@08:28"
+  ]
+ },
+ {
+  "type": "manhole",
+  "near": "food-centre",
+  "side": "edge of court",
+  "count": 2,
+  "look": "round concrete collar and a raised slab beside the sign",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@08:21"
+  ]
+ },
+ {
+  "type": "rubble",
+  "near": "building-02",
+  "side": "bare ground north of it",
+  "count": 1,
+  "look": "low heap of broken grey and brown blocks",
+  "confidence": "likely",
+  "evidence": [
+   "kPHRvM69JCk@01:22"
+  ]
+ },
+ {
+  "type": "leaf litter",
+  "near": "gate-ku",
+  "side": "verge of the lane",
+  "count": null,
+  "look": "thick red-brown dry leaves with bits of white litter under leaning trees",
+  "confidence": "likely",
+  "evidence": [
+   "kPHRvM69JCk@01:09",
+   "kPHRvM69JCk@02:05"
+  ]
+ },
+ {
+  "type": "bench shelter",
+  "near": "environmental-2",
+  "side": "foot of the screen wall",
+  "count": 1,
+  "look": "white metal frame with a curved top over two white benches",
+  "confidence": "likely",
+  "evidence": [
+   "cNk8GJL1KIU@02:05"
+  ]
+ },
+ {
+  "type": "motorbikes",
+  "near": "environmental-2",
+  "side": "foot of the screen wall",
+  "count": "20 or more",
+  "look": "one long row, close together",
+  "confidence": "likely",
+  "evidence": [
+   "cNk8GJL1KIU@02:05"
+  ]
+ },
+ {
+  "type": "yellow can",
+  "near": "environmental-2",
+  "side": "under a tree",
+  "count": 1,
+  "look": "small yellow plastic container beside the trunk",
+  "confidence": "likely",
+  "evidence": [
+   "cNk8GJL1KIU@02:00"
+  ]
+ },
+ {
+  "type": "parked cars",
+  "near": "main avenue",
+  "side": "facing the west edge near the gate lane",
+  "count": "10 or more",
+  "look": "white, silver and grey small cars in a row under trees",
+  "confidence": "unsure",
+  "evidence": [
+   "kPHRvM69JCk@02:40"
+  ]
  }
 ]

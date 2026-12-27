@@ -17,7 +17,7 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 | fB3mJHh6Yk4 | IBA and NED birds eye | done, NED from 2:04 | hazy daylight, cool. A few years old |
 | eAmoM-ba8C4 | Drone visit | done; best aerial of the main avenue | edited look; 0:17 to 0:24 is warm late light |
 | I1r23YNmXQs | HPCC aerial | sampled every 22 s | dusk: no wall colours taken, only shapes and 4:00 to 4:30 overhead |
-| V6_uXQGVT2Q | Glimpses (official) | partly sampled to 3:21; mostly people and indoor scenes. Second half to do | edited |
+| V6_uXQGVT2Q | Glimpses (official) | done; mostly people and indoor scenes. One useful aerial at 4:22; admin aerial at 7:57 repeats the 2017 one | edited |
 | SqJ0lHejuaM | 8 Bit Chaos vlog | sampled every 11 s | natural, some late sun. Best recent colours |
 | KzVWRctprKQ | Muhammad Saad 22 min tour | sampled every 15 to 22 s; footage repeats itself | strongly over-saturated: colours corrected by comparison |
 | Z5CK3V6GbfI | Main gate | done | red-shifted filter; yellow kerbs look orange. About 6 years old |
@@ -31,10 +31,10 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 | b0wV7BCQTac | CSIT and Software | sampled every 27 s | natural, warm |
 | 3-xJQm9OsTI | CSIT vlog | sampled plus key frames; mostly people | natural |
 | KKaAEgqjQMo | Electronics department | sampled every 20 to 35 s | natural, warm; some shots edited |
-| kPHRvM69JCk | see videos.json | to do | |
-| nm6RfJ2_JHs | see videos.json | to do | |
-| YokZykGWstg | see videos.json | to do | |
-| wkETAZuj5L0 | see videos.json | to do | |
+| kPHRvM69JCk | Materials department and canteen vlog | sampled plus key frames | natural, strong sun |
+| nm6RfJ2_JHs | Architecture and Planning | skipped: shows the stone city campus, not the main campus | natural |
+| YokZykGWstg | CSIT introduction | sampled every 73 s: a talk to camera, no buildings | indoor |
+| wkETAZuj5L0 | Industrial open day talk | sampled every 20 s: a web page and a presenter, no filming on campus | indoor |
 | do3oeiLiTHU | Open day departments | sampled every 31 s plus key frames | natural, overcast |
 | 6c4yF5992KE | Photography Society tour | done; best aerials of admin, Dean Offices, SFC, labs and the whole campus | natural, slightly cool. About 2017: CIS and Food buildings not there yet |
 | o4qZFpq6RZA | TNF video tour | done; its labels name many buildings | natural, strong sun; good for colour |
@@ -52,10 +52,29 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 - **Boundary:** green steel railings on a low wall beside the main gate; dense trees to its left; raw grey block wall on the KU side (Z5CK3V6GbfI@00:17, tzpDhLtVKkI@05:34).
 - **Sky:** hazy pale blue, or flat grey-white in the monsoon season.
 
+## Answers for the builder
+
+1. **Main gate crest:** on the pier. It sits on the front of a wide block at the foot of the centre pier, about half way up the opening. The beam carries only the lettering (Z5CK3V6GbfI@00:07, 6c4yF5992KE@00:20). Confirmed.
+2. **Admin stair towers:** both exist, one at each front corner. There are no blue panels. The dark blue-green strips are glass on the towers, on both corners (6c4yF5992KE@00:17, fB3mJHh6Yk4@02:46). Confirmed.
+3. **Library upper windows:** upright pairs, two panes each, brown frames, fine diamond mesh, set back slightly, in plain cream wall (6c4yF5992KE@01:31). Confirmed.
+4. **SFC (`food-centre`):** stairs on both sides, left and right as you face the court. The salmon wall is a low zigzag screen on the ground floor, left and centre only (tzpDhLtVKkI@08:36, o4qZFpq6RZA@03:02). Confirmed.
+5. **New CIS (`building-04`):** the grey bay is right of the entrance as you face it (A8XFuZhuknQ@04:22). Confirmed.
+6. **Vault gables:** solid white on the `mechanical-labs-1` row, facing the avenue. One small round vent seen (eAmoM-ba8C4@00:36). The other rows were not seen this closely.
+7. **DMS Cafeteria:** the building is east of the roundabout. The fountain garden lies between them, south-west of the building. The chess terrace is north-west of the building, along the median road that runs north-east (eAmoM-ba8C4@00:05, 00:18). Directions come from matching the aerial to the layout: likely.
+8. **Main avenue planting**
+   - **Roundabout to the main gate:** two carriageways. The narrow raised median is brown soil with a row of clipped round shrubs, roughly 2 to 4 m apart, and a small tree now and then. A second planted strip separates the west carriageway from a sandy parking lane (eAmoM-ba8C4@00:17).
+   - **East side, near the roundabout:** an almost unbroken line of tall dark green trees, with a black and yellow kerb. At ground level, chest-high dense hedges stand behind the kerb on both sides (tzpDhLtVKkI@00:15 to 00:20).
+   - **Median road running north-east:** small round-headed trees about one crown apart, roughly 5 to 7 m, over low plants, with yellow-edged kerbs (eAmoM-ba8C4@00:05, 00:29).
+   - **North-west of the roundabout, past the water tower:** one road with a white dashed centre line. The lab side has a continuous belt of light green, feathery trees; the tower side has big round dark green crowns that nearly touch (eAmoM-ba8C4@00:36, 00:39).
+   - **Lamps:** slim grey poles with one arm; some along the median road have two flags.
+   - **How green:** from the air, tree crowns cover most of the verges. The ground under them is brown soil, not lawn. So add trees and hedges first, not grass. Mix dark green (#3f5a2a), fresh green (#6f8f3a) and yellow-green (#93a545).
+   - Spacings are judged by eye. Tree species are not named in any video.
+
 ## Gates
 
 - **gate-main:** see the table. University Road runs in front with two carriageways and a planted median. A line of trees and waiting rickshaws is on the left. Habib Metro Bank is directly to the right, behind green railings (Z5CK3V6GbfI@00:03 to 00:17, 00:47).
-- **gate-south, gate-ku:** not seen yet. A small side door to the KU side is shown near a lane with a raw block wall, but its place is not clear (tzpDhLtVKkI@05:29 to 05:38).
+- **gate-ku, lane inside it:** light grey asphalt, one lane each way without a clear line. One side has a high wall of raw grey hollow blocks with concrete posts; the other has a low cream plastered wall with green trees leaning over it. Further in, a concrete footpath runs under a row of thin leaning trees, with red-brown leaf litter and a rubble heap on bare ground (kPHRvM69JCk@00:20 to 02:05). Likely.
+- **gate-south, gate-ku, the gates themselves:** not seen yet. A small side door to the KU side is shown near a lane with a raw block wall, but its place is not clear (tzpDhLtVKkI@05:29 to 05:38).
 
 ## Typical wear and clutter, by area
 
@@ -68,7 +87,7 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 
 ## Buildings
 
-### `gate-main`
+### `gate-main` (updated)
 
 - Storeys: not applicable. Roof: flat. Confidence: confirmed.
 - Colours: wall #b5a898, trim #d6d0c4, accent #8f9298, windows #33363a.
@@ -79,7 +98,9 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 - White metal grid gates in the openings.
 - Pale posts, darker beige-grey panels between.
 - Narrow foot opening at the right end, then a slim end post.
-- Seen at: tzpDhLtVKkI@00:14, Z5CK3V6GbfI@00:03, Z5CK3V6GbfI@00:07, Z5CK3V6GbfI@00:17.
+- Crest is on the pier, not the beam: on the front of a wide block about half the opening height, and the narrower brown centre pier rises from that block to the beam.
+- Pale cream strips on the inner edges of the side piers.
+- Seen at: tzpDhLtVKkI@00:14, Z5CK3V6GbfI@00:03, Z5CK3V6GbfI@00:07, Z5CK3V6GbfI@00:17, 6c4yF5992KE@00:20.
 
 ### `admin-block` (updated)
 
@@ -90,16 +111,19 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 - Two rows of small dark windows above a ground row.
 - Small projecting porch on square posts at the centre.
 - Large national flag hung over the centre when filmed.
-- Blue panels on one corner seen from the air.
+- NO blue panels: what looks blue from far away is dark blue-green glass on the inner side of both front stair towers, plus blue shade.
 - Forecourt drive with palms and dark conifers, kerbs in dark green and white as well as black and yellow.
-- CORRECTED from a front aerial: a square stair tower stands at each front corner, slightly higher than the roof, pale blue-white with a tall dark green glass strip.
+- Two square pale blue-grey stair towers, one at each front corner, a little higher than the roof; each has a small top window, two tall dark glass panels and a door with steps and a ramp at the foot.
 - Top floor has about ten small dark windows in a row; the middle floor has short pairs; a white ledge runs between them.
 - Open loggia with short posts in the middle of the top floor under four red letters.
 - Flat car porch on square posts in the centre, wide enough for one car.
 - End wall has a tall round-topped niche covered by a climbing plant.
 - Roof: beige, with one large raised white stair block and AC units.
 - Green and white kerbs around lawn beds in the forecourt.
-- Seen at: tzpDhLtVKkI@06:23, fB3mJHh6Yk4@02:50, iaAcPn-oGZE@02:24, KzVWRctprKQ@19:28, 6c4yF5992KE@00:13, 6c4yF5992KE@00:17, o4qZFpq6RZA@02:22.
+- Car porch is in the middle of the front, which faces the drive on the east-north-east side.
+- Middle floor windows are in pairs under a continuous thin ledge; ground-floor windows have small white hoods.
+- Window hoods with curved white tops on the north-west end wall.
+- Seen at: tzpDhLtVKkI@06:23, fB3mJHh6Yk4@02:50, iaAcPn-oGZE@02:24, KzVWRctprKQ@19:28, 6c4yF5992KE@00:13, 6c4yF5992KE@00:17, o4qZFpq6RZA@02:22, fB3mJHh6Yk4@02:46, o4qZFpq6RZA@02:21.
 
 ### `library` (updated)
 
@@ -115,6 +139,7 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 - Second and third floors step out over the ground floor.
 - Pairs of small windows with dark diamond grilles, thin white ledges.
 - Red-brown brick paving in front of the entrance steps.
+- Upper windows: tall upright openings in pairs, two panes each in brown frames, set back a little, covered with a fine diamond mesh; plain cream wall between pairs and a thin pale ledge at the floor line; no arches or fins.
 - Seen at: tzpDhLtVKkI@06:37, c3pmg8T911o@00:19, c3pmg8T911o@02:27, SqJ0lHejuaM@06:16, KzVWRctprKQ@19:28, 6c4yF5992KE@01:27, 6c4yF5992KE@01:31, A8XFuZhuknQ@02:36.
 
 ### `library-circulation`
@@ -155,7 +180,13 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 - Two tall slim round columns, painted pale blue, hold the overhang.
 - Ground floor is white-framed glass on a low white wall behind clipped shrubs.
 - Plaza floor: large irregular eight-sided concrete slabs with pebble joints.
-- Seen at: tzpDhLtVKkI@09:28, eAmoM-ba8C4@00:22, SqJ0lHejuaM@00:59, 6c4yF5992KE@01:09, o4qZFpq6RZA@03:10.
+- Front, seen from the plaza: three flat facets. A narrow plain grey centre panel sits between two wide cream panels, and the two sides turn slightly back, so the plan is a shallow bow.
+- The overhang is deepest in the middle, where the two slim columns stand, and its underside rises towards the sides; the columns are pale blue-grey, square-edged in close view.
+- Plan from the air: a wide fan or stretched octagon, widest at the plaza end, with cut corners and a flat pale roof with one small vent; about as deep as it is wide.
+- Ground floor is set well back and narrower than the upper mass: white-framed glass in three groups with doors between, blue-grey side walls that splay outwards, two or three low steps in the centre.
+- Long three-storey block with close vertical slats stands on the left, the Electrical Engineering vaults on the right.
+- Fountain basin: wide low eight-sided ring in red-pink tile, small stepped tile cone in the middle, round lights inside the rim.
+- Seen at: tzpDhLtVKkI@09:28, eAmoM-ba8C4@00:22, SqJ0lHejuaM@00:59, 6c4yF5992KE@01:09, o4qZFpq6RZA@03:10, 6c4yF5992KE@01:13, o4qZFpq6RZA@03:06, eAmoM-ba8C4@00:17, eAmoM-ba8C4@00:26.
 
 ### `it-department`
 
@@ -192,7 +223,10 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 - First vaults from the parking street are brown-beige, the later ones pale grey ribbed.
 - A flat ribbed concrete canopy on posts runs along the parking street in front of all three rows.
 - MECHANICAL ENGINEERING DEPARTMENT in dark letters on the end beam nearest the main avenue.
-- Seen at: eAmoM-ba8C4@00:29, eAmoM-ba8C4@00:40, eAmoM-ba8C4@00:22, SqJ0lHejuaM@03:13, iaAcPn-oGZE@10:50, 6c4yF5992KE@03:38.
+- End gables are SOLID white plaster under the vault edge, not glazed; one shows a single small round vent. Any windows are low down, behind trees.
+- Some vaults are brown-grey, others have pale grey patches from weathering.
+- Vault rows from above: about ten bays a row, sheeting in dusty brown-pink with some pale blue-grey bays; big dark green trees fill the strips between rows.
+- Seen at: eAmoM-ba8C4@00:29, eAmoM-ba8C4@00:40, eAmoM-ba8C4@00:22, SqJ0lHejuaM@03:13, iaAcPn-oGZE@10:50, 6c4yF5992KE@03:38, eAmoM-ba8C4@00:36, eAmoM-ba8C4@00:30, V6_uXQGVT2Q@04:22.
 
 ### `mechanical-labs-2` (updated)
 
@@ -362,17 +396,19 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 - Square brown-tinted windows in regular rows.
 - Deep glazed stair bay with balconies over a green name board.
 - Garden on the east side: lawn, clipped shrubs, grey and pink block path with low black lamp stubs.
-- Seen at: fB3mJHh6Yk4@02:35, o4qZFpq6RZA@02:14, do3oeiLiTHU@08:54.
+- Long front with rows of small upright windows in yellow-cream walls, dark grey end wall and thin grey bands, seen across bare red-brown ground from the north lane.
+- Seen at: fB3mJHh6Yk4@02:35, o4qZFpq6RZA@02:14, do3oeiLiTHU@08:54, kPHRvM69JCk@01:22, kPHRvM69JCk@01:50.
 
-### `bus-shed`
+### `bus-shed` (updated)
 
 - Storeys: 1. Roof: pitched sheet. Confidence: likely.
 - Colours: wall #cac8c5, trim #8b8b88, accent #8b8b88, windows #8b8b88.
 - Long open shed with a pale metal roof in narrow bays.
 - White and dark buses parked in the open beside it.
-- Seen at: fB3mJHh6Yk4@02:35, fB3mJHh6Yk4@02:40.
+- White coaches with dark window bands parked nose-in under the long low roof, seen from the north lane.
+- Seen at: fB3mJHh6Yk4@02:35, fB3mJHh6Yk4@02:40, kPHRvM69JCk@01:22.
 
-### `sports-cafeteria`
+### `sports-cafeteria` (updated)
 
 - Storeys: 2. Roof: flat. Confidence: confirmed.
 - Colours: wall #c3b9a3, trim #e3dfd6, accent #e2a012, windows #2f3436.
@@ -385,7 +421,11 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 - Garden: lawn, wavy paved path, round blue-rimmed fountain, palms in ring kerbs.
 - Paved terrace with giant chessboard and a coloured snakes-and-ladders style board, picnic tables.
 - White spiral stair on the back annex.
-- Seen at: tzpDhLtVKkI@10:08, eAmoM-ba8C4@00:05, eAmoM-ba8C4@00:14.
+- Fountain garden fills the space between the yellow entrance and the roundabout, on the south-west side.
+- Chessboard and coloured ludo-style board lie on the grey paved terrace on the north-west side, along the planted-median road that runs north-east; the chessboard is the farther one from the roundabout.
+- Curved concrete path from the terrace to the entrance passes a round blue fountain in the middle of the lawn.
+- A straight path runs from the entrance steps to the footpath of the main avenue.
+- Seen at: tzpDhLtVKkI@10:08, eAmoM-ba8C4@00:05, eAmoM-ba8C4@00:14, eAmoM-ba8C4@00:18.
 
 ### `students-cafeteria`
 
@@ -412,7 +452,11 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 - Twin white stairs climb from the court to a first-floor gallery.
 - White and pale grey walls in the 2017 aerial, later footage looks beige; salmon curved walls were added later.
 - Blue drinks-brand canopy over a stall on the left; small flat-roofed kiosk beside it.
-- Seen at: tzpDhLtVKkI@08:39, tzpDhLtVKkI@08:25, tzpDhLtVKkI@08:34, tzpDhLtVKkI@08:43, 6c4yF5992KE@02:57, o4qZFpq6RZA@03:03.
+- Two matching white stairs, one on the left and one on the right as you face the court; each climbs from its outer end up towards the middle, behind the round columns, to the first-floor gallery.
+- Salmon wall: ground floor only, a low zigzag screen inside the court on the left and centre, with round and square holes; it stops before the right-hand stair, whose wall stays beige.
+- Four or five wide steps and a narrow raised path lead into the court.
+- Yellow vending machine under the right stair when filmed.
+- Seen at: tzpDhLtVKkI@08:39, tzpDhLtVKkI@08:25, tzpDhLtVKkI@08:34, tzpDhLtVKkI@08:43, 6c4yF5992KE@02:57, o4qZFpq6RZA@03:03, tzpDhLtVKkI@08:36, tzpDhLtVKkI@08:28, o4qZFpq6RZA@03:02.
 
 ### `urban`
 
@@ -454,10 +498,13 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 - Outdoor AC units at ground level, potted palms in black and gold pots.
 - Wide concrete block paving in front.
 - Seen from the air as a long white block with many small windows and solar panels on the roof.
-- Long four-bay front on a curved access road, grey end bays and white middle.
+- Front from left to right, seen facing it: white bays, tall glass entrance bay, white bays, grey CIS bay, more white bays. The end wall is grey.
 - Large older neighbour with full-height patterned screen walls stands on the right.
 - Blue-roofed car shade opposite.
-- Seen at: tzpDhLtVKkI@00:36, tzpDhLtVKkI@04:22, eAmoM-ba8C4@00:29, SqJ0lHejuaM@04:04, A8XFuZhuknQ@04:18, A8XFuZhuknQ@04:43, dn_S70j1EtA@05:35.
+- The grey CIS bay is to the RIGHT of the glass entrance when you face the front, with two white bays between them.
+- Palms in black pots with a gold band stand along the foot of the wall, one between each window.
+- The front faces north-west onto the curved access road; the CIS bay is towards the south-west end, the glass entrance further north-east.
+- Seen at: tzpDhLtVKkI@00:36, tzpDhLtVKkI@04:22, eAmoM-ba8C4@00:29, SqJ0lHejuaM@04:04, A8XFuZhuknQ@04:18, A8XFuZhuknQ@04:43, dn_S70j1EtA@05:35, A8XFuZhuknQ@04:22, A8XFuZhuknQ@04:35, cNk8GJL1KIU@08:00.
 
 ### `electronic-1` (updated)
 
@@ -473,7 +520,7 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 
 ### `electronic-2`
 
-- Storeys: 2. Roof: flat. Confidence: unsure. The video title names the department, but no sign ties it to block 1 or 2.
+- Storeys: 2. Roof: flat. Confidence: unsure.
 - Colours: wall #e9dfc0, trim #d3cab4, accent #a79f92, windows #3f4040.
 - Two storeys of open corridors round a garden court, behind square openings.
 - Slim full-height piers between the openings, pale sills.
@@ -730,9 +777,20 @@ Storeys are counted by eye. Hex values are estimates of daylight colour, not mea
 - Small blue and white name board, not readable.
 - Seen at: do3oeiLiTHU@02:08.
 
+### `environmental-2` (updated)
+
+- Storeys: 3. Roof: flat. Confidence: likely.
+- Colours: wall #d8c69c, trim #cdbb93, accent #8d8064, windows #6e6450.
+- This is the block with the patterned screen walls beside CIS.
+- Long wall made of three stacked bands of cream concrete screens with small round to eight-sided holes, between slim posts and plain cream bands.
+- A white-painted open corridor runs behind the screens.
+- Motorbikes parked along the foot of the wall, a small white curved shelter over benches, a row of neem-like trees.
+- A white satellite dish and AC units on the flat roof.
+- Plain cream return wall with the same screens round the corner.
+- Seen at: cNk8GJL1KIU@02:00, cNk8GJL1KIU@04:00, cNk8GJL1KIU@08:00, cNk8GJL1KIU@00:04, A8XFuZhuknQ@04:16, kPHRvM69JCk@05:55.
+
 ## Seen but not matched to a building
 
 - Block with a name beam that starts "DEPARTMENT OF F...", beside a road-hump sign (KzVWRctprKQ@17:50).
 - "NED LAB, powered by KE": dark grey panel wall with metal letters (SqJ0lHejuaM@05:10).
 - White and blue low building behind the SFC court (tzpDhLtVKkI@08:20).
-- Three-storey cream block with full-height patterned screen walls between concrete bands, at the right-hand end of the paved yard in front of CIS (cNk8GJL1KIU@02:00, 04:00, 08:00). It could be `electronic-1`, `electronic-labs` or `building-19`.

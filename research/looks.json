@@ -13,15 +13,19 @@
    "concrete panel joints and rain streaks on the beam",
    "white metal grid gates in the openings",
    "pale posts, darker beige-grey panels between",
-   "narrow foot opening at the right end, then a slim end post"
+   "narrow foot opening at the right end, then a slim end post",
+   "crest is on the pier, not the beam: on the front of a wide block about half the opening height, and the narrower brown centre pier rises from that block to the beam",
+   "pale cream strips on the inner edges of the side piers"
   ],
   "confidence": "confirmed",
   "evidence": [
    "tzpDhLtVKkI@00:14",
    "Z5CK3V6GbfI@00:03",
    "Z5CK3V6GbfI@00:07",
-   "Z5CK3V6GbfI@00:17"
-  ]
+   "Z5CK3V6GbfI@00:17",
+   "6c4yF5992KE@00:20"
+  ],
+  "updated": true
  },
  "admin-block": {
   "storeys": 3,
@@ -36,15 +40,18 @@
    "two rows of small dark windows above a ground row",
    "small projecting porch on square posts at the centre",
    "large national flag hung over the centre when filmed",
-   "blue panels on one corner seen from the air",
+   "NO blue panels: what looks blue from far away is dark blue-green glass on the inner side of both front stair towers, plus blue shade",
    "forecourt drive with palms and dark conifers, kerbs in dark green and white as well as black and yellow",
-   "CORRECTED from a front aerial: a square stair tower stands at each front corner, slightly higher than the roof, pale blue-white with a tall dark green glass strip",
+   "two square pale blue-grey stair towers, one at each front corner, a little higher than the roof; each has a small top window, two tall dark glass panels and a door with steps and a ramp at the foot",
    "top floor has about ten small dark windows in a row; the middle floor has short pairs; a white ledge runs between them",
    "open loggia with short posts in the middle of the top floor under four red letters",
    "flat car porch on square posts in the centre, wide enough for one car",
    "end wall has a tall round-topped niche covered by a climbing plant",
    "roof: beige, with one large raised white stair block and AC units",
-   "green and white kerbs around lawn beds in the forecourt"
+   "green and white kerbs around lawn beds in the forecourt",
+   "car porch is in the middle of the front, which faces the drive on the east-north-east side",
+   "middle floor windows are in pairs under a continuous thin ledge; ground-floor windows have small white hoods",
+   "window hoods with curved white tops on the north-west end wall"
   ],
   "confidence": "confirmed",
   "evidence": [
@@ -54,7 +61,9 @@
    "KzVWRctprKQ@19:28",
    "6c4yF5992KE@00:13",
    "6c4yF5992KE@00:17",
-   "o4qZFpq6RZA@02:22"
+   "o4qZFpq6RZA@02:22",
+   "fB3mJHh6Yk4@02:46",
+   "o4qZFpq6RZA@02:21"
   ],
   "updated": true
  },
@@ -75,7 +84,8 @@
    "blue road sign with white letters",
    "second and third floors step out over the ground floor",
    "pairs of small windows with dark diamond grilles, thin white ledges",
-   "red-brown brick paving in front of the entrance steps"
+   "red-brown brick paving in front of the entrance steps",
+   "upper windows: tall upright openings in pairs, two panes each in brown frames, set back a little, covered with a fine diamond mesh; plain cream wall between pairs and a thin pale ledge at the floor line; no arches or fins"
   ],
   "confidence": "confirmed",
   "evidence": [
@@ -152,7 +162,13 @@
    "front of the upper mass is cream (#d3c9a4) in good light, with one plain grey centre panel",
    "two tall slim round columns, painted pale blue, hold the overhang",
    "ground floor is white-framed glass on a low white wall behind clipped shrubs",
-   "plaza floor: large irregular eight-sided concrete slabs with pebble joints"
+   "plaza floor: large irregular eight-sided concrete slabs with pebble joints",
+   "front, seen from the plaza: three flat facets. A narrow plain grey centre panel sits between two wide cream panels, and the two sides turn slightly back, so the plan is a shallow bow",
+   "the overhang is deepest in the middle, where the two slim columns stand, and its underside rises towards the sides; the columns are pale blue-grey, square-edged in close view",
+   "plan from the air: a wide fan or stretched octagon, widest at the plaza end, with cut corners and a flat pale roof with one small vent; about as deep as it is wide",
+   "ground floor is set well back and narrower than the upper mass: white-framed glass in three groups with doors between, blue-grey side walls that splay outwards, two or three low steps in the centre",
+   "long three-storey block with close vertical slats stands on the left, the Electrical Engineering vaults on the right",
+   "fountain basin: wide low eight-sided ring in red-pink tile, small stepped tile cone in the middle, round lights inside the rim"
   ],
   "confidence": "confirmed",
   "evidence": [
@@ -160,7 +176,11 @@
    "eAmoM-ba8C4@00:22",
    "SqJ0lHejuaM@00:59",
    "6c4yF5992KE@01:09",
-   "o4qZFpq6RZA@03:10"
+   "o4qZFpq6RZA@03:10",
+   "6c4yF5992KE@01:13",
+   "o4qZFpq6RZA@03:06",
+   "eAmoM-ba8C4@00:17",
+   "eAmoM-ba8C4@00:26"
   ],
   "updated": true
  },
@@ -224,7 +244,10 @@
    "exact form from the air: nine vaults side by side, each about as deep as the row is wide, curved ridge running across the row, white thin gable edges",
    "first vaults from the parking street are brown-beige, the later ones pale grey ribbed",
    "a flat ribbed concrete canopy on posts runs along the parking street in front of all three rows",
-   "MECHANICAL ENGINEERING DEPARTMENT in dark letters on the end beam nearest the main avenue"
+   "MECHANICAL ENGINEERING DEPARTMENT in dark letters on the end beam nearest the main avenue",
+   "end gables are SOLID white plaster under the vault edge, not glazed; one shows a single small round vent. Any windows are low down, behind trees",
+   "some vaults are brown-grey, others have pale grey patches from weathering",
+   "vault rows from above: about ten bays a row, sheeting in dusty brown-pink with some pale blue-grey bays; big dark green trees fill the strips between rows"
   ],
   "confidence": "confirmed",
   "evidence": [
@@ -233,7 +256,10 @@
    "eAmoM-ba8C4@00:22",
    "SqJ0lHejuaM@03:13",
    "iaAcPn-oGZE@10:50",
-   "6c4yF5992KE@03:38"
+   "6c4yF5992KE@03:38",
+   "eAmoM-ba8C4@00:36",
+   "eAmoM-ba8C4@00:30",
+   "V6_uXQGVT2Q@04:22"
   ],
   "updated": true
  },
@@ -559,13 +585,16 @@
    "cream panelled walls with a grey roof band and grey end panels",
    "square brown-tinted windows in regular rows",
    "deep glazed stair bay with balconies over a green name board",
-   "garden on the east side: lawn, clipped shrubs, grey and pink block path with low black lamp stubs"
+   "garden on the east side: lawn, clipped shrubs, grey and pink block path with low black lamp stubs",
+   "long front with rows of small upright windows in yellow-cream walls, dark grey end wall and thin grey bands, seen across bare red-brown ground from the north lane"
   ],
   "confidence": "confirmed",
   "evidence": [
    "fB3mJHh6Yk4@02:35",
    "o4qZFpq6RZA@02:14",
-   "do3oeiLiTHU@08:54"
+   "do3oeiLiTHU@08:54",
+   "kPHRvM69JCk@01:22",
+   "kPHRvM69JCk@01:50"
   ],
   "updated": true
  },
@@ -578,13 +607,16 @@
   "roof": "pitched sheet",
   "features": [
    "long open shed with a pale metal roof in narrow bays",
-   "white and dark buses parked in the open beside it"
+   "white and dark buses parked in the open beside it",
+   "white coaches with dark window bands parked nose-in under the long low roof, seen from the north lane"
   ],
   "confidence": "likely",
   "evidence": [
    "fB3mJHh6Yk4@02:35",
-   "fB3mJHh6Yk4@02:40"
-  ]
+   "fB3mJHh6Yk4@02:40",
+   "kPHRvM69JCk@01:22"
+  ],
+  "updated": true
  },
  "sports-cafeteria": {
   "storeys": 2,
@@ -602,14 +634,20 @@
    "front steps and a pale tiled porch",
    "garden: lawn, wavy paved path, round blue-rimmed fountain, palms in ring kerbs",
    "paved terrace with giant chessboard and a coloured snakes-and-ladders style board, picnic tables",
-   "white spiral stair on the back annex"
+   "white spiral stair on the back annex",
+   "fountain garden fills the space between the yellow entrance and the roundabout, on the south-west side",
+   "chessboard and coloured ludo-style board lie on the grey paved terrace on the north-west side, along the planted-median road that runs north-east; the chessboard is the farther one from the roundabout",
+   "curved concrete path from the terrace to the entrance passes a round blue fountain in the middle of the lawn",
+   "a straight path runs from the entrance steps to the footpath of the main avenue"
   ],
   "confidence": "confirmed",
   "evidence": [
    "tzpDhLtVKkI@10:08",
    "eAmoM-ba8C4@00:05",
-   "eAmoM-ba8C4@00:14"
-  ]
+   "eAmoM-ba8C4@00:14",
+   "eAmoM-ba8C4@00:18"
+  ],
+  "updated": true
  },
  "students-cafeteria": {
   "storeys": 2,
@@ -649,7 +687,11 @@
    "thin curved white beam on round columns closes the court, carrying the name in black capitals",
    "twin white stairs climb from the court to a first-floor gallery",
    "white and pale grey walls in the 2017 aerial, later footage looks beige; salmon curved walls were added later",
-   "blue drinks-brand canopy over a stall on the left; small flat-roofed kiosk beside it"
+   "blue drinks-brand canopy over a stall on the left; small flat-roofed kiosk beside it",
+   "two matching white stairs, one on the left and one on the right as you face the court; each climbs from its outer end up towards the middle, behind the round columns, to the first-floor gallery",
+   "salmon wall: ground floor only, a low zigzag screen inside the court on the left and centre, with round and square holes; it stops before the right-hand stair, whose wall stays beige",
+   "four or five wide steps and a narrow raised path lead into the court",
+   "yellow vending machine under the right stair when filmed"
   ],
   "confidence": "confirmed",
   "evidence": [
@@ -658,7 +700,10 @@
    "tzpDhLtVKkI@08:34",
    "tzpDhLtVKkI@08:43",
    "6c4yF5992KE@02:57",
-   "o4qZFpq6RZA@03:03"
+   "o4qZFpq6RZA@03:03",
+   "tzpDhLtVKkI@08:36",
+   "tzpDhLtVKkI@08:28",
+   "o4qZFpq6RZA@03:02"
   ],
   "updated": true
  },
@@ -737,9 +782,12 @@
    "outdoor AC units at ground level, potted palms in black and gold pots",
    "wide concrete block paving in front",
    "seen from the air as a long white block with many small windows and solar panels on the roof",
-   "long four-bay front on a curved access road, grey end bays and white middle",
+   "front from left to right, seen facing it: white bays, tall glass entrance bay, white bays, grey CIS bay, more white bays. The end wall is grey",
    "large older neighbour with full-height patterned screen walls stands on the right",
-   "blue-roofed car shade opposite"
+   "blue-roofed car shade opposite",
+   "the grey CIS bay is to the RIGHT of the glass entrance when you face the front, with two white bays between them",
+   "palms in black pots with a gold band stand along the foot of the wall, one between each window",
+   "the front faces north-west onto the curved access road; the CIS bay is towards the south-west end, the glass entrance further north-east"
   ],
   "confidence": "likely",
   "evidence": [
@@ -749,7 +797,10 @@
    "SqJ0lHejuaM@04:04",
    "A8XFuZhuknQ@04:18",
    "A8XFuZhuknQ@04:43",
-   "dn_S70j1EtA@05:35"
+   "dn_S70j1EtA@05:35",
+   "A8XFuZhuknQ@04:22",
+   "A8XFuZhuknQ@04:35",
+   "cNk8GJL1KIU@08:00"
   ],
   "updated": true
  },
@@ -1305,6 +1356,32 @@
   "confidence": "unsure",
   "evidence": [
    "do3oeiLiTHU@02:08"
+  ],
+  "updated": true
+ },
+ "environmental-2": {
+  "storeys": 3,
+  "wall": "#d8c69c",
+  "trim": "#cdbb93",
+  "accent": "#8d8064",
+  "window": "#6e6450",
+  "roof": "flat",
+  "features": [
+   "this is the block with the patterned screen walls beside CIS",
+   "long wall made of three stacked bands of cream concrete screens with small round to eight-sided holes, between slim posts and plain cream bands",
+   "a white-painted open corridor runs behind the screens",
+   "motorbikes parked along the foot of the wall, a small white curved shelter over benches, a row of neem-like trees",
+   "a white satellite dish and AC units on the flat roof",
+   "plain cream return wall with the same screens round the corner"
+  ],
+  "confidence": "likely",
+  "evidence": [
+   "cNk8GJL1KIU@02:00",
+   "cNk8GJL1KIU@04:00",
+   "cNk8GJL1KIU@08:00",
+   "cNk8GJL1KIU@00:04",
+   "A8XFuZhuknQ@04:16",
+   "kPHRvM69JCk@05:55"
   ],
   "updated": true
  },
