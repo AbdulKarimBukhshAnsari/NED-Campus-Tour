@@ -1,0 +1,853 @@
+[
+ {
+  "id": "food-centre",
+  "problem": "Entrance is on the north-west side, and earlier notes say the court opens to the south-west.",
+  "correct": "The court with the curved name beam and the twin stairs opens to the SOUTH-EAST, onto a paved yard shared with the small stationery shop (building-34). From the avenue a walker looking into the yard has the shop on the left and the SFC on the right. The two-storey roof is a continuous wide U folded in about five facets around the court. The avenue-side end wall is pale, with a rough grey lower panel and a strip window. Controller Student Affairs is signed at this same avenue end; no separate Student Affairs building was seen.",
+  "position": [
+   -134,
+   -241
+  ],
+  "outline": null,
+  "evidence": [
+   "tzpDhLtVKkI@08:04",
+   "tzpDhLtVKkI@08:28",
+   "6c4yF5992KE@02:54",
+   "6c4yF5992KE@02:57",
+   "-PHchS8sGPg@06:11"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "building-34",
+  "problem": "Unnamed.",
+  "correct": "NED Stationery Store with a canteen counter: single storey, cream, two stacked thick pale roof slabs, dark glass door with a red and blue sign, two small posters. Faces the paved yard. A dull red round pillar box stands in the yard.",
+  "position": [
+   -125,
+   -253
+  ],
+  "outline": null,
+  "evidence": [
+   "tzpDhLtVKkI@08:43",
+   "tzpDhLtVKkI@08:22",
+   "-PHchS8sGPg@06:11"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "building-12",
+  "problem": "Unnamed.",
+  "correct": "White walls with deep-blue bands at the base and roof edge, shaded front with posts, on the south-east side of the SFC yard behind trees. One storey seen for certain. Motorbikes in front.",
+  "position": [
+   -114,
+   -266
+  ],
+  "outline": null,
+  "evidence": [
+   "tzpDhLtVKkI@08:19",
+   "tzpDhLtVKkI@08:43"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "admission-centre",
+  "problem": "Modelled as 1 storey, 4.5 m.",
+  "correct": "Two storeys, about 7.5 m. Pale blue-grey walls, U-shaped with the open side and trees facing the avenue, small square windows, raised box skylights on the flat roof, a rounded higher corner at the back. The U matches our footprint; the name itself was not seen.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "-PHchS8sGPg@06:17",
+   "-PHchS8sGPg@06:20"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "building-07",
+  "problem": "Modelled as a 4 m box on a lawn; the unfinished block is not in the layout properly.",
+  "correct": "This is the long wing of the unfinished raw grey concrete block: three storeys of open bays, about 11 to 12 m, parallel to the avenue, end wall towards the Urban lawn. Block-work infill in places. A low concrete boundary wall with bare steel rods on top runs along the avenue footpath.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "-PHchS8sGPg@06:11",
+   "-PHchS8sGPg@06:14",
+   "tzpDhLtVKkI@08:47"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": null,
+  "problem": "Missing: the round drum of the unfinished block.",
+  "correct": "Round drum about 18 to 20 m across and three storeys high between building-07 and the avenue, flat ring roof with a round hole in the middle, tall columns, and a second open ring beam curving round it on the avenue side. Its north-west edge lines up with the striped speed bump opposite the SFC yard. It covers the south end of lawn grass-383740173, which should be cut back.",
+  "position": [
+   -66,
+   -253
+  ],
+  "outline": null,
+  "evidence": [
+   "-PHchS8sGPg@06:14",
+   "-PHchS8sGPg@06:17",
+   "tzpDhLtVKkI@08:47"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "gate-south",
+  "problem": "No look known.",
+  "correct": "Partly seen from far inside only. An on-screen label calls it the NED Visitor Gate. The avenue runs straight to low dark metal gate leaves at road level; no overhead beam or arch is visible above them. Trees close in on both sides and a tall white tower block stands across University Road. The outer side was not found in any video.",
+  "position": [
+   0,
+   -396
+  ],
+  "outline": null,
+  "evidence": [
+   "tzpDhLtVKkI@08:49",
+   "-PHchS8sGPg@06:20"
+  ],
+  "confidence": "likely",
+  "status": "partly seen (inside, far)"
+ },
+ {
+  "id": "gate-ku",
+  "problem": "Position approximate, no look known.",
+  "correct": "The only Karachi University opening seen is a small foot gate, not a road gate: a dark metal leaf between short pale posts at the end of a narrow concrete path under trees. The way there leaves the second DMS cafeteria, passes a raw grey block wall and parked motorbikes, then a small pale hut with a pink-red sloping roof edge and a red-brick block with yellow bands (the brick hostel). That points to the hostel side rather than our point; exact place not settled.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "tzpDhLtVKkI@05:32",
+   "tzpDhLtVKkI@05:35",
+   "tzpDhLtVKkI@05:37",
+   "tzpDhLtVKkI@05:39"
+  ],
+  "confidence": "unsure",
+  "status": "not found (only a foot gate elsewhere)"
+ },
+ {
+  "id": "building-31",
+  "problem": "Modelled as a building.",
+  "correct": "NOT a building in the aerial: this spot is a rectangular hedge-edged garden strip behind the CIS labs. Remove it and plant a clipped hedge bed.",
+  "position": [
+   -161,
+   6
+  ],
+  "outline": [
+   [
+    -172,
+    3
+   ],
+   [
+    -166,
+    -3
+   ],
+   [
+    -149,
+    8
+   ],
+   [
+    -155,
+    14
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "building-28",
+  "problem": "Three separate small boxes (building-21, -27, -28).",
+  "correct": "Found from the air only. Together with building-21 and building-27 it is ONE long cream block behind Humanities, one to two storeys stepped, white parapets, flat pale roofs. This is the north-west end. No ground view found, so wall details are unknown.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "likely",
+  "status": "partly seen"
+ },
+ {
+  "id": "building-21",
+  "problem": "See building-28.",
+  "correct": "Middle part of the same long block, with a small sunken or slatted square court on the roof line. Merge the three: outline given is the whole block.",
+  "position": [
+   -236,
+   -110
+  ],
+  "outline": [
+   [
+    -258,
+    -92
+   ],
+   [
+    -249,
+    -105
+   ],
+   [
+    -242,
+    -119
+   ],
+   [
+    -232,
+    -131
+   ],
+   [
+    -220,
+    -131
+   ],
+   [
+    -213,
+    -124
+   ],
+   [
+    -225,
+    -117
+   ],
+   [
+    -228,
+    -112
+   ],
+   [
+    -229,
+    -106
+   ],
+   [
+    -239,
+    -97
+   ],
+   [
+    -250,
+    -86
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "likely",
+  "status": "partly seen"
+ },
+ {
+  "id": "building-27",
+  "problem": "See building-28.",
+  "correct": "South-east end of the same long block; it finishes in rounded, stepped white walls like a curved stair or terrace.",
+  "position": [
+   -222,
+   -126
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "likely",
+  "status": "partly seen"
+ },
+ {
+  "id": "building-42",
+  "problem": "Modelled as a plain 4 m box at (-189,-131).",
+  "correct": "This is Mech Corner, an open-air canteen on its own kerbed island, west of our box. A single-storey cream kiosk block with dark serving openings and a flat roof, joined to dark blue-grey posts carrying flat canopies with green shade net; bright turquoise and blue sheets cover the seating from the air. Leaning pale eucalyptus, young trees, yellow bins and shrubs around it, black and yellow kerb. The serving kiosk looks orange-brown in one film.",
+  "position": [
+   -187,
+   -138
+  ],
+  "outline": [
+   [
+    -199,
+    -132
+   ],
+   [
+    -197,
+    -139
+   ],
+   [
+    -196,
+    -148
+   ],
+   [
+    -187,
+    -146
+   ],
+   [
+    -177,
+    -137
+   ],
+   [
+    -181,
+    -130
+   ],
+   [
+    -192,
+    -127
+   ]
+  ],
+  "evidence": [
+   "tzpDhLtVKkI@07:28",
+   "tzpDhLtVKkI@07:31",
+   "6c4yF5992KE@04:24",
+   "AIx5oPe6sEc@05:34"
+  ],
+  "confidence": "confirmed",
+  "status": "found"
+ },
+ {
+  "id": "mechanical-south",
+  "problem": "No look known.",
+  "correct": "Partly seen: from the air only. Long flat-roofed wing, plain pale grey-beige roof, parapet, a small rooftop slot at the north-west end, trees and lawn on the avenue side. Footprint fits. Looks like two storeys at most; walls hidden by trees.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:24",
+   "-PHchS8sGPg@06:28"
+  ],
+  "confidence": "likely",
+  "status": "partly seen"
+ },
+ {
+  "id": "cis-electrical-block",
+  "problem": "No look known.",
+  "correct": "Partly seen: from the air only. Two flat-roofed parts in line: the north-west part is lower with a patched brown-stained roof, the south-east part is higher with a clean grey roof and tanks at its south-east end, cream end wall with a row of windows. A stair head stands where they join. Footprint fits.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "likely",
+  "status": "partly seen"
+ },
+ {
+  "id": "building-26",
+  "problem": "Modelled as a separate 4 m box beside the library.",
+  "correct": "It is attached to the library: the low entrance wing with a flat terrace roof on the avenue side. Merge with the library; do not leave a gap.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@01:29",
+   "-PHchS8sGPg@06:33",
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "likely",
+  "status": "found"
+ },
+ {
+  "id": "library",
+  "problem": "Entrance is at (-242,85), on the north side.",
+  "correct": "The named entrance is on the AVENUE side (south-west), in the inner corner where the low terrace wing (building-26) meets the taller reading block that steps forward on its right. Wide grey name beam, about four glazed door bays, four wide steps, ramp with rail on the right, red-pink memorial frame on the left. A straight kerbed paved path about 4 m wide leads to it from the avenue just south of the bank kiosk, splitting around a planted bed with yellow-striped spiky plants.",
+  "position": [
+   -242,
+   52
+  ],
+  "outline": null,
+  "evidence": [
+   "tzpDhLtVKkI@06:28",
+   "tzpDhLtVKkI@06:34",
+   "c3pmg8T911o@00:14",
+   "c3pmg8T911o@02:27",
+   "6c4yF5992KE@01:29"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": null,
+  "problem": "Missing: curved garden path and display wall by the library.",
+  "correct": "A narrow pale footpath with small dark bollards curves from the avenue at the STEM side road to the library corner, over patchy grass and bare soil. Beside it stands a free-standing display wall about 10 m long: grey and white panels, thin sloping white roof edge, small university crest, on a pale paved strip with a bench. The older film shows the path only, so the wall is newer.",
+  "position": [
+   -238,
+   18
+  ],
+  "outline": [
+   [
+    -250,
+    -1
+   ],
+   [
+    -246,
+    10
+   ],
+   [
+    -240,
+    25
+   ],
+   [
+    -238,
+    37
+   ]
+  ],
+  "evidence": [
+   "-PHchS8sGPg@06:33",
+   "SqJ0lHejuaM@06:35",
+   "tzpDhLtVKkI@06:28",
+   "0m3t1RFEv78@01:34"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": null,
+  "problem": "Missing: Habib Metro ATM kiosk.",
+  "correct": "Small glass and grey box about 3 x 4 m with a dark green name band, on the library side of the avenue opposite the admin forecourt, under big trees; three plank-and-concrete benches beside it.",
+  "position": [
+   -260,
+   36
+  ],
+  "outline": null,
+  "evidence": [
+   "tzpDhLtVKkI@06:26",
+   "-PHchS8sGPg@06:33"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "admin-block",
+  "problem": "Footprint is a plain rectangle.",
+  "correct": "A wide block with a stepped back side: the avenue-facing front is one straight three-storey bar with a stair tower at each end, and wings with recessed courts sit behind it on the west side. Car porch in the middle of the front.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:24",
+   "-PHchS8sGPg@06:28",
+   "6c4yF5992KE@00:12"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": null,
+  "problem": "Missing: planted islands between the avenue and the admin drive.",
+  "correct": "Two long lawn islands separate the avenue from the wide one-way admin drive, with a connecting gap opposite the porch, then a third short island further south-east beside Dean Offices. Avenue side: a close row of yellow-green trees with whitish trunks. Drive side: feather palms, round white-flowered shrubs. Kerbs black and yellow on the avenue, dark green and white on the drive. A small dark antique cart stands on the lawn.",
+  "position": [
+   -259,
+   -2
+  ],
+  "outline": [
+   [
+    -275,
+    21
+   ],
+   [
+    -267,
+    -6
+   ],
+   [
+    -253,
+    -26
+   ],
+   [
+    -243,
+    -19
+   ],
+   [
+    -262,
+    22
+   ]
+  ],
+  "evidence": [
+   "tzpDhLtVKkI@06:43",
+   "-PHchS8sGPg@06:28",
+   "6c4yF5992KE@04:24",
+   "0m3t1RFEv78@02:14"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": null,
+  "problem": "Missing: small planted island at the avenue and mosque road junction.",
+  "correct": "Low oval island about 14 m across with grass, spiky plants, one lamp and a black and yellow kerb, just north of the admin block.",
+  "position": [
+   -304,
+   66
+  ],
+  "outline": null,
+  "evidence": [
+   "tzpDhLtVKkI@06:16",
+   "0m3t1RFEv78@04:04",
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": null,
+  "problem": "Missing: open parking ground north-west of the admin block.",
+  "correct": "Large flat sandy car park beyond the junction, cars in loose rows, clipped round shrubs along its south edge, long low blue-roofed sheds and a small white pyramid-roofed pavilion on its far side.",
+  "position": [
+   -335,
+   70
+  ],
+  "outline": [
+   [
+    -376,
+    67
+   ],
+   [
+    -353,
+    30
+   ],
+   [
+    -320,
+    51
+   ],
+   [
+    -308,
+    93
+   ],
+   [
+    -320,
+    112
+   ]
+  ],
+  "evidence": [
+   "tzpDhLtVKkI@06:14",
+   "-PHchS8sGPg@06:33",
+   "0m3t1RFEv78@04:04",
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "building-33",
+  "problem": "One block.",
+  "correct": "Two small single-storey cream blocks side by side, flat roofs, grey metal double doors, a dark car usually beside it, clipped round shrubs on the road side. The mosque dome shows above it from the junction.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "0m3t1RFEv78@04:14",
+   "0m3t1RFEv78@04:34",
+   "tzpDhLtVKkI@06:10",
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": null,
+  "problem": "Missing: STEM Center lawn.",
+  "correct": "Rectangular lawn about 15 x 25 m between the avenue and the green fin front, with a row of low white benches and a ramp on its north side along the side road. The fins cover the whole south-west end facing the avenue; the lane side is plain pale green with a few small windows and doors.",
+  "position": [
+   -224,
+   -15
+  ],
+  "outline": [
+   [
+    -235,
+    -13
+   ],
+   [
+    -225,
+    -29
+   ],
+   [
+    -212,
+    -18
+   ],
+   [
+    -223,
+    0
+   ]
+  ],
+  "evidence": [
+   "tzpDhLtVKkI@06:58",
+   "-PHchS8sGPg@06:28",
+   "0m3t1RFEv78@00:24"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "humanities",
+  "problem": "Name listed as unsure; simple footprint.",
+  "correct": "Name and place now agree: it stands directly south-east of Medical across a short side road, with the English Linguistics lettering over a deep porch facing the car yard and the avenue; rough cream-yellow render, creepers beside the porch. The plan is an uneven eight-sided hall, two storeys high with almost no windows, not a rectangle.",
+  "position": [
+   -220,
+   -99
+  ],
+  "outline": [
+   [
+    -233,
+    -93
+   ],
+   [
+    -230,
+    -100
+   ],
+   [
+    -223,
+    -109
+   ],
+   [
+    -214,
+    -112
+   ],
+   [
+    -205,
+    -108
+   ],
+   [
+    -212,
+    -92
+   ],
+   [
+    -218,
+    -86
+   ],
+   [
+    -227,
+    -86
+   ]
+  ],
+  "evidence": [
+   "tzpDhLtVKkI@07:16",
+   "3FE0oBBuppY@00:23",
+   "6c4yF5992KE@04:24",
+   "AIx5oPe6sEc@04:32",
+   "22KvNuQmGnQ@03:48"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": null,
+  "problem": "Missing: two many-sided lecture halls on the avenue side of Mechanical.",
+  "correct": "Two tall windowless-looking halls attached to the avenue side of the Mechanical wings: a regular octagon about 17 m across, and an uneven six-sided one just north-west of it. Pale walls, plain flat roofs.",
+  "position": [
+   -164,
+   -83
+  ],
+  "outline": [
+   [
+    -172,
+    -78
+   ],
+   [
+    -172,
+    -84
+   ],
+   [
+    -167,
+    -90
+   ],
+   [
+    -160,
+    -92
+   ],
+   [
+    -154,
+    -87
+   ],
+   [
+    -155,
+    -82
+   ],
+   [
+    -158,
+    -76
+   ],
+   [
+    -165,
+    -73
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": null,
+  "problem": "See the octagon entry: second hall.",
+  "correct": "Uneven six-sided hall touching the south end of mechanical-south.",
+  "position": [
+   -180,
+   -58
+  ],
+  "outline": [
+   [
+    -190,
+    -52
+   ],
+   [
+    -185,
+    -59
+   ],
+   [
+    -184,
+    -64
+   ],
+   [
+    -180,
+    -67
+   ],
+   [
+    -167,
+    -62
+   ],
+   [
+    -179,
+    -46
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "electrical-lecture-hall",
+  "problem": "Square footprint.",
+  "correct": "Seven or eight-sided pavilion standing free in a hedged garden.",
+  "position": [
+   -143,
+   12
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "cis-lecture-hall",
+  "problem": "Square footprint, a few metres off.",
+  "correct": "Eight-sided pavilion about 16 m across, free-standing in the garden, with narrow paths to the walks.",
+  "position": [
+   -119,
+   -21
+  ],
+  "outline": [
+   [
+    -128,
+    -15
+   ],
+   [
+    -128,
+    -22
+   ],
+   [
+    -121,
+    -28
+   ],
+   [
+    -113,
+    -28
+   ],
+   [
+    -111,
+    -22
+   ],
+   [
+    -116,
+    -15
+   ],
+   [
+    -123,
+    -12
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "mechanical",
+  "problem": "One block standing where the courtyard is.",
+  "correct": "Two long parallel flat-roofed wings with a narrow planted court between them, not one block. Outline given is the avenue-side wing; the second runs parallel from (-148,-56) to (-118,-75), about 10 m wide.",
+  "position": [
+   -152,
+   -77
+  ],
+  "outline": [
+   [
+    -169,
+    -67
+   ],
+   [
+    -147,
+    -93
+   ],
+   [
+    -135,
+    -85
+   ],
+   [
+    -155,
+    -61
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:24"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": null,
+  "problem": "Missing: staff canteen shelter at the Mechanical entrance.",
+  "correct": "Shaded seating by the avenue footpath: a roof carried on flared bundles of thin red-brown rods, each rising from a round red-stone planter, green tiled floor, plastic benches. Yellow-flowered shrubs, a yellow drum bin on posts and a blue sign beside it.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "tzpDhLtVKkI@07:43",
+   "tzpDhLtVKkI@07:44"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": null,
+  "problem": "Missing: small kiosk block in the library car park.",
+  "correct": "Small cream square block with a thick blue-edged flat canopy and louvre slots high in the wall, at the mosque-road side of the sandy library car park, opposite the mosque garden. Rows of cars, clipped round shrubs along the kerb, striped speed bump and a zebra crossing nearby.",
+  "position": [
+   -246,
+   102
+  ],
+  "outline": null,
+  "evidence": [
+   "tzpDhLtVKkI@06:10",
+   "0m3t1RFEv78@05:14",
+   "fB3mJHh6Yk4@02:58",
+   "ZrOZz3QULIQ@05:25"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "hpcc",
+  "problem": "Jet shown on short thin stands.",
+  "correct": "The F-86 rests on thick ribbed brown-grey concrete drums, roughly 1.2 m high, with clipped bushes, a white slab and lawn around it. Its underside is blue-green; the top is grey, black and white camouflage.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "M96gMuVjhUw@05:16",
+   "afY6f4VmWw0@07:08",
+   "tzpDhLtVKkI@05:49"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "medical",
+  "problem": "No clear error; small details.",
+  "correct": "Footprint and place fit. Cream, one storey, dark green windows, white name board with a red crescent, wide low steps, grey paver forecourt with single trees in square pits, motorbikes on the left, map board by the kerb. A side road runs along its north-west side, opposite the Dean Offices lawn with dark green and white kerbs.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "AIx5oPe6sEc@02:30",
+   "AIx5oPe6sEc@03:06",
+   "tzpDhLtVKkI@07:07",
+   "KzVWRctprKQ@18:44"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "urban",
+  "problem": "Avenue side detail.",
+  "correct": "A wide pale path runs between tall clipped hedges from the avenue to the Urban block; a lawn with small palms and low hedges fills the space between the block and the footpath. The side seen from the avenue is cream, about three storeys visible, with small square grilled windows.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "tzpDhLtVKkI@07:58",
+   "tzpDhLtVKkI@08:14",
+   "-PHchS8sGPg@06:11"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "mosque",
+  "problem": "No clear error.",
+  "correct": "Extra detail only: clipped round and box-shaped shrubs in a row on the lawn between footpath and arcade; the square tower has pierced lattice panels; date palms along the road.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "afY6f4VmWw0@05:16",
+   "ZrOZz3QULIQ@05:05",
+   "M96gMuVjhUw@04:48"
+  ],
+  "confidence": "confirmed"
+ }
+]

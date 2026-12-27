@@ -1,0 +1,896 @@
+[
+ {
+  "id": "building-20",
+  "problem": "Modelled as a building. It is not one.",
+  "correct": "Open cricket practice nets: a pale concrete pad inside a tall cage of thin dark steel posts and netting, no walls, no roof slab. See-through, with a few cross rails; bushes on the avenue side.",
+  "position": [
+   109,
+   -52
+  ],
+  "outline": [
+   [
+    104,
+    -61
+   ],
+   [
+    115,
+    -60
+   ],
+   [
+    115,
+    -43
+   ],
+   [
+    103,
+    -43
+   ]
+  ],
+  "evidence": [
+   "eAmoM-ba8C4@00:05",
+   "eAmoM-ba8C4@00:14",
+   "eAmoM-ba8C4@00:19"
+  ],
+  "confidence": "confirmed",
+  "status": "found",
+  "storeys": 0,
+  "colours": {
+   "posts": "#5a5d5c",
+   "floor": "#8d8a84"
+  },
+  "features": [
+   "steel cage",
+   "concrete pad",
+   "netting"
+  ]
+ },
+ {
+  "id": "civil-labs-2",
+  "problem": "Look unknown; should not be a flat box.",
+  "correct": "Two side-by-side barrel vaults, one tall storey. Curved gable ends face north-east to the sandy car park and avenue; cream wall with grey openings below each curve; the vaults run away from the avenue.",
+  "position": [
+   51,
+   -121
+  ],
+  "outline": null,
+  "evidence": [
+   "Pt_EgNgqbJM@01:18",
+   "Pt_EgNgqbJM@00:57",
+   "eAmoM-ba8C4@00:19"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: north-east (avenue) side and roof",
+  "storeys": 1,
+  "colours": {
+   "wall": "#cfc6ab",
+   "roof": "#9a917f",
+   "opening": "#6f706c"
+  },
+  "features": [
+   "2 barrel vaults",
+   "solid curved gables",
+   "trees in front"
+  ]
+ },
+ {
+  "id": "civil-labs-3",
+  "problem": "Look unknown; should not be a flat box.",
+  "correct": "Same as civil-labs-2: the next two vaults of the row, nearest the CSIT side. A flat concrete covered walk on posts runs along its south-east end, between the vaults and csit-labs.",
+  "position": [
+   58,
+   -134
+  ],
+  "outline": null,
+  "evidence": [
+   "Pt_EgNgqbJM@01:18",
+   "Pt_EgNgqbJM@00:57"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: north-east (avenue) side and roof",
+  "storeys": 1,
+  "colours": {
+   "wall": "#cfc6ab",
+   "roof": "#9a917f",
+   "opening": "#6f706c"
+  },
+  "features": [
+   "2 barrel vaults",
+   "flat covered walk at south-east end"
+  ]
+ },
+ {
+  "id": "civil-labs-1",
+  "problem": "Look unknown.",
+  "correct": "Small low flat-roofed block, not vaulted. Pale roof with a raised edge and three small square roof boxes in a line. Mostly hidden by trees at ground level.",
+  "position": [
+   40,
+   -109
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:19",
+   "Pt_EgNgqbJM@01:18"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: roof and top of the north-east wall",
+  "storeys": 1,
+  "colours": {
+   "wall": "#cdc6b3",
+   "roof": "#d2ccbe"
+  },
+  "features": [
+   "flat roof with raised edge",
+   "3 roof boxes in a line",
+   "tree belt in front"
+  ]
+ },
+ {
+  "id": "csit-labs",
+  "problem": "Look unknown. It is the largest building facing the avenue from the west side.",
+  "correct": "Long two-storey beige box. The north-east wall faces the avenue: about seven wide, low, dark window strips on the upper floor and a broken row on the ground floor. The south-east end wall is plain cream. Flat roof in two parts, split by a raised rib about a third of the way from the south-east end. Rows of tall narrow evergreens and shrubs stand in front.",
+  "position": [
+   77,
+   -161
+  ],
+  "outline": null,
+  "evidence": [
+   "Pt_EgNgqbJM@01:18",
+   "Pt_EgNgqbJM@01:06",
+   "Pt_EgNgqbJM@01:27",
+   "ii2OQ1fntF0@00:50"
+  ],
+  "confidence": "likely",
+  "status": "found: north-east and south-east sides and roof",
+  "storeys": 2,
+  "colours": {
+   "wall": "#c9bfa2",
+   "roof": "#a9a597",
+   "window": "#3b3d3b"
+  },
+  "features": [
+   "about 7 wide window strips upstairs",
+   "plain end wall",
+   "flat roof with one cross rib"
+  ]
+ },
+ {
+  "id": "csit-offices",
+  "problem": "Look unknown.",
+  "correct": "The back block of the three. Beige, flat roof, taller than the block in front of it, with an upper row of wide dark windows on the north-east side and smaller openings below.",
+  "position": [
+   33,
+   -194
+  ],
+  "outline": null,
+  "evidence": [
+   "Pt_EgNgqbJM@01:18",
+   "Pt_EgNgqbJM@01:06"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: upper part of the north-east side",
+  "storeys": 3,
+  "colours": {
+   "wall": "#cbc2a8",
+   "roof": "#aaa698",
+   "window": "#3b3d3b"
+  },
+  "features": [
+   "pairs of wide upper windows",
+   "storey count is by eye and may be 2"
+  ]
+ },
+ {
+  "id": "csit",
+  "problem": "Height may be wrong.",
+  "correct": "From the avenue side the middle block (this footprint) looks LOWER than csit-offices behind it: a parapet roof with a tree showing above it. The four-storey CSIT sign wall may belong to another footprint. Check before changing.",
+  "position": [
+   50,
+   -183
+  ],
+  "outline": null,
+  "evidence": [
+   "Pt_EgNgqbJM@01:18"
+  ],
+  "confidence": "unsure"
+ },
+ {
+  "id": "central-store",
+  "problem": "Marked as a placeholder outline.",
+  "correct": "The footprint is right: projecting it into the aerial fits the hall within about 2 m. Long flat-roofed hall, cream walls, a row of small high openings on the avenue-side front, dish and vent stubs on the roof. The south-west wall was pale blue-white in older films. Parked cars along the front.",
+  "position": [
+   57,
+   32
+  ],
+  "outline": [
+   [
+    47,
+    12
+   ],
+   [
+    79,
+    32
+   ],
+   [
+    67,
+    52
+   ],
+   [
+    35,
+    32
+   ]
+  ],
+  "evidence": [
+   "eAmoM-ba8C4@00:19",
+   "eAmoM-ba8C4@00:25",
+   "6c4yF5992KE@03:30",
+   "Pt_EgNgqbJM@01:06"
+  ],
+  "confidence": "confirmed",
+  "status": "found: south-east front, south-west side and roof",
+  "storeys": 2,
+  "colours": {
+   "wall": "#d8cda9",
+   "roof": "#aaa79c",
+   "old_side_wall": "#b9c6cc"
+  },
+  "features": [
+   "row of small high windows",
+   "flat roof with vents",
+   "big trees at the west corner"
+  ]
+ },
+ {
+  "id": null,
+  "problem": "Missing: ruin beside central-store.",
+  "correct": "Roofless frame: low cream walls and open brown beams in a grid of bays, one large tree in the middle, a paved parking strip on the road side. It fills the gap between central-store and the median road.",
+  "position": [
+   76,
+   21
+  ],
+  "outline": [
+   [
+    62,
+    7
+   ],
+   [
+    88,
+    27
+   ],
+   [
+    85,
+    36
+   ],
+   [
+    59,
+    20
+   ]
+  ],
+  "evidence": [
+   "eAmoM-ba8C4@00:05",
+   "eAmoM-ba8C4@00:14",
+   "eAmoM-ba8C4@00:19"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "bank-nbp",
+  "problem": "Listed as 1 storey with an unknown look.",
+  "correct": "Tall plain white block just inside the main gate on the left. About two storeys high, almost blank, with a few small upright slot windows high up; a dark railing and a pavement separate it from the entry road. No sign was readable, so the name comes from its position.",
+  "position": [
+   193,
+   -285
+  ],
+  "outline": null,
+  "evidence": [
+   "mY6aSNUCQWc@00:01",
+   "mY6aSNUCQWc@00:12",
+   "mY6aSNUCQWc@00:15"
+  ],
+  "confidence": "likely",
+  "status": "found: east side (towards the gate road)",
+  "storeys": 2,
+  "colours": {
+   "wall": "#dcdcd8",
+   "window": "#4a4d50"
+  },
+  "features": [
+   "plain white box",
+   "small upright slots",
+   "dark railing in front"
+  ]
+ },
+ {
+  "id": null,
+  "problem": "Missing: small building at the side road past the bank.",
+  "correct": "Low cream one-storey building on the left, beyond the bank and a cream gate pillar, with rows of small square holes in the wall and a railing on the roof edge. A no-entry sign stands at the side road.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "mY6aSNUCQWc@00:19"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": null,
+  "problem": "Missing: open car park inside the main gate.",
+  "correct": "On the right (north-east) as you walk in: large bare sandy car park behind a pale kerb wall, pavement and a line of trees; cars, white vans and a motorbike row.",
+  "position": [
+   215,
+   -240
+  ],
+  "outline": null,
+  "evidence": [
+   "mY6aSNUCQWc@00:16",
+   "mY6aSNUCQWc@00:20",
+   "mY6aSNUCQWc@00:22"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "gate-main",
+  "problem": "Check the piers.",
+  "correct": "From outside: slim end post, narrow foot opening, a wide right pier with a small room (dark green windows, white sills, grey door), the right road opening, the centre pier with the crest on a lower wide block, then the left opening. Paved forecourt with a curved black and yellow kerb island in front.",
+  "position": [
+   222.5,
+   -303.4
+  ],
+  "outline": null,
+  "evidence": [
+   "mY6aSNUCQWc@00:01",
+   "mY6aSNUCQWc@00:06",
+   "GVx59qI3cH4@00:12"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "sports-cafeteria",
+  "problem": "Garden, terrace and boards need true positions; the layout has no area for them.",
+  "correct": "Garden lies south-west of the building, between it and the corner of the avenue and median road. Lawn outline given. Entrance steps at (83,-31) face south-west; a straight paved walk runs from there to the avenue pavement at (72,-38). White single-storey annex with an outside white spiral stair on the north-west side near (99,-6). Yellow lean-to canopy along the south-east side.",
+  "position": [
+   74.5,
+   -17.8
+  ],
+  "outline": [
+   [
+    80,
+    2
+   ],
+   [
+    70,
+    -5
+   ],
+   [
+    64,
+    -13
+   ],
+   [
+    63,
+    -21
+   ],
+   [
+    66,
+    -28
+   ],
+   [
+    71,
+    -36
+   ],
+   [
+    82,
+    -30
+   ],
+   [
+    90,
+    -13
+   ]
+  ],
+  "evidence": [
+   "eAmoM-ba8C4@00:05",
+   "eAmoM-ba8C4@00:14",
+   "2UpKqkj8s58@01:33",
+   "ii2OQ1fntF0@01:36"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": null,
+  "problem": "Garden fountain position.",
+  "correct": "Round blue basin about 7 to 8 m across with a white tiered centre and flowers round the rim, in a round paved spot.",
+  "position": [
+   74.5,
+   -17.8
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:14",
+   "ii2OQ1fntF0@02:14"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": null,
+  "problem": "Garden path shape.",
+  "correct": "Curving paved path, about 2 m wide, from the terrace corner, round the fountain, to the entrance walk. Points are given as an open line, not a closed shape.",
+  "position": [
+   74.5,
+   -17.8
+  ],
+  "outline": [
+   [
+    78,
+    0
+   ],
+   [
+    78.5,
+    -6
+   ],
+   [
+    76,
+    -12.5
+   ],
+   [
+    74.5,
+    -17.8
+   ],
+   [
+    73,
+    -22
+   ],
+   [
+    74,
+    -26
+   ],
+   [
+    74,
+    -33
+   ]
+  ],
+  "evidence": [
+   "eAmoM-ba8C4@00:14"
+  ],
+  "confidence": "confirmed",
+  "outline_is_line": true
+ },
+ {
+  "id": null,
+  "problem": "Giant chessboard position.",
+  "correct": "About 5 by 5 m, standing pieces, on grey paving north-west of the building beside the median road.",
+  "position": [
+   90.9,
+   4
+  ],
+  "outline": [
+   [
+    93,
+    7
+   ],
+   [
+    94,
+    2
+   ],
+   [
+    89,
+    1
+   ],
+   [
+    87,
+    5
+   ]
+  ],
+  "evidence": [
+   "eAmoM-ba8C4@00:14",
+   "eAmoM-ba8C4@00:05"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": null,
+  "problem": "Coloured board position.",
+  "correct": "Pastel squares, about 4 by 4 m, nearer the garden than the chessboard. Three or four dark picnic tables lie between it and the building. Two rows of bollard lamps and clipped cones and balls line the walk.",
+  "position": [
+   82.5,
+   -2.4
+  ],
+  "outline": [
+   [
+    83.5,
+    0.6
+   ],
+   [
+    85.5,
+    -3
+   ],
+   [
+    81.5,
+    -5
+   ],
+   [
+    79.5,
+    -1.7
+   ]
+  ],
+  "evidence": [
+   "eAmoM-ba8C4@00:14",
+   "zJo3WvfefV8@01:32",
+   "2UpKqkj8s58@01:33"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": null,
+  "problem": "Garden edge and planting.",
+  "correct": "Low stepped red-brown brick wall on top of a black and yellow kerb, with a wide pale pavement outside. Eight round fan palms in ring kerbs follow the edge: (73,-3), (69,-7), (64,-13), (63,-19), (66,-25), (69,-31), (75,-40), (78,-46). Pink and red shrubs along the terrace side.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:14",
+   "QS9wgQS0dCo@00:04",
+   "ii2OQ1fntF0@02:14"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": null,
+  "problem": "Missing: bank machine booth on the avenue.",
+  "correct": "Small grey booth with glass doors, blue panels and a dark fascia, beside the pavement just south-east of the DMS garden. Not in the aerials, so it is newer or older than them.",
+  "position": [
+   80,
+   -52
+  ],
+  "outline": null,
+  "evidence": [
+   "ii2OQ1fntF0@01:24"
+  ],
+  "confidence": "unsure"
+ },
+ {
+  "id": null,
+  "problem": "Missing: small things behind the cafeteria.",
+  "correct": "Pale open concrete tank box near (123,-20); small white hut near (121,-27); flood mast 1 with a caged base near (128,-36).",
+  "position": [
+   123,
+   -22
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:14",
+   "eAmoM-ba8C4@00:05",
+   "eAmoM-ba8C4@00:19"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": null,
+  "problem": "Roundabout is an open wide junction, not a ring.",
+  "correct": "Only a small oval island in the middle of open asphalt. Older films: kerbed oval with three shrubs. Later: painted round spot with one big white bowl planter on a stem and about eight white pots of yellow and orange flowers. Hatched road markings lie west of it. The tower-side corner is a smooth curve with a pale pavement.",
+  "position": [
+   47,
+   -24
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@03:30",
+   "Pt_EgNgqbJM@01:48",
+   "ii2OQ1fntF0@02:30",
+   "eAmoM-ba8C4@00:19"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "building-53",
+  "problem": "Height and exact place.",
+  "correct": "Position agrees within about 5 m. Total height about 36 to 38 m, worked out from the aerial. It stands at the edge of a bare pale concrete pad about 10 m wide. Large dense trees hide the lower third on the roundabout side.",
+  "position": [
+   29.5,
+   3.5
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:19",
+   "eAmoM-ba8C4@00:30",
+   "6c4yF5992KE@03:30"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "building-45",
+  "problem": "Unnamed; look unknown.",
+  "correct": "Only a mass of tall trees is seen here from above, below the water tower. Do not show a plain box standing in the open. A curved timber shelter with a wavy roof on red-brown posts stands on this tree corner beside the roundabout; it may or may not be this footprint.",
+  "position": [
+   46,
+   1
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@03:30",
+   "eAmoM-ba8C4@00:19",
+   "ii2OQ1fntF0@02:30"
+  ],
+  "confidence": "unsure",
+  "status": "not found: hidden by trees"
+ },
+ {
+  "id": null,
+  "problem": "Avenue cross-section, roundabout to gate.",
+  "correct": "From south-west to north-east: sandy car park, pale footpath, shrub strip with black and yellow kerb, outbound carriageway, raised median about 2 m wide with a row of clipped shrubs, flowering bushes and tall double-arm lamps, inbound carriageway with white dashes and a yellow edge line, black and yellow kerb, sandy strip with trees, wide pale footpath, then the ground fence.",
+  "position": [
+   66,
+   -50
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:19",
+   "Pt_EgNgqbJM@01:18",
+   "Pt_EgNgqbJM@01:27",
+   "Pt_EgNgqbJM@01:40",
+   "ii2OQ1fntF0@00:42"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": null,
+  "problem": "Missing: fence along the cricket ground.",
+  "correct": "Tall chain-link fence with dark maroon steel posts and rails on a low pale kerb, beside the north-east footpath. Creepers and dense shrubs cover some of it.",
+  "position": [
+   150,
+   -155
+  ],
+  "outline": null,
+  "evidence": [
+   "ii2OQ1fntF0@00:18",
+   "ii2OQ1fntF0@00:42",
+   "zJo3WvfefV8@02:08"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "building-03",
+  "problem": "Older aerials show no finished block.",
+  "correct": "Aerial shows a white three-storey block with small dark windows and a blue glass strip on the corner by the parking street. An earlier drone clip shows this site under construction, so ignore older films here.",
+  "position": [
+   1,
+   -74
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:19",
+   "Pt_EgNgqbJM@01:18",
+   "ii2OQ1fntF0@03:12"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "football-ground",
+  "problem": "Shown as a grass field only.",
+  "correct": "Bright green artificial pitch with white lines and goals inside a red eight-lane running track with white lane lines and large lane numbers. Grey block-paved margin on the north-west side. Pale sloping concrete bank round the outside of at least one end. The layout outline is about 95 by 154 m, which suits the whole track, so the pitch must be smaller, about 65 by 100 m. Wide steps with stone side walls lead down to the track.",
+  "position": [
+   348,
+   -132
+  ],
+  "outline": null,
+  "evidence": [
+   "QS9wgQS0dCo@00:16",
+   "QS9wgQS0dCo@00:18",
+   "4pxCNWupowo@02:28",
+   "4pxCNWupowo@02:33",
+   "KQI-mdPXX0U@00:31",
+   "mY6aSNUCQWc@04:28",
+   "eAmoM-ba8C4@00:14"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "sports-court",
+  "problem": "Shown as an open court.",
+  "correct": "Walled basketball courts: cream walls about 2.5 to 3 m high with shallow pilasters and a grey railing on top. Gateway with a beam reading BASKETBALL COURTS, and gates in the corners. Floor painted in pink, teal and cream; hoops, small goals and clusters of flood lights. From above it is one long strip of two courts end to end, one white and one coloured, starting beside the gymnasium; longer and narrower than the layout outline.",
+  "position": [
+   262,
+   8
+  ],
+  "outline": null,
+  "evidence": [
+   "QS9wgQS0dCo@01:12",
+   "2UpKqkj8s58@00:27",
+   "2UpKqkj8s58@04:07",
+   "4pxCNWupowo@03:48",
+   "Pt_EgNgqbJM@01:14",
+   "Pt_EgNgqbJM@02:08"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "cricket-ground",
+  "problem": "Shown as even green grass.",
+  "correct": "Patchy green and brown grass in the middle, wide ring of bare orange-brown earth outside it, and a pale grey-brown pitch strip running roughly north to south. Tall single-pole flood masts; one near (128,-36) carries a small NED board. Dense hedge and trees on the gymnasium side.",
+  "position": [
+   178,
+   -68
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:14",
+   "Pt_EgNgqbJM@01:15",
+   "Pt_EgNgqbJM@02:10",
+   "-TF0Yyjv_gA@00:40"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "girls-gymnasium",
+  "problem": "South-east side detail.",
+  "correct": "Tall cream hall. Long south-east wall facing the cricket ground is blank, divided by thin upright ribs into about nine bays, with a strip of dark green windows right under the roof. South-west end has one tall framed door-window and one smaller framed window. Plain flat grey roof.",
+  "position": [
+   168,
+   17
+  ],
+  "outline": null,
+  "evidence": [
+   "wcYiwpEfU1U@02:11",
+   "6c4yF5992KE@03:49",
+   "eAmoM-ba8C4@00:14"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "building-44",
+  "problem": "Look unknown.",
+  "correct": "Small one-storey plain white box with a flat pale roof and two small dark vents high on the cricket side. It stands left of the big gymnasium hall as seen from the ground.",
+  "position": [
+   146,
+   -10
+  ],
+  "outline": null,
+  "evidence": [
+   "wcYiwpEfU1U@00:59",
+   "wcYiwpEfU1U@02:11",
+   "eAmoM-ba8C4@00:14"
+  ],
+  "confidence": "confirmed",
+  "status": "found: south-east side and roof",
+  "storeys": 1,
+  "colours": {
+   "wall": "#ebe6d6",
+   "roof": "#d9d3c8",
+   "vent": "#3a3a38"
+  },
+  "features": [
+   "blank white wall",
+   "2 small high vents",
+   "flat roof"
+  ]
+ },
+ {
+  "id": "building-16",
+  "problem": "Annex missing.",
+  "correct": "A small one-storey flat-roofed cream annex joins its south-west side. The main roof is a grid of pale beams.",
+  "position": [
+   131,
+   1
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:14",
+   "eAmoM-ba8C4@00:19"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "building-39",
+  "problem": "Look unknown.",
+  "correct": "Long low white cabin, one storey, flat roof, one wide dark blue window group, beside the wall of the basketball courts at the edge of the track paving. Matched by sight lines to the water tower and the gymnasium.",
+  "position": [
+   281,
+   -49
+  ],
+  "outline": null,
+  "evidence": [
+   "QS9wgQS0dCo@00:16"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: track side",
+  "storeys": 1,
+  "colours": {
+   "wall": "#e4e0dc",
+   "window": "#2f3f55"
+  },
+  "features": [
+   "cabin shape",
+   "one wide window group"
+  ]
+ },
+ {
+  "id": "building-38",
+  "problem": "Look unknown.",
+  "correct": "Thin strip along the south-west side of the gymnasium. The aerial looks this way but the girls gymnasium hides it; only the gymnasium's upper wall with upright ribs and dark openings shows.",
+  "position": [
+   202,
+   26
+  ],
+  "outline": null,
+  "evidence": [
+   "eAmoM-ba8C4@00:14"
+  ],
+  "confidence": "unsure",
+  "status": "not found: hidden"
+ },
+ {
+  "id": "building-06",
+  "problem": "Look unknown.",
+  "correct": "No building was seen. The stepped outline follows the outer curve of the track, where a pale sloping concrete bank is filmed, so it may be spectator terracing. Not proven.",
+  "position": [
+   393,
+   -180
+  ],
+  "outline": null,
+  "evidence": [
+   "mY6aSNUCQWc@04:34",
+   "KQI-mdPXX0U@00:31"
+  ],
+  "confidence": "unsure",
+  "status": "not found"
+ },
+ {
+  "id": "building-30",
+  "problem": "Look unknown.",
+  "correct": "Not seen in any video watched. Keep it neutral; do not invent a look.",
+  "position": [
+   315,
+   -24
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "unsure",
+  "status": "not found"
+ },
+ {
+  "id": "building-43",
+  "problem": "Look unknown.",
+  "correct": "Not seen in any video watched. Keep it neutral; do not invent a look.",
+  "position": [
+   300,
+   1
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "unsure",
+  "status": "not found"
+ },
+ {
+  "id": "building-46",
+  "problem": "Look unknown.",
+  "correct": "Not seen in any video watched. Keep it neutral; do not invent a look.",
+  "position": [
+   237,
+   -155
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "unsure",
+  "status": "not found"
+ },
+ {
+  "id": "building-47",
+  "problem": "Look unknown.",
+  "correct": "Not seen in any video watched. Keep it neutral; do not invent a look.",
+  "position": [
+   229,
+   -252
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "unsure",
+  "status": "not found"
+ },
+ {
+  "id": "building-51",
+  "problem": "Look unknown.",
+  "correct": "Not seen in any video watched. Keep it neutral; do not invent a look.",
+  "position": [
+   336,
+   -43
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "unsure",
+  "status": "not found"
+ }
+]

@@ -1,0 +1,1012 @@
+[
+ {
+  "id": "auditorium",
+  "status": "found",
+  "problem": "Placeholder is about half the real width, about 10 m off, and 9 m high. No existing footprint is the auditorium.",
+  "correct": "Fan-shaped hall between the IT/classroom rows and the Electrical vaults. Widest at the plaza, narrowing to the back. Replace the placeholder outline and height.",
+  "position": [
+   -85,
+   -78
+  ],
+  "outline": [
+   [
+    -93.5,
+    -92.4
+   ],
+   [
+    -79.9,
+    -89.1
+   ],
+   [
+    -76.5,
+    -86.9
+   ],
+   [
+    -68.0,
+    -75.9
+   ],
+   [
+    -71.2,
+    -70.9
+   ],
+   [
+    -86.7,
+    -56.6
+   ],
+   [
+    -103.5,
+    -67.5
+   ],
+   [
+    -96.7,
+    -87.5
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:20",
+   "V6_uXQGVT2Q@04:22",
+   "6c4yF5992KE@01:09",
+   "6c4yF5992KE@01:13",
+   "GVx59qI3cH4@00:43",
+   "eAmoM-ba8C4@00:18",
+   "o4qZFpq6RZA@03:06"
+  ],
+  "confidence": "likely",
+  "outline_note": "Outline is the roof edge, squared up to be symmetrical about its centre line. Error about 3 m.",
+  "height": 11.5,
+  "height_note": "Estimate, plus or minus 1 m: a little above the 3-storey IT block beside it.",
+  "front": {
+   "faces": "south-east, onto the plaza",
+   "direction": [
+    0.545,
+    -0.839
+   ],
+   "centre": [
+    -78.2,
+    -88.0
+   ]
+  },
+  "width": 30,
+  "depth": 31,
+  "rear_block": {
+   "outline": [
+    [
+     -100.3,
+     -76.1
+    ],
+    [
+     -77.6,
+     -61.4
+    ],
+    [
+     -85.0,
+     -50.1
+    ],
+    [
+     -107.6,
+     -64.8
+    ]
+   ],
+   "height": 7,
+   "note": "Lower flat-roofed part wrapped round the narrow back, small windows high on the Electrical side, roof plant behind. Height is an estimate."
+  },
+  "storeys": 2,
+  "wall": "#e3d8ac",
+  "trim": "#8f8a84",
+  "accent": "#a9b9cc",
+  "window": "#3a4146",
+  "roof": "flat",
+  "features": [
+   "front is two wide plain cream panels meeting a narrow plain grey centre panel about 4 m wide; the centre stands furthest forward",
+   "cream band about 5.5 m deep, its lower edge about 6 m above the plaza",
+   "sloping grey soffit running back under the band",
+   "two slim square pale-blue columns in the centre, full height to the soffit",
+   "ground floor set back under the overhang: white-framed glass in three groups with doors",
+   "blue-grey side walls that splay outwards",
+   "front terrace two or three steps above the plaza, pale square tiles, clipped shrubs in low beds, potted plants along the glass",
+   "small grey stair or plant box on the Electrical side near the front"
+  ],
+  "neighbours": {
+   "front (south-east)": "open plaza, fountain on the centre line",
+   "left when facing it (south-west)": "2-storey classroom row A, then the IT block",
+   "right when facing it (north-east)": "narrow yard, then the first four vaults of electrical-labs",
+   "behind (north-west)": "classroom row A upper half and a planted court"
+  },
+  "checks": [
+   "Fitted from 10 lab-row corners, error 1 m or less at those corners",
+   "Same fit puts staff-centre, girls-common-room-1 and both lecture halls within about 3 m of their real footprints",
+   "Second aerial, counting vault bays: rear corner is 3.7 bays from the front, against 3.4 in the fit",
+   "New outline overlaps no real footprint, only the auditorium and electrical placeholders"
+  ]
+ },
+ {
+  "id": "fountain (now building-22)",
+  "status": "found",
+  "problem": "building-22 is modelled as a building.",
+  "correct": "It is the eight-sided fountain basin. Remove the building and put the fountain here.",
+  "position": [
+   -69.5,
+   -104
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:20",
+   "eAmoM-ba8C4@00:18",
+   "6c4yF5992KE@01:13",
+   "3weEkgwWY5o@00:10"
+  ],
+  "confidence": "likely",
+  "width": 15,
+  "storeys": 0,
+  "wall": "#b9736c",
+  "features": [
+   "red-pink tiled rim, low enough to look over",
+   "round lights inside the rim",
+   "small red-pink pyramid with the jet in the middle",
+   "large white #I (heart) NED letters on the rim on the side away from the auditorium; older videos have none"
+  ],
+  "layout_id": "building-22"
+ },
+ {
+  "id": "plaza",
+  "status": "found",
+  "problem": "",
+  "correct": "Large open paved court, no trees in the middle.",
+  "position": [
+   -57,
+   -107
+  ],
+  "outline": [
+   [
+    -91,
+    -97
+   ],
+   [
+    -55,
+    -73
+   ],
+   [
+    -22,
+    -119
+   ],
+   [
+    -60,
+    -141
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:20",
+   "o4qZFpq6RZA@03:10",
+   "OJ0Vxj4-234@02:14"
+  ],
+  "confidence": "likely",
+  "outline_note": "South-east edge is off the aerial, so that side is approximate.",
+  "floor": "#d2c7ae",
+  "features": [
+   "large irregular eight-sided pale slabs with pebble joints",
+   "straight drain line from the auditorium centre to the fountain",
+   "covered walks and low hedges along the edges",
+   "metal rail between plaza and car park"
+  ]
+ },
+ {
+  "id": "building-41",
+  "status": "found",
+  "problem": "Modelled as a building.",
+  "correct": "It is the covered walk along the front of the Electrical and Mechanical vault rows. It continues to about (7,-29) at the road.",
+  "position": [
+   -31,
+   -52
+  ],
+  "outline": [
+   [
+    -67.5,
+    -76.1
+   ],
+   [
+    7.6,
+    -30.1
+   ],
+   [
+    5.9,
+    -26.8
+   ],
+   [
+    -69.5,
+    -73.6
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:20",
+   "-PHchS8sGPg@05:56",
+   "ii2OQ1fntF0@03:00"
+  ],
+  "confidence": "likely",
+  "storeys": 1,
+  "wall": "#d8c99c",
+  "trim": "#a4957a",
+  "window": null,
+  "roof": "flat, ribbed concrete slabs",
+  "features": [
+   "thin flat roof on slim square posts",
+   "deep cream name beams of Electrical and Mechanical stand behind it"
+  ]
+ },
+ {
+  "id": "building-36",
+  "status": "partly seen (from the plaza side)",
+  "problem": "Modelled as a building.",
+  "correct": "By shape (29 x 4 m) and place it is probably the covered walk on the civil side of the plaza. Not seen from above.",
+  "position": [
+   -59,
+   -142
+  ],
+  "outline": null,
+  "evidence": [
+   "OJ0Vxj4-234@02:14",
+   "yPSeBeVdLM0@00:13"
+  ],
+  "confidence": "unsure",
+  "storeys": 1,
+  "wall": "#c9bda2",
+  "trim": "#8d8474",
+  "roof": "flat",
+  "features": [
+   "open walk on square posts, shrubs on the plaza edge"
+  ]
+ },
+ {
+  "id": "electrical",
+  "status": "found from above",
+  "problem": "Placeholder sits partly on the auditorium.",
+  "correct": "Real shape is row A: two long halves, stepped sideways where they meet. This is the front half, beside the auditorium. Who uses it is not shown in any video.",
+  "position": [
+   -110,
+   -81
+  ],
+  "outline": [
+   [
+    -107.6,
+    -97.4
+   ],
+   [
+    -97.7,
+    -91.1
+   ],
+   [
+    -112.5,
+    -66.2
+   ],
+   [
+    -123.7,
+    -68.2
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:20",
+   "V6_uXQGVT2Q@04:22"
+  ],
+  "confidence": "likely",
+  "height": 8,
+  "storeys": 2,
+  "wall": "#d3c9ae",
+  "trim": "#a39a88",
+  "window": "#4a4d4a",
+  "roof": "flat",
+  "features": [
+   "long narrow flat-roofed block, pale dusty roof",
+   "row of small dark windows under the roof edge",
+   "planted courts with trees on both sides"
+  ]
+ },
+ {
+  "id": "electrical (row A, rear half)",
+  "status": "found from above",
+  "problem": "",
+  "correct": "Rear half of row A.",
+  "position": [
+   -118,
+   -52
+  ],
+  "outline": [
+   [
+    -114.7,
+    -67.6
+   ],
+   [
+    -105.1,
+    -63.3
+   ],
+   [
+    -120.8,
+    -35.9
+   ],
+   [
+    -130.9,
+    -42.6
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:20",
+   "V6_uXQGVT2Q@04:22"
+  ],
+  "confidence": "likely",
+  "height": 8,
+  "storeys": 2,
+  "wall": "#d3c9ae",
+  "trim": "#a39a88",
+  "window": "#4a4d4a",
+  "roof": "flat",
+  "features": [
+   "long narrow flat-roofed block, pale dusty roof",
+   "row of small dark windows under the roof edge",
+   "planted courts with trees on both sides"
+  ]
+ },
+ {
+  "id": "mechanical",
+  "status": "found from above",
+  "problem": "Placeholder is one block across two real rows.",
+  "correct": "Replace with rows B and C, two stepped halves each. This is the front half of row B. Storeys and height are estimates from above.",
+  "position": [
+   -127,
+   -92
+  ],
+  "outline": [
+   [
+    -124.5,
+    -107.7
+   ],
+   [
+    -114.8,
+    -101
+   ],
+   [
+    -129.5,
+    -76.7
+   ],
+   [
+    -140.5,
+    -83.1
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:20",
+   "6c4yF5992KE@04:19"
+  ],
+  "confidence": "likely",
+  "height": 5,
+  "storeys": 1,
+  "wall": "#d3c9ae",
+  "trim": "#a39a88",
+  "window": "#4a4d4a",
+  "roof": "flat",
+  "features": [
+   "long narrow flat-roofed block, pale dusty roof",
+   "narrow planted court beside it"
+  ]
+ },
+ {
+  "id": "mechanical (row B, rear half)",
+  "status": "found from above",
+  "problem": "",
+  "correct": "Rear half of row B.",
+  "position": [
+   -136,
+   -62
+  ],
+  "outline": [
+   [
+    -132.7,
+    -76.8
+   ],
+   [
+    -122.3,
+    -71
+   ],
+   [
+    -139.1,
+    -46.8
+   ],
+   [
+    -148.1,
+    -52.4
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:20"
+  ],
+  "confidence": "likely",
+  "height": 5,
+  "storeys": 1,
+  "wall": "#d3c9ae",
+  "trim": "#a39a88",
+  "window": "#4a4d4a",
+  "roof": "flat",
+  "features": [
+   "long narrow flat-roofed block, pale dusty roof",
+   "narrow planted court beside it"
+  ]
+ },
+ {
+  "id": "mechanical (row C, front half)",
+  "status": "found from above",
+  "problem": "",
+  "correct": "Front half of row C, the row nearest the avenue.",
+  "position": [
+   -144,
+   -102
+  ],
+  "outline": [
+   [
+    -141.4,
+    -118.4
+   ],
+   [
+    -131,
+    -111.9
+   ],
+   [
+    -145.3,
+    -88.3
+   ],
+   [
+    -157.2,
+    -91
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:20",
+   "6c4yF5992KE@04:19"
+  ],
+  "confidence": "likely",
+  "height": 5,
+  "storeys": 1,
+  "wall": "#d3c9ae",
+  "trim": "#a39a88",
+  "window": "#4a4d4a",
+  "roof": "flat",
+  "features": [
+   "long narrow flat-roofed block, pale dusty roof",
+   "narrow planted court beside it"
+  ]
+ },
+ {
+  "id": "mechanical (row C, rear half)",
+  "status": "found from above",
+  "problem": "",
+  "correct": "Rear half of row C.",
+  "position": [
+   -150,
+   -75
+  ],
+  "outline": [
+   [
+    -147.3,
+    -89
+   ],
+   [
+    -138.1,
+    -83.2
+   ],
+   [
+    -152.3,
+    -59.8
+   ],
+   [
+    -162,
+    -66.1
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:20"
+  ],
+  "confidence": "likely",
+  "height": 5,
+  "storeys": 1,
+  "wall": "#d3c9ae",
+  "trim": "#a39a88",
+  "window": "#4a4d4a",
+  "roof": "flat",
+  "features": [
+   "long narrow flat-roofed block, pale dusty roof",
+   "narrow planted court beside it"
+  ]
+ },
+ {
+  "id": "no-id: row C octagon",
+  "status": "found from above",
+  "problem": "Missing from the layout.",
+  "correct": "Eight-sided flat-roofed hall, not in the footprint data.",
+  "position": [
+   -162,
+   -80
+  ],
+  "outline": [
+   [
+    -167.5,
+    -84.9
+   ],
+   [
+    -157.6,
+    -86.7
+   ],
+   [
+    -153.5,
+    -82.7
+   ],
+   [
+    -156.8,
+    -74.8
+   ],
+   [
+    -166.3,
+    -73.4
+   ],
+   [
+    -170.4,
+    -79.4
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:20",
+   "V6_uXQGVT2Q@04:22"
+  ],
+  "confidence": "likely",
+  "storeys": 1,
+  "wall": "#cfc8b6",
+  "roof": "flat, eight-sided",
+  "features": [
+   "tall single storey, plain walls"
+  ]
+ },
+ {
+  "id": "no-id: west octagon",
+  "status": "found from above",
+  "problem": "Missing from the layout.",
+  "correct": "Eight-sided flat-roofed hall, not in the footprint data.",
+  "position": [
+   -178,
+   -53
+  ],
+  "outline": [
+   [
+    -182.3,
+    -61
+   ],
+   [
+    -168.1,
+    -56.1
+   ],
+   [
+    -174.7,
+    -45.7
+   ],
+   [
+    -185.9,
+    -50.2
+   ]
+  ],
+  "evidence": [
+   "6c4yF5992KE@04:20",
+   "V6_uXQGVT2Q@04:22"
+  ],
+  "confidence": "likely",
+  "storeys": 1,
+  "wall": "#cfc8b6",
+  "roof": "flat, eight-sided",
+  "features": [
+   "tall single storey, plain walls"
+  ]
+ },
+ {
+  "id": "no-id: third lecture pavilion",
+  "status": "found from above",
+  "problem": "Missing from the layout.",
+  "correct": "Eight-sided flat-roofed hall, not in the footprint data.",
+  "position": [
+   -146,
+   -15
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:20",
+   "V6_uXQGVT2Q@04:22"
+  ],
+  "confidence": "unsure",
+  "storeys": 1,
+  "wall": "#cfc8b6",
+  "roof": "flat, eight-sided",
+  "features": [
+   "tall single storey, plain walls",
+   "partly hidden by trees, so its size is not certain"
+  ]
+ },
+ {
+  "id": "girls-common-room-1",
+  "status": "found",
+  "problem": "Look was unsure.",
+  "correct": "Name letters on its plaza wall: GIRLS COMMON ROOM & CANTEEN.",
+  "position": [
+   -37,
+   -84
+  ],
+  "outline": null,
+  "evidence": [
+   "GVx59qI3cH4@00:50",
+   "6c4yF5992KE@04:20",
+   "3weEkgwWY5o@01:50"
+  ],
+  "confidence": "confirmed",
+  "storeys": 1,
+  "wall": "#d2c8b0",
+  "trim": "#b5aa94",
+  "accent": "#4b4a47",
+  "window": "#6b6552",
+  "roof": "flat, with a row of slanted roof lights",
+  "features": [
+   "long low wall of small diamond-pattern screen blocks",
+   "plain concrete band above with dark capital letters",
+   "dark doorway with a few steps",
+   "four or more slanted roof lights along the roof",
+   "climbing plants and shrubs along the wall"
+  ]
+ },
+ {
+  "id": "girls-common-room-2",
+  "status": "not found",
+  "problem": "",
+  "correct": "",
+  "position": [
+   -25,
+   -110
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "not seen"
+ },
+ {
+  "id": "staff-centre",
+  "status": "found from above",
+  "problem": "",
+  "correct": "Footprint matches the block seen from above.",
+  "position": [
+   -122,
+   -141
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:19"
+  ],
+  "confidence": "likely",
+  "storeys": 1,
+  "wall": "#d6cbb4",
+  "roof": "flat",
+  "features": [
+   "plain rectangular pale roof",
+   "small blue awning on the avenue side",
+   "long narrow roofed walk along its other side"
+  ],
+  "features_note": "Only the roof and edges are seen; storeys not certain."
+ },
+ {
+  "id": "cis-classrooms",
+  "status": "found from above",
+  "problem": "",
+  "correct": "",
+  "position": [
+   -113,
+   11
+  ],
+  "outline": null,
+  "evidence": [
+   "V6_uXQGVT2Q@04:22",
+   "6c4yF5992KE@04:20"
+  ],
+  "confidence": "likely",
+  "storeys": null,
+  "wall": "#cfc8b6",
+  "trim": "#aaa294",
+  "window": "#4b5257",
+  "roof": "flat",
+  "features": [
+   "long narrow block, pale patchy flat roof with a raised rib along it",
+   "row of windows high on the side facing the vaults",
+   "lower part hidden by trees and hedge, so storeys are not certain"
+  ]
+ },
+ {
+  "id": "cis-lecture-hall",
+  "status": "found from above",
+  "problem": "Modelled as a four-cornered block.",
+  "correct": "Eight-sided pavilion standing alone in a garden, about 14 m across.",
+  "position": [
+   -124,
+   -19
+  ],
+  "outline": null,
+  "evidence": [
+   "V6_uXQGVT2Q@04:22",
+   "6c4yF5992KE@04:20"
+  ],
+  "confidence": "likely",
+  "storeys": 1,
+  "wall": "#cfc8b6",
+  "trim": "#b4ac9c",
+  "window": "#4b5257",
+  "roof": "flat, eight-sided",
+  "features": [
+   "plain pale walls, tall single storey",
+   "roof edge slightly proud of the walls",
+   "narrow paved paths through lawn and trees",
+   "faint ribs meeting at the roof centre"
+  ]
+ },
+ {
+  "id": "electrical-lecture-hall",
+  "status": "found from above",
+  "problem": "Modelled as a four-cornered block.",
+  "correct": "Eight-sided pavilion standing alone in a garden, about 14 m across.",
+  "position": [
+   -143,
+   13
+  ],
+  "outline": null,
+  "evidence": [
+   "V6_uXQGVT2Q@04:22",
+   "6c4yF5992KE@04:20"
+  ],
+  "confidence": "likely",
+  "storeys": 1,
+  "wall": "#cfc8b6",
+  "trim": "#b4ac9c",
+  "window": "#4b5257",
+  "roof": "flat, eight-sided",
+  "features": [
+   "plain pale walls, tall single storey",
+   "roof edge slightly proud of the walls",
+   "narrow paved paths through lawn and trees"
+  ]
+ },
+ {
+  "id": "telecom-labs",
+  "status": "found",
+  "problem": "Footprint is too long: its south-east third is really four more vaults.",
+  "correct": "Real block is only the north-west part. Four brown vaults of the middle lab row fill the gap up to it.",
+  "position": [
+   -87,
+   39
+  ],
+  "outline": [
+   [
+    -89.7,
+    23.5
+   ],
+   [
+    -72.5,
+    35.3
+   ],
+   [
+    -84.9,
+    53.8
+   ],
+   [
+    -102.2,
+    43.2
+   ]
+  ],
+  "evidence": [
+   "V6_uXQGVT2Q@04:22",
+   "6c4yF5992KE@04:20",
+   "eAmoM-ba8C4@00:28"
+  ],
+  "confidence": "likely",
+  "storeys": 2,
+  "wall": "#cdc9bd",
+  "trim": "#a9a69d",
+  "window": "#3f474c",
+  "roof": "flat",
+  "features": [
+   "row of dark windows on the upper floor",
+   "small raised plant room and row of small roof units on the edge facing the vaults",
+   "name not visible, matched by position"
+  ]
+ },
+ {
+  "id": "building-29",
+  "status": "found from above",
+  "problem": "Modelled as a building.",
+  "correct": "Probably the plain tilted cream canopy in the trees beside the courtyard block; it is about 10 m from the footprint.",
+  "position": [
+   -147,
+   80
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:20"
+  ],
+  "confidence": "unsure",
+  "storeys": 1,
+  "wall": "#dccfb0",
+  "roof": "flat, tilted",
+  "features": [
+   "single plain square cream roof, sides hidden by trees"
+  ]
+ },
+ {
+  "id": "building-31",
+  "status": "found from above",
+  "problem": "Modelled as a building.",
+  "correct": "Probably not a building: a long hedge-edged garden bed lies on this footprint.",
+  "position": [
+   -162,
+   7
+  ],
+  "outline": null,
+  "evidence": [
+   "6c4yF5992KE@04:20"
+  ],
+  "confidence": "unsure",
+  "storeys": 0,
+  "features": [
+   "clipped dark-green hedge rectangle about 18 x 7 m"
+  ]
+ },
+ {
+  "id": "civil-1",
+  "status": "partly seen (side not known)",
+  "problem": "",
+  "correct": "The civil tour passes 2-storey blocks round courts, but nothing shows which block is which.",
+  "position": [
+   -21,
+   -172
+  ],
+  "outline": null,
+  "evidence": [
+   "OJ0Vxj4-234@04:50",
+   "OJ0Vxj4-234@07:20"
+  ],
+  "confidence": "unsure",
+  "storeys": 2,
+  "wall": "#d9d0b8",
+  "trim": "#8f836f",
+  "window": "#3f403c",
+  "roof": null,
+  "features": [
+   "general civil look only: cream walls with a brown lower band",
+   "small square dark windows in raised frames",
+   "covered walks on square posts, planted courts, iron benches"
+  ]
+ },
+ {
+  "id": "civil-2",
+  "status": "not found",
+  "problem": "",
+  "correct": "",
+  "position": [
+   -8,
+   -131
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "not seen",
+  "note": "Use the general civil look under civil-1 only as a stand-in."
+ },
+ {
+  "id": "materials-testing-lab",
+  "status": "not found",
+  "problem": "",
+  "correct": "",
+  "position": [
+   4,
+   -206
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "not seen"
+ },
+ {
+  "id": "video-conferencing",
+  "status": "not found",
+  "problem": "",
+  "correct": "",
+  "position": [
+   -13,
+   -228
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "not seen"
+ },
+ {
+  "id": "admission-centre",
+  "status": "not found",
+  "problem": "",
+  "correct": "",
+  "position": [
+   -87,
+   -298
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "not seen"
+ },
+ {
+  "id": "building-12",
+  "status": "not found",
+  "problem": "",
+  "correct": "",
+  "position": [
+   -114,
+   -270
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "not seen"
+ },
+ {
+  "id": "building-13",
+  "status": "not found",
+  "problem": "",
+  "correct": "",
+  "position": [
+   -29,
+   -227
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "not seen"
+ },
+ {
+  "id": "building-15",
+  "status": "not found",
+  "problem": "",
+  "correct": "",
+  "position": [
+   -49,
+   -188
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "not seen"
+ },
+ {
+  "id": "building-37",
+  "status": "not found",
+  "problem": "",
+  "correct": "",
+  "position": [
+   -98,
+   -276
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "not seen"
+ },
+ {
+  "id": "building-50",
+  "status": "not found",
+  "problem": "",
+  "correct": "",
+  "position": [
+   -121,
+   -274
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "not seen"
+ },
+ {
+  "id": "building-34",
+  "status": "not found in this area's videos",
+  "problem": "",
+  "correct": "See west.json, which places a small stationery shop here.",
+  "position": [
+   -125,
+   -253
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "not seen"
+ }
+]
