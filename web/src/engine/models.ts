@@ -3,6 +3,7 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { leafMaterial } from './leaves';
 import { paint } from './mesher';
 import { kindOf, measure } from './surfaces';
 
@@ -49,7 +50,9 @@ export function createModelLoader() {
       if (merge) mergePlain(scene);
       scene.traverse(o => {
         o.matrixAutoUpdate = false;
-        if (o instanceof Mesh) o.castShadow = o.receiveShadow = true;
+        if (!(o instanceof Mesh)) return;
+        o.castShadow = o.receiveShadow = true;
+        if (!Array.isArray(o.material) && /^leaf-card/.test(o.material.name)) { o.material.dispose(); o.material = leafMaterial(); }
       });
       return scene;
     },
@@ -62,7 +65,7 @@ export function disposeTree(root: Object3D) {
     if (!(o instanceof Mesh)) return;
     o.geometry.dispose();
     for (const m of [o.material].flat()) {
-      if (m === paint) continue;
+      if (m === paint || m.name === 'leaf-card') continue;
       for (const v of Object.values(m)) if (v instanceof Texture) v.dispose();
       m.dispose();
     }
