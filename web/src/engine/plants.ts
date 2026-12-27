@@ -8,7 +8,7 @@ const DETAIL = 55, STEP = 5;
  */
 export class Plants {
   private near = new Map<string, InstancedMesh>();
-  private pairs: { near: InstancedMesh; far: InstancedMesh; all: Float32Array }[] = [];
+  private pairs: { near: InstancedMesh; far: InstancedMesh; all: Float32Array; tints: Float32Array | null }[] = [];
   private x = NaN;
   private y = NaN;
 
@@ -20,7 +20,7 @@ export class Plants {
         const near = this.near.get(o.name.replace('-far-', '-near-'));
         // Without its detailed twin the light copy would stand inside another tree.
         if (!near || near.count !== o.count) { o.visible = false; return; }
-        this.pairs.push({ near, far: o, all: Float32Array.from(near.instanceMatrix.array) });
+        this.pairs.push({ near, far: o, all: Float32Array.from(near.instanceMatrix.array), tints: near.instanceColor && o.instanceColor ? Float32Array.from(near.instanceColor.array) : null });
       }
     });
     this.x = NaN;
@@ -30,12 +30,14 @@ export class Plants {
     if (!this.pairs.length || Math.hypot(x - this.x, y - this.y) < STEP) return;
     this.x = x;
     this.y = y;
-    for (const { near, far, all } of this.pairs) {
+    for (const { near, far, all, tints } of this.pairs) {
       let n = 0, f = 0;
       for (let i = 0; i < all.length; i += 16) {
         const close = Math.hypot(all[i + 12] - x, -all[i + 14] - y) < DETAIL, one = all.subarray(i, i + 16);
-        if (close) near.instanceMatrix.array.set(one, n++ * 16);
-        else far.instanceMatrix.array.set(one, f++ * 16);
+        const mesh = close ? near : far, to = close ? n++ : f++;
+        mesh.instanceMatrix.array.set(one, to * 16);
+        // Each plant keeps its own tint when it changes places in the list.
+        if (tints) { const k = tints.length / (all.length / 16), from = (i / 16) * k; mesh.instanceColor!.array.set(tints.subarray(from, from + k), to * k); }
       }
       for (const [mesh, count] of [[near, n], [far, f]] as const) {
         const before = mesh.count;
@@ -44,6 +46,7 @@ export class Plants {
         // An area that stays completely near or far needs no new data.
         if (before === count && (n === 0 || f === 0)) continue;
         mesh.instanceMatrix.needsUpdate = true;
+        if (tints) mesh.instanceColor!.needsUpdate = true;
         if (count) mesh.computeBoundingSphere();
       }
     }
