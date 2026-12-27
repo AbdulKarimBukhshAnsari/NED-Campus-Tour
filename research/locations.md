@@ -25,7 +25,7 @@
 | Mechanical Engineering, east end | `mechanical-labs-1` or `-2` | likely | Letters on the beam facing the parking street (SqJ0lHejuaM@03:13, iaAcPn-oGZE@10:50) |
 | Computer Science and IT | `csit` | likely | Sign (SqJ0lHejuaM@04:26); position from the board, not from the video |
 | Mathematics | with CSIT (`csit`, `csit-offices`) in the older arrangement | likely | Board number 5. It may have moved since |
-| Economics and Management Sciences | `electronic-1` or `environmental-1` | unsure | Sign on the avenue (tzpDhLtVKkI@04:58) |
+| Economics and Management Sciences (updated below: now `environmental-1`) | `electronic-1` or `environmental-1` | replaced | Sign on the avenue (tzpDhLtVKkI@04:58) |
 | F-86 Sabre jet | lawn north-west of `hpcc` | confirmed | tzpDhLtVKkI@05:47, I1r23YNmXQs@04:06 |
 | Mosque name | `mosque`: Jama Masjid Bait al Ma'moor | confirmed | tzpDhLtVKkI@06:01 |
 | Number 18 on the board covers the site of `central-store` | `central-store` may be an Automotive building | unsure | Board only |
@@ -48,6 +48,14 @@
 | Block with patterned screen walls beside CIS | `environmental-2` | likely | On the curved road from the avenue, the screen wall comes first and CIS next, both on the right (A8XFuZhuknQ@04:16). It stands at the right-hand end of the CIS front, across the yard (cNk8GJL1KIU@08:00), and CIS is seen through one of its holes (cNk8GJL1KIU@00:04). This also means the CIS front faces north-west |
 | Lane inside the Karachi University side entrance | road from `gate-ku` towards `building-02` and `bus-shed` | likely | A walk along a lane between a raw grey block wall and a low cream wall comes out beside bare ground, with the long cream block and the parked coaches across it (kPHRvM69JCk@00:20 to 02:05). The gate itself is not shown |
 
+| Capt. Naseem-ul-Haque Academic Block | `petroleum-2` | name confirmed, place likely | Wall letters and plaque (jlGOeVr5eSk@02:33, 02:36) |
+| Economics and Management Sciences | `environmental-1` | likely | Its named front faces a car yard beside the avenue (r8g5Mi8RAa4@01:18). The 2017 aerial shows that yard on the south-east side of this block (6c4yF5992KE@04:23) |
+| Mathematics and Chemistry | one shared block, perhaps `csit` or `csit-offices` | unsure | Both name boards hang over the same entrance (zgz2OYfIBss@00:32). Three storeys, cream, with screen walls of rounded upright holes. These are NOT the screens beside CIS, which have diagonal rows of round holes. The board puts Mathematics and Basic Sciences at number 5, with CSIT |
+| English Linguistics and Allied Studies | `humanities` | unsure | Sign seen (3FE0oBBuppY@00:23), but the place comes only from the board listing Humanities at number 30 |
+| Textile | `textile` | likely | Sign seen (8bD70AjFlmM@02:00); it may be `textile-2` |
+| Urban and Infrastructure Engineering | `urban` | name confirmed | iXk9HjFT96I@00:52 |
+| Unfinished concrete block with a round drum | `building-09`, or `building-07` | unsure | North-east side of the west avenue, between a lawn and the NED ground (-PHchS8sGPg@06:11 to 06:17) |
+
 ## CIS room codes
 
 First letter is the use: C classroom, L laboratory, O faculty office, W washroom. Second letter is the floor: G ground, F first, S second. Examples: C-F2 is on the first floor; C-S3 is Classroom 7 and C-S4 is Classroom 8, both on the second floor; the Seminar Hall is by the ground-floor stairs (tzpDhLtVKkI@01:20 to 03:46).
@@ -55,4 +63,7 @@ First letter is the use: C classroom, L laboratory, O faculty office, W washroom
 ## Still open
 
 - **J1 to J4:** the video in iaAcPn-oGZE shows a large raked hall with a coffered concrete ceiling and a Mechanical lectern (00:24 to 01:24), but we saw no sign that ties a J number to a building. Its audio was not used.
-- Software, English, Physics and Chemistry: no sign seen yet.
+- Software: no sign seen on a building we can place. The two department films show only indoor scenes.
+- **Physics:** sign seen, place not settled. Three storeys, cream-yellow, DEPARTMENT OF PHYSICS in black capitals on a low front block, balconies above, and a wing on the right with paired windows under sloping hoods (FyBMeqitaD0@00:18 to 00:28). It belongs to the same family as Economics and the Naseem-ul-Haque block. A street runs in front.
+- **Chemistry:** entrance shared with Mathematics (see the table), reached by a long covered walk (jlGOeVr5eSk@00:05, 02:05). Its lecture rooms seem to be in the Capt. Naseem-ul-Haque block, `petroleum-2` (jlGOeVr5eSk@02:33 to 02:50). Likely.
+- **South gate:** not seen as a structure. A drone looking down the west avenue shows its far end as an opening in a dense belt of trees at University Road, opposite a tall white tower block, with the sandy NED ground on the left. No arch or beam can be made out (-PHchS8sGPg@06:14 to 06:20).

@@ -15,7 +15,11 @@
    "pale posts, darker beige-grey panels between",
    "narrow foot opening at the right end, then a slim end post",
    "crest is on the pier, not the beam: on the front of a wide block about half the opening height, and the narrower brown centre pier rises from that block to the beam",
-   "pale cream strips on the inner edges of the side piers"
+   "pale cream strips on the inner edges of the side piers",
+   "recent footage: beam and pillars now look pale cream-grey (#cfc8b6) in clean daylight, with the crest on a pale block",
+   "right-hand road inside is wide and grey, with a black and yellow kerb on both sides and trees close behind",
+   "blue board with white letters MAIN GATE IN on a white frame at the entrance",
+   "from above the beam is a deep flat slab, stained grey on top; behind it two one-way roads pass on either side of a very large grey-green tree, with a white two-storey block on the left and a big blue-grey asphalt area behind"
   ],
   "confidence": "confirmed",
   "evidence": [
@@ -23,7 +27,13 @@
    "Z5CK3V6GbfI@00:03",
    "Z5CK3V6GbfI@00:07",
    "Z5CK3V6GbfI@00:17",
-   "6c4yF5992KE@00:20"
+   "6c4yF5992KE@00:20",
+   "-PHchS8sGPg@00:26",
+   "-PHchS8sGPg@09:10",
+   "iXk9HjFT96I@00:05",
+   "mY6aSNUCQWc@00:02",
+   "bpDsLkN23cc@00:33",
+   "bpDsLkN23cc@00:35"
   ],
   "updated": true
  },
@@ -51,7 +61,9 @@
    "green and white kerbs around lawn beds in the forecourt",
    "car porch is in the middle of the front, which faces the drive on the east-north-east side",
    "middle floor windows are in pairs under a continuous thin ledge; ground-floor windows have small white hoods",
-   "window hoods with curved white tops on the north-west end wall"
+   "window hoods with curved white tops on the north-west end wall",
+   "recent aerial: most of the flat roof is now covered with rows of dark solar panels",
+   "a long planted strip lies between the front drive and the west avenue: green lawn, a row of small feather palms on the drive side, round white-flowered shrubs, and a close row of yellow-green trees on the avenue side"
   ],
   "confidence": "confirmed",
   "evidence": [
@@ -63,7 +75,9 @@
    "6c4yF5992KE@00:17",
    "o4qZFpq6RZA@02:22",
    "fB3mJHh6Yk4@02:46",
-   "o4qZFpq6RZA@02:21"
+   "o4qZFpq6RZA@02:21",
+   "-PHchS8sGPg@06:29",
+   "-PHchS8sGPg@06:33"
   ],
   "updated": true
  },
@@ -85,7 +99,8 @@
    "second and third floors step out over the ground floor",
    "pairs of small windows with dark diamond grilles, thin white ledges",
    "red-brown brick paving in front of the entrance steps",
-   "upper windows: tall upright openings in pairs, two panes each in brown frames, set back a little, covered with a fine diamond mesh; plain cream wall between pairs and a thin pale ledge at the floor line; no arches or fins"
+   "upper windows: tall upright openings in pairs, two panes each in brown frames, set back a little, covered with a fine diamond mesh; plain cream wall between pairs and a thin pale ledge at the floor line; no arches or fins",
+   "recent aerial: solar panels in blocks on both roof levels; a curved pale path crosses bare soil and patchy grass from the avenue, past a long dark display board"
   ],
   "confidence": "confirmed",
   "evidence": [
@@ -96,7 +111,8 @@
    "KzVWRctprKQ@19:28",
    "6c4yF5992KE@01:27",
    "6c4yF5992KE@01:31",
-   "A8XFuZhuknQ@02:36"
+   "A8XFuZhuknQ@02:36",
+   "-PHchS8sGPg@06:31"
   ],
   "updated": true
  },
@@ -247,7 +263,9 @@
    "MECHANICAL ENGINEERING DEPARTMENT in dark letters on the end beam nearest the main avenue",
    "end gables are SOLID white plaster under the vault edge, not glazed; one shows a single small round vent. Any windows are low down, behind trees",
    "some vaults are brown-grey, others have pale grey patches from weathering",
-   "vault rows from above: about ten bays a row, sheeting in dusty brown-pink with some pale blue-grey bays; big dark green trees fill the strips between rows"
+   "vault rows from above: about ten bays a row, sheeting in dusty brown-pink with some pale blue-grey bays; big dark green trees fill the strips between rows",
+   "covered walk along the east end: flat brown roof slab on slim posts, about one bay deep, with a line of parked cars and motorbikes in front",
+   "MECHANICAL ENGINEERING DEPARTMENT in raised cream-on-cream capitals on a long plain beam above the walk; the vaults rise behind it"
   ],
   "confidence": "confirmed",
   "evidence": [
@@ -259,7 +277,10 @@
    "6c4yF5992KE@03:38",
    "eAmoM-ba8C4@00:36",
    "eAmoM-ba8C4@00:30",
-   "V6_uXQGVT2Q@04:22"
+   "V6_uXQGVT2Q@04:22",
+   "ii2OQ1fntF0@03:20",
+   "-PHchS8sGPg@05:56",
+   "GVx59qI3cH4@01:36"
   ],
   "updated": true
  },
@@ -334,13 +355,18 @@
    "covered walkway on square posts under a deep ochre-cream beam with peeling paint",
    "blue sign with white capitals: MECHANICAL ENGG. DEPTT.",
    "tall clipped hedge beside the walk",
-   "posters taped to the front posts"
+   "posters taped to the front posts",
+   "blue sign with white letters MECHANICAL ENGG: DEPTT. on the walk roof; pale terrazzo path, slim cream posts, dry garden courts with stone benches and hedges on both sides"
   ],
   "confidence": "confirmed",
   "evidence": [
    "tzpDhLtVKkI@07:40",
-   "SqJ0lHejuaM@03:02"
-  ]
+   "SqJ0lHejuaM@03:02",
+   "bpDsLkN23cc@00:39",
+   "bpDsLkN23cc@00:42",
+   "bpDsLkN23cc@00:55"
+  ],
+  "updated": true
  },
  "mechanical-block": {
   "storeys": 1,
@@ -538,14 +564,16 @@
    "taller three-row centre bay with green-tinted windows",
    "entrance porch on tall round columns, beam with dark letters CHEMICAL ENGINEERING DEPARTMENT",
    "flight of broad steps between side walls",
-   "AC units along the ground floor"
+   "AC units along the ground floor",
+   "CHEMICAL ENGINEERING DEPARTMENT in dark capitals on a flat cream porch beam; taller centre block with green-glazed windows in threes; clipped box hedges in tiers in front"
   ],
   "confidence": "confirmed",
   "evidence": [
    "fB3mJHh6Yk4@02:35",
    "fB3mJHh6Yk4@02:26",
    "o4qZFpq6RZA@02:05",
-   "dn_S70j1EtA@03:52"
+   "dn_S70j1EtA@03:52",
+   "iXk9HjFT96I@00:42"
   ],
   "updated": true
  },
@@ -638,14 +666,18 @@
    "fountain garden fills the space between the yellow entrance and the roundabout, on the south-west side",
    "chessboard and coloured ludo-style board lie on the grey paved terrace on the north-west side, along the planted-median road that runs north-east; the chessboard is the farther one from the roundabout",
    "curved concrete path from the terrace to the entrance passes a round blue fountain in the middle of the lawn",
-   "a straight path runs from the entrance steps to the footpath of the main avenue"
+   "a straight path runs from the entrance steps to the footpath of the main avenue",
+   "date or fan palms with stone rings round the trunks, bright green lawn, tiered clipped shrubs, low ground lamps along the path"
   ],
   "confidence": "confirmed",
   "evidence": [
    "tzpDhLtVKkI@10:08",
    "eAmoM-ba8C4@00:05",
    "eAmoM-ba8C4@00:14",
-   "eAmoM-ba8C4@00:18"
+   "eAmoM-ba8C4@00:18",
+   "ii2OQ1fntF0@01:40",
+   "ii2OQ1fntF0@01:50",
+   "mY6aSNUCQWc@02:35"
   ],
   "updated": true
  },
@@ -717,14 +749,19 @@
   "features": [
    "white end wall, long open corridors with solid rails on each floor",
    "entrance beam with blue letters, begins DEPARTMENT OF U...",
-   "stands beside the hedged walk that leads to the Civil entrance"
+   "stands beside the hedged walk that leads to the Civil entrance",
+   "name on a grey band over the ground floor: DEPARTMENT OF URBAN & INFRASTRUCTURE ENGINEERING",
+   "long open corridors on every floor with cream parapets, dark red doors behind, clipped shrubs along the foot",
+   "large green lawn in front with red-flowered bushes"
   ],
   "confidence": "likely",
   "evidence": [
    "KzVWRctprKQ@04:03",
    "tzpDhLtVKkI@09:05",
-   "KzVWRctprKQ@04:37"
-  ]
+   "KzVWRctprKQ@04:37",
+   "iXk9HjFT96I@00:52"
+  ],
+  "updated": true
  },
  "civil-classrooms": {
   "storeys": 1,
@@ -787,7 +824,11 @@
    "blue-roofed car shade opposite",
    "the grey CIS bay is to the RIGHT of the glass entrance when you face the front, with two white bays between them",
    "palms in black pots with a gold band stand along the foot of the wall, one between each window",
-   "the front faces north-west onto the curved access road; the CIS bay is towards the south-west end, the glass entrance further north-east"
+   "the front faces north-west onto the curved access road; the CIS bay is towards the south-west end, the glass entrance further north-east",
+   "a second plain grey bay without letters stands at the far left end; only the right-hand grey bay carries CIS and the name",
+   "grey-white interlocking pavers with thin red-pink bands every metre or two",
+   "two small white-framed bench shelters with brown curved tops at the right end",
+   "AC units on the ground in pairs under the windows"
   ],
   "confidence": "likely",
   "evidence": [
@@ -800,7 +841,10 @@
    "dn_S70j1EtA@05:35",
    "A8XFuZhuknQ@04:22",
    "A8XFuZhuknQ@04:35",
-   "cNk8GJL1KIU@08:00"
+   "cNk8GJL1KIU@08:00",
+   "MC2u1Sm4GVc@00:14",
+   "MC2u1Sm4GVc@00:17",
+   "MC2u1Sm4GVc@00:20"
   ],
   "updated": true
  },
@@ -817,7 +861,11 @@
    "side stair tower with vertical slats",
    "brown sandy forecourt with hedges",
    "entrance under a small blue sign beside a tall screen of patterned blocks",
-   "white tops on the window hoods, row of potted shrubs behind a low lattice rail"
+   "white tops on the window hoods, row of potted shrubs behind a low lattice rail",
+   "court side: two storeys with open corridors behind square openings, cream piers, lawn with clipped shrubs in the middle",
+   "white board with black serif letters, Department of Electronic Engineering, fixed over the hooded windows",
+   "court wing opposite is three storeys: open ground-floor walk, two rows of close square windows, stained white ledges, AC units on the roof",
+   "frangipani trees and clipped round shrubs on the court lawn"
   ],
   "confidence": "unsure",
   "evidence": [
@@ -825,7 +873,12 @@
    "iaAcPn-oGZE@09:30",
    "I1r23YNmXQs@05:35",
    "o4qZFpq6RZA@01:16",
-   "dn_S70j1EtA@08:38"
+   "dn_S70j1EtA@08:38",
+   "KKaAEgqjQMo@00:14",
+   "KKaAEgqjQMo@00:39",
+   "uYZlSRZk5J8@00:15",
+   "uYZlSRZk5J8@00:22",
+   "uYZlSRZk5J8@00:24"
   ],
   "updated": true
  },
@@ -862,14 +915,24 @@
    "stands at the site where the ECONOMICS AND MANAGEMENT SCIENCES DEPARTMENT block is filmed: strong cream-yellow walls, grey bands, black letters on the lower band",
    "windows single or paired with projecting grey side frames",
    "an older pale block with letters EMD is joined on the left",
-   "Environmental Engineering name wall (brown-red, white letters) is next to it, nearer the mosque road"
+   "Environmental Engineering name wall (brown-red, white letters) is next to it, nearer the mosque road",
+   "Economics front in close view: three storeys, pale cream-yellow; a mid-grey parapet and grey floor bands; narrow windows in pairs, each inside a deep sloping grey hood; plain windows with small flat hoods on the left part",
+   "EMD in black letters on the left return; recessed entrance with about six dark steps, metal grille door and open landings with railings above",
+   "block-paved apron, low planted bed along the wall, yellow-flowered shrubs, blue sign on a white post",
+   "this is the Economics and Management Sciences block: its named front faces south-east over the sandy car yard beside the avenue"
   ],
-  "confidence": "unsure",
+  "confidence": "likely",
   "evidence": [
    "iaAcPn-oGZE@07:35",
    "iaAcPn-oGZE@08:04",
    "o4qZFpq6RZA@01:24",
-   "o4qZFpq6RZA@01:25"
+   "o4qZFpq6RZA@01:25",
+   "j-RUY_teZtg@00:14",
+   "j-RUY_teZtg@00:24",
+   "j-RUY_teZtg@00:28",
+   "j-RUY_teZtg@00:33",
+   "r8g5Mi8RAa4@00:06",
+   "r8g5Mi8RAa4@01:18"
   ],
   "updated": true
  },
@@ -902,13 +965,18 @@
    "cream block with a grey roof band and a dark centre window strip",
    "letters high on the avenue-side wall, two lines ending ACADEMIC BLOCK",
    "faces the dual road opposite the DMS cafeteria",
-   "seen from the ground: long blank cream wall, grey roof band, a grey centre strip with two stacked windows, small dark letters high on the left"
+   "seen from the ground: long blank cream wall, grey roof band, a grey centre strip with two stacked windows, small dark letters high on the left",
+   "the Chemistry Department video ends at this block and its name plaque",
+   "end wall is plain cream-yellow with thin joints and a grey top band; the long side has the paired windows with sloping hoods",
+   "grey block-paved drive in front, black and yellow kerb, one very large round shrub at the corner"
   ],
   "confidence": "likely",
   "evidence": [
    "eAmoM-ba8C4@00:22",
    "eAmoM-ba8C4@00:14",
-   "A8XFuZhuknQ@03:52"
+   "A8XFuZhuknQ@03:52",
+   "jlGOeVr5eSk@02:33",
+   "jlGOeVr5eSk@02:36"
   ],
   "updated": true
  },
@@ -1115,7 +1183,8 @@
    "tall pale concrete frame with cross beams on every level and a zigzag stair",
    "trees around the base; the tallest thing on the main avenue",
    "the frame stands on the south-west corner of a bare concrete pad",
-   "four main legs, about nine levels of beams, stairs folding up one side, eight-sided tank with a round opening and cage on the roof"
+   "four main legs, about nine levels of beams, stairs folding up one side, eight-sided tank with a round opening and cage on the roof",
+   "top is an eight-sided cream concrete tank with sloping lower and upper faces and a square opening in the middle; plain square columns with landings and a stair up one side"
   ],
   "confidence": "likely",
   "evidence": [
@@ -1123,7 +1192,10 @@
    "eAmoM-ba8C4@00:22",
    "eAmoM-ba8C4@00:29",
    "6c4yF5992KE@03:38",
-   "6c4yF5992KE@04:23"
+   "6c4yF5992KE@04:23",
+   "Pt_EgNgqbJM@01:51",
+   "GVx59qI3cH4@01:27",
+   "QCIrR3okzFg@02:38"
   ],
   "updated": true
  },
@@ -1372,7 +1444,8 @@
    "a white-painted open corridor runs behind the screens",
    "motorbikes parked along the foot of the wall, a small white curved shelter over benches, a row of neem-like trees",
    "a white satellite dish and AC units on the flat roof",
-   "plain cream return wall with the same screens round the corner"
+   "plain cream return wall with the same screens round the corner",
+   "screen bands are split into panels by slim posts about 3 m apart; the holes run in diagonal rows"
   ],
   "confidence": "likely",
   "evidence": [
@@ -1381,7 +1454,70 @@
    "cNk8GJL1KIU@08:00",
    "cNk8GJL1KIU@00:04",
    "A8XFuZhuknQ@04:16",
-   "kPHRvM69JCk@05:55"
+   "kPHRvM69JCk@05:55",
+   "MC2u1Sm4GVc@00:14"
+  ],
+  "updated": true
+ },
+ "building-09": {
+  "storeys": 3,
+  "wall": "#a9a69e",
+  "trim": "#8d8a83",
+  "accent": "#77746d",
+  "window": "#3a3b3b",
+  "roof": "flat",
+  "features": [
+   "unfinished raw grey concrete frame, no glass or paint when filmed (recent)",
+   "long three-storey wing of open bays with thick columns, and a free-standing round drum at the avenue end, about as tall as the wing",
+   "the drum has a flat ring roof with a round hole in the middle; a second, larger open ring beam curves around it",
+   "could also cover building-07"
+  ],
+  "confidence": "unsure",
+  "evidence": [
+   "-PHchS8sGPg@06:11",
+   "-PHchS8sGPg@06:14",
+   "-PHchS8sGPg@06:17"
+  ],
+  "updated": true
+ },
+ "textile": {
+  "storeys": 2,
+  "wall": "#dcd6bd",
+  "trim": "#cfcab6",
+  "accent": "#2e2e2c",
+  "window": "#4a453c",
+  "roof": "flat",
+  "features": [
+   "DEPARTMENT OF TEXTILE ENGINEERING in dark capitals on a pale band between the floors",
+   "narrow windows in pairs with slim upright fins and small sloping hoods",
+   "recessed entrance on the right with dark green-framed glass doors and a wide concrete ramp",
+   "sandy forecourt with small shrubs along the wall",
+   "at least two storeys seen; the top is cut off"
+  ],
+  "confidence": "likely",
+  "evidence": [
+   "8bD70AjFlmM@02:00"
+  ],
+  "updated": true
+ },
+ "humanities": {
+  "storeys": 2,
+  "wall": "#d9c68c",
+  "trim": "#efe9d6",
+  "accent": "#1f2a3a",
+  "window": "#5b6460",
+  "roof": "flat",
+  "features": [
+   "DEPARTMENT OF ENGLISH LINGUISTICS AND ALLIED STUDIES in black slanted capitals on a plain projecting box over the entrance",
+   "rough cream-yellow render, almost no windows on the front",
+   "deep porch with a white tiled ceiling, white glass doors, white metal grilles, marble steps and a ramp, many potted plants",
+   "low cream building and trees across a wide grey yard"
+  ],
+  "confidence": "unsure",
+  "evidence": [
+   "3FE0oBBuppY@00:15",
+   "3FE0oBBuppY@00:20",
+   "3FE0oBBuppY@00:23"
   ],
   "updated": true
  },

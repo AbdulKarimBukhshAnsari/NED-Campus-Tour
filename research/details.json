@@ -1148,5 +1148,227 @@
   "evidence": [
    "kPHRvM69JCk@02:40"
   ]
+ },
+ {
+  "type": "flower pots",
+  "near": "roundabout centre",
+  "side": "middle of the road",
+  "count": "8 to 10",
+  "look": "white tapered pots with yellow flowers round one large white pot with a bush, on a paved circle; round KEEP LEFT sign on a white post",
+  "confidence": "confirmed",
+  "evidence": [
+   "ii2OQ1fntF0@02:30",
+   "ii2OQ1fntF0@02:38"
+  ]
+ },
+ {
+  "type": "timber shelter",
+  "near": "building-53",
+  "side": "roundabout corner",
+  "count": 1,
+  "look": "round wooden shelter with a wavy brown roof on many slanting poles, stone plaque beside it",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@09:53",
+   "ii2OQ1fntF0@02:38"
+  ]
+ },
+ {
+  "type": "chain-link fence",
+  "near": "main avenue",
+  "side": "north-east footpath",
+  "count": null,
+  "look": "rust-red posts with wire mesh, shrubs growing through",
+  "confidence": "confirmed",
+  "evidence": [
+   "ii2OQ1fntF0@00:45"
+  ]
+ },
+ {
+  "type": "solar panels",
+  "near": "admin-block",
+  "side": "roof",
+  "count": "many rows",
+  "look": "dark blue-grey panels over most of the flat roof",
+  "confidence": "confirmed",
+  "evidence": [
+   "-PHchS8sGPg@06:31"
+  ]
+ },
+ {
+  "type": "solar panels",
+  "near": "library",
+  "side": "roof",
+  "count": "several blocks",
+  "look": "panels on both roof levels",
+  "confidence": "confirmed",
+  "evidence": [
+   "-PHchS8sGPg@06:31"
+  ]
+ },
+ {
+  "type": "display board",
+  "near": "library",
+  "side": "path from the avenue",
+  "count": 1,
+  "look": "long low white-framed board beside the curved path",
+  "confidence": "likely",
+  "evidence": [
+   "-PHchS8sGPg@06:31"
+  ]
+ },
+ {
+  "type": "parked motorbikes",
+  "near": "mechanical-labs-1",
+  "side": "along the covered walk",
+  "count": "about 20",
+  "look": "close rows on concrete slabs",
+  "confidence": "confirmed",
+  "evidence": [
+   "-PHchS8sGPg@05:58"
+  ]
+ },
+ {
+  "type": "concrete slabs",
+  "near": "mechanical-labs-1",
+  "side": "parking street",
+  "count": null,
+  "look": "large pale slabs with dark joints and oil stains",
+  "confidence": "confirmed",
+  "evidence": [
+   "-PHchS8sGPg@05:58"
+  ]
+ },
+ {
+  "type": "road works",
+  "near": "unplaced road",
+  "side": "whole width",
+  "count": null,
+  "look": "surface dug up, brown soil and broken asphalt, 2026",
+  "confidence": "unsure",
+  "evidence": [
+   "cg0z5Rk9nUw@09:17"
+  ]
+ },
+ {
+  "type": "dry leaves",
+  "near": "unplaced footpath",
+  "side": "ground",
+  "count": null,
+  "look": "small yellow-brown leaves on dark gravel",
+  "confidence": "likely",
+  "evidence": [
+   "MiZNzez-aDY@03:53"
+  ]
+ },
+ {
+  "type": "path lamps",
+  "near": "unplaced garden",
+  "side": "both sides of a path",
+  "count": 4,
+  "look": "knee-high dark posts with a white tapered top",
+  "confidence": "likely",
+  "evidence": [
+   "-PHchS8sGPg@13:20"
+  ]
+ },
+ {
+  "type": "oleander shrubs",
+  "near": "Physics front, place not settled",
+  "side": "bed along the wall",
+  "count": null,
+  "look": "pink-flowered shrubs, waist to head high",
+  "confidence": "confirmed",
+  "evidence": [
+   "FyBMeqitaD0@00:18"
+  ]
+ },
+ {
+  "type": "sculpture",
+  "near": "unplaced, beside a vaulted lab",
+  "side": "yard",
+  "count": 1,
+  "look": "tangle of painted tree trunks in red, white and blue",
+  "confidence": "likely",
+  "evidence": [
+   "YG9OgVrQxP8@04:48"
+  ]
+ },
+ {
+  "type": "sign",
+  "near": "tennis courts",
+  "side": "gate pillar",
+  "count": 1,
+  "look": "TENNIS COURTS in black capitals on a cream pillar, round-pattern iron gate",
+  "confidence": "confirmed",
+  "evidence": [
+   "YG9OgVrQxP8@05:32"
+  ]
+ },
+ {
+  "type": "waste bin",
+  "near": "environmental-1",
+  "side": "edge of the car yard",
+  "count": 1,
+  "look": "dark green bin with a red panel, beside the building",
+  "confidence": "likely",
+  "evidence": [
+   "r8g5Mi8RAa4@00:06"
+  ]
+ },
+ {
+  "type": "waste bin",
+  "near": "hpcc",
+  "side": "footpath",
+  "count": 1,
+  "look": "small red and black bin",
+  "confidence": "likely",
+  "evidence": [
+   "r8g5Mi8RAa4@00:59"
+  ]
+ },
+ {
+  "type": "parked cars",
+  "near": "environmental-1",
+  "side": "sandy yard on the south-east side",
+  "count": "about 12",
+  "look": "small white and silver cars under trees, a low planted island in the middle",
+  "confidence": "likely",
+  "evidence": [
+   "r8g5Mi8RAa4@01:22"
+  ]
+ },
+ {
+  "type": "planting row",
+  "near": "hpcc",
+  "side": "between footpath and kerb",
+  "count": "about 10",
+  "look": "clipped ball-topped shrubs and loose bushes, a few metres apart, with a thin tree now and then",
+  "confidence": "likely",
+  "evidence": [
+   "r8g5Mi8RAa4@01:04"
+  ]
+ },
+ {
+  "type": "rusty drainpipes",
+  "near": "Mathematics and Chemistry entrance, place not settled",
+  "side": "wall",
+  "count": 4,
+  "look": "grey pipes with rust-brown joints; brown folding grille gates",
+  "confidence": "confirmed",
+  "evidence": [
+   "zgz2OYfIBss@00:32"
+  ]
+ },
+ {
+  "type": "birds",
+  "near": "building-04",
+  "side": "sky above",
+  "count": "about 15",
+  "look": "loose flock of dark birds",
+  "confidence": "likely",
+  "evidence": [
+   "MC2u1Sm4GVc@00:23"
+  ]
  }
 ]
