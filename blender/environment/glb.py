@@ -63,7 +63,7 @@ def write(path, name, nodes):
 
     def add(fmt, rows, kind, comp, target=None, bounds=False, **more):
         data = b"".join(struct.pack(fmt, *r) for r in rows)
-        views.append({"buffer": 0, "byteOffset": len(out), "byteLength": len(data)} | ({"target": target} if target else {}))
+        views.append({"buffer": 0, "byteOffset": len(out), "byteLength": len(data)} | ({"target": target} if target else {}) | ({"byteStride": 4} if "x" in fmt else {}))
         out.extend(data + bytes(-len(data) % 4))
         a = {"bufferView": len(views) - 1, "componentType": comp, "count": len(rows), "type": kind, **more}
         if bounds:
@@ -73,15 +73,18 @@ def write(path, name, nodes):
         return len(accs) - 1
 
     for n in nodes:
-        kind = 2 if n.get("glow") else int(n.get("double", False))
+        cards = len(n["mesh"]) > 4  # has leaf cards, so it carries texture coordinates
+        kind = 3 if cards else 2 if n.get("glow") else int(n.get("double", False))
         key = (id(n["mesh"]), kind)
         if key not in made:
-            pos, nor, col, idx = n["mesh"]
+            pos, nor, col, idx = n["mesh"][:4]
             small = len(pos) < 65535
             made[key] = len(meshes)
             meshes.append({"name": n.get("kind", n["name"]), "primitives": [{"attributes": {
                 "POSITION": add("<3f", pos, "VEC3", 5126, 34962, True), "NORMAL": add("<3f", nor, "VEC3", 5126, 34962),
-                "COLOR_0": add("<4B", col, "VEC4", 5121, 34962, normalized=True)},
+                "COLOR_0": add("<4B", col, "VEC4", 5121, 34962, normalized=True)} | ({
+                "TEXCOORD_0": add("<2B2x", [(round(u * 255), round(v * 255)) for u, v, _, _ in n["mesh"][4]], "VEC2", 5121, 34962, normalized=True),
+                "TEXCOORD_1": add("<2B2x", [(k * 32 + 16, round(q * 255)) for _, _, k, q in n["mesh"][4]], "VEC2", 5121, 34962, normalized=True)} if cards else {}),
                 "indices": add("<H" if small else "<I", [(i,) for i in idx], "SCALAR", 5123 if small else 5125, 34963),
                 "material": kind}]})
         node = {"name": n["name"], "mesh": made[key]}
@@ -101,7 +104,8 @@ def write(path, name, nodes):
          "nodes": [{"name": name, "children": list(range(1, len(tree) + 1))}, *tree], "meshes": meshes,
          "materials": [{"name": "painted", "pbrMetallicRoughness": flat},
                        {"name": "painted-leaf", "pbrMetallicRoughness": flat, "doubleSided": True},
-                       {"name": "lamp-glow", "pbrMetallicRoughness": flat}],
+                       {"name": "lamp-glow", "pbrMetallicRoughness": flat},
+                       {"name": "leaf-card", "pbrMetallicRoughness": flat, "doubleSided": True}],
          "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": len(out)}]}
     if any(n.get("copies") for n in nodes):
         g["extensionsUsed"] = g["extensionsRequired"] = ["EXT_mesh_gpu_instancing"]

@@ -22,7 +22,7 @@ import props  # noqa: E402
 FILE = os.path.join(HERE, "placement.json")
 HELP = ("x and y are campus metres (docs/DATA.md). angle is in degrees, counter-clockwise; 0 means that the front faces north. "
         "source is seen (from a photo or video) or typical (invented). Optional: width in metres for speed-bump, and height in "
-        "metres above the ground for ac-unit. Types are listed in props.py.")
+        "metres above the ground. Types are listed in props.py.")
 
 
 def main():
@@ -78,7 +78,7 @@ def main():
     for r in sorted(roads, key=lambda r: r["id"]):
         pts = [tuple(p) for p in r["points"]]
         length = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
-        if r["width"] > 6 or length < 150 or count("electric-pole") > 30:
+        if r["width"] > 6 or r["id"] in build.AVENUE or length < 150 or count("electric-pole") > 30:
             continue
         side, last = rng.choice((1, -1)), None
         for q, u in build.walk(pts, 4, 12):
@@ -138,6 +138,14 @@ def main():
                 e = (z[0] + u[0] * 1.6, z[1] + u[1] * 1.6)
                 if fits("dustbin-square", e, turn, gap=.3, near=.5):
                     add("dustbin-square", e, turn)
+    # Benches round the gardens on open ground, looking inwards.
+    for c, reach in build.FIELDS:
+        for k in range(10):
+            a = math.tau * k / 10
+            for far in (.32, .42, .55):
+                q = (c[0] + math.cos(a) * reach * far, c[1] + math.sin(a) * reach * far)
+                if fits("bench", q, a + math.pi / 2, gap=.6, wall=1.5, door=3) and add("bench", q, a + math.pi / 2):
+                    break
     # Drums, and signs where roads meet.
     for r in roads:
         off = r["width"] / 2 + .95
@@ -200,20 +208,6 @@ def main():
                     q = (e[0] + u[0] * s * (4.2 + 2 * k) + n[0] * 4.2, e[1] + u[1] * s * (4.2 + 2 * k) + n[1] * 4.2)
                     if fits("railing", q, a, near=.5):
                         add("railing", q, a)
-    # AC units on the ends of walls, where the facades have no windows.
-    for d in doors:
-        b = d[2]
-        if b["kind"] not in ("department", "lecture", "food", "hostel", "service") or count("ac-unit") >= 84:
-            continue
-        for w in build.edges(geom.clean(b["footprint"])):
-            if w.L < 9 or rng.random() < .55 or math.dist(w.xy(w.L / 2), d[0]) < w.L / 2 + 1 and rng.random() < .6:
-                continue
-            q = w.xy(rng.choice((.62, w.L - .62)), .03)
-            if any(sp.building((q[0] + w.u[0] * s + w.n[0] * .75, q[1] + w.u[1] * s + w.n[1] * .75), 2) < .5 for s in (-.5, 0, .5)):
-                continue  # another building is in the way
-            for level in range(min(2, b["levels"])):
-                if rng.random() < .7 and b["height"] > 3.4 * (level + 1):
-                    add("ac-unit", q, math.atan2(w.n[1], w.n[0]) - math.pi / 2, height=round(2.55 + 3.5 * level, 2))
     # Light litter: beside bins, at the canteens and here and there along a road. Swept leaves on the verges.
     bins = [(i["x"], i["y"]) for i in items if i["type"].startswith("dustbin")]
     rng.shuffle(bins)

@@ -1,9 +1,9 @@
-"""Trees, shrubs and hedges built from many small leaves. Each function returns a Shape with its origin on the ground.
+"""Trees, shrubs and hedges. Each function returns a Shape with its origin on the ground.
 
-near is the level of detail: FINE (leaves with a real outline, set along twigs, and bark with relief) for plants
-beside a path, MID (simple leaves) for the others, FAR (few large leaves) for the light file. All three share the trunk
-line and the crown outline, so that one can replace the other without a visible jump. seed picks the variant.
-Leaf normals point away from the crown centre, so a crown is lit like one soft volume and not like loose cards.
+Crowns are made of leaf cards: quads that each show a twig full of real leaf outlines (see cards.py). near=True gives the
+detailed plant, near=False a light one with the same trunk line and crown outline, so that one can replace the other
+without a visible jump. seed picks the variant. Trunks and branches lie on the solid tile of the same material.
+Normals point away from the crown centre, so a crown is lit like one soft volume and not like loose cards.
 """
 import math
 import random
@@ -11,10 +11,11 @@ import random
 from mathutils import Vector
 
 import glb
+from cards import TILE
 
 UP = Vector((0, 0, 1))
 TAU = 2 * math.pi
-FINE, MID, FAR = 2, 1, 0
+SOLID = (.5, .5, TILE["solid"], 0)
 
 
 def rgb(h):
@@ -35,9 +36,10 @@ class Shape:
     """Mesh with its own normal and colour (linear) at each corner."""
 
     def __init__(self):
-        self.pos, self.nor, self.col, self.idx = [], [], [], []
+        self.pos, self.nor, self.col, self.idx, self.uv = [], [], [], [], []
 
-    def vert(self, p, n, c):
+    def vert(self, p, n, c, uv=SOLID):
+        self.uv.append(uv)
         self.pos.append((round(p[0], 3), round(p[2], 3), round(-p[1], 3)))
         self.nor.append((n[0], n[2], -n[1]))
         self.col.append((*(max(0, min(255, round(x * 255))) for x in c), 255))
@@ -51,6 +53,7 @@ class Shape:
         self.nor += nor
         self.col += col
         self.idx += [i + k for i in idx]
+        self.uv += [SOLID] * len(pos)
         return self
 
     def tri(self, pts, normals, cols):
@@ -64,29 +67,20 @@ class Shape:
         s = side * (width / 2)
         self.tri((base - s, base + s, base + way * length), (normal,) * 3, (c0, c0, c1))
 
-    def leaf6(self, base, way, side, length, width, normal, c0, c1, curl=.12):
-        """Leaf with a rounded outline of six corners, arched across and bent down at the tip: four triangles."""
-        if way.cross(side).dot(normal) > 0:
-            side = -side
-        w, low = side * (width / 2), normal * width * .16
-        a, b = base + way * length * .3 - normal * length * curl * .1, base + way * length * .68 - normal * length * curl * .45
-        tip, l, r = base + way * length - normal * length * curl, (normal - side * .4).normalized(), (normal + side * .4).normalized()
-        mid = c0.lerp(c1, .5)
-        i = [self.vert(base, normal, c0), self.vert(a - w * .95 - low, l, mid), self.vert(a + w * .95 - low, r, mid * .92),
-             self.vert(b - w * .78 - low, l, c1), self.vert(b + w * .78 - low, r, c1 * .92), self.vert(tip, normal, c1)]
-        self.idx += [i[0], i[2], i[1], i[1], i[2], i[4], i[1], i[4], i[3], i[3], i[4], i[5]]
-
-    def wavy(self, base, way, side, out, length, width, c0, c1, phase):
-        """Long narrow hanging leaf with wavy edges (mast tree): eight corners, six triangles."""
-        rows = [self.vert(base, out, c0)]
-        last = None
-        for k, (t, w) in enumerate(((.2, .8), (.5, 1), (.8, .62))):
-            c = base + way * length * t + out * (math.sin(phase + 2.6 * k) * width * .35) - out * length * .1 * t * t
-            col = c0.lerp(c1, t)
-            pair = [self.vert(c + side * sg * width * w / 2, (out + side * sg * .45).normalized(), col * (1 if sg > 0 else .88)) for sg in (-1, 1)]
-            self.idx += [rows[0], pair[0], pair[1]] if last is None else [last[0], pair[0], pair[1], last[0], pair[1], last[1]]
-            last = pair
-        self.idx += [last[0], self.vert(base + way * length - out * length * .1, out, c1), last[1]]
+    def card(self, tile, root, way, across, size, normal, c0, c1, rng, floor=None):
+        """Leaf card: root is the stalk end, way the direction of the twig, size (width, length). normal(point) gives the
+        soft normal of a corner; the colour runs from c0 at the stalk to c1 at the tip."""
+        w, l = across * (size[0] / 2), way * size[1]
+        p = [root - w, root + w, root + l + w, root + l - w]
+        if floor is not None:
+            up = UP * max(0, floor - min(q.z for q in p))
+            p = [q + up for q in p]
+        flip, seed = rng.random() < .5, round(rng.random(), 3)
+        uv = [(1, 0), (0, 0), (0, 1), (1, 1)] if flip else [(0, 0), (1, 0), (1, 1), (0, 1)]
+        i = [self.vert(q, normal(q), c, (*u, TILE[tile], seed)) for q, u, c in zip(p, uv, (c0, c0, c1, c1))]
+        if across.cross(way).dot(normal(p[0].lerp(p[2], .5))) < 0:
+            i = i[::-1]
+        self.idx += [i[0], i[1], i[2], i[0], i[2], i[3]]
 
     def bark(self, pts, radii, n, colour, rng, flare=0, lobes=5, depth=.07):
         """Trunk or limb with upright ridges: every other corner lies deeper and darker, and they wander a little."""
@@ -157,7 +151,7 @@ class Shape:
         return self.vert(Vector((c[0] + d.x * r[0] * k, c[1] + d.y * r[1] * k, c[2] + d.z * r[2] * k)), d, colour)
 
     def arrays(self):
-        return self.pos, self.nor, self.col, self.idx
+        return (self.pos, self.nor, self.col, self.idx) + ((self.uv,) if any(u[2] != TILE["solid"] for u in self.uv) else ())
 
 
 def curve(a, b, bend, n):
@@ -171,91 +165,44 @@ def wander(pts, amount, r):
     return [pts[0], *(p + ball(r) * amount for p in pts[1:-1]), pts[-1]]
 
 
-def twigs(s, r, c, size, count, leaf, cols, centre, reach, droop, bloom, share, floor):
-    """Fine version of cluster: thin twigs grow out of the middle and carry their leaves in two rows."""
-    inside, outside, fresh = cols
-    each, hue = 8, r.uniform(-.08, .08)
-    n = max(4, count // each)
-    for i in range(n):
-        z = 1 - 2 * (i + .5) / n
-        d = (flat_dir(2.39996 * i + r.uniform(-.5, .5)) * math.sqrt(1 - z * z) + UP * z + ball(r) * .2).normalized()
-        full = Vector((d.x * size[0], d.y * size[1], d.z * size[2]))
-        p0, p1 = c + full * r.uniform(.1, .3), c + full * r.uniform(.82, 1.1) - UP * droop * size[2] * .4
-        along = (p1 - p0).normalized()
-        flank = along.cross(d + ball(r) * .9)
-        flank = flank.normalized() if flank.length > .05 else along.cross(UP + ball(r) * .3).normalized()
-        face = flank.cross(along).normalized()
-        face = face if face.dot(d + UP * .6) > 0 else -face
-        bark, w = rgb("5E5040") * .7, .012
-        s.tri((p0 - flank * w, p0 + flank * w, p1), (face,) * 3, (bark,) * 3)
-        flower = bloom and r.random() < share and d.z > -.3
-        young = r.random() < .16
-        for k in range(each):
-            t = (k + 1) / each
-            p = p0.lerp(p1, .22 + .78 * t) - UP * droop * .12 * t * t
-            sg = 1 if k % 2 else -1
-            way = along if k == each - 1 else (along * r.uniform(.45, .8) + flank * sg + face * r.uniform(-.25, .35) - UP * droop * .8).normalized()
-            if p.z < floor:
-                p.z = floor + r.uniform(0, .4) * size[2]
-            out = p - centre
-            normal = (out.normalized() * .6 + d * .4 + face * .45 + UP * .25).normalized()
-            across = way.cross(normal)
-            across = across.normalized() if across.length > .05 else flank
-            lean = (normal - way * normal.dot(way)).normalized()
-            light = max(0, min(1, .55 * t + .28 * (d.z + 1) / 2 + .4 * out.length / reach - .3)) * r.uniform(.8, 1.12)
-            tone = inside.lerp(outside, light)
-            tone = tone.lerp(fresh, .55 * light) if young else tone
-            tone = Vector((tone.x * (1 + hue), tone.y, tone.z * (1 - hue)))
-            z = r.uniform(.78, 1.22) * (.75 + .5 * math.sin(math.pi * min(1, t * .9)))
-            if flower and k >= each - 5:
-                tone = bloom * r.uniform(.6, 1.0)
-                s.leaf6(p, way, across, leaf[0] * .8 * z, leaf[1] * 1.25 * z, lean, tone * .85, tone * 1.12, .02)
-            else:
-                s.leaf6(p, way, across, leaf[0] * z, leaf[1] * z, lean, tone * .85, tone * 1.15)
-    # Dark leaves in the middle close the view through the crown.
-    for i in range(max(3, n // 3)):
-        d, way = ball(r), ball(r)
-        p = c + Vector((d.x * size[0], d.y * size[1], d.z * size[2])) * .4
-        p.z = max(p.z, floor + .2)
-        across = way.cross(d)
-        if across.length > .05:
-            s.leaf6(p, way, across.normalized(), leaf[0] * 1.7, leaf[1] * 2.4, d, inside * .8, inside)
+def square(way, rng):
+    """Random direction at right angles to way."""
+    while True:
+        d = way.cross(ball(rng))
+        if d.length > .2:
+            return d.normalized()
 
 
-def cluster(s, r, c, size, count, leaf, cols, centre, reach, near, droop=.25, bloom=None, share=0, floor=.04):
-    """Ball of leaves round c. cols is (inside, outside, fresh). bloom colours that share of the leaves that look up."""
-    if near == FINE:
-        return twigs(s, r, Vector(c), size, round(count * 1.0), (leaf[0] * .72, leaf[1] * .72), cols, centre, reach, droop, bloom, share, floor)
+def cluster(s, r, c, size, count, card, cols, centre, reach, tile="oval", droop=.25, bloom=None, share=0, floor=None):
+    """Part of a crown: twigs that point out of its middle c in all directions. cols is (inside, outside, fresh);
+    share of the outer cards show flowers in the colour bloom."""
     inside, outside, fresh = cols
-    c = Vector(c)
-    hue = r.uniform(-.1, .1)
+    c, hue = Vector(c), r.uniform(-.1, .1)
     for i in range(count):
-        # Even spread over the ball, with some leaves further in.
         z = 1 - 2 * (i + .5) / count
-        d = flat_dir(2.39996 * i + r.uniform(-.5, .5)) * math.sqrt(1 - z * z) + UP * z
-        deep = r.uniform(.15, .7) if i % 3 == 0 else r.uniform(.66, 1.1)
-        p = c + Vector((d.x * size[0], d.y * size[1], d.z * size[2])) * deep
-        if p.z < floor:  # nothing hangs into the way of people and buses
-            p.z = floor + r.uniform(0, .5) * size[2]
-        out = (p - centre)
-        normal = (out.normalized() * .55 + d * .6 + UP * .25 + ball(r) * .16).normalized()
-        # Sprays lie along the surface like loose shingles, so they cover the inside; a few stick out.
-        way = ball(r)
-        way = (way - d * way.dot(d) + d * r.uniform(-.1, .75) - UP * droop).normalized()
-        side = way.cross(d + ball(r) * .5).normalized()
-        light = max(0, min(1, .6 * deep + .3 * (d.z + 1) / 2 + .4 * out.length / reach - .3)) * r.uniform(.75, 1.12)
-        tone = inside.lerp(outside, light)
-        if r.random() < .14:
-            tone = tone.lerp(fresh, .6 * light)
+        d = (flat_dir(2.39996 * i + r.uniform(-.6, .6)) * math.sqrt(1 - z * z) + UP * z + ball(r) * .25).normalized()
+        full = Vector((d.x * size[0], d.y * size[1], d.z * size[2]))
+        deep = r.uniform(.5, .82) if i % 3 else r.uniform(.0, .35)  # a third of the twigs fill the middle
+        k = r.uniform(.8, 1.2) * (1.15 if deep < .4 else 1)
+        way = (d * .75 + ball(r) * .5 + UP * (.2 - droop)).normalized()
+        root = c + full * deep - way * card[1] * k * .45
+
+        def normal(q, d=d):
+            return ((q - centre).normalized() * .6 + d * .35 + UP * .25).normalized()
+        out = ((c + full * deep) - centre).length / reach
+        light = max(0, min(1, .2 + .5 * deep + .3 * out + .22 * d.z)) * r.uniform(.82, 1.12)
+        tone = inside.lerp(outside, min(1, light))
+        if r.random() < .3:
+            tone = tone.lerp(fresh, r.uniform(.2, .6) * min(1, light))
         tone = Vector((tone.x * (1 + hue), tone.y, tone.z * (1 - hue)))
-        tip = tone * r.uniform(1.12, 1.4)
-        if bloom and d.z > .05 and r.random() < share:
-            tone, tip = bloom * r.uniform(.6, .85), bloom * r.uniform(.95, 1.2)
-        k = r.uniform(.8, 1.2) * (1.25 if deep < .6 else 1)  # inner leaves are larger and close the view
-        s.leaf(p - way * leaf[0] * .4 * k, way, side, leaf[0] * k, leaf[1] * k, normal, tone, tip)
+        if bloom and deep > .4 and r.random() < share:
+            flower = bloom * r.uniform(.75, 1.1)
+            s.card("bracts", root + way * card[1] * .25, way, square(way, r), (card[0] * .9 * k, card[1] * .9 * k), normal, flower * .8, flower, r, floor)
+        else:
+            s.card(tile, root, way, square(way, r), (card[0] * k, card[1] * k), normal, tone * .72, tone * 1.12, r, floor)
 
 
-def broadleaf(seed, near, bark, cols, fork, top, spread, forks, size, count, leaf, trunk=.23, flat=0, bloom=None, share=0, droop=.25, crown=2, wash=False):
+def broadleaf(seed, near, bark, cols, fork, top, spread, forks, size, count, card, tile="compound", trunk=.23, flat=0, bloom=None, share=0, droop=.25, crown=2, wash=False):
     """Tree with a flared trunk, forked limbs and a ball of leaves at each limb end."""
     r, q, s = random.Random(seed * 101), random.Random(seed * 7 + 1), Shape()
     bark = rgb(bark)
@@ -268,22 +215,17 @@ def broadleaf(seed, near, bark, cols, fork, top, spread, forks, size, count, lea
     line = [path[0], *(path[0].lerp(path[1], x) for x in (.35, .8)), path[2], path[2].lerp(path[3], .5), path[2].lerp(path[3], .53), *path[3:]]
     wide = [k * x for x in (1.45, 1.2, 1.08, 1.02, .97, .97, .92, .86, .8)]
     tone = [white * x for x in (.5, .8, .95, 1, .95)] + [bark * x for x in (1, 1, .95, .85)] if wash else [bark * x for x in (.6, .78, .9, .97, 1, 1, .97, .92, .8)]
-    if near == FINE:
-        s.bark(wander(line, k * .12, rough), wide, 14, tone, q, .55)
-    elif near:
-        s.tube(line, wide, 8, tone, q, .35)
+    if near:
+        s.bark(wander(line, k * .12, rough), wide, 12 if trunk > .1 else 8, tone, q, .55)
     else:
         s.tube([line[0], line[3], line[5], line[-1]], [wide[0], wide[3], wide[5], wide[-1]], 5, [tone[0], tone[3], tone[5], tone[5]])
 
     def limb(p, z, bend, r0, r1, n, sides, shade):
         """Tapering limb with bends; detailed ones get relief."""
-        n = n + 2 if near == FINE else n if near else 1
+        n = n + 1 if near else 1
         pts = wander(curve(p, z, bend, n), (z - p).length * .045, rough) if near else [p, z]
         rad = [r0 + (r1 - r0) * (i / n) ** .8 for i in range(n + 1)]
-        if near == FINE:
-            s.bark(pts, rad, sides * 2, bark * shade, q, 0, 5, .05)
-        else:
-            s.tube(pts, rad, sides if near else 3, bark * shade, q if near else None)
+        s.tube(pts, rad, sides if near else 3, bark * shade, q if near else None, rough=.07)
     centre, balls = Vector((lean.x, lean.y, (fork + top) / 2)), []
     turn = r.uniform(0, TAU)
     for i in range(forks):
@@ -309,29 +251,32 @@ def broadleaf(seed, near, bark, cols, fork, top, spread, forks, size, count, lea
         z = big * r.uniform(.72, 1.2)
         tip = tip + Vector((r.uniform(-.3, .3), r.uniform(-.3, .3), r.uniform(-.3, .25) * (1 - flat)))
         sz = (size[0] * z * r.uniform(.9, 1.12), size[0] * z * r.uniform(.9, 1.12), size[1] * z)
-        cluster(s, q, tip, sz, round(count * z * z * (1.9 if near == FINE else 1)) if near else max(12, count // 6), leaf if near else (leaf[0] * 2.1, leaf[1] * 2.7), cols, centre,
-                spread + size[0], near, droop, bloom=bloom, share=share, floor=3.1)
+        cluster(s, q, tip, sz, round(count * z * z) if near else max(5, count // 5), card if near else (card[0] * 1.75, card[1] * 1.65), cols, centre,
+                spread + size[0], tile, droop, bloom=bloom, share=share, floor=2.8)
+    # Twigs in the middle, so that the sky does not show between the parts.
+    cluster(s, q, head + UP * (top - fork) * .55, (spread * .62, spread * .62, (top - fork) * .3), count if near else count // 5,
+            card if near else (card[0] * 1.75, card[1] * 1.65), cols, centre, spread + size[0], tile, droop, floor=2.8)
     return s
 
 
 def neem(seed, near=True):
     cols = tuple(map(rgb, ("24381A", "648A3A", "A0B04C")))
     top = (8.0, 7.3, 8.6)[seed - 1]
-    return broadleaf(seed, near, "6B5D50", cols, (2.5, 2.2, 2.8)[seed - 1], top, 2.5, (4, 4, 3)[seed - 1], (1.5, 1.12), (100, 100, 112)[seed - 1], (.5, .2),
+    return broadleaf(seed, near, "6B5D50", cols, (2.5, 2.2, 2.8)[seed - 1], top, 2.5, (4, 4, 3)[seed - 1], (1.5, 1.12), (41, 41, 46)[seed - 1], (1.0, 1.04),
                      crown=(2, 2, 3)[seed - 1], wash=seed != 2)
 
 
 def eucalyptus(seed, near=True):
     """Tall pale-barked tree with a thin, high crown of hanging grey-green leaves."""
     cols = tuple(map(rgb, ("2B3D25", "6F8F53", "9DAE68")))
-    return broadleaf(seed + 20, near, "BDB3A2", cols, (4.2, 3.6, 4.8)[seed - 1], (11.5, 10.2, 12.4)[seed - 1], 1.75, 3, (1.15, 1.3), (80, 80, 88)[seed - 1], (.56, .16),
+    return broadleaf(seed + 20, near, "BDB3A2", cols, (4.2, 3.6, 4.8)[seed - 1], (11.5, 10.2, 12.4)[seed - 1], 1.75, 3, (1.15, 1.3), (34, 34, 38)[seed - 1], (.95, 1.35), "hanging",
                      trunk=.2, droop=.8, crown=3, wash=True)
 
 
 def young_tree(seed, near=True):
     """Small tree of the planted median: a slim trunk and a compact round crown above the traffic."""
     cols = tuple(map(rgb, ("223A18", "5C8737", "9AAF48")))
-    return broadleaf(seed + 30, near, "7A6C5C", cols, 2.3, (4.7, 5.1)[seed - 1], .85, 3, (.85, .72), 44, (.4, .19), trunk=.085, crown=2, wash=seed == 1)
+    return broadleaf(seed + 30, near, "7A6C5C", cols, 2.3, (4.7, 5.1)[seed - 1], .85, 3, (.85, .72), 22, (.76, .8), "oval", trunk=.085, crown=2, wash=seed == 1)
 
 
 def verge_shrub(seed, near=True):
@@ -339,15 +284,15 @@ def verge_shrub(seed, near=True):
     r, s = random.Random(seed * 61 + 7), Shape()
     cols = tuple(map(rgb, ("203817", "517F33", "8FA846")))
     for i in range(4):
-        c = Vector((0, 0, .85)) if i == 3 else flat_dir(TAU * i / 3 + r.uniform(-.4, .4)) * r.uniform(.25, .42) + UP * r.uniform(.38, .6)
-        cluster(s, r, c, (.52, .5, .48), (90 if near == FINE else 32) if near else 8, (.27, .16) if near else (.5, .36), cols, Vector((0, 0, .5)), 1.0, near, -.2)
+        c = Vector((0, 0, .85)) if i == 3 else flat_dir(TAU * i / 3 + r.uniform(-.4, .4)) * r.uniform(.25, .42) + UP * r.uniform(.22, .48)
+        cluster(s, r, c, (.52, .5, .48), 20 if near else 5, (.52, .54) if near else (.8, .8), cols, Vector((0, 0, .5)), 1.0, "oval", 0, floor=0)
     return s
 
 
 def gulmohar(seed, near=True):
     """Wide flat crown, feathery, with orange-red flowers on top."""
     cols = tuple(map(rgb, ("2C4219", "7A9A40", "AEBB55")))
-    return broadleaf(seed + 10, near, "9A8874", cols, (2.3, 2.6, 2.1)[seed - 1], (6.1, 6.6, 5.8)[seed - 1], 3.0, (4, 5, 4)[seed - 1], (1.55, .66), (80, 68, 80)[seed - 1], (.58, .19),
+    return broadleaf(seed + 10, near, "9A8874", cols, (2.3, 2.6, 2.1)[seed - 1], (6.1, 6.6, 5.8)[seed - 1], 3.0, (4, 5, 4)[seed - 1], (1.55, .66), (43, 37, 43)[seed - 1], (1.02, .95), "feather",
                      trunk=.22, flat=.65, bloom=rgb("C4492A"), share=(.34, .08, .2)[seed - 1], droop=.1)
 
 
@@ -363,25 +308,21 @@ def champa(seed, near=True):
         s.tube(curve((.04, .02, .78), el, UP * -.06, 1), [.085, .06], 5 if near else 3, bark * .95)
         for j in (-1, 0, 1):
             tip = el + flat_dir(a + j * .85) * r.uniform(.4, .75) + UP * r.uniform(.45, 1.0)
-            if near:
-                s.tube([el, tip], [.055, .035], 3, bark * .9)
+            s.tube([el, tip], [.055, .035], 5 if near else 3, bark * .9)
             tips.append(tip)
     for tip in tips:
-        n = 14 if near else 4
-        for k in range(n):
-            a = TAU * k / n + r.uniform(-.2, .2)
-            up = r.uniform(-.25, .75)
-            way = (flat_dir(a) + UP * up).normalized()
-            side = way.cross(UP).normalized()
-            normal = (UP * .7 + (tip - centre).normalized() * .6 + flat_dir(a) * .3).normalized()
-            l, w = r.uniform(.42, .6), (.19 if near else .42)
-            tone = dark.lerp(green, r.uniform(.45, 1))
-            mid = tip + way * l * .6 + UP * .03
-            s.tri((tip, mid - side * w / 2, mid + side * w / 2), (normal,) * 3, (dark, tone, tone))
-            s.tri((mid + side * w / 2, mid - side * w / 2, tip + way * l - UP * .1), (normal,) * 3, (tone, tone, tone * 1.25))
-        for k in range(5 if near else 1):
-            p = tip + ball(r) * .13 + UP * .16
-            s.leaf(p, flat_dir(r.uniform(0, TAU)), flat_dir(r.uniform(0, TAU)), .16 if near else .3, .16 if near else .3, UP, white * .9, white)
+        out = (tip - centre).normalized()
+
+        def normal(q, out=out, tip=tip):
+            return ((q - tip) * 1.2 + out * .6 + UP * .6).normalized()
+        for k in range(3 if near else 1):
+            up = (UP + out * .5 + ball(r) * (.25 + .2 * k)).normalized()
+            way, l = square(up, r), r.uniform(.95, 1.2) * (1 if near else 1.25)
+            tone = dark.lerp(green, .45 + .27 * k)
+            s.card("rosette", tip + up * .07 * k - way * l / 2, way, way.cross(up), (l, l), normal, tone, tone * 1.1, r)
+        if near or r.random() < .5:
+            way = (UP + ball(r) * .5).normalized()
+            s.card("bracts", tip + UP * .02, way, square(way, r), (.34, .36), normal, white * .85, white, r)
     return s
 
 
@@ -396,64 +337,51 @@ def ashoka(seed, near=True):
     girth = lambda t: wide * (min(1, .5 + t * 4) * (1 - t) ** .55 * (1 + .1 * math.sin(t * 23 + seed)))  # noqa: E731
     n = 6 if near else 5
     ts = (0, .12, .35, .6, .82, .97) if near else (0, .15, .55, .97)
-    k = .34 if near else .88
-    s.tube([line(t) for t in ts], [max(.04, girth(t) * k * (.5 if t == 0 else 1)) for t in ts], n, [dark.lerp(green, (.1 if near else .35) + .3 * t) for t in ts], r, rough=.25)
-    count = (520 if near == FINE else 300) if near else 60
+    k = .42 if near else .6
+    s.tube([line(t) for t in ts], [max(.04, girth(t) * k * (.5 if t == 0 else 1)) for t in ts], n, [dark.lerp(green, .12 + .15 * t) for t in ts], r, rough=.25)
+    count = 180 if near else 42
     for i in range(count):
         t = 1 - (1 - (i + .5) / count) ** .72  # more leaves where the tree is wide
-        a = 2.39996 * i + r.uniform(-.4, .4)
-        d = flat_dir(a)
-        p = line(t) + d * girth(t) * (r.uniform(.36, .7) if near and i % 3 == 0 else r.uniform(.64, 1.0)) + UP * .28
-        way = (d * r.uniform(.08, .42) - UP + flat_dir(a + 1.57) * r.uniform(-.3, .3)).normalized()
-        side = way.cross(d).normalized()
-        side = (side + d * r.uniform(-.6, .6)).normalized()
-        l = r.uniform(.4, .68) * (1 if near else 1.9) * (.75 if t > .9 else 1)
-        c = dark.lerp(green, r.uniform(.25, 1) * (.65 + .35 * t))
-        if r.random() < .1:
-            c = c.lerp(fresh, .5)
-        l = min(l, p.z - .5)
-        out = (d * .85 + UP * .35 + ball(r) * .12).normalized()
-        if near == FINE:
-            out = (out - way * out.dot(way)).normalized()
-            s.wavy(p, way, way.cross(out).normalized(), out, l, .085, c * .75, c * 1.3, r.uniform(0, 6))
-        else:
-            s.leaf(p, way, side, l, .125 if near else .5, out, c * .8, c * 1.35)
-    for i in range(5):  # the leading shoot
-        s.leaf(line(.95) + flat_dir(1.26 * i) * .05, (UP + flat_dir(1.26 * i) * .25).normalized(), flat_dir(1.26 * i + 1.57), .7, .12, (flat_dir(1.26 * i) + UP * .4).normalized(), green, fresh)
+        d = flat_dir(2.39996 * i + r.uniform(-.4, .4))
+        big = r.uniform(.85, 1.15) * (1 if near else 1.45) * (1 - .35 * t)
+        way = (d * r.uniform(.12, .5) - UP + flat_dir(r.uniform(0, TAU)) * .15).normalized()
+        across = (way.cross(d).normalized() + d * r.uniform(-.7, .7)).normalized()
+        p = line(t) + d * girth(t) * r.uniform(.42, .8) + UP * .45 * big
+
+        def normal(q, d=d):
+            return (d * .9 + UP * .3).normalized()
+        c = dark.lerp(green, r.uniform(.3, 1) * (.7 + .3 * t))
+        if r.random() < .22:
+            c = c.lerp(fresh, .35)
+        s.card("hanging", p, way, (across - way * across.dot(way)).normalized(), (.7 * big, 1.0 * big), normal, c * .8, c * 1.2, r, .35)
+    for i in range(4):  # the leading shoot
+        d = flat_dir(1.6 * i)
+        s.card("hanging", line(.93), (UP + d * .22).normalized(), flat_dir(1.6 * i + 1.57), (.4, .8), lambda q, d=d: (d + UP * .4).normalized(), green, fresh, r)
     return s
 
 
-def frond(s, r, top, a, lift, length, drop, pairs, width, hang, cols, near, stiff=0.0, tatty=0.0):
-    """One palm frond: a curved rib with separate leaflets on both sides that hang down more or less."""
-    dark, green, rib = cols
+def frond(s, r, top, a, lift, length, drop, width, hang, cols, near):
+    """One palm frond: a curved strip, folded along its rib, that shows separate leaflets. hang is how far the two halves
+    drop from the level (negative: they stand up in a V)."""
+    dark, green, _ = cols
     out, side = flat_dir(a), flat_dir(a + math.pi / 2)
-    sway = r.uniform(-.25, .25)
-    rise, run = math.sin(lift), math.cos(lift)
+    sway, rise, run = r.uniform(-.25, .25), math.sin(lift), math.cos(lift)
 
     def at(t):
         return top + out * length * (run * t * (1 - .12 * t * t)) + UP * length * (rise * t - drop * t * t) + side * sway * t * t
-    ts = [0, .3, .62, 1] if near else [0, .5, 1]
-    pts = [at(t) for t in ts]
-    for i, (p, q) in enumerate(zip(pts, pts[1:])):  # rib: a narrow strip that also closes the middle of the frond
-        w0, w1 = (.05, .035, .025, .01)[i] if near else .1, (.035, .025, .01)[i] if near else .06
-        nn = (UP + out * .3).normalized()
-        c = rib * r.uniform(.85, 1.1)
-        i0 = [s.vert(p - side * w0, nn, c), s.vert(p + side * w0, nn, c), s.vert(q + side * w1, nn, c), s.vert(q - side * w1, nn, c)]
-        s.idx += [i0[0], i0[2], i0[1], i0[0], i0[3], i0[2]]
-    n = pairs if near else max(3, pairs // 3)
-    for k in range(n):
-        t = .17 + .83 * (k + .5) / n
-        p, step = at(t), at(min(1, t + .03)) - at(t - .03)
-        step.normalize()
-        l = width * (math.sin(min(1, t * 1.25 + .12) * math.pi * .62) if t < .6 else 1.02 - .62 * (t - .6) / .4)
-        for sg in (1, -1):
-            if r.random() < tatty:
-                continue
-            h = hang * r.uniform(.7, 1.3)
-            way = (side * sg + step * r.uniform(.55, .85) - UP * h + UP * stiff).normalized()
-            nn = (UP * .8 + side * sg * .35 + out * .35).normalized()
-            c = dark.lerp(green, r.uniform(.45, 1))
-            (s.leaf6 if near == FINE else s.leaf)(p, way, step, l * r.uniform(.88, 1.1), length * .8 / n * (.62 if near else .95), nn, c * .75, c * 1.2)
+    n, seed = 5 if near else 2, round(r.random(), 3)
+    tone = dark.lerp(green, r.uniform(.5, 1))
+    for sg in (-1, 1):
+        fold = hang + r.uniform(-.12, .12)
+        rows = []
+        for k in range(n + 1):
+            t = k / n
+            nn = (UP * .85 + side * sg * .3 + out * .3).normalized()
+            c = tone * (.72 + .45 * t)
+            rows.append((s.vert(at(t), nn, c * .8, (.5, t, TILE["frond"], seed)),
+                         s.vert(at(t) + (side * sg * math.cos(fold) - UP * math.sin(fold)) * width, nn, c * 1.1, (.5 + sg * .5, t, TILE["frond"], seed))))
+        for (a0, b0), (a1, b1) in zip(rows, rows[1:]):
+            s.idx += [a0, b0, b1, a0, b1, a1] if sg < 0 else [a0, b1, b0, a0, a1, b1]
 
 
 def date_palm(seed, near=True):
@@ -462,23 +390,23 @@ def date_palm(seed, near=True):
     h = (5.6, 6.6, 4.8)[seed - 1]
     bark, dark, green, dry = rgb("6A5A49"), rgb("374A2A"), rgb("7C9754"), rgb("9F8963")
     tip = flat_dir(r.uniform(0, TAU)) * r.uniform(.1, .35) + UP * h
-    n = round(h / .56) * 2
+    n = round(h / .38) * 2
     if near:  # rings in and out, each turned by half a side: the diamond pattern of cut frond bases
         pts = curve((0, 0, 0), tip, Vector((.1, 0, 0)), n)
-        s.tube(pts, [.3, .215] + [.228 if i % 2 else .186 for i in range(2, n - 1)] + [.25, .27], 10 if near == FINE else 8,
-               [bark * .55] + [bark * (r.uniform(1.0, 1.25) if i % 2 else .55) for i in range(1, n + 1)], r, .1, 3, .2, twist=.5)
+        s.tube(pts, [.3, .22] + [.222 if i % 2 else .202 for i in range(2, n - 1)] + [.24, .26], 9,
+               [bark * .55] + [bark * (r.uniform(1.0, 1.3) if i % 2 else .6) for i in range(1, n + 1)], r, .1, 3, .3, twist=.5)
     else:
         s.tube([(0, 0, 0), (0, 0, .4), tip], [.34, .25, .3], 5, [bark * .7, bark * .9, bark])
     s.lump(tip + UP * .1, (.25, .25, .42), bark * .8, r, int(near), .1)
-    green_cols, count = (dark, green, rgb("96A05C")), 23 if near else 13
+    count = 34 if near else 15
     for k in range(count):
         t = k / (count - 1)  # from the young upright fronds to the old hanging ones
-        frond(s, r, tip + UP * (.38 - .3 * t), 2.39996 * k + r.uniform(-.2, .2), 1.32 - 1.5 * t + r.uniform(-.08, .08), r.uniform(2.35, 2.75),
-              .42 + .16 * t, 13, .56, .1, green_cols, near, stiff=.38)
-    dry_cols = (rgb("6E5838"), dry, rgb("8F7650"))
-    for k in range(7 if near else 4):
-        frond(s, r, tip - UP * r.uniform(.0, .22), TAU * k / (7 if near else 4) + r.uniform(-.25, .25), -.75 + r.uniform(-.25, .15), r.uniform(1.3, 1.75),
-              .3, 6, .3, .7, dry_cols, near, tatty=.15)
+        frond(s, r, tip + UP * (.38 - .3 * t), 2.39996 * k + r.uniform(-.2, .2), 1.35 - 1.6 * t + r.uniform(-.08, .08), r.uniform(2.45, 2.95),
+              .4 + .18 * t, (.5 if near else .62) * r.uniform(.9, 1.1), -.35, (dark, green.lerp(rgb("9DAA58"), r.uniform(0, .6)), None), near)
+    dry_cols = (rgb("6E5838"), dry, None)
+    for k in range(9 if near else 4):
+        frond(s, r, tip - UP * r.uniform(.0, .25), TAU * k / (9 if near else 4) + r.uniform(-.25, .25), -.8 + r.uniform(-.25, .15), r.uniform(1.2, 1.7),
+              .3, .3, .7, dry_cols, near)
     return s
 
 
@@ -494,13 +422,13 @@ def coconut_palm(seed, near=True):
     else:
         s.tube(pts, [.28, .16, .14, .13], 4, bark * .92)
     s.lump(tip + UP * .1, (.2, .2, .45), rgb("7F8A4A"), r, int(near), .08)
-    count = 20 if near else 12
+    count = 26 if near else 13
     for k in range(count):
         t = k / (count - 1)
-        frond(s, r, tip + UP * (.42 - .25 * t), 2.39996 * k + r.uniform(-.2, .2), 1.25 - 1.35 * t + r.uniform(-.1, .1), r.uniform(2.9, 3.35),
-              .56 + .12 * t, 16, .68, .95, (dark, green, rgb("A2A852")), near)
+        frond(s, r, tip + UP * (.42 - .25 * t), 2.39996 * k + r.uniform(-.2, .2), 1.3 - 1.45 * t + r.uniform(-.1, .1), r.uniform(3.1, 3.7),
+              .56 + .14 * t, (.68 if near else .8) * r.uniform(.9, 1.1), .35 + .5 * t, (dark, green.lerp(rgb("A2A852"), r.uniform(0, .5)), None), near)
     for k in range(4 if near else 2):
-        frond(s, r, tip, TAU * k / 4 + r.uniform(-.4, .4), -1.0, r.uniform(1.7, 2.1), .22, 7, .34, 1.1, (rgb("70572F"), dry, rgb("8F7650")), near, tatty=.2)
+        frond(s, r, tip, TAU * k / 4 + r.uniform(-.4, .4), -1.0, r.uniform(1.8, 2.3), .22, .34, 1.1, (rgb("70572F"), dry, None), near)
     if near:
         for k in range(5):
             s.lump(tip + flat_dir(1.3 * k) * .27 - UP * .14, (.13, .13, .16), rgb("7D9140") if k % 2 else rgb("9C7B3C"), r, 0, .05)
@@ -515,15 +443,12 @@ def bougainvillea(seed, near=True):
     centre = Vector((0, 0, .5))
     for i in range(5):
         a = TAU * i / 4 + r.uniform(-.3, .3)
-        c = Vector((0, 0, .85)) if i == 4 else flat_dir(a) * r.uniform(.36, .46) + UP * r.uniform(.34, .55)
+        c = Vector((0, 0, .85)) if i == 4 else flat_dir(a) * r.uniform(.36, .46) + UP * r.uniform(.2, .44)
         z = r.uniform(.4, .5)
-        cluster(s, r, c, (z, z, z * .95), (170 if near == FINE else 48) if near else 14, (.21, .135) if near else (.4, .28), cols, centre, 1.0, near, .1, bloom, .34)
-    for i in range(6 if near == MID else 0):  # long shoots that stick out
+        cluster(s, r, c, (z, z, z * .95), 23 if near else 6, (.44, .48) if near else (.66, .68), cols, centre, 1.0, "oval", .05, bloom, .5, 0)
+    for i in range(7 if near else 0):  # long shoots that stick out
         d = (flat_dir(r.uniform(0, TAU)) + UP * r.uniform(.4, 1.6)).normalized()
-        p = centre + d * r.uniform(.5, .65)
-        side = d.cross(UP).normalized()
-        for k in range(3):
-            s.leaf(p + d * .13 * k, (d + side * (.8 if k % 2 else -.8)).normalized(), UP.cross(side).normalized(), .2, .12, (d + UP * .4).normalized(), bloom * .7, bloom)
+        s.card("bracts", centre + d * .45, d, square(d, r), (.42, .75), lambda q, d=d: d, bloom * .8, bloom, r)
     return s
 
 
@@ -533,8 +458,8 @@ def round_shrub(seed, near=True):
     cols = tuple(map(rgb, ("27401B", "64903A", "A6B84E")))
     centre = Vector((0, 0, .4))
     for i in range(3):
-        c = flat_dir(TAU * i / 3 + r.uniform(-.3, .3)) * .3 + UP * r.uniform(.28, .42)
-        cluster(s, r, c, (.46, .46, .42), (200 if near == FINE else 48) if near else 14, (.2, .115) if near else (.36, .26), cols, centre, .8, near, -.35)
+        c = flat_dir(TAU * i / 3 + r.uniform(-.3, .3)) * .3 + UP * r.uniform(.12, .26)
+        cluster(s, r, c, (.46, .46, .42), 34 if near else 6, (.34, .36) if near else (.6, .6), cols, centre, .8, "oval", 0, floor=0)
     return s
 
 
@@ -545,7 +470,7 @@ def hedge(seed, near=True, length=1.6):
     half, deep, h = length / 2, .27, .78
     ring = [(-deep, .0), (-deep * 1.02, h * .8), (-deep * .7, h), (deep * .7, h), (deep * 1.02, h * .8), (deep, .0)]
     ends = [-half, half]
-    body = dark.lerp(green, .12 if near else .45)
+    body = dark.lerp(green, .3)
     nor = [Vector((0, -1, 0)), Vector((0, -.9, .4)), Vector((0, -.4, .9)), Vector((0, .4, .9)), Vector((0, .9, .4)), Vector((0, 1, 0))]
     v = [[s.vert(Vector((x, y, z)), m, body * (.6 + .5 * z / h)) for (y, z), m in zip(ring, nor)] for x in ends]
     for k in range(5):
@@ -554,23 +479,41 @@ def hedge(seed, near=True, length=1.6):
         e = [s.vert(Vector((ends[sg > 0], y, z)), Vector((sg, 0, 0)), body * .8) for y, z in ring]
         for k in range(1, 5):
             s.idx += [e[0], e[k], e[k + 1]] if sg < 0 else [e[0], e[k + 1], e[k]]
-    for i in range((130 if near == FINE else 60) if near else 18):
-        x, u = r.uniform(-half, half), r.random()
-        if u < .36:
-            p, d = Vector((x, r.uniform(-deep, deep), h)), UP
+    count = 60 if near else 12
+    for i in range(count):
+        x, u = r.uniform(-half, half), (i + .5) / count
+        if u < .4:
+            p, d = Vector((x, r.uniform(-deep, deep) * .9, h)), UP
         else:
-            sg = 1 if u < .68 else -1
-            p, d = Vector((x, sg * deep, h * r.uniform(.06, 1))), Vector((0, sg, .15)).normalized()
-        way = (d * .5 + ball(r) * .8 + UP * .25).normalized()
-        c = dark.lerp(green, r.uniform(.35, 1) * (.6 + .4 * p.z / h))
-        if r.random() < .12:
-            c = c.lerp(fresh, .6)
-        k = r.uniform(.11, .19) * (1 if near else 2)
-        n = (d + UP * .3 + ball(r) * .25).normalized()
-        if near == FINE:
-            s.leaf6(p - way * k * .3, way, way.cross(n).normalized(), k * .8, k * .45, n, c * .8, c * 1.25)
-        else:
-            s.leaf(p - way * k * .35, way, way.cross(d + ball(r) * .6).normalized(), k, k * .6, n, c * .8, c * 1.3)
+            sg = 1 if u < .7 else -1
+            p, d = Vector((x, sg * deep, h * r.uniform(.12, .98))), Vector((0, sg, .1)).normalized()
+        k = r.uniform(.3, .39) * (1 if near else 2.1)
+        way = (square(d, r) + d * r.uniform(.05, .45)).normalized()  # nearly flat on the clipped face
+        across = way.cross(d + ball(r) * .35).normalized()
+        c = dark.lerp(green, r.uniform(.5, 1) * (.65 + .35 * p.z / h))
+        if r.random() < .3:
+            c = c.lerp(fresh, .3)
+        s.card("oval", p + d * .02 - way * k * .5, way, across, (k, k), lambda q, d=d: (d + UP * .35).normalized(), c * .85, c * 1.2, r, .0)
+    return s
+
+
+def flower_bed(seed, near=True):
+    """Low bed of flowers, 1.5 m long and .8 m wide, on dark watered soil."""
+    r, s = random.Random(seed * 59), Shape()
+    leaf = tuple(map(rgb, ("27401B", "5C8A35", "9DB24A")))
+    tones = [rgb(h) for h in (("D98A22", "E3B02E", "C9621F"), ("B93A55", "D9849B", "E6DDD2"), ("E4DED2", "8C5BA3", "C95C8E"))[seed - 1]]
+    s.lump((0, 0, -.02), (.76, .42, .09), rgb("4A3826"), r, 1, .12, .6)
+    for i in range(38 if near else 10):
+        q, a = math.sqrt((i + .5) / (38 if near else 10)), 2.39996 * i
+        p = Vector((math.cos(a) * q * .66, math.sin(a) * q * .34, .02))
+        way = (UP + flat_dir(a) * .35 * q + ball(r) * .3).normalized()
+        k = r.uniform(.3, .42) * (1 if near else 1.6)
+        c = leaf[0].lerp(leaf[1], r.uniform(.5, 1))
+        up = lambda n, a=a: (UP + flat_dir(a) * .4).normalized()  # noqa: E731
+        s.card("oval", p, way, square(way, r), (k, k), up, c * .8, c * 1.2, r)
+        if i % 5 < 3 or not near:
+            c = tones[i % 3] * r.uniform(.85, 1.1)
+            s.card("bracts", p + UP * .1, way, square(way, r), (k * .95, k * .9), up, c * .8, c, r)
     return s
 
 
@@ -591,4 +534,4 @@ def litter(seed):
 
 NEAR_FAR = {  # species: (function, number of variants)
     "neem": (neem, 3), "date-palm": (date_palm, 3), "coconut-palm": (coconut_palm, 3), "gulmohar": (gulmohar, 3), "ashoka": (ashoka, 3),
-    "champa": (champa, 2), "eucalyptus": (eucalyptus, 3), "young-tree": (young_tree, 2), "verge": (verge_shrub, 2), "bougainvillea": (bougainvillea, 3), "round": (round_shrub, 2), "clipped": (hedge, 2)}
+    "champa": (champa, 2), "eucalyptus": (eucalyptus, 3), "young-tree": (young_tree, 2), "verge": (verge_shrub, 2), "bougainvillea": (bougainvillea, 3), "round": (round_shrub, 2), "clipped": (hedge, 2), "flower-bed": (flower_bed, 3)}

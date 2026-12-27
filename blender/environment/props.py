@@ -125,7 +125,7 @@ def speed_bump():
     nor = [Vector((0, y, 1)).normalized() for y in (-.35, -.2, 0, .2, .35)]
     for i in range(n):
         x0, x1 = -.5 + i / n, -.5 + (i + 1) / n
-        c = P["yellow"] * r.uniform(.55, .85) if i % 2 else P["tar"]
+        c = P["yellow"] * r.uniform(.3, .5) if i % 2 else P["tar"] * .7
         v = [[s.vert((x, y, z), m, c * r.uniform(.85, 1.1)) for (y, z), m in zip(prof, nor)] for x in (x0, x1)]
         for k in range(4):
             s.idx += [v[0][k], v[1][k], v[1][k + 1], v[0][k], v[1][k + 1], v[0][k + 1]]
@@ -177,8 +177,8 @@ def planter():
     clay, gold = rgb("232323"), rgb("A5823F")
     s.tube([(0, 0, 0), (0, 0, .04), (0, 0, .4), (0, 0, .42), (0, 0, .5)], [.17, .19, .27, .305, .305], 12, [clay, clay, clay, gold, gold * .8], r)
     disc(s, (0, 0, .46), .3, rgb("4A3A2A"), 12)
-    cols = tuple(map(rgb, ("28321D", "5C6D40", "858C5A")))
-    foliage.cluster(s, r, (0, 0, .82), (.34, .34, .38), 90, (.2, .085), cols, Vector((0, 0, .6)), .6, True, -.4)
+    cols = tuple(map(rgb, ("27401B", "5C8A35", "9DB24A")))
+    foliage.cluster(s, r, (0, 0, .82), (.34, .34, .38), 26, (.42, .42), cols, Vector((0, 0, .6)), .6, "oval", 0)
     return s
 
 
@@ -387,7 +387,72 @@ def rubbish(seed=1):
     return s
 
 
+def hump_sign():
+    """Warning sign: red-edged white triangle on a slim pole."""
+    s = Shape()
+    s.tube([(0, 0, 0), (0, 0, 2.7)], [.03, .03], 7, STEEL, cap=True)
+    for r, y, c in ((.42, .035, P["red"]), (.3, .039, P["white"]), (-.42, .03, STEEL)):
+        n = Vector((0, 1 if r > 0 else -1, 0))
+        s.tri([Vector((abs(r) * math.sin(a), y, 2.35 + abs(r) * math.cos(a))) for a in (0, TAU / 3, 2 * TAU / 3)], (n,) * 3, (c,) * 3)
+    q = [Vector((x, .042, 2.27 + z)) for x, z in ((.14, 0), (.07, .06), (-.07, .06), (-.14, 0))]
+    for f in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
+        s.tri(f, (Vector((0, 1, 0)),) * 3, (P["dark"],) * 3)
+    return s
+
+
+def letter_box():
+    """Dull red round pillar box."""
+    s, red, b = Shape(), rgb("7E2A24"), Builder("slot")
+    s.tube([(0, 0, h) for h in (0, .12, .14, 1.35, 1.37, 1.45, 1.52)], [.24, .24, .2, .2, .25, .25, .02], 14, [P["dark"], P["dark"], red * .8, red, red, red * 1.1, red * 1.1], random.Random(1), rough=.06)
+    b.free_box("hole", (0, .2), UNIT, .1, .012, 1.16, 1.2, "")
+    b.free_box("white", (0, .2), UNIT, .07, .01, .8, .98, "")
+    return s.flat(b, P)
+
+
+def map_board():
+    """Large white board without text on brown metal posts."""
+    b = Builder("map")
+    for x in (-1.25, 1.25):
+        b.free_box("brown", (x, 0), UNIT, .05, .05, 0, 2.55)
+    b.free_box("brown", (0, 0), UNIT, 1.2, .03, .75, 2.4, "")
+    b.free_box("white", (0, .035), UNIT, 1.12, .006, .82, 2.33, "bflrt")
+    return Shape().flat(b, P)
+
+
+def floodlight_mast():
+    """Tall blue-grey pole with two rows of lights and a box at its foot."""
+    s, b, c = Shape(), Builder("mast"), rgb("77848E")
+    s.tube([(0, 0, 0), (0, 0, 7), (0, 0, 21)], [.26, .2, .11], 10, c)
+    for z in (20.0, 20.9):
+        b.free_box("steel", (0, .12), UNIT, 1.5, .04, z, z + .08, "")
+        for k in range(4):
+            x = -1.2 + .8 * k
+            b.free_box("dark", (x, .28), UNIT, .24, .1, z + .1, z + .52, "")
+            b.free_box("light", (x, .385), UNIT, .21, .006, z + .13, z + .49, "bflrt")
+    b.free_box("steel", (0, .45), UNIT, .35, .22, .1, 1.3)
+    b.free_box("concrete", (0, .1), UNIT, .7, .75, 0, .12)
+    return s.flat(b, P)
+
+
+def timber_pile():
+    """Loose pile of timber props."""
+    s, r = Shape(), random.Random(6)
+    for i in range(26):
+        layer, a = i // 7, r.uniform(-.16, .16)
+        x, z, l = -1.0 + .32 * (i % 7) + .12 * layer, .07 + .13 * layer, r.uniform(1.5, 2.2)
+        d = Vector((math.sin(a), math.cos(a), r.uniform(-.01, .03)))
+        c = rgb(r.choice(("8E7556", "7A6247", "A08A68", "6A5743"))) * r.uniform(.8, 1.1)
+        p, q = Vector((x, r.uniform(-.2, .2), z)) - d * l, Vector((x, 0, z)) + d * l
+        p.z = max(p.z, .06)
+        s.tube([p, q], [.055, .05], 6, c, cap=True)
+        disc(s, p, .055, c * 1.2, 6, -d)
+    return s
+
+
 TYPES = {
+    "hump-sign": (hump_sign, "prop-hump-sign", .4, .1, 2), "letter-box": (letter_box, "prop-letter-box", .28, .28, 1.5),
+    "map-board": (map_board, "prop-map-board", 1.35, .1, 3), "floodlight-mast": (floodlight_mast, "prop-floodlight-mast", .75, .9, 4),
+    "timber-pile": (timber_pile, "prop-timber-pile", 1.5, 2.4, 3.2),
     "dustbin-square": (square_bin, "prop-dustbin-square", .26, .26, 1.2),
     "dustbin-round": (plants.litter_bin, "prop-dustbin-round", .3, .3, 1.2), "dustbin-drum": (drum, "prop-dustbin-drum", .3, .3, 1.2),
     "dustbin-wheelie": (wheelie, "prop-dustbin-wheelie", .33, .45, 1.2), "electric-pole": (electric_pole, "prop-electric-pole", .2, .25, 3.0),

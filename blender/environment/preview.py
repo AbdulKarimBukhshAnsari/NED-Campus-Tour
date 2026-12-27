@@ -53,7 +53,63 @@ def painted(path):
             t = m.node_tree
             v = t.nodes.new("ShaderNodeVertexColor")
             v.layer_name = ob.data.color_attributes[0].name
-            t.links.new(v.outputs[0], t.nodes["Principled BSDF"].inputs["Base Color"])
+            base = t.nodes["Principled BSDF"]
+            t.links.new(v.outputs[0], base.inputs["Base Color"])
+            if m.name.startswith("leaf-card"):
+                leaf_card(m, t, v, base)
+
+
+def leaf_card(m, t, paint, base):
+    """What the app's shader does: cut the card to the leaves on its tile and light it with the soft normals."""
+    import json
+
+    import numpy as np
+
+    import cards
+    pic = bpy.data.images.get("leaves")
+    if not pic:
+        with open(cards.FILE, encoding="utf-8") as f:
+            shapes = json.load(f)
+        solid = np.ones((512, 512, 4), np.float32)
+        a = np.concatenate([cards.paint(shapes[n]) if shapes[n] else solid for n in cards.TILES], 1)
+        pic = bpy.data.images.new("leaves", 4096, 512, alpha=True, float_buffer=True)
+        pic.colorspace_settings.name = "Non-Color"
+        pic.pixels.foreach_set(a.ravel())
+
+    def math_node(op, a, b=0.0):
+        n = t.nodes.new("ShaderNodeMath")
+        n.operation = op
+        for k, x in enumerate((a, b)):
+            if isinstance(x, (int, float)):
+                n.inputs[k].default_value = x
+            else:
+                t.links.new(x, n.inputs[k])
+        return n.outputs[0]
+    uv = []
+    for name in ("UVMap", "UVMap.001"):
+        n, x = t.nodes.new("ShaderNodeUVMap"), t.nodes.new("ShaderNodeSeparateXYZ")
+        n.uv_map = name
+        t.links.new(n.outputs[0], x.inputs[0])
+        uv.append(x.outputs)
+    tile = math_node("FLOOR", math_node("MULTIPLY", uv[1][0], 8))
+    join, tex = t.nodes.new("ShaderNodeCombineXYZ"), t.nodes.new("ShaderNodeTexImage")
+    t.links.new(math_node("DIVIDE", math_node("ADD", tile, uv[0][0]), 8), join.inputs[0])
+    t.links.new(math_node("SUBTRACT", 1, uv[0][1]), join.inputs[1])  # the importer turns v round
+    t.links.new(join.outputs[0], tex.inputs[0])
+    tex.image = pic
+    mix = t.nodes.new("ShaderNodeVectorMath")
+    mix.operation = "MULTIPLY"
+    t.links.new(paint.outputs[0], mix.inputs[0])
+    is_leaf = math_node("LESS_THAN", tile, 6.5)
+    t.links.new(math_node("ADD", math_node("MULTIPLY", math_node("MULTIPLY", tex.outputs[0], 1.25), is_leaf), math_node("SUBTRACT", 1, is_leaf)), mix.inputs[1])
+    t.links.new(mix.outputs[0], base.inputs["Base Color"])
+    t.links.new(math_node("GREATER_THAN", tex.outputs[1], .5), base.inputs["Alpha"])
+    g, flip = t.nodes.new("ShaderNodeNewGeometry"), t.nodes.new("ShaderNodeVectorMath")
+    flip.operation = "SCALE"
+    t.links.new(g.outputs["Normal"], flip.inputs[0])
+    t.links.new(math_node("SUBTRACT", 1, math_node("MULTIPLY", g.outputs["Backfacing"], 2)), flip.inputs["Scale"])
+    t.links.new(flip.outputs[0], base.inputs["Normal"])
+    m.surface_render_method = "DITHERED"
 
 
 def lineup(species):
@@ -63,13 +119,13 @@ def lineup(species):
     for name in species.split(","):
         make, count = foliage.NEAR_FAR[name]
         for k in range(1, count + 1):
-            for near in (2, 1, 0):
-                mesh = make(k, near).arrays()
+            for near in (1, 0):
+                mesh = make(k, bool(near)).arrays()
                 w = max(p[0] for p in mesh[0]) - min(p[0] for p in mesh[0])
-                if near == 2:
+                if near:
                     x += w / 2 + .6
-                nodes.append(dict(name=f"{name}-{k}-{near}", mesh=mesh, double=True, copies=[(x, 14 * (2 - near), 0, 0, (1, 1, 1), (1, 1, 1))]))
-                print(name, k, ("far", "mid", "fine")[near], len(mesh[3]) // 3, "triangles")
+                nodes.append(dict(name=f"{name}-{k}-{near}", mesh=mesh, double=True, copies=[(x, 14 * (1 - near), 0, 0, (1, 1, 1), (1, 1, 1))]))
+                print(name, k, ("far", "near")[near], len(mesh[3]) // 3, "triangles")
             x += w / 2 + .6
     high = max(p[1] for n in nodes for p in n["mesh"][0])
     path = os.path.join(campus.ROOT, ".tmp", "lineup.glb")
