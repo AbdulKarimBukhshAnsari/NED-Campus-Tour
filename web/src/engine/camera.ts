@@ -1,8 +1,20 @@
 import { PerspectiveCamera } from 'three/webgpu';
 import type { Player } from './player';
 import type { Solids } from './solids';
+import trunks from '../../../blender/environment/trunks.json';
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+
+/** Distance along the line of sight, seen from above, to the first tree trunk that would hide the player. */
+function trunkAhead(x: number, y: number, dx: number, dy: number, max: number) {
+  let first = Infinity;
+  for (const t of trunks) {
+    const along = (t.x - x) * dx + (t.y - y) * dy;
+    if (along < 0.5 || along > max + t.r + 0.3 || Math.abs((t.x - x) * dy - (t.y - y) * dx) > t.r + 0.3) continue;
+    first = Math.min(first, along - t.r - 0.35);
+  }
+  return first;
+}
 
 /** Follows the player and moves in front of any building or campus wall that would hide them. */
 export class FollowCamera {
@@ -35,8 +47,11 @@ export class FollowCamera {
     const hit = this.solids.cast([player.x, player.y, eye], back, room + 0.4);
     if (hit) room = Math.min(room, Math.max(0.15, hit.distance - 0.4));
     room = Math.min(room, Math.max(0.15, this.solids.fence(player.x, player.y, back[0], back[1], room + 0.4) - 0.4));
+    const clear = Math.max(1.2, trunkAhead(player.x, player.y, -Math.sin(this.yaw), -Math.cos(this.yaw), room * cp) / Math.max(cp, 0.1));
+    // Trees are passed often, so the camera glides in front of them instead of jumping.
+    if (clear < room && clear < this.distance) this.distance = Math.max(clear, this.distance - dt * 14);
     // Come in at once so that no wall is ever crossed, and go back out gently.
-    this.distance = room < this.distance ? room : this.distance + (room - this.distance) * Math.min(1, dt * 5);
+    this.distance = room < this.distance ? room : this.distance + (Math.min(room, Math.max(clear, this.distance)) - this.distance) * Math.min(1, dt * 5);
     let x = player.x + back[0] * this.distance, y = player.y + back[1] * this.distance;
     const z = eye + back[2] * this.distance;
     [x, y] = this.solids.resolve(x, y, 0.28, z - 0.3 > 0 ? z - 0.3 : 0.01) ?? [x, y];
