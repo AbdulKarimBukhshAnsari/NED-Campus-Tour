@@ -28,9 +28,23 @@ const showMap = () => {
 const use2d = () => { root.dataset.view = '2d'; store.set({ mapOpen: true }); };
 
 // Phones get the light 2D map and must never download three.js, so the engine is only ever imported below.
-if (matchMedia('(max-width: 767px), (pointer: coarse)').matches) {
+const small = matchMedia('(max-width: 767px), (pointer: coarse)');
+if (small.matches) {
   use2d();
   showMap();
+  // A computer with a narrow window is no phone: say how to get to 3D, and go there once there is room.
+  const note = el('p', 'Make this window wider to walk around in 3D.', { id: 'widen' });
+  app.append(note);
+  const widen = () => {
+    if (small.matches) return;
+    small.removeEventListener('change', widen);
+    note.remove();
+    root.dataset.view = '3d';
+    store.set({ mapOpen: false });
+    showMap();
+    void start3d();
+  };
+  small.addEventListener('change', widen);
 } else {
   root.dataset.view = '3d';
   showMap();

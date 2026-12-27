@@ -37,3 +37,9 @@ html, body, #app { height: 100%; margin: 0; overflow: hidden; }
 #sample { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; padding: 2px; text-align: center; font-size: 12px; background: #ffd35c; color: #3a2c00; pointer-events: none; }
 @media (max-width: 900px) { #hint dl { grid-template-columns: repeat(2, auto); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Only for computers with a narrow window, never on phones. */
+#widen { display: none; }
+@media (min-width: 480px) and (max-width: 767px) and (pointer: fine) {
+  #widen { display: block; position: fixed; z-index: 5; left: 50%; bottom: 12px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); margin: 0; padding: 10px 16px; border-radius: 8px; background: var(--ink); color: var(--paper); font: 600 15px/1.45 system-ui, sans-serif; pointer-events: none; }
+}

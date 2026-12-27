@@ -321,3 +321,16 @@ test('building models load and replace their blocks', async ({ page }) => {
   }
   expect(problems).toEqual([]);
 });
+
+test('a narrow window on a computer says how to get 3D, and widening it starts 3D', async ({ page }) => {
+  await page.setViewportSize({ width: 650, height: 800 });
+  const { problems } = watch(page);
+  await page.goto('/');
+  await expect(page.getByTestId('map-2d')).toBeVisible();
+  await expect(page.locator('#widen')).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.waitForFunction(() => window.__tour?.stats(), null, { timeout: 60_000 });
+  await expect(page.locator('#widen')).toHaveCount(0);
+  expect((await state(page)).mapOpen).toBe(false);
+  expect(problems).toEqual([]);
+});
