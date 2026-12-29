@@ -269,5 +269,625 @@
    "WMi6RPDmafA@00:21"
   ],
   "confidence": "likely"
+ },
+ {
+  "id": "petroleum-2",
+  "problem": "Name on the road face and side windows.",
+  "status": "found: road face and south-west side",
+  "correct": "The name is on the left (south-west) blank part of the road face, high up under the parapet, in raised pale grey capitals in two centred lines: CAPT.NASEEM-UL-HAQUE / ACADEMIC BLOCK. Wall is cream with thin horizontal grooves; thick grey-brown parapet with two small round lamps at the corner. To the right the recessed grey-brown strip begins, with grilled windows. The south-west side has 3 storeys of close window bays with sloping concrete side fins and grey floor bands. A glass plaque inside reads Capt Naseemul Haque Academic Block, 21st January 2017.",
+  "position": [
+   95,
+   53
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#eadfc3",
+  "trim": "#8f867d",
+  "window": "#4a463f",
+  "signs": [
+   "CAPT.NASEEM-UL-HAQUE / ACADEMIC BLOCK"
+  ],
+  "nearby": "Grey block paving, a planted island with yellow and black kerb, one round-headed tree and low shrubs in front.",
+  "evidence": [
+   "NpD6aQRB6tc@00:00",
+   "NpD6aQRB6tc@00:03",
+   "2Iz1O0bF_lw@00:25"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "petroleum-3",
+  "problem": "Court side described as small dark windows.",
+  "status": "partly seen: court side",
+  "correct": "The Petroleum court is paved, not a lawn: pale paving, one large spreading tree in a small round bed near the middle, raised concrete planters with clipped shrubs along the walls. One long side is 3 storeys: ground floor with wide windows and a row of air-conditioners on the band, two upper floors closed by patterned concrete screens between cream posts. The opposite long side has 3 storeys of hooded window pairs. The far end is a plainer cream block with paired windows under small flat hoods, beside a tall blank wall. Best fit: camera at the north door, screens on petroleum-3, hoods on petroleum-1, plain block petroleum-2. The assignment of sides is judged, not signed. The same yard is shown in the Physics film, which supports Physics being in this court.",
+  "position": [
+   88,
+   75
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#e8dfb8",
+  "trim": "#9a958c",
+  "evidence": [
+   "GtykR6xqPTk@00:13",
+   "GtykR6xqPTk@00:16",
+   "Q6H_vE_HoSE@03:41",
+   "Q6H_vE_HoSE@03:43"
+  ],
+  "confidence": "unsure"
+ },
+ {
+  "id": "petroleum-4",
+  "problem": "No ground view.",
+  "status": "partly seen: west end",
+  "correct": "West end, left of the named door: blank pale yellow wall rising to about 3 storeys with a grey-brown band above the ground floor. Between it and petroleum-3 is a narrow recess with patterned screens on the upper floors, over the named door that leads through to the court. Splitting this corner between petroleum-3 and petroleum-4 is judged from the footprints. The 2 storeys in departments.json look too low at this end.",
+  "position": [
+   66,
+   81
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#e6dca0",
+  "trim": "#98938a",
+  "evidence": [
+   "GtykR6xqPTk@00:18",
+   "GtykR6xqPTk@00:23",
+   "GtykR6xqPTk@00:28"
+  ],
+  "confidence": "unsure"
+ },
+ {
+  "id": "textile",
+  "problem": "Entrance close view.",
+  "status": "found: entrance yard",
+  "correct": "Built like the Petroleum corner. Left: blank pale yellow wall with a rough-plaster band and a gold metal name plate (words not readable). Middle: open door with folding metal gate, three or four pale steps, a straight corridor visible through it, blue sign with white capitals DEPARTMENT OF TEXTILE ENGINEERING on the slab edge above, patterned screens on the upper floors. Right: 3 storeys of windows in deep sloping grey hoods between pale yellow piers, over a long raised planter with purple-leaved plants. Yard in grey block paving with a concrete bench.",
+  "position": [
+   33,
+   81
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#e4dfa6",
+  "trim": "#8f938b",
+  "window": "#45463f",
+  "signs": [
+   "DEPARTMENT OF TEXTILE ENGINEERING"
+  ],
+  "evidence": [
+   "cItCU_Cyo74@03:25",
+   "cItCU_Cyo74@03:48"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "automotive",
+  "problem": "New unfinished concrete frame at the avenue end, and front details.",
+  "status": "found: lawn side",
+  "correct": "Seen from the lawn, facing the curved wing: one-storey curved cream wing on round columns with a deep plain roof band, glazed double door with dark green glass near the middle, 4 white steps and a gravel path, a colourful square poster right of the door, blue water tanks on the roof. To the right a 3-storey cream block with an open corner balcony on round columns, then a taller stair tower with a row of 4 small square windows near the top. New: at the left (avenue) end a raw grey concrete frame rises two floors above the curved wing, with open bays, grey block infill and board-marked rails. It is not in the aerial eAmoM-ba8C4, so it is recent. Whether it stands on the low avenue block or just behind it could not be seen.",
+  "position": [
+   -26,
+   84
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#e6d7ab",
+  "trim": "#cdbd94",
+  "window": "#2f4a3c",
+  "nearby": "Green lawn, large yellow-striped agave, clipped round shrubs, small trees, orange bin.",
+  "evidence": [
+   "vaOmleNQ_Mg@00:15",
+   "vaOmleNQ_Mg@00:25",
+   "vaOmleNQ_Mg@00:30",
+   "vaOmleNQ_Mg@00:37",
+   "eAmoM-ba8C4@00:27"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "petroleum-2",
+  "problem": "Where the Physics department sign hangs.",
+  "status": "found: south-west side, entrance recess",
+  "correct": "DEPARTMENT OF PHYSICS stands in black capitals on the plain cream wall above the two ground-floor windows of a set-back 3-storey part. That part: open dark balconies on the two upper floors with thin grey steel rails, one balcony in the middle bulging forward with a solid cream front, small ground-floor windows under flat hoods. Right of the sign a tall dark entrance passage with an open metal grille gate and a few steps, then a one-storey cream projection with two small windows and a railed terrace on top. Then a tall blank cream wall and, projecting forward, the 3-storey finned block with grey bands and white hoods over the ground-floor windows. This matches the recess in the south-west side of petroleum-2 (about (82,62) to (89,52)), with the projecting block being the road arm that carries the Capt. Naseem name. Put the sign and door there, facing west-south-west to the yard shared with Textile. The place is fitted from footprint shape, fins and the plaque; no single shot shows both names.",
+  "position": [
+   85.6,
+   57.4
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#e4d8ae",
+  "trim": "#928d88",
+  "window": "#4b4f52",
+  "signs": [
+   "DEPARTMENT OF PHYSICS"
+  ],
+  "nearby": "Grey paved yard with parked motorbikes and a car, raised bed with pink oleander and white-flowered shrubs either side of the door.",
+  "evidence": [
+   "FyBMeqitaD0@00:17",
+   "FyBMeqitaD0@00:23",
+   "FyBMeqitaD0@00:27",
+   "2Iz1O0bF_lw@00:09",
+   "2Iz1O0bF_lw@00:25",
+   "NpD6aQRB6tc@00:00"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "metallurgy-1",
+  "problem": "Entrance close view.",
+  "status": "found: entrance corner",
+  "correct": "The film on Metallurgical Engineering shows the folded corner entrance. Tall pale grey-white blank walls with a full-height recess of dark green glass in green frames. A wide fan of about 6 cream steps, split by a square stone planter with a big bush, steel rails, small blue sign beside the glass (words not readable). The next wing has 2 storeys: white piers, green-glass windows with dark grilles, white panels between. Forecourt in white and faded pink herringbone blocks.",
+  "position": [
+   -163,
+   130
+  ],
+  "outline": null,
+  "storeys": 2,
+  "wall": "#dfe0d6",
+  "trim": "#c9c9bf",
+  "window": "#1f5a3c",
+  "evidence": [
+   "gO46-uANxTQ@00:14",
+   "gO46-uANxTQ@00:20",
+   "gO46-uANxTQ@00:23"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "building-08",
+  "problem": "Present state of the unfinished frame.",
+  "status": "found: road side",
+  "correct": "Still a raw concrete frame, but now three storeys, not two. A projecting block stands forward on the road side: open at ground level, grey hollow blockwork filling the two floors above between raw concrete columns and beams, rising above the rest. Beside it the floors are open and dark, with a bare concrete stair at ground level and blockwork with square window openings on the top floor. A deep open slab projects at first-floor roof level with bars standing out of it. On the other side open slabs on thin columns show at the back. No plaster, glass or doors.",
+  "position": [
+   -210,
+   244
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#8d8c88",
+  "trim": "#a39c8e",
+  "window": "#2b2a28",
+  "roof": "#a39c8e",
+  "signs": [
+   "blue board on posts beside the Chemical block, not readable"
+  ],
+  "nearby": [
+   "heaps of gravel and sand",
+   "stacked timber",
+   "green tree against the frame",
+   "cream Materials and Chemical blocks on either side",
+   "black and orange kerb"
+  ],
+  "evidence": [
+   "6LDZPm5lzkk@01:32",
+   "6LDZPm5lzkk@01:33",
+   "kPHRvM69JCk@03:50"
+  ],
+  "confidence": "likely",
+  "note": "Uploaded 2 December 2026, the newest footage found. In May 2025 (kPHRvM69JCk) only about two floors were up. Identified by its place between the Materials and the Chemical blocks along the ride; position not measured again. Layout has 2 levels."
+ },
+ {
+  "id": "environmental-2",
+  "problem": "Colour of the name wall now.",
+  "status": "found",
+  "correct": "In the newest video the name wall is painted bright pink-red with white capitals. In March 2026 it was still purple-brown brick. Use the red version for the present look.",
+  "position": [
+   -80,
+   166
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#b5264a",
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [
+   "ENVIRONMENTAL / ENGINEERING"
+  ],
+  "nearby": [],
+  "evidence": [
+   "kOPoI7tgJN8@02:30",
+   "kOPoI7tgJN8@02:35",
+   "nMR-z6F4jnc@00:26"
+  ],
+  "confidence": "likely",
+  "note": "Upload dates: kOPoI7tgJN8 16 September 2026, nMR-z6F4jnc 11 March 2026. Upload dates only, so the filming order is not proven."
+ },
+ {
+  "id": "lecture-halls-J1-J4",
+  "problem": "Any sign for halls J1, J2, J3, J4.",
+  "status": "not found",
+  "correct": "No J sign was read in any video. One raked lecture hall is shown with its door: small blue plate that seems to read MECHANICAL LECTURE HALL and a number that is not readable. It opens off a covered open corridor.",
+  "position": null,
+  "outline": null,
+  "storeys": 1,
+  "wall": "#e6d3a3",
+  "trim": "#a3946c",
+  "window": null,
+  "roof": null,
+  "signs": [
+   "MECHANICAL LECTURE HALL NO. ? (small, partly readable)"
+  ],
+  "nearby": [
+   "brown double metal door",
+   "cream wall with a khaki band at the foot",
+   "cream metal railing",
+   "pink bougainvillea on the wall",
+   "tall narrow windows with grilles"
+  ],
+  "evidence": [
+   "iaAcPn-oGZE@00:12",
+   "iaAcPn-oGZE@00:15",
+   "iaAcPn-oGZE@00:16",
+   "iaAcPn-oGZE@01:33"
+  ],
+  "confidence": "unsure",
+  "note": "Video from June 2022. The angled walls fit one of the eight-sided halls (lecture-hall-1 or lecture-hall-2), but which one is not proven, nor that it is a J hall. Colours are for the entrance only."
+ },
+ {
+  "id": "hostel-outside",
+  "problem": "Outside of the boys hostels.",
+  "status": "partly seen: one wing, side not known",
+  "correct": "Cream walls with panels of patterned concrete blocks with square holes, and a round concrete spiral stair on the outside. Bare sandy ground with trees. Another court shows a three-storey weathered cream block with hooded window slots.",
+  "position": null,
+  "outline": null,
+  "storeys": 3,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [
+   "PgLRouilEjY@00:00",
+   "PgLRouilEjY@02:32",
+   "4X-9_3zW2l8"
+  ],
+  "confidence": "unsure",
+  "note": "Which hostel wing this is was not proven, so do not place the stair from this entry alone. 4X-9_3zW2l8 has no exact time noted."
+ },
+ {
+  "id": "building-40",
+  "problem": "No footage; name and use unknown.",
+  "status": "not found in footage; use from the campus board",
+  "correct": "The board marks 43, Laundry Shop, about 7 m from this footprint.",
+  "position": [
+   30,
+   263
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [
+   "iaAcPn-oGZE@01:44",
+   "iaAcPn-oGZE@01:48",
+   "iaAcPn-oGZE@01:54",
+   "iaAcPn-oGZE@02:10"
+  ],
+  "confidence": "likely",
+  "note": "Read off the printed campus board in iaAcPn-oGZE (June 2022), fitted to the layout with 14 known buildings (error mostly 3 to 12 m, 28 m at worst). This gives a use, not a look: the building itself was not seen in new footage."
+ },
+ {
+  "id": "building-29",
+  "problem": "No footage; name and use unknown.",
+  "status": "not found in footage; use from the campus board",
+  "correct": "The board marks a small turned building 31, Directorate of Works and Services, about 7 m from this footprint.",
+  "position": [
+   -147,
+   80
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [
+   "iaAcPn-oGZE@01:44",
+   "iaAcPn-oGZE@01:48",
+   "iaAcPn-oGZE@01:54",
+   "iaAcPn-oGZE@02:10"
+  ],
+  "confidence": "likely",
+  "note": "Read off the printed campus board in iaAcPn-oGZE (June 2022), fitted to the layout with 14 known buildings (error mostly 3 to 12 m, 28 m at worst). This gives a use, not a look: the building itself was not seen in new footage."
+ },
+ {
+  "id": "building-18",
+  "problem": "No footage; name and use unknown.",
+  "status": "not found in footage; use from the campus board",
+  "correct": "The board marks 35-E, Fitness Center, about 8 m from this footprint.",
+  "position": [
+   237,
+   63
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [
+   "iaAcPn-oGZE@01:44",
+   "iaAcPn-oGZE@01:48",
+   "iaAcPn-oGZE@01:54",
+   "iaAcPn-oGZE@02:10"
+  ],
+  "confidence": "likely",
+  "note": "Read off the printed campus board in iaAcPn-oGZE (June 2022), fitted to the layout with 14 known buildings (error mostly 3 to 12 m, 28 m at worst). This gives a use, not a look: the building itself was not seen in new footage."
+ },
+ {
+  "id": "building-10",
+  "problem": "No footage; name and use unknown.",
+  "status": "not found in footage; use from the campus board",
+  "correct": "The board marks an L-shaped building 31, Directorate of Works and Services, about 15 m from this footprint.",
+  "position": [
+   -88,
+   249
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [
+   "iaAcPn-oGZE@01:44",
+   "iaAcPn-oGZE@01:48",
+   "iaAcPn-oGZE@01:54",
+   "iaAcPn-oGZE@02:10"
+  ],
+  "confidence": "likely",
+  "note": "Read off the printed campus board in iaAcPn-oGZE (June 2022), fitted to the layout with 14 known buildings (error mostly 3 to 12 m, 28 m at worst). This gives a use, not a look: the building itself was not seen in new footage."
+ },
+ {
+  "id": "building-48",
+  "problem": "No footage; name and use unknown.",
+  "status": "not found in footage; use from the campus board",
+  "correct": "The board shows a small building in the colour of stores about 8 m from this footprint. Its number is not readable.",
+  "position": [
+   17,
+   245
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [
+   "iaAcPn-oGZE@01:44",
+   "iaAcPn-oGZE@01:48",
+   "iaAcPn-oGZE@01:54",
+   "iaAcPn-oGZE@02:10"
+  ],
+  "confidence": "unsure",
+  "note": "Read off the printed campus board in iaAcPn-oGZE (June 2022), fitted to the layout with 14 known buildings (error mostly 3 to 12 m, 28 m at worst). This gives a use, not a look: the building itself was not seen in new footage."
+ },
+ {
+  "id": "building-11",
+  "problem": "No footage; name and use unknown.",
+  "status": "not found in footage; use from the campus board",
+  "correct": "The board shows a tan plot about 10 m from this footprint with a label that looks like FAB TOWER (not clearly readable).",
+  "position": [
+   175,
+   108
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [
+   "iaAcPn-oGZE@01:44",
+   "iaAcPn-oGZE@01:48",
+   "iaAcPn-oGZE@01:54",
+   "iaAcPn-oGZE@02:10"
+  ],
+  "confidence": "unsure",
+  "note": "Read off the printed campus board in iaAcPn-oGZE (June 2022), fitted to the layout with 14 known buildings (error mostly 3 to 12 m, 28 m at worst). This gives a use, not a look: the building itself was not seen in new footage."
+ },
+ {
+  "id": "electronic-labs",
+  "problem": "Target: outer side.",
+  "status": "not found",
+  "correct": "No new evidence.",
+  "position": [
+   24,
+   152
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [],
+  "confidence": "unsure",
+  "note": "Not seen in any new video. Nothing is claimed about its look."
+ },
+ {
+  "id": "industrial-labs",
+  "problem": "Target: any side.",
+  "status": "not found",
+  "correct": "No new evidence.",
+  "position": [
+   -57,
+   45
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [],
+  "confidence": "unsure",
+  "note": "Not seen in any new video. Nothing is claimed about its look."
+ },
+ {
+  "id": "building-01",
+  "problem": "Target: any side.",
+  "status": "not found",
+  "correct": "No new evidence.",
+  "position": [
+   -19,
+   276
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [],
+  "confidence": "unsure",
+  "note": "Not seen in any new video. Nothing is claimed about its look."
+ },
+ {
+  "id": "building-14",
+  "problem": "Target: any side.",
+  "status": "not found",
+  "correct": "No new evidence.",
+  "position": [
+   -134,
+   330
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [],
+  "confidence": "unsure",
+  "note": "Not seen in any new video. Nothing is claimed about its look."
+ },
+ {
+  "id": "building-23",
+  "problem": "Target: any side.",
+  "status": "not found",
+  "correct": "No new evidence.",
+  "position": [
+   -30,
+   295
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [],
+  "confidence": "unsure",
+  "note": "Not seen in any new video. Nothing is claimed about its look."
+ },
+ {
+  "id": "building-25",
+  "problem": "Target: any side.",
+  "status": "not found",
+  "correct": "No new evidence.",
+  "position": [
+   154,
+   140
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [],
+  "confidence": "unsure",
+  "note": "Not seen in any new video. Nothing is claimed about its look."
+ },
+ {
+  "id": "building-52",
+  "problem": "Target: any side.",
+  "status": "not found",
+  "correct": "No new evidence.",
+  "position": [
+   115,
+   136
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [],
+  "confidence": "unsure",
+  "note": "Not seen in any new video. Nothing is claimed about its look. Number 52 on the campus board is the wastewater treatment plant by the hostels; it is not this layout ID."
+ },
+ {
+  "id": "building-07",
+  "problem": "Target: newer state.",
+  "status": "not found",
+  "correct": "No new evidence.",
+  "position": [
+   -50,
+   -242
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [],
+  "confidence": "unsure",
+  "note": "Not seen in any new video. Nothing is claimed about its look."
+ },
+ {
+  "id": "building-09",
+  "problem": "Target: newer state.",
+  "status": "not found",
+  "correct": "No new evidence.",
+  "position": [
+   -66,
+   -253
+  ],
+  "outline": null,
+  "storeys": null,
+  "wall": null,
+  "trim": null,
+  "window": null,
+  "roof": null,
+  "signs": [],
+  "nearby": [],
+  "evidence": [],
+  "confidence": "unsure",
+  "note": "Not seen in any new video. Nothing is claimed about its look."
  }
 ]

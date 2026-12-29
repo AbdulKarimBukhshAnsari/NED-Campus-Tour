@@ -222,7 +222,7 @@
  {
   "id": "football-ground",
   "problem": "Track shape was estimated.",
-  "correct": "Eight lanes, confirmed by painted numbers 1 to 8 (white, about lane-high) at the start line on the outer straight. Red-brown rubber surface, white lines about 5 cm, some short blue marks. Inside kerb: slatted grey drain channel, then bright green artificial pitch; the D-shaped ends between pitch and bend are dry wild grass, not turf. Outside the numbered straight: wide grey herringbone block paving with a red-brown brick edge. Outside one bend: sloping pale concrete bank with a row of trees above. A long-jump pit with a pale turquoise edge and a water pit (steeplechase) lie beside the track. White steps with stone-faced side walls lead up to the road.",
+  "correct": "Eight lanes, confirmed by painted numbers 1 to 8 (white, about lane-high) at the start line on the outer straight. Red-brown rubber surface, white lines about 5 cm, some short blue marks. Inside kerb: slatted grey drain channel, then bright green artificial pitch; the D-shaped ends between pitch and bend are dry wild grass, not turf. Outside the numbered straight: wide grey herringbone block paving with a red-brown brick edge. Outside one bend: sloping pale concrete bank with a row of trees above. A long-jump pit with a pale turquoise edge and a water pit (steeplechase) lie beside the track. White steps with stone-faced side walls lead up to the road. Added from two more videos: on one long side a grass-and-gravel strip and then a sloping bank rise about 1.5 to 2 m to a white boundary wall; the bank is bare grey gravel at first, then smooth pale concrete slabs with joints. The wall above the gravel part has painted panels (green, orange with black figures, blue, then letter panels, then a black-and-white sunburst with an orange centre); beyond it the wall is plain white with a rough block structure behind and trees along the top. The pale concrete bank also curves round one end of the track. Tall bare metal posts stand beside the track before the murals. Lane surface looks brick-red to pink; pitch is bright green with white lines.",
   "position": [
    348,
    -132
@@ -236,7 +236,14 @@
    "nfoDUsRpM6Y@04:19",
    "PdD4yjGmnjI@00:05",
    "PdD4yjGmnjI@03:02",
-   "QT1kZviDq_w@00:11"
+   "QT1kZviDq_w@00:11",
+   "bBYKm6YGCIc@00:07",
+   "bBYKm6YGCIc@00:08",
+   "bBYKm6YGCIc@00:10",
+   "bBYKm6YGCIc@00:12",
+   "DccLeL3XsCo@06:15",
+   "DccLeL3XsCo@06:30",
+   "f4e_g_Fwg_4@11:58"
   ],
   "confidence": "confirmed",
   "status": "found: track, pitch, paving and edges at ground level; no overhead view",
@@ -247,14 +254,20 @@
    "turf": "#3f8f35",
    "paving": "#a5a49c",
    "grass_ends": "#b39c5c",
-   "bank": "#b7b1a2"
+   "bank": "#b7b1a2",
+   "bank_concrete": "#b9b5ab",
+   "mural_green": "#2f7d68",
+   "mural_orange": "#d9772f",
+   "mural_blue": "#3f7f9a"
   },
   "features": [
    "8 numbered lanes",
    "slatted drain on the inside",
    "dry grass D-ends",
    "herringbone paving",
-   "concrete bank"
+   "concrete bank",
+   "sloping concrete bank",
+   "mural wall with sunburst"
   ]
  },
  {
@@ -273,7 +286,9 @@
    "X_AKL7jTN40@03:30",
    "pZdmoRiUV2w@00:02",
    "PdD4yjGmnjI@08:37",
-   "PdD4yjGmnjI@11:04"
+   "PdD4yjGmnjI@11:04",
+   "DccLeL3XsCo@06:45",
+   "DccLeL3XsCo@07:15"
   ],
   "confidence": "likely",
   "status": "found: inside, road-side wall and gates",
@@ -283,9 +298,12 @@
    "floor_pink": "#c99d90",
    "floor_teal": "#7fa59b",
    "floor_cream": "#b7a987",
-   "gate": "#26282a"
+   "gate": "#26282a",
+   "other_floor_blue": "#5b9bd0",
+   "other_floor_yellow": "#d6b25a"
   },
-  "features": []
+  "features": [],
+  "note": "DccLeL3XsCo@06:45 and 07:15 (footage around January 2023) shows a walled court with a different floor: bright blue, a large yellow circle area and salmon key, inside the same cream-yellow wall. It is either another paint scheme or a second court; not settled. Which paint is the current one was not checked."
  },
  {
   "id": null,
@@ -352,40 +370,6 @@
   "features": []
  },
  {
-  "id": "gate-ku",
-  "problem": "No road gate was known; our point is approximate.",
-  "correct": "Going north-west past the Materials block, the unfinished frame, Chemical, Food Engineering and the coach park, the road passes a line of red-and-white bollards and a small white booth, then runs a long way (about 50 seconds by motorbike, one unbroken shot) between two white-painted walls, and ends at a real road gate. The gate: one flat, deep, plain brown-grey concrete beam on two square panelled posts, no lettering on the campus side; tall black steel bar gates, each leaf with a round plate; orange crowd barriers in the middle; a cream wall panel with a notice on the right; a low kiosk with a flat roof on the left; yellow-striped speed bump under the beam. It opens on a public road with rickshaws, overhead cables and a wall opposite. So the gate stands well beyond our point. The outer face, the road name and the distance are not shown.",
-  "position": null,
-  "outline": null,
-  "evidence": [
-   "6LDZPm5lzkk@01:45",
-   "6LDZPm5lzkk@01:54",
-   "6LDZPm5lzkk@01:59",
-   "6LDZPm5lzkk@02:44",
-   "6LDZPm5lzkk@02:50",
-   "6LDZPm5lzkk@02:53",
-   "6LDZPm5lzkk@02:56"
-  ],
-  "confidence": "likely",
-  "status": "found: campus side only; exact place unknown",
-  "storeys": 0,
-  "colours": {
-   "beam": "#7a675c",
-   "post": "#a08d7d",
-   "gate": "#2b2a2a",
-   "wall": "#ecebea",
-   "barrier": "#d9792e"
-  },
-  "features": [
-   "flat plain beam",
-   "black bar gates",
-   "orange barriers",
-   "striped speed bump",
-   "kiosk on the left"
-  ],
-  "note": "No sign names this gate. Whether it is the one people call the Karachi University gate is not confirmed."
- },
- {
   "id": null,
   "problem": "Road beyond the coach park has no look.",
   "correct": "Two-way asphalt, yellow double centre line, black-and-orange kerb and footpath on the south side at first, then white-painted concrete panel walls about 2 m high on both sides, trees leaning over the right wall, striped speed bumps.",
@@ -406,5 +390,313 @@
   },
   "features": [],
   "key": "north-west-road"
+ },
+ {
+  "id": "gate-south",
+  "problem": "Outside never seen; no structure known.",
+  "correct": "No arch or beam. A wide gap closed by low light-grey steel bar gates (sliding or swing leaves, vertical bars, about 2 m) between square white-painted posts, with a second narrow foot opening and post on the right (seen from the road). On BOTH sides the entrance is flanked by long, low, curved walls faced in blue-grey slate tiles. The right-hand wall (towards the main gate) carries a round NED crest on its far end and, on the part nearer the gate, raised gold letters; a date palm stands in front of it, on a small lawn strip with a black-and-yellow kerb. A small dark green name board stands at the left gate post (words not readable; an older label calls this the NED Visitor Gate). Behind: a cream two-storey house-like block with dark windows under big trees, and a low brown pyramid tent or roof behind the slate wall. Car park and NED ground start directly inside.",
+  "position": [
+   0,
+   -396
+  ],
+  "outline": null,
+  "evidence": [
+   "f4e_g_Fwg_4@11:01",
+   "f4e_g_Fwg_4@11:02",
+   "f4e_g_Fwg_4@11:03",
+   "f4e_g_Fwg_4@11:05",
+   "9OZKAg5Oyrk@01:47",
+   "9OZKAg5Oyrk@01:51",
+   "9OZKAg5Oyrk@01:53"
+  ],
+  "confidence": "confirmed",
+  "status": "found: outside, from University Road and close up",
+  "storeys": 0,
+  "colours": {
+   "slate_wall": "#4d5a6e",
+   "slate_light_tiles": "#93a0b0",
+   "letters": "#a8743f",
+   "posts": "#e6e4e0",
+   "gate": "#8f9a98",
+   "board": "#1f4a40",
+   "house": "#cbb993"
+  },
+  "features": [
+   "slate wall text: NED UNIVERSITY / OF / ENGINEERING & TECHNOLOGY / KARACHI",
+   "round crest on slate wall",
+   "date palm in front of wall",
+   "black-and-yellow kerb",
+   "bar gates",
+   "no overhead beam"
+  ],
+  "note": "Placed by driving order in one shot: this gate, then the fenced NED ground and car park, then the main gate 33 s later, then the running track. That is the layout's west-to-east order. The lettered wall in 9OZKAg5Oyrk is matched to this gate by the same slate, palm and white posts. Which stretch of the wall holds the letters and which the crest is likely, not certain. The f4e footage is before the BRT works."
+ },
+ {
+  "id": "gate-ku",
+  "problem": "Called the Karachi University side entrance; position approximate and no look known.",
+  "correct": "The far north-west road gate is on Abul Hasan Isphahani Road, not towards Karachi University. OUTER FACE: one flat, deep cream-grey concrete beam on two square posts, raised capital letters across the whole beam; two leaves of tall vertical steel bars with white notice panels; set back from the road in a paved bay, with cream concrete boundary walls curving in on both sides (panels between slim posts, painted slogans); street lamps on both sides; big trees behind. Next along the road, a few seconds later: a white wall opening with two tall dark brown double steel doors and a lintel ending '...UNIVERSITY', then a white school board ending '...wasjee School'. CAMPUS SIDE (6LDZPm5lzkk): plain beam without letters, bar gates with a round plate on each leaf, orange crowd barriers, yellow-striped speed bump, low flat-roofed kiosk on the left. The approach is a long road between two white walls, about 50 s by motorbike from the coach park, so the gate stands well beyond our point.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "f4e_g_Fwg_4@08:38",
+   "f4e_g_Fwg_4@08:39",
+   "f4e_g_Fwg_4@08:40",
+   "f4e_g_Fwg_4@08:41",
+   "f4e_g_Fwg_4@08:46",
+   "6LDZPm5lzkk@01:45",
+   "6LDZPm5lzkk@01:59",
+   "6LDZPm5lzkk@02:44",
+   "6LDZPm5lzkk@02:50",
+   "6LDZPm5lzkk@02:53",
+   "6LDZPm5lzkk@02:56"
+  ],
+  "confidence": "likely",
+  "status": "found: outer face and campus side; exact place unknown",
+  "storeys": 0,
+  "colours": {
+   "beam_outer": "#cfc3b0",
+   "post_outer": "#b9aea0",
+   "beam_campus_side": "#7a675c",
+   "gate": "#5b5552",
+   "boundary_wall": "#d8d0bd",
+   "side_doors": "#4a2c2f",
+   "barrier": "#d9792e"
+  },
+  "features": [
+   "beam text: NED UNIVERSITY OF ENGINEERING & TECHNOLOGY",
+   "flat beam on two posts",
+   "bar gates with white panels",
+   "painted boundary walls",
+   "two brown steel doors nearby"
+  ],
+  "note": "The road name comes from the address on the school board beside it ('...ul Hasan Isphani Road, Karachi'). That the outer and campus views are the same gate is likely (same beam, posts, bar gates, public road), not proven. Video titles use the name 'NED Maskan gate', which may be this one; not confirmed. No separate road gate towards Karachi University was found in any video."
+ },
+ {
+  "id": "gate-main",
+  "problem": "New outside detail.",
+  "correct": "From the road: beam lettering on the outer face, round crest plate on the centre pier, black-and-yellow barrier arms, white notice panels on the bar gates, small gate block with one hooded window at the left; right of the gate a low building with a green flat roof behind green railings. The road fence between the south gate and here is thin vertical bars with coiled wire, with trees and parked cars behind. A bus-stop type fence of white posts and dark bars stands just left of the gate.",
+  "position": [
+   222,
+   -303
+  ],
+  "outline": null,
+  "evidence": [
+   "f4e_g_Fwg_4@11:28",
+   "f4e_g_Fwg_4@11:33",
+   "f4e_g_Fwg_4@11:37",
+   "f4e_g_Fwg_4@11:41",
+   "uMiSqTRgtAw@00:43",
+   "uMiSqTRgtAw@00:46",
+   "jf_s0o3W86M@02:14",
+   "jf_s0o3W86M@02:16"
+  ],
+  "confidence": "confirmed",
+  "status": "found: outside",
+  "storeys": 0,
+  "colours": {
+   "beam": "#a99c8b",
+   "pier": "#a3968a",
+   "barrier": "#e0a52a",
+   "green_roof": "#2f6b58",
+   "fence": "#5c4a40"
+  },
+  "features": [
+   "crest on centre pier",
+   "two raised barrier arms",
+   "green-roofed low block to the right"
+  ]
+ },
+ {
+  "id": null,
+  "problem": "The road outside the campus has changed.",
+  "correct": "Newer footage shows Red Line bus-lane works in the middle of University Road: green metal hoardings, a raised concrete strip and yellow-and-black concrete barriers. Older footage shows a planted median with small trees and a black-and-yellow kerb. East of the main gate the running track (pink lanes, green pitch) is seen through a thin bar fence and a row of trees; the Karachi University arch follows about a minute later by motorbike.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "uMiSqTRgtAw@00:43",
+   "uMiSqTRgtAw@00:48",
+   "jf_s0o3W86M@01:45",
+   "jf_s0o3W86M@02:23",
+   "9AibXQ8rhc0@00:04",
+   "f4e_g_Fwg_4@11:54",
+   "f4e_g_Fwg_4@12:07"
+  ],
+  "confidence": "confirmed",
+  "status": "found",
+  "storeys": null,
+  "colours": {
+   "hoarding": "#2f6a4c",
+   "barrier": "#d9a13a",
+   "asphalt": "#6d6e72",
+   "fence": "#6b5648"
+  },
+  "features": [
+   "BRT works",
+   "bar fence with trees along the track"
+  ],
+  "key": "university-road"
+ },
+ {
+  "id": "csit",
+  "problem": "Three or four storeys was open.",
+  "correct": "Four storeys: ground floor on pillars plus three upper rows of open corridors with solid white rails. The sign end is a blank white wall with one row of window pairs in projecting grey surrounds near the top. Roof box. Row of small trees in front; large sandy field with parked motorbikes.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "Wz0aHXEscPw@00:03",
+   "Wz0aHXEscPw@00:06",
+   "Owrv1sPVUyA@00:01",
+   "Owrv1sPVUyA@00:13"
+  ],
+  "confidence": "confirmed",
+  "status": "storey count settled; footprint match open",
+  "storeys": 4,
+  "colours": {
+   "wall": "#ecebe6",
+   "surround": "#9a9b9b"
+  },
+  "features": [
+   "sign: CSIT | Department of Computer Science & IT",
+   "open corridors with solid rails",
+   "roof box"
+  ],
+  "note": "To the right of the sign wall only trees and a floodlight mast are visible (Owrv1sPVUyA@00:13, 00:26). So the signed block may be the north-easternmost footprint (csit-labs) and not csit. Check the footprints before building."
+ },
+ {
+  "id": "csit-offices",
+  "problem": "Three storeys to be checked.",
+  "correct": "The next block left of the signed CSIT block looks three storeys: white, pillared entrance, roof box, with a gap full of trees between (about 20 m by eye; the layout gap is about 7 m).",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "Wz0aHXEscPw@00:08",
+   "Wz0aHXEscPw@00:10"
+  ],
+  "confidence": "unsure",
+  "status": "partly seen: sand-field side",
+  "storeys": 3,
+  "colours": {
+   "wall": "#e9e7e1"
+  },
+  "features": [
+   "pillared entrance",
+   "roof box"
+  ],
+  "note": "It may be this footprint or its neighbour; no sign is readable."
+ },
+ {
+  "id": null,
+  "problem": "No look for the Civil blocks.",
+  "correct": "Civil Department outdoor look, not tied to civil-1 or civil-2: cream walls, grey projecting window hoods, leaf-strewn path; a long covered walk with square posts and pale floor tiles; a paved red-and-grey court with benches, a yellow bin and a railed ramp; corridors cream above and grey below; a white round cooling tower on concrete blocks under trees beside a covered walk.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "O-ei8xGKzY0@00:06",
+   "O-ei8xGKzY0@00:09",
+   "O-ei8xGKzY0@00:10",
+   "O-ei8xGKzY0@00:18",
+   "9DjWjLjGkCs@00:10",
+   "9DjWjLjGkCs@00:17"
+  ],
+  "confidence": "likely",
+  "status": "found: department look only, block not known",
+  "storeys": null,
+  "colours": {
+   "wall": "#d9cba8",
+   "hood": "#8d8c88",
+   "corridor_lower": "#8f9291"
+  },
+  "features": [
+   "plaque: NED ALUMNI B.I.M. CENTRE",
+   "covered walk",
+   "round cooling tower"
+  ],
+  "key": "civil-look",
+  "note": "Use as a general style only. Storeys and outlines are not shown."
+ },
+ {
+  "id": "civil-1",
+  "problem": "",
+  "correct": "Not found as a separate block. See civil-look.",
+  "position": null,
+  "outline": null,
+  "evidence": [],
+  "confidence": "unsure",
+  "status": "not found",
+  "storeys": null,
+  "colours": {},
+  "features": []
+ },
+ {
+  "id": "civil-2",
+  "problem": "",
+  "correct": "Not found as a separate block. See civil-look.",
+  "position": null,
+  "outline": null,
+  "evidence": [],
+  "confidence": "unsure",
+  "status": "not found",
+  "storeys": null,
+  "colours": {},
+  "features": []
+ },
+ {
+  "id": "materials-testing-lab",
+  "problem": "",
+  "correct": "Not found outside. A lab hall indoors in a Civil clip is not named.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "9DjWjLjGkCs@00:33"
+  ],
+  "confidence": "unsure",
+  "status": "not found",
+  "storeys": null,
+  "colours": {},
+  "features": []
+ },
+ {
+  "id": "video-conferencing",
+  "problem": "",
+  "correct": "Not found outside. A raked hall with red seats, blue carpet and grey walls appears in a Civil clip; its name is not shown.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "9DjWjLjGkCs@00:12",
+   "9DjWjLjGkCs@00:18"
+  ],
+  "confidence": "unsure",
+  "status": "not found",
+  "storeys": null,
+  "colours": {},
+  "features": []
+ },
+ {
+  "id": null,
+  "problem": "",
+  "correct": "No J1, J2, J3 or J4 sign was readable in any new video.",
+  "position": null,
+  "outline": null,
+  "evidence": [],
+  "confidence": "unsure",
+  "status": "not found",
+  "storeys": null,
+  "colours": {},
+  "features": [],
+  "key": "lecture-halls-J1-J4"
+ },
+ {
+  "id": null,
+  "problem": "",
+  "correct": "building-06, -13, -15, -38, -43, -45, -46, -47 and -51: no footage that can be tied to them.",
+  "position": null,
+  "outline": null,
+  "evidence": [],
+  "confidence": "unsure",
+  "status": "not found",
+  "storeys": null,
+  "colours": {},
+  "features": [],
+  "key": "unnamed-not-found"
  }
 ]
