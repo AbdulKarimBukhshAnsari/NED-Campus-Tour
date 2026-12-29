@@ -235,11 +235,19 @@ RESHAPED = {'environmental-2': [(-88.6, 187.6), (-72.5, 161.0), (-64.8, 165.7), 
 NOT_BUILDINGS = {'building-17', 'building-19', 'building-35', 'building-49', 'building-20', 'building-27', 'building-28', 'building-22', 'building-31', 'building-36', 'building-41'}
 EXTRA_AREAS = [('dms-garden', 'grass', [(80, 2), (70, -5), (64, -13), (63, -21), (66, -28), (71, -36), (82, -30), (90, -13)]), ('admin-lawn', 'grass', [(-275, 21), (-267, -6), (-253, -26), (-243, -19), (-262, 22)]), ('stem-lawn', 'grass', [(-235, -13), (-225, -29), (-212, -18), (-223, 0)]), ('west-car-park', 'parking', [(-376, 67), (-353, 30), (-320, 51), (-308, 93), (-320, 112)])]
 # Main doors seen in videos: (point near the door, where it is seen).
-VIDEO_DOORS = {'sports-cafeteria': ((83, -31), 'https://www.youtube.com/watch?v=eAmoM-ba8C4&t=5s'), 'library': ((-242, 52), 'https://www.youtube.com/watch?v=tzpDhLtVKkI&t=388s'), 'auditorium': ((-78.2, -88), 'https://www.youtube.com/watch?v=6c4yF5992KE&t=73s')}
+VIDEO_DOORS = {'sports-cafeteria': ((83, -31), 'https://www.youtube.com/watch?v=eAmoM-ba8C4&t=5s'), 'library': ((-242, 52), 'https://www.youtube.com/watch?v=tzpDhLtVKkI&t=388s'), 'auditorium': ((-78.2, -88), 'https://www.youtube.com/watch?v=6c4yF5992KE&t=73s'),
+               'chemical': ((-249.2, 276.5), 'https://www.youtube.com/watch?v=tEjBowjRrPo&t=18s'), 'building-02': ((-304.3, 258.7), 'https://www.youtube.com/watch?v=_EkB0lgH8Lg&t=14s'),
+               'petroleum-3': ((66.8, 74.6), 'https://www.youtube.com/watch?v=GtykR6xqPTk&t=22s')}
 # The yard road is mapped through the Automotive south wing, but the aerials show no gap there, so it ends on both sides of it.
 STOPS_AT = {1342260051: 'automotive-south'}
-# Tall halls with a single storey.
-SEEN_HEIGHT = {'textile-labs-1': 8, 'textile-labs-2': 8}
+# Mapped as a road, but filmed as wide low steps under a covered walk: the signed Mechanical entrance on the west avenue (tzpDhLtVKkI, 460 s).
+FOOT_ONLY = {996232818: 3}
+# Ways walked in a video that are not mapped: past the Civil walk, between a hedge and a mesh fence, into the car park (tzpDhLtVKkI, 574 to 594 s).
+EXTRA_PATHS = [[(-10, -112), (30, -88)]]
+# The north-west gate stands along the wall, so walkways must leave the road further in to miss its posts.
+GATE_POSTS = [(-343.1, 287.6)]
+# Heights that do not follow from the number of storeys.
+SEEN_HEIGHT = {'textile-labs-1': 8, 'textile-labs-2': 8, 'building-53': 37, 'gymnasium': 7.5}
 # Road widths in metres, scaled from the HPCC footprint in aerial video: the avenue north-west of the roundabout and the road behind HPCC.
 SEEN_WIDTH = {182032258: 11, 996232821: 7}
 PLAZA = [(-91, -97), (-55, -73), (-22, -119), (-60, -141)]
@@ -382,7 +390,7 @@ class Ground:
     def ok(self, c):
         if c not in self.free:
             p = self.at(c)
-            self.free[c] = inside(p, self.ring) and self.clear(p, p, CLEAR + .3)
+            self.free[c] = inside(p, self.ring) and self.clear(p, p, CLEAR + .3) and all(dist(p, g) > 8 for g in GATE_POSTS)
         return self.free[c]
 
     def at(self, c): return (self.x0 + c[0] * CELL, self.y0 + c[1] * CELL)
@@ -474,7 +482,7 @@ def build(rawdir):
                 near = min(blds, key=lambda o: min(seg_poly(a, b, o['footprint']) for a, b in zip(pts, pts[1:])))
                 print('road', i, kind, 'narrowed to', w, 'by', near['id'], round(gap, 1))
             roads.append({'id': 'osm-%d%s' % (i, '' if len(pieces) == 1 else '-%d' % (n + 1)),
-                          'kind': 'road', 'width': w, 'points': pts})
+                          'kind': 'path' if i in FOOT_ONLY else 'road', 'width': min(w, FOOT_ONLY.get(i, w)), 'points': pts})
             if not pub: G.line(pts)
     # join road ends that stop on another road, then keep the main network
     for i in range(len(G.pts)):
@@ -513,7 +521,7 @@ def build(rawdir):
     for gid, name, conf, spots in (
             ('gate-main', 'Main entrance, University Road', 'likely', ((220, -301), (233, -300))),
             ('gate-south', 'South entrance, University Road', 'likely', ((0, -397),)),
-            ('gate-ku', 'Karachi University side entrance', 'approximate', ((-337, 289),))):
+            ('gate-ku', 'North-west entrance (exact place not confirmed)', 'approximate', ((-337, 289),))):
         ends = [i for i in range(len(G.pts)) if min(pt_seg(G.pts[i], a, b)[0] for a, b in edges(ring)) < .5]
         i = min(ends, key=lambda i: dist(G.pts[i], spots[0]))
         gates.append({'id': gid, 'name': name, 'x': G.pts[i][0], 'y': G.pts[i][1], 'node': i, 'confidence': conf})
@@ -576,6 +584,16 @@ def build(rawdir):
         if hit is None: continue
         pts = gr.straighten([G.pts[at[a]]] + [gr.at(c) for c in trace(prev, hit)] + [G.pts[at[b]]])
         pts = [rnd(p) for p in pts]
+        G.line(pts); paths.append(pts)
+
+    for a, b in EXTRA_PATHS:
+        ends = [G.pts[G.attach(p)] for p in (a, b)]
+        cells = [{c for c in ((gr.cell(p)[0] + i, gr.cell(p)[1] + j) for i in range(-3, 4) for j in range(-3, 4))
+                  if gr.ok(c) and gr.clear(p, gr.at(c), .45)} for p in ends]
+        _, prev, hit = gr.search(*cells, 1.4 * dist(*ends) + 10)
+        assert hit, 'no way for a filmed path'
+        pts = [rnd(p) for p in gr.straighten([ends[0]] + [gr.at(c) for c in trace(prev, hit)] + [ends[1]])]
+        print('filmed path', pts)
         G.line(pts); paths.append(pts)
 
     # give every crossing a node

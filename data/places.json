@@ -54,17 +54,18 @@
         "PED"
       ],
       "type": "department",
-      "buildingId": "petroleum-1",
+      "buildingId": "petroleum-3",
       "floor": null,
       "room": null,
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
         "https://ped.neduet.edu.pk/",
         "https://www.neduet.edu.pk/faculties_and_departments",
-        "https://www.neduet.edu.pk/campus-map"
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.youtube.com/watch?v=GtykR6xqPTk&t=18s"
       ],
-      "checked": "2026-12-26",
-      "note": "Several blocks carry number 16 on the campus map. The office block is not confirmed."
+      "checked": "2026-12-29",
+      "note": "The name is on the wall and over the door on the west side."
     },
     {
       "id": "dept-earthquake",
@@ -119,17 +120,18 @@
         "EED"
       ],
       "type": "department",
-      "buildingId": "cis-electrical-block",
+      "buildingId": "electrical-labs",
       "floor": null,
       "room": null,
       "confidence": "likely",
       "sources": [
         "https://eed.neduet.edu.pk/",
         "https://www.neduet.edu.pk/faculties_and_departments",
-        "https://www.neduet.edu.pk/campus-map"
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.youtube.com/watch?v=KzVWRctprKQ&t=39s"
       ],
-      "checked": "2026-12-26",
-      "note": "The campus map prints the department name south of the auditorium, among blocks shared with CIS and Mechanical. The exact office block is not confirmed."
+      "checked": "2026-12-29",
+      "note": "The only sign seen is on the labs at the auditorium plaza. The office block is not confirmed."
     },
     {
       "id": "dept-electronic",
@@ -260,17 +262,18 @@
         "Mech"
       ],
       "type": "department",
-      "buildingId": "mechanical-south",
+      "buildingId": "mechanical",
       "floor": null,
       "room": null,
       "confidence": "likely",
       "sources": [
         "https://med.neduet.edu.pk/",
         "https://www.neduet.edu.pk/faculties_and_departments",
-        "https://www.neduet.edu.pk/campus-map"
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=460s"
       ],
-      "checked": "2026-12-26",
-      "note": "Many blocks carry number 12. The map prints the department name at the south blocks; the office block is not confirmed."
+      "checked": "2026-12-29",
+      "note": "The signed entrance is on the west avenue, opposite Mech Corner: go up the wide steps and along the covered walk. The office itself is not confirmed."
     },
     {
       "id": "dept-humanities",
@@ -524,15 +527,16 @@
       "buildingId": "environmental-1",
       "floor": null,
       "room": null,
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
         "https://emd.neduet.edu.pk/",
         "https://www.neduet.edu.pk/faculties_and_departments",
         "https://www.neduet.edu.pk/campus-map",
-        "https://www.youtube.com/watch?v=I1r23YNmXQs&t=3s"
+        "https://www.youtube.com/watch?v=I1r23YNmXQs&t=3s",
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=301s"
       ],
-      "checked": "2026-12-27",
-      "note": "Likely the newer block beside Environmental Engineering. No sign could be read, so ask at the department or check your timetable."
+      "checked": "2026-12-29",
+      "note": "The name is on the avenue side of the block beside Environmental Engineering."
     },
     {
       "id": "dept-english",
@@ -818,7 +822,7 @@
         "Scholarship office"
       ],
       "type": "office",
-      "buildingId": "building-12",
+      "buildingId": "food-centre",
       "floor": null,
       "room": null,
       "confidence": "likely",
@@ -827,10 +831,11 @@
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
         "https://www.neduet.edu.pk/students_affairs",
         "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=482s",
-        "https://www.youtube.com/watch?v=SqJ0lHejuaM&t=93s"
+        "https://www.youtube.com/watch?v=SqJ0lHejuaM&t=93s",
+        "https://www.youtube.com/watch?v=SqJ0lHejuaM&t=88s"
       ],
-      "checked": "2026-12-26",
-      "note": "A label in a campus tour shows the Controller of Student Affairs just before the Students Facilities Centre. The exact door is not confirmed."
+      "checked": "2026-12-29",
+      "note": "Upstairs in the Students Facilities Centre: videos show its yellow sign on an upper gallery like the one of Industrial Liaison there. Which stair leads to it is not confirmed."
     },
     {
       "id": "examinations",
@@ -1307,18 +1312,19 @@
         "Ladies room"
       ],
       "type": "service",
-      "buildingId": "building-03",
+      "buildingId": "girls-common-room-1",
       "floor": null,
       "room": null,
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
         "https://www.neduet.edu.pk/campus-map",
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Access%20facility%20of%20female%20students.pdf",
-        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=599s"
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=599s",
+        "https://www.youtube.com/watch?v=GVx59qI3cH4&t=50s"
       ],
-      "checked": "2026-12-26",
-      "note": "Number 7 on the campus board, between the auditorium and the Civil labs."
+      "checked": "2026-12-29",
+      "note": "Named by the letters on its wall, between the auditorium and the Civil labs."
     },
     {
       "id": "boys-common-room",
@@ -1348,17 +1354,18 @@
         "Copy shop"
       ],
       "type": "service",
-      "buildingId": "food-centre",
+      "buildingId": "building-34",
       "floor": null,
       "room": null,
-      "confidence": "approximate",
+      "confidence": "confirmed",
       "sources": [
         "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Student_Hand_Book_2026.pdf",
         "https://www.neduet.edu.pk/campus-map",
-        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=505s"
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=505s",
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=522s"
       ],
-      "checked": "2026-12-27",
-      "note": "A campus video shows a stationery shop in the court of the Students Facilities Centre. That it is this shop is not confirmed."
+      "checked": "2026-12-29",
+      "note": "Its sign is shown in a campus tour, across the yard from the Students Facilities Centre."
     },
     {
       "id": "photocopy-library",

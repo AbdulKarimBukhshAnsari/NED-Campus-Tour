@@ -682,33 +682,35 @@
   },
   {
    "id": "girls-common-room-1",
-   "name": "Girls Common Room and Canteen, part 1",
+   "name": "Girls Common Room and Canteen",
    "kind": "service",
    "records": [
     "7JP9W4J7+Q6JP"
    ],
    "merge": false,
-   "position": "approximate",
+   "position": "likely",
    "levels": null,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=GVx59qI3cH4&t=50s"
    ],
-   "note": "Position on the NED campus map only roughly agrees with this footprint. (7)"
+   "note": "Named by the letters on its wall in a video."
   },
   {
    "id": "girls-common-room-2",
-   "name": "Girls Common Room and Canteen, part 2",
+   "name": "Girls Common Room Canteen",
    "kind": "service",
    "records": [
     "7JP9W4J7+M7RX"
    ],
    "merge": false,
-   "position": "approximate",
+   "position": "likely",
    "levels": null,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=O-ei8xGKzY0&t=11s"
    ],
-   "note": "Position on the NED campus map only roughly agrees with this footprint. (7)"
+   "note": "A canteen sign was seen on this block in a video."
   },
   {
    "id": "civil-1",
@@ -992,7 +994,7 @@
   },
   {
    "id": "petroleum-3",
-   "name": "Department of Petroleum Engineering, block 3",
+   "name": "Department of Petroleum Engineering",
    "kind": "department",
    "records": [
     "7JP9W4M7+8MJV"
@@ -1002,9 +1004,10 @@
    "levels": 3,
    "sources": [
     "https://www.neduet.edu.pk/campus-map",
-    "https://www.youtube.com/watch?v=6c4yF5992KE&t=263s"
+    "https://www.youtube.com/watch?v=6c4yF5992KE&t=263s",
+    "https://www.youtube.com/watch?v=GtykR6xqPTk&t=18s"
    ],
-   "note": "Matched to the numbered building on the NED campus map; not checked on site. (16)",
+   "note": "Named by the sign over its door in a video.",
    "levelsFrom": "videos"
   },
   {
@@ -1073,7 +1076,7 @@
   },
   {
    "id": "environmental-1",
-   "name": "Economics and Management Sciences block (likely)",
+   "name": "Department of Economics and Management Sciences",
    "kind": "department",
    "records": [
     "7JP9W4M7+J4WV"
@@ -1084,9 +1087,10 @@
    "sources": [
     "https://www.neduet.edu.pk/campus-map",
     "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=455s",
-    "https://www.youtube.com/watch?v=I1r23YNmXQs&t=3s"
+    "https://www.youtube.com/watch?v=I1r23YNmXQs&t=3s",
+    "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=301s"
    ],
-   "note": "Newer block beside Environmental. The name is judged from video, not from a sign that could be read.",
+   "note": "Named by the sign on its avenue side in a video.",
    "levelsFrom": "videos"
   },
   {
@@ -1349,19 +1353,20 @@
    ],
    "merge": false,
    "position": "likely",
-   "levels": 4,
+   "levels": 3,
    "sources": [
     "https://www.youtube.com/watch?v=fB3mJHh6Yk4&t=155s",
     "https://www.youtube.com/watch?v=o4qZFpq6RZA&t=134s",
-    "https://www.youtube.com/watch?v=do3oeiLiTHU&t=534s"
+    "https://www.youtube.com/watch?v=do3oeiLiTHU&t=534s",
+    "https://www.youtube.com/watch?v=_EkB0lgH8Lg&t=14s"
    ],
    "note": "Next to Polymer Engineering; not on the NED campus map. A sign and an on-screen label in two campus videos name it.",
    "levelsFrom": "videos"
   },
   {
    "id": "building-03",
-   "name": "Girls Common Room and Canteen",
-   "kind": "service",
+   "name": "New block beside the Girls Common Room (name not confirmed)",
+   "kind": "other",
    "records": [
     "7JP9W4J7+R9C9"
    ],
@@ -1372,7 +1377,7 @@
     "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=22s",
     "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=612s"
    ],
-   "note": "Matched from the campus board and videos. Not checked on site.",
+   "note": "Three-storey block seen in videos; no name could be read.",
    "levelsFrom": "videos"
   },
   {
@@ -1447,11 +1452,12 @@
    ],
    "merge": false,
    "position": "likely",
-   "levels": 2,
+   "levels": 3,
    "sources": [
-    "https://www.youtube.com/watch?v=6c4yF5992KE&t=263s"
+    "https://www.youtube.com/watch?v=6c4yF5992KE&t=263s",
+    "https://www.youtube.com/watch?v=6LDZPm5lzkk&t=92s"
    ],
-   "note": "Unfinished concrete frame in the latest video that shows it. Its present state is not known.",
+   "note": "Unfinished concrete building. Three storeys were up in a video uploaded in December 2026.",
    "levelsFrom": "videos"
   },
   {
@@ -1470,7 +1476,7 @@
   },
   {
    "id": "building-10",
-   "name": "Building 10 (name not confirmed)",
+   "name": "Works and Services Directorate, block 1 (likely)",
    "kind": "other",
    "records": [
     "7JP9W4M7+X2JQ"
@@ -1478,8 +1484,10 @@
    "merge": false,
    "position": "likely",
    "levels": null,
-   "sources": [],
-   "note": "Footprint is real data; name and use are unknown."
+   "sources": [
+    "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=104s"
+   ],
+   "note": "Use read off the printed campus board of 2022, fitted to this footprint; the building itself has not been seen in a video."
   },
   {
    "id": "building-11",
@@ -1577,7 +1585,7 @@
   },
   {
    "id": "building-18",
-   "name": "Building 18 (name not confirmed)",
+   "name": "Fitness Center (likely)",
    "kind": "other",
    "records": [
     "7JP9W4M8+879Q"
@@ -1585,8 +1593,10 @@
    "merge": false,
    "position": "likely",
    "levels": null,
-   "sources": [],
-   "note": "Footprint is real data; name and use are unknown."
+   "sources": [
+    "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=104s"
+   ],
+   "note": "Use read off the printed campus board of 2022, fitted to this footprint; the building itself has not been seen in a video."
   },
   {
    "id": "building-19",
@@ -1733,7 +1743,7 @@
   },
   {
    "id": "building-29",
-   "name": "Building 29 (name not confirmed)",
+   "name": "Works and Services Directorate, block 2 (likely)",
    "kind": "other",
    "records": [
     "7JP9W4M6+9QGV"
@@ -1741,8 +1751,10 @@
    "merge": false,
    "position": "likely",
    "levels": null,
-   "sources": [],
-   "note": "Footprint is real data; name and use are unknown."
+   "sources": [
+    "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=104s"
+   ],
+   "note": "Use read off the printed campus board of 2022, fitted to this footprint; the building itself has not been seen in a video."
   },
   {
    "id": "building-30",
@@ -1883,7 +1895,7 @@
   },
   {
    "id": "building-40",
-   "name": "Building 40 (name not confirmed)",
+   "name": "Laundry Shop (likely)",
    "kind": "other",
    "records": [
     "7JP9W4P7+2FW3"
@@ -1891,8 +1903,10 @@
    "merge": false,
    "position": "likely",
    "levels": null,
-   "sources": [],
-   "note": "Footprint is real data; name and use are unknown."
+   "sources": [
+    "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=104s"
+   ],
+   "note": "Use read off the printed campus board of 2022, fitted to this footprint; the building itself has not been seen in a video."
   },
   {
    "id": "building-41",
