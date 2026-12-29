@@ -167,13 +167,19 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
     interact.update(dt, player.x, player.y);
     share();
   };
+  const EVEN = 0.3;
+  let owed = 16 / EVEN - 16;
   const frame = (now: number) => {
     const gap = last ? now - last : 16;
     last = now;
     times.push(gap);
     if (times.length > 240) times.shift();
     if (modelsLeft) quality.reset(); else quality.frame(gap);
-    step(Math.min(0.1, Math.max(0.001, gap / 1000)));
+    // Uneven frames are spread over the next few, so that walking and riding stay smooth. No time is lost.
+    owed = Math.min(400, owed + gap);
+    const due = owed * EVEN;
+    owed -= due;
+    step(Math.min(0.1, Math.max(0.001, due / 1000)));
     if (++hoverTick % 6 === 0) canvas.style.cursor = input.dragging ? 'grabbing' : input.hover && pick(input.hover) ? 'pointer' : '';
     picture.render();
   };

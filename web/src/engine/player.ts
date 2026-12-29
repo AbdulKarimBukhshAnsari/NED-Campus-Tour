@@ -71,9 +71,10 @@ export class Player implements Mover {
   private lean = 0;
   /** How fast the body really moves, which is slower than `speed` when something is in the way. */
   private going = 0;
-  private sinceTouch = 9;
   readonly shape = round(0, 0, 0.4);
   touch: Shape | null = null;
+  direct = 0;
+  private sinceBump = 9;
   round = detour();
   stuck = 0;
   heading = 0;
@@ -86,7 +87,7 @@ export class Player implements Mover {
     this.parkBike();
   }
 
-  get radius() { return this.mode === 'bike' ? 0.6 : 0.4; }
+  get radius() { return this.mode === 'bike' ? 0.5 : 0.4; }
   get eye() { return this.mode === 'bike' ? 1.75 : 1.6; }
 
   place(x: number, y: number) {
@@ -150,11 +151,12 @@ export class Player implements Mover {
     const went = Math.hypot(this.x - x, this.y - y) / dt;
     this.going += (Math.min(this.speed, went) - this.going) * Math.min(1, dt * 14);
     if (this.mode === 'bike') {
-      // A bump costs most of the speed.
-      if (this.touch && this.sinceTouch > 0.4) this.speed *= 0.45;
-      this.speed = Math.sign(this.speed) * Math.min(Math.abs(this.speed), went + 0.6);
+      // Riding straight into something costs most of the speed, once. Brushing past it costs little, and a wall stops the bike.
+      if (this.direct > 0.8 && this.sinceBump > 0.6) this.speed *= 0.45;
+      this.sinceBump = this.direct > 0.8 ? 0 : this.sinceBump + dt;
+      const lost = Math.abs(this.speed) - went;
+      if (lost > 0.2) this.speed -= Math.sign(this.speed) * Math.min(lost, (lost > Math.abs(this.speed) * 0.6 ? 22 : 3) * dt);
     }
-    this.sinceTouch = this.touch ? 0 : this.sinceTouch + dt;
     this.pose(dt);
   }
 

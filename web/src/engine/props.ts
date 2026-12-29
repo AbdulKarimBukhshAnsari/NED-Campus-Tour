@@ -11,12 +11,12 @@ export interface Shape { x: number; y: number; ux: number; uy: number; hx: numbe
 export interface Detour { side: number; turned: boolean; way: number; led: number; clear: number }
 export const detour = (): Detour => ({ side: 0, turned: false, way: 0, led: 0, clear: 0 });
 /** Someone who moves among the shapes. `touch` is what they walked into during the last step. */
-export interface Mover { x: number; y: number; shape: Shape; touch: Shape | null; round: Detour; stuck: number }
+export interface Mover { x: number; y: number; shape: Shape; touch: Shape | null; /** How straight they ran into it: 1 head-on, 0 brushing past. */ direct: number; round: Detour; stuck: number }
 
 export const round = (x: number, y: number, r: number): Shape => ({ x, y, ux: 1, uy: 0, hx: 0, hy: 0, r });
 export const box = (x: number, y: number, angle: number, hx: number, hy: number, r = 0.03): Shape =>
   ({ x, y, ux: Math.cos(angle), uy: Math.sin(angle), hx: Math.max(0, hx - r), hy: Math.max(0, hy - r), r });
-export const mover = (x: number, y: number, r: number): Mover => ({ x, y, shape: round(x, y, r), touch: null, round: detour(), stuck: 0 });
+export const mover = (x: number, y: number, r: number): Mover => ({ x, y, shape: round(x, y, r), touch: null, direct: 0, round: detour(), stuck: 0 });
 
 /** Metres from a point to a shape, negative inside, and the way out. */
 export function gap(s: Shape, x: number, y: number): { d: number; nx: number; ny: number } {
@@ -149,12 +149,15 @@ export class Props {
   slide(b: Mover, dx: number, dy: number, dt: number) {
     const r = b.shape.r, inside = this.hit(b.x, b.y, r, b.shape);
     b.touch = null;
+    b.direct = 0;
     if (inside && r - inside.d > 0.03) {
       // Something appeared on top of them: out at walking pace, and at once if that does not work.
       b.stuck += dt;
       const [fx, fy] = (b.stuck < 1 ? this.resolve(b.x, b.y, r, b.shape) : null) ?? this.freeSpot(b.x, b.y, r, b.shape), far = Math.hypot(fx - b.x, fy - b.y);
       const k = b.stuck > 2 ? 1 : Math.min(1, (3 * dt) / (far || 1));
       [b.x, b.y] = this.walls.resolve(b.x + (fx - b.x) * k, b.y + (fy - b.y) * k, r) ?? [fx, fy];
+      // They can still walk away from it, so that nobody feels stuck.
+      if (dx * inside.nx + dy * inside.ny > 0) [b.x, b.y] = this.walls.resolve(b.x + dx, b.y + dy, r) ?? [b.x, b.y];
       return;
     }
     b.stuck = 0;
@@ -169,12 +172,13 @@ export class Props {
       const h = this.hit(x, y, r, b.shape);
       if (h) {
         b.touch ??= h.s;
+        b.direct = Math.max(b.direct, -(sx * h.nx + sy * h.ny) / l);
         o.clear = 0;
         if (sx * h.nx + sy * h.ny < 0) {
           const along = sy * h.nx - sx * h.ny, small = h.s.hx + h.s.r < 1.3 && h.s.hy + h.s.r < 1.3;
           // Always to the same side, or one would tremble between two things.
           o.side ||= along < 0 ? -1 : 1;
-          const go = Math.max(along * o.side, small && o.led < LED ? l * 0.6 : 0);
+          const go = Math.max(along * o.side, small && o.led < LED ? l * 0.85 : 0);
           if (small) o.led += go;
           x = b.x - h.ny * go * o.side; y = b.y + h.nx * go * o.side;
         }
