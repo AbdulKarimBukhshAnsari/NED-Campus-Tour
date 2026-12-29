@@ -14,12 +14,13 @@ Needs Blender 5.3 (set `BLENDER=/path/to/blender` if it is not in the default ma
     blender/run.sh blender/lib/preview.py --overview --around cis-labs --reach 150
 
 Previews are saved in `.tmp/`, which git ignores. Rebuild with `--all` after `data/layout.json` changes:
-it also deletes the models of buildings that left the layout. A model is exported to `.tmp/` and moved when complete.
+it names the models of buildings that left the layout, but never deletes a file. A model is exported to `.tmp/` and moved when complete.
 
 ## Where the look comes from
 `research/looks.json` gives colours, storeys and features of the filmed buildings. Storeys marked confirmed or likely
 replace those in the layout. `departments/looks.json` and `landmarks/looks.json` say for each model whether it is `seen`
-(with evidence IDs) or `typical` (nobody has filmed it, so it gets the construction that is common on this campus).
+(with evidence IDs) or `typical` (nobody has filmed it, so it gets the construction that is common on this campus). `STATUS.md` lists the state of every building.
+After new evidence, compare the building with its entry, rebuild it, look at an eye-level preview and update `STATUS.md`.
 
 ## Files
 - `lib/geom.py`: footprint maths (offset, corner margins, nearest edge).
@@ -29,9 +30,14 @@ replace those in the layout. `departments/looks.json` and `landmarks/looks.json`
 - `lib/facade.py`: walls full of windows, flat roofs and what stands on them.
 - `lib/parts.py`: steps, shades, box surrounds, roofs, stair heads.
 - `lib/campus.py`: layout loading, clearance checks, GLB export and file statistics.
+- `lib/garden.py`: outdoor objects for the environment to reuse: the I heart NED sign, the DMS garden, cafeteria tables and pots. No building model uses it.
 - `departments/block.py`: one building in the making, with entrances, open corridors and the outer shell.
 - `departments/specs.py`: settings for filmed buildings with ordinary shapes. `specials.py`: buildings with a shape of their own.
-- `departments/typical.py`: buildings nobody has filmed.
+- `departments/filmed.py`: more filmed buildings with a shape of their own, one function each.
+- `departments/vlogs.py`: buildings identified by the newer vlogs (`research/vlogs/`), with their colours.
+- `departments/wings.py`: the Electronic, Textile, Petroleum and Environmental groups and the last buildings from `research/vlogs/departments.json`.
+- `departments/joined.py`: wings that belong to one block: shared walls without windows, roofs without a parapet between them, bridges over gaps.
+- `departments/typical.py`: buildings nobody has filmed, in ten kinds of construction seen elsewhere on campus. Neighbours never share a kind if another one fits.
 
 ## Conventions
 - X east, Y north, Z up, in metres and campus coordinates (`docs/DATA.md`). The object is named after its ID.

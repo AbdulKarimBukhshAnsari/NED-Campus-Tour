@@ -32,7 +32,9 @@ PALETTE = {  # name: (sRGB hex, roughness, metallic)
     "roof-soil": ("9A7F5F", 1, 0), "lawn-garden": ("5D7A34", 1, 0), "leaf-palm": ("4A6B33", 1, 0), "wood-trunk": ("7D6B55", .9, 0),
     "wood-table": ("7A5B3E", .8, 0), "tile-grey": ("8E8D89", .5, 0), "tile-black": ("33332F", .5, 0), "tile-red": ("A8483C", .6, 0),
     "tile-yellow": ("CFA23A", .6, 0), "tile-blue": ("3D6E9A", .6, 0), "tile-green": ("4F8052", .6, 0), "tile-pool": ("7FB0BE", .4, 0),
-    "concrete-gate": ("C3B8A8", .95, 0), "concrete-panel": ("A89B8B", .95, 0), "plaster-post": ("D6D0C4", .9, 0),
+    "concrete-gate": ("CBC3B2", .95, 0), "concrete-panel": ("A89B8B", .95, 0), "plaster-post": ("D6D0C4", .9, 0),
+    "paint-white": ("E4E4DE", .7, 0), "metal-post": ("45525E", .5, .3), "roof-net": ("4D7A55", 1, 0), "roof-sheet-blue": ("2F8FA8", .7, 0),
+    "concrete-column": ("8F8C86", .95, 0), "concrete-screen": ("CDBB93", .95, 0), "paint-column": ("A9BCC6", .7, 0), "plaster-side": ("AAB4BB", .9, 0), "plaster-tower": ("CDD8DE", .9, 0), "tile-pink": ("D98A93", .5, 0),
     "paving-pavers": ("B5ACA0", 1, 0), "brick-wall": ("B0563F", .95, 0), "tile-white": ("E3DFD6", .5, 0),
 }
 

@@ -331,71 +331,242 @@ def students_cafeteria(t):
             b.wall("plaster-white", f, t.roof if k == 2 else t.H - .8, top)
         b.box("concrete-panel", f, 0, f.L, 0, .12, top - 1.25, top - .05, "k")
     facade.flat_roof(b, "plaster-white", q, top - .5, top)
-    # Terrace on the long open side: brick paving, white tables with curved benches, planters, a low stone wall.
+    # Terrace on the long open side: brick paving. The low wall, tables and pots belong to the environment (lib/garden.py).
     p = t.poly
     f = max((k for k in edges(p) if not t.blocked(k, 1, k.L - 1, 6) and k.n[1] < 0 and k.L < 20), key=lambda k: k.L, default=None)
     if f:
         b.box("brick-wall", f, .5, f.L, .05, 5.6, 0, .07, "kb")
-        b.box("concrete-raw", f, .5, f.L, 5.6, 5.9, 0, .55, "b")
-        for k in range(3):
-            c = f.xy(2.6 + (f.L - 4.6) * k / 2, 2.9)
-            b.cylinder("tile-white", c, .14, .07, .72, 8, top=False)
-            b.cylinder("tile-white", c, .62, .72, .8, 14, bottom=True)
-            for g in (0, math.pi):
-                arc = [(math.cos(g - .8 + 1.6 * m / 5), math.sin(g - .8 + 1.6 * m / 5)) for m in range(6)]
-                ring = [(c[0] + 1.35 * x, c[1] + 1.35 * y) for x, y in arc] + [(c[0] + 1.0 * x, c[1] + 1.0 * y) for x, y in arc[::-1]]
-                b.prism("tile-white", ring, .07, .5)
-        for k in range(5):
-            c = f.xy(1.4 + (f.L - 2.4) * k / 4, 5.2)
-            b.cylinder("paint-pot", c, .2, .07, .5, 8, r1=.28)
-            b.cylinder("leaf-palm", c, .25, .5, .85, 7, r1=.1)
     t.levels = both
     return "white tower part, low cream wing and terrace"
 
 
-# --- Building 7: bare frame ------------------------------------------------------------------------------------------------
+# --- Unfinished block: Building 7 is the long wing, Building 9 the drum at its avenue end ------------------------------------
+def raw_floor(b, w, poly, z, t=.25):
+    b.prism("concrete-raw", poly, z - t, z, bottom=True)
+
+
 def bare_frame(t):
-    """Concrete frame under construction: slab on columns, bars for the next floor, a rounded end, sheet fence and rubble."""
+    """Three storeys of raw concrete frame: open bays between thick columns, slabs, no glass or paint; sheet fence and rubble."""
     b = t.start(t.seen_colours())
-    m = "concrete-raw"
+    m, fh = "concrete-raw", 3.5
     pl = edge_plan(t, max(range(4), key=lambda k: math.dist(t.poly[k], t.poly[(k + 1) % 4])))
     D = min(math.dist(t.poly[k], t.poly[(k + 1) % 4]) for k in range(4)) - 1.6
-    w, L, r, z = pl.w, pl.L, D / 2, 3.7
-    y0 = .8
-    cap = [(L - .6 - r + r * math.sin(math.pi * k / 12), y0 + r - r * math.cos(math.pi * k / 12)) for k in range(13)]
-    slab = pl.poly((.6, y0), *cap, (.6, y0 + D))
-    b.prism(m, geom.offset(slab, -.1), 0, .3)
-    b.prism(m, slab, z - .22, z, bottom=True)
-    n = 8
-    xs = [1.1 + (L - r - 1.9) * k / n for k in range(n + 1)]
-    for s in xs:
-        for y in (y0 + .45, y0 + D / 2, y0 + D - .45):
-            b.box(m, w, s - .2, s + .2, -y - .2, -y + .2, .3, z - .2, "tb")
-            b.box(m, w, s - .2, s + .2, -y - .2, -y + .2, z, z + b.rng.choice((.35, .35, 1.6, 2.6)), "b")
+    w, L, y0 = pl.w, pl.L, .8
+    slab = pl.rect(.6, L - .6, y0, y0 + D)
+    b.prism(m, geom.offset(slab, -.1), 0, .25)
+    n = max(4, round((L - 2) / 5))
+    xs = [1.0 + (L - 2.0) * k / n for k in range(n + 1)]
+    rows = (y0 + .4, y0 + D * .5, y0 + D - .4)
+    for k in range(3):
+        z0, z1 = .25 + k * fh, .25 + (k + 1) * fh
+        raw_floor(b, w, slab, z1, .2)
+        for y in (rows[0], rows[2]):
+            b.box(m, w, .7, L - .7, -y - .2, -y + .2, z1 - .65, z1 - .2, "t")
+        for s in xs:
+            for y in rows:
+                b.box(m, w, s - .3, s + .3, -y - .3, -y + .3, z0, z1 - .2, "tb")
+            b.box(m, w, s - .15, s + .15, -rows[2], -rows[0], z1 - .6, z1 - .2, "tfk")
+        for j in range(n):  # a few block walls are already up
+            if b.rng.random() < .22:
+                b.box("concrete-back", w, xs[j] + .3, xs[j + 1] - .3, -rows[1] - .1, -rows[1] + .1, z0, z1 - .2 - b.rng.choice((0, 0, 1.3)), "blr")
+    top = .25 + 3 * fh
+    b.ring(m, slab, -.15, 0, top, top + .5, "")
+    for s in xs[::2]:
+        for y in (rows[0], rows[2]):
             for i in (-.13, .13):
-                for j in (-.13, .13):
-                    b.box("metal-dark", w, s + i - .012, s + i + .012, -y + j - .012, -y + j + .012, z, z + 3.1, "b")
-        b.box(m, w, s - .15, s + .15, -y0 - D + .3, -y0 - .3, z - .6, z - .22, "t")
-    for y in (y0 + .45, y0 + D / 2, y0 + D - .45):
-        b.box(m, w, .7, L - r - .6, -y - .15, -y + .15, z - .6, z - .22, "t")
-    for s, y in cap[2:11:2]:
-        c = (L - .6 - r, y0 + r)
-        q = pl.pt(c[0] + (s - c[0]) * .93, c[1] + (y - c[1]) * .93)
-        b.cylinder(m, q, .24, .3, z - .22, 12, top=False)
-        b.cylinder(m, q, .24, z, z + .5, 12)
-    for k in range(18):  # steel props still under the slab
-        q = pl.pt(b.rng.uniform(xs[4] + .6, xs[7]), b.rng.uniform(y0 + 1, y0 + D - 1))
-        b.cylinder("metal-pipe", q, .035, .3, z - .22, 5, top=False)
+                b.box("metal-dark", w, s + i - .012, s + i + .012, -y - .012, -y + .012, top, top + 1.0, "b")
+    for k in range(10):  # steel props under the first slab
+        q = pl.pt(b.rng.uniform(xs[1], xs[-2]), b.rng.uniform(y0 + 1, y0 + D - 1))
+        b.cylinder("metal-pipe", q, .035, .25, fh + .05, 5, top=False)
     for k in range(5):  # rubble and sand
-        q = pl.pt(b.rng.uniform(3, L - 4), b.rng.choice((.75, y0 + D - .1)))
-        b.cylinder("roof-soil" if k % 2 else "concrete-raw", q, b.rng.uniform(.5, .7), 0, b.rng.uniform(.3, .55), 7, r1=.12)
+        q = pl.pt(b.rng.uniform(3, L - 4), .5)
+        b.cylinder("roof-soil" if k % 2 else m, q, b.rng.uniform(.35, .45), 0, b.rng.uniform(.25, .4), 7, r1=.1)
     k = round(L / 2.4)
-    for j in range(k):  # sheet fence along the kerb, a little uneven
-        s, h = L * j / k, 1.95 + b.rng.uniform(-.06, .08)
-        d = b.rng.uniform(-.04, .04)
+    for j in range(k):  # sheet fence, a little uneven
+        s, h, d = L * j / k, 1.95 + b.rng.uniform(-.06, .08), b.rng.uniform(-.03, .03)
         b.box("roof-new", w, s + .02, s + L / k - .02, -.1 + d, -.07 + d, .04, h, "")
         b.box("metal-pipe", w, s - .03, s + .03, -.2, -.12, 0, 2.1, "b")
-    return "concrete frame under construction"
+    return "unfinished concrete wing"
+
+
+def drum(t):
+    """Raw concrete drum as tall as the wing beside it: a flat ring roof with a round hole, and a larger open ring beam round it."""
+    b = t.start(t.seen_colours())
+    m, H = "concrete-raw", 10.75
+    c = tuple((min(q[k] for q in t.poly) + max(q[k] for q in t.poly)) / 2 for k in (0, 1))
+    r2 = geom.edge_dist(t.poly, c) - .2
+    r1 = r2 - 2.3
+
+    def at(r, a):
+        return (c[0] + r * math.cos(a), c[1] + r * math.sin(a))
+
+    def ring(r, n=28):
+        return [at(r, 2 * math.pi * k / n) for k in range(n)]
+    b.cylinder(m, c, r2, 0, .2, 28)
+    for k in range(3):  # drum: ring beams at each floor on thick round columns, block wall behind some bays
+        z = .2 + (k + 1) * (H - .2) / 3
+        b.ring(m, ring(r1), -.5 if k < 2 else -2.0, 0, z - .5, z, "")
+    for k in range(8):
+        a = 2 * math.pi * k / 8
+        b.cylinder(m, at(r1 - .3, a), .3, .2, H - .5, 12, top=False)
+        for f in range(3):
+            if (k + f) % 3 == 0:
+                w = Wall(at(r1 - .3, a), at(r1 - .3, a + math.pi / 4))
+                z = .2 + f * (H - .2) / 3
+                b.box("concrete-back", w, .3, w.L - .3, -.1, .1, z, z + (H - .2) / 3 - .5, "blr")
+    b.ring(m, ring(r1), 0, .12, H, H + .35, "")
+    n = 22  # the larger ring runs most of the way round, on its own columns
+    for k in range(n):
+        a0, a1 = math.pi * 1.62 * k / n + 3.9, math.pi * 1.62 * (k + 1) / n + 3.9
+        w = Wall(at(r2, a0), at(r2, a1))
+        b.box(m, w, -.01, w.L + .01, -.45, 0, H - 3.9, H - 3.2, "lr" if 0 < k < n - 1 else "")
+        if k % 4 == 1:
+            b.cylinder(m, at(r2 - .23, a0), .26, 0, H - 3.9, 12, top=False)
+    for k in range(3):
+        b.cylinder("roof-soil", at(r1 + 1.1, k * 2.1 + .6), .6, .2, .55, 8, r1=.1)
+    return "raw concrete drum with an open ring beam"
+
+
+# --- Screen-wall block beside CIS ----------------------------------------------------------------------------------------------
+def screen_block(t):
+    """Three stacked bands of cream concrete screens between slim posts, with a white corridor behind them."""
+    b = t.start(t.seen_colours())
+
+    def screens(t, w, i, doors):
+        n = max(1, round((w.L - .6) / 3.0))
+        ops, step = [], (w.L - .6) / n
+        gap = t.cut if doors else (0, 0)
+        for k, z in enumerate(t.floors):
+            for j in range(n):
+                a, c = .3 + step * j + .12, .3 + step * (j + 1) - .12
+                if k == 0 and doors and a < gap[1] and c > gap[0]:
+                    continue
+                ops.append(dict(s0=a, s1=c, z0=z + .55, z1=z + t.fh - .5, kind="plain", depth=.9, fill="plaster-white", reveal="plaster-white"))
+                # a grid of flat bars turned by 45 degrees leaves the diagonal rows of small holes
+                b.lattice(w, a, c, z + .55, z + t.fh - .5, -.02, .5 if t.lod < 1 else .75, "concrete-screen", .1)
+        b.wall("plaster-wall", w, 0, t.H, [*doors, *ops])
+        for j in range(n + 1):
+            s = .3 + step * j
+            low = PLINTH + 3.3 if doors and gap[0] < s < gap[1] else 0
+            b.box("concrete-trim", w, s - .1, s + .1, 0, .14, low, t.roof, "kb")
+        for z in (*t.floors[1:], t.roof):
+            b.box("concrete-trim", w, 0, w.L, 0, .09, z - .42, z - .3, "k")
+    b.colours |= {"concrete-screen": t.look["trim"]}
+    shell(t, spec(porch="slab", band=False, vents=5, roof_ac=6, tanks=("lying",), walls={i: screens for i in range(len(t.poly))}))
+    # White satellite dish on the roof.
+    c = tuple(sum(q[k] for q in t.poly) / len(t.poly) for k in (0, 1))
+    b.cylinder("metal-pipe", (c[0] + 3, c[1] + 1), .05, t.roof, t.roof + 1.1, 6)
+    b.cylinder("metal-white", (c[0] + 3, c[1] + 1), .1, t.roof + 1.1, t.roof + 1.45, 14, r1=.95, bottom=True, top=False)
+    return "three bands of concrete screens"
+
+
+# --- Humanities, Textile, IT ------------------------------------------------------------------------------------------------------
+def humanities(t):
+    """Rough cream-yellow walls with almost no windows, a plain projecting box over a deep porch with white glass doors."""
+    b = t.start(t.seen_colours())
+    i = t.front
+
+    def front(t, w, j, doors):
+        c = max(4.2, min(w.L - 4.2, t.doors[i][0]))
+        b.wall("plaster-wall", w, 0, t.H, [dict(s0=c - 3, s1=c + 3, z0=PLINTH, z1=3.2, kind="plain", depth=2.4, fill="plaster-white", reveal="plaster-white"),
+                                          dict(s0=.7, s1=1.5, z0=t.floors[1] + 1.0, z1=t.floors[1] + 2.2, depth=.2)])
+        g = w.out(-2.4)
+        for x0, x1 in ((c - 1.9, c + 1.9),):
+            b.box("glass-window", g, x0, x1, 0, .04, PLINTH, 2.85, "kb")
+            for k in range(5):
+                x = x0 + (x1 - x0) * k / 4
+                b.box("metal-white", g, x - .05, x + .05, .04, .1, PLINTH, 2.85, "kb")
+            for z in (PLINTH + .02, 2.2, 2.78):
+                b.box("metal-white", g, x0, x1, .04, .09, z, z + .08, "klr")
+        for x in (c - 2.95, c + 2.0):
+            b.lattice(g, x, x + .95, PLINTH + .8, 2.7, .05, .22, "metal-white", .012)
+        b.box("tile-white", w, c - 3, c + 3, -2.4, 0, 3.14, 3.2, "tfklr")
+        out = t.limit_out(w, c, 1.9)
+        b.box("plaster-wall", w, c - 3.5, c + 3.5, 0, out, 3.2, 5.6, "k")  # the projecting box; the app writes the name on it
+        b.box("plaster-white", w, c - 3.6, c + 3.6, 0, out + .1, 5.6, 5.72, "k")
+        for k in range(3):
+            b.box("tile-white", w, c - 3, c + 1.2, -2.4, 1.5 - .36 * k, PLINTH * k / 3, PLINTH * (k + 1) / 3, "kb")
+        b.box("tile-white", w, c + 1.2, c + 3, -2.4, 0, 0, PLINTH, "kbf")
+        b.ramp(w, c + 1.3, c + 3, 0, 3.6, PLINTH)
+        b.slope_rail(w, c + 2.95, .1, PLINTH, 3.5, .02)
+        from specials import pot_palm
+        for x in (-4.6, -3.9, -3.3, 3.5, 4.1):
+            if .4 < c + x < w.L - .4:
+                pot_palm(b, w.xy(c + x, .6), b.rng.uniform(.6, .95))
+
+    shell(t, spec(bay=4.4, ww=1.3, wh=1.2, sill=1.1, hood="flat", hood_out=.35, band=False, porch="slab", ac=.3, vents=6, roof_ac=4, tanks=("lying", "lying"), walls={i: front}, no_porch=(i,)))
+    return "rough walls and a projecting name box"
+
+
+def textile(t):
+    """Narrow windows in pairs with slim upright fins and small sloping hoods, a pale band between the floors, and a
+    recessed entrance with dark green doors and a wide ramp at the right."""
+    b = t.start(t.seen_colours())
+    i = t.front
+
+    def wall(t, w, j, doors):
+        if w.L < 3 or t.blocked(w, .5, w.L - .5, 1):
+            b.wall("plaster-wall", w, 0, t.H, doors)
+            return
+        ops, c = [], None
+        if j == i:
+            c = w.L - 2.4 if w.L < 16 else min(max(t.doors[i][0], 2.4), w.L - 2.4)
+            ops = [dict(s0=c - 1.6, s1=c + 1.6, z0=0, z1=3.0, kind="plain", depth=1.4, fill="glass-window", reveal="plaster-wall")]
+            for x in (-1.55, -.8, 0, .8, 1.55):
+                b.box("metal-green", w, c + x - .05, c + x + .05, -1.4, -1.32, PLINTH, 3.0, "ktb")
+            for z in (PLINTH, 2.35, 2.92):
+                b.box("metal-green", w, c - 1.6, c + 1.6, -1.4, -1.33, z, z + .08, "klr")
+            b.box("paving-steps", w, c - 1.6, c + 1.6, -1.4, 0, 0, PLINTH, "kb")
+            b.ramp(w, c - 1.5, c + 1.5, 0, t.limit_out(w, c, 3.4), PLINTH)
+        for s in parts.bays(w, .7, .7, 2.9 * t.scale):
+            for k, z in enumerate(t.floors):
+                if c is not None and k == 0 and abs(s - c) < 2.9:
+                    continue
+                for x in (-.5, .5):
+                    ops.append(dict(s0=s + x - .33, s1=s + x + .33, z0=z + .9, z1=z + 2.45, depth=.2, cols=1, ajar=b.rng.random() < .08))
+                    b.hood(w, s + x - .42, s + x + .42, z + 2.72, .4, .22)
+                for x in (-1.02, 0, 1.02):
+                    b.box("concrete-trim", w, s + x - .05, s + x + .05, 0, .3, z + .7, z + 2.75, "k")
+                b.sill(w, s - .95, s + .95, z + .9)
+                if b.rng.random() < .12:
+                    b.ac(w, s, z + .1)
+        b.wall("plaster-wall", w, 0, t.H, ops)
+        z = t.floors[1]
+        b.box("concrete-trim", w, 0, w.L, 0, .12, z - .55, z + .3, "k")  # pale band; the app writes the name here
+        b.downpipe(w, .3, t.roof)
+
+    shell(t, spec(band=False, porch="slab", vents=5, roof_ac=3, tanks=("lying",), walls={k: wall for k in range(len(t.poly))}, no_porch=(i,)))
+    return "paired windows between slim fins"
+
+
+def it_block(t):
+    """Three storeys: open ground level on square columns under a deep flat canopy, two floors of close upright fins above."""
+    b = t.start(t.seen_colours())
+    long = [k for k, w in enumerate(edges(t.poly)) if w.L > 25]
+
+    def wall(t, w, j, doors):
+        z1, out = t.floors[1] - .15, min(1.8, t.limit_out(w, w.L / 2, 1.8))
+        s = (t.doors.get(j) or [w.L / 2])[0]
+        b.wall("plaster-wall", w, 0, t.H, [dict(s0=.4, s1=w.L - .4, z0=0, z1=z1 - .3, kind="plain", depth=2.6, fill="plaster-inside", reveal="plaster-inside")] +
+               [dict(s0=x - 1.45, s1=x + 1.45, z0=z + .85, z1=z + 2.65, depth=.22) for x in parts.bays(w, .5, .5, 3.3) for z in t.floors[1:]])
+        b.box("paving-steps", w, .4, w.L - .4, -2.6, .02, 0, .2, "kb")
+        g = w.out(-2.6)
+        for x in parts.bays(w, .8, .8, 3.3):
+            if abs(x - s) > 2:
+                b.box("glass-window", g, x - 1.2, x + 1.2, 0, .03, 1.1, 2.6, "k")
+                b.box("metal-frame", g, x - 1.25, x + 1.25, 0, .06, 1.03, 1.1, "k")
+        b.box("wood-door", g, s - 1, s + 1, 0, .06, .2, 2.6, "kb")
+        for x in parts.bays(w, .2, .2, 3.3):
+            b.box("concrete-trim", w, x - 1.85, x - 1.45, -.45, -.05, .2, z1 - .3, "tb")
+        b.box("concrete-trim", w, 0, w.L, 0, out, z1 - .3, z1, "k")
+        n = round(w.L / (1.1 * t.scale))
+        for k in range(n + 1):
+            x = min(max(w.L * k / n, .06), w.L - .06)
+            b.box("concrete-trim", w, x - .06, x + .06, 0, .5, z1, t.roof + .1, "kb")
+        b.box("concrete-trim", w, 0, w.L, 0, .52, t.roof + .1, t.roof + .24, "k")
+
+    shell(t, spec(bay=3.4, ww=2.0, wh=1.6, hood=None, fins=1.4, band=True, porch="slab", vents=8, tanks=("lying", "lying"), roof_ac=5, ac=.1, walls={k: wall for k in long}, no_porch=long))
+    return "fins over an open ground level"
 
 
 # --- Small ones ---------------------------------------------------------------------------------------------------------------
@@ -460,11 +631,29 @@ def common_room(t):
         ops += [dict(s0=a, s1=c, z0=1.0, z1=2.95, kind="plain", depth=.25, fill="glass-window") for a, c in spans]
         b.wall("plaster-wall", w, 0, t.H, ops)
         for a, c in spans:
-            parts.screen(b, "concrete-trim", w, a, c, 1.0, 2.95, .25, .33 * t.scale + .16 * t.lod)
+            b.lattice(w, a, c, 1.0, 2.95, -.06, .3 * t.scale + .12 * t.lod, "concrete-trim", .035)  # small diamonds
             b.sill(w, a, c, 1.0)
 
     shell(t, spec(porch="small", band=False, stairs=0, vents=3, roof_ac=1, tanks=("lying",), board="paint-blue", walls={i: jali for i in range(len(t.poly))}))
     b.ring("concrete-trim", t.poly, -.05, .75, 3.2, 3.36, "k")
+    if t.id == "girls-common-room-1":  # plaza side: a plain concrete band for the name, slanted roof lights in a row, climbers
+        w = min(edges(t.poly), key=lambda e: e.n[0] * .85 + e.n[1] * .53 if e.L > 8 else 9)
+        b.box("concrete-trim", w, 0, w.L, 0, .12, 3.36, 4.15, "k")
+        n = 5
+        for k in range(n):
+            s, P = 1.6 + (w.L - 3.2) * k / (n - 1), w.p
+            z, x0, x1 = t.roof, s - .8, s + .8
+            b.face("glass-window", P(x0, -1.3, z + .15), P(x1, -1.3, z + .15), P(x1, -2.3, z + 1.25), P(x0, -2.3, z + 1.25))
+            b.face("concrete-trim", P(x1, -2.3, z), P(x0, -2.3, z), P(x0, -2.3, z + 1.25), P(x1, -2.3, z + 1.25))
+            b.face("concrete-trim", P(x1, -1.3, z), P(x1, -2.3, z), P(x1, -2.3, z + 1.25), P(x1, -1.3, z + .15))
+            b.face("concrete-trim", P(x0, -2.3, z), P(x0, -1.3, z), P(x0, -1.3, z + .15), P(x0, -2.3, z + 1.25))
+            b.face("concrete-trim", P(x0, -1.3, z), P(x1, -1.3, z), P(x1, -1.3, z + .15), P(x0, -1.3, z + .15))
+        for s in (.5, w.L * .62, w.L - .7):
+            b.cylinder("leaf-palm", w.xy(s, .3), .3, 0, .9, 7, r1=.2)
+            for j in range(26):  # climber: small tilted leaves, thinner towards the top
+                z = .5 + 2.9 * j / 26
+                x, r = s + b.rng.uniform(-.6, .6) * (1.1 - z / 4), b.rng.uniform(.12, .24)
+                b.face("leaf-palm", w.p(x - r, .05, z), w.p(x + r * .6, .12, z - r * .5), w.p(x + r * .3, .07, z + r))
     return "patterned blocks under a flat roof"
 
 
@@ -497,7 +686,24 @@ def girls_gym(t):
             b.box("paving-steps", w, c - 1.5, c + 1.5, 0, 2.5 - .3 * k, base * k / 6, base * (k + 1) / 6, "kblr")
         facade.drains(b, w, [.5, w.L - .5], t.roof)
 
-    shell(t, spec(bay=7, ww=1.2, sill=1.9, wh=1.2, hood="flat", band=False, stairs=0, vents=9, ac=.05, walls={i: front}, no_porch=(i,)))
+    def cricket(t, w, j, doors):
+        """Blank wall in nine bays between thin ribs, dark green glass right under the roof."""
+        n = max(1, round(w.L / 4))
+        z = t.roof - 1.15
+        b.wall("plaster-wall", w, 0, t.H, [*doors, *(dict(s0=w.L * k / n + .3, s1=w.L * (k + 1) / n - .3, z0=z, z1=t.roof - .15, depth=.2, cols=3) for k in range(n))])
+        for k in range(n + 1):
+            s = min(max(w.L * k / n, .09), w.L - .09)
+            b.box("concrete-trim", w, s - .09, s + .09, 0, .16, 0, t.roof, "kb")
+
+    def end_wall(t, w, j, doors):
+        b.wall("plaster-wall", w, 0, t.H, [*doors, dict(s0=w.L * .3 - .9, s1=w.L * .3 + .9, z0=.3, z1=4.4, depth=.2, rows=4), dict(s0=w.L * .72 - .7, s1=w.L * .72 + .7, z0=1.2, z1=2.8, depth=.2)])
+        for s, h, z0, z1 in ((w.L * .3, .9, .3, 4.4), (w.L * .72, .7, 1.2, 2.8)):
+            parts.surround(b, "concrete-trim", w, s - h, s + h, z0, z1, .16, .1)
+
+    e = edges(t.poly)
+    south = max(range(len(e)), key=lambda k: e[k].L * (.53 * e[k].n[0] - .85 * e[k].n[1]))
+    west = max(range(len(e)), key=lambda k: -e[k].L * (.85 * e[k].n[0] + .53 * e[k].n[1]))
+    shell(t, spec(bay=7, ww=1.2, sill=1.9, wh=1.2, hood="flat", band=False, stairs=0, vents=9, ac=.05, walls={i: front} | {k: f for k, f in ((south, cricket), (west, end_wall)) if k != i}, no_porch=(i,)))
     return "tall hall with sloping piers"
 
 
@@ -551,10 +757,10 @@ def electronic(t):
 
 # --- Students Facilities Centre -------------------------------------------------------------------------------------------------
 def facilities_centre(t):
-    """Two storeys curving round a round paved court that opens to the south-west; twin white stairs climb to a gallery,
-    and a thin curved beam on round columns closes the court. Salmon walls stand at both ends of the curve."""
+    """Two storeys curving round a round paved court that opens to the south-east; twin white stairs climb to a gallery,
+    and a thin curved beam on round columns closes the court. A low salmon screen stands in the court on the left."""
     p = t.poly
-    k = min(range(len(p)), key=lambda j: (lambda f: (f.n[0] + f.n[1]) if f.L > 15 else 9)(Wall(p[j], p[(j + 1) % len(p)])))
+    k = min(range(len(p)), key=lambda j: (lambda f: (f.n[1] - f.n[0]) if f.L > 15 else 9)(Wall(p[j], p[(j + 1) % len(p)])))
     pl = edge_plan(t, k)
     c, r, seg = pl.L / 2, min(9.6, pl.L / 2 - 2.6), 16
     arc = [(c - r * math.cos(math.pi * j / seg), r * math.sin(math.pi * j / seg)) for j in range(seg + 1)]
@@ -565,38 +771,34 @@ def facilities_centre(t):
     first = k + 1
 
     def curve(t, f, i, doors):
-        j, q = i - first, f.L / 2
+        j = i - first
         end, mid = min(j, seg - 1 - j), abs(j - (seg - 1) / 2) < 1.1
-        low = "plaster-salmon" if end < 3 else "plaster-wall"
         ops = []
         if mid:
             ops = [dict(s0=.12, s1=f.L - .12, z0=PLINTH, z1=2.9, kind="door", fill="glass-window", cols=2, depth=.2, frame="metal-dark")]
-        elif end >= 3:
+        elif end:
             ops = [dict(s0=.25, s1=f.L - .25, z0=PLINTH + .8, z1=2.8, depth=.2, frame="metal-dark")]
-        elif end == 1:
-            ops = [dict(s0=q - .24, s1=q + .24, z0=1.3, z1=1.78, depth=.2, cols=1, reveal=low)]
-        b.wall(low, f, 0, fl, ops)
-        if end in (0, 2):  # round openings
-            for m, ra, d in (("concrete-trim", .47, .03), ("glass-window", .37, .045)):
-                b.face(m, *(f.p(q + ra * math.cos(2 * math.pi * x / 14), d, 2.1 + ra * math.sin(2 * math.pi * x / 14)) for x in range(14)))
+        b.wall("plaster-wall", f, 0, fl, ops)
         door = end == 4
         b.wall("plaster-wall", f, fl, H, [dict(s0=.3, s1=f.L - .3, z0=fl + (.01 if door else .9), z1=fl + 2.45, kind="door" if door else "window",
                                               fill="wood-door" if door else "glass-window", cols=2, depth=.18)])
 
     def rough(t, f, i, doors):
-        """Rough grey side block with strips of small windows."""
+        """End wall beside the avenue: rough grey lower panel, strips of small windows."""
         ops, n = [], max(1, round((f.L - 1.6) / 1.5))
         if f.L > 6 and not t.blocked(f, 1, f.L - 1):
             for z in (2.0, 5.6):
                 ops += [dict(s0=.92 + (f.L - 1.6) * j / n, s1=.68 + (f.L - 1.6) * (j + 1) / n, z0=z, z1=z + .75, depth=.25, cols=1, reveal="concrete-raw") for j in range(n)]
-        b.wall("concrete-raw", f, 0, H, ops)
+        b.wall("plaster-wall", f, 0, H, ops)
         if f.L > 6:
+            for z0, z1 in ((0, 1.95), (2.8, fl - .1)):
+                b.box("concrete-raw", f, .3, f.L - .3, 0, .06, z0, z1, "k")
             b.downpipe(f, .5, t.roof)
             b.ac(f, f.L - 1.3, 3.0)
             b.ac(f, f.L - 2.6, 3.0)
 
-    side = first + seg + 1  # the long edge after the court
     n = len(t.poly)
+    side = k - 1  # the end wall on the avenue side, left of the court
     shell(t, spec(bay=3.4, ww=1.9, hood="flat", band=True, porch="slab", vents=8, roof_ac=7, tanks=("lying", "lying"), ac=.25,
                   walls={first + j: curve for j in range(seg)} | {side % n: rough}))
     # Round court, and the gallery that follows the curve.
@@ -607,15 +809,29 @@ def facilities_centre(t):
         q = [pl.pt(*x) for x in (i0, i1, a1, a0)]
         b.prism("concrete-trim", q if geom.area(q) > 0 else q[::-1], fl - .2, fl, bottom=True)
         f = Wall(pl.pt(*i0), pl.pt(*i1))
-        x = abs((i0[0] + i1[0]) / 2 - c)
-        if not 4.9 < x < 6.9:  # gaps where the stairs arrive
+        if abs((i0[0] + i1[0]) / 2 - c) > 2.3:  # open where the landing joins
             b.rail(f, 0, f.L, .06, fl, 1.0, "metal-pipe", posts=1, bars=3)
         if j % 3 == 1:
             b.cylinder("plaster-round", pl.pt(*i0), .13, .05, fl - .2, 10, top=False)
+    # Two white stairs: each climbs from its outer end up to a landing in the middle.
+    y0, y1, back = 4.5, 5.8, r - 1.75
     for g in (-1, 1):
-        y = math.sqrt(max(1, (r - 1.6) ** 2 - 5.9 ** 2))
-        b.flight(w, c + g * 1.1, c + g * 5.9, -y - .1, -y + 1.2, .05, fl, "plaster-white")
-        b.box("concrete-trim", w, *sorted((c + g * 5.9, c + g * 7.2)), -y - .6, -y + 1.2, fl - .2, fl, "")
+        b.flight(w, c + g * 6.9, c + g * 2.0, -y1, -y0, .05, fl, "plaster-white")
+    b.box("concrete-trim", w, c - 2.0, c + 2.0, -back, -y0, fl - .22, fl, "")
+    b.rail(w, c - 1.95, c + 1.95, -y0 - .05, fl, 1.0, "metal-pipe", bars=3)
+    for g in (-1.7, 1.7):
+        b.cylinder("plaster-round", w.xy(c + g, -y0 - .3), .15, .05, fl - .22, 10, top=False)
+    # Low salmon screen on the ground floor, folded in zigzag, on the left and in the centre only.
+    fold = [(-6.9, 3.2), (-5.5, 4.2), (-4.1, 3.2), (-2.7, 4.2), (-1.3, 3.2), (.1, 4.2)]
+    for j, ((s0, a0), (s1, a1)) in enumerate(zip(fold, fold[1:])):
+        f = Wall(w.xy(c + s0, -a0), w.xy(c + s1, -a1))
+        q, h = f.L / 2, 2.5
+        for g, back_ in ((f, False), (Wall(f.b if hasattr(f, "b") else f.xy(f.L), f.a).out(.16), True)):
+            b.wall("plaster-salmon", g, .05, h, [dict(s0=q - .24, s1=q + .24, z0=.75, z1=1.2, depth=.05, kind="plain", fill="concrete-dark", reveal="plaster-salmon")] if j % 2 else [])
+            if j % 2 == 0:
+                b.face("concrete-dark", *(g.p(q + .36 * math.cos(2 * math.pi * x / 14), .012, 1.5 + .36 * math.sin(2 * math.pi * x / 14)) for x in range(14)))
+        b.face("plaster-salmon", f.p(0, 0, h), f.p(f.L, 0, h), f.p(f.L, -.16, h), f.p(0, -.16, h))
+    b.box("paint-yellow", w, c + 5.2, c + 6.0, -y1 - .9, -y1 - .15, .05, 1.85, "b")  # drinks machine under the right stair
     # Thin curved beam on round columns across the mouth of the court; the app writes the name on it.
     bulge, m, z0, z1, th = 1.5, 16, 5.6, 6.7, .4
     d = lambda s: bulge * (1 - ((s - c) / (r + .3)) ** 2)  # noqa: E731
@@ -633,12 +849,12 @@ def facilities_centre(t):
     b.beam("paint-blue", P(1.2, .3, 2.5), P(c - r - .4, .3, 2.5), .75, .05, caps=True) if c - r > 2.4 else None
     from specials import chair
     for j in range(8):
-        s, y = c + b.rng.uniform(-5, 5), b.rng.uniform(1.2, 3.6)
+        s, y = c + b.rng.uniform(-5, 5), b.rng.uniform(1.0, 2.7)
         chair(b, w, s, -y, ("paint-orange", "paint-yellow")[j % 2], .05)
     return "curved round a paved court, with twin stairs"
 
 
 FILMED = {"polymer": polymer, "chemical": chemical, "materials": materials, "metallurgy-1": metallurgy, "metallurgy-2": metallurgy, "building-02": food_engineering,
-          "bus-shed": bus_shed, "students-cafeteria": students_cafeteria, "building-07": bare_frame, "girls-common-room-1": common_room, "girls-common-room-2": common_room,
+          "bus-shed": bus_shed, "students-cafeteria": students_cafeteria, "building-07": bare_frame, "building-09": drum, "environmental-2": screen_block, "humanities": humanities, "textile": textile, "it-department": it_block, "girls-common-room-1": common_room, "girls-common-room-2": common_room,
           "girls-gymnasium": girls_gym, "hpcc": computing_centre, "electronic-1": electronic, "food-centre": facilities_centre,
           **{f"dean-offices-{k}": dean_pavilion for k in range(1, 6)}}

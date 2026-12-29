@@ -58,17 +58,12 @@ def vault_labs(t):
         mat = "roof-new" if k in new else "roof-old"
         ribs = (9 if t.lod < 1 else 5) if k in new else 0
         arch = b.vault(w0, x0, x1, -deep, 0, spring + .25, rise, mat, ribs=ribs, over=.4, seg=12 if t.lod < 2 else 8)
-        small = .5  # the glazed part of the gable; the rest is white
-        light = ("glass-window", small)
-        b.gable("plaster-white", w0, 0, arch, spring + .25, True, light)
-        b.gable("plaster-white", w0, -deep, arch, spring + .25, False, light)
-        # Bars of the clerestory.
-        c, half = (x0 + x1) / 2, (x1 - x0) / 2
-        for j in range(-2, 3):
-            s = c + j * half * small / 3
-            h = spring + .25 + small * math.sqrt(max(0, 1 - (j / 3) ** 2)) * rise * .97
-            b.box("plaster-white", w0, s - .035, s + .035, 0, .07, spring + .27, h, "ktb")
-            b.box("plaster-white", w0, s - .035, s + .035, -deep - .07, -deep, spring + .27, h, "ftb")
+        b.gable("plaster-white", w0, 0, arch, spring + .25, True)
+        b.gable("plaster-white", w0, -deep, arch, spring + .25, False)
+        if k % 3 == 1:  # one small round vent in some of the solid gables
+            c, zc = (x0 + x1) / 2, spring + .25 + rise * .55
+            for m, ra, d in (("concrete-trim", .24, .02), ("concrete-dark", .17, .03)):
+                b.face(m, *(w0.p(c + ra * math.cos(math.pi * q / 6), d, zc + ra * math.sin(math.pi * q / 6)) for q in range(12)))
     for k in range(n + 1):  # gutters in the valleys, and the beam ends that carry them
         s = a0 + k * bw
         b.box(trim, w0, s - .24, s + .24, -deep - .55, .55, spring + .02, spring + .36, "")
@@ -251,62 +246,84 @@ def pot_palm(b, c, k=1.0):
         b.face("leaf-palm", *q[::-1])
 
 
+def grey_bay(b, w, q0, q1, z0, top, fh):
+    """Projecting grey bay above head height with two rows of three deep square windows."""
+    m, out = "concrete-bay", 1.15
+    o = w.out(out)
+    bay = Wall(o.xy(q0), o.xy(q1))
+    size = min(2.2, (bay.L - 1.6) / 3)
+    b.wall(m, bay, z0, top, [dict(s0=c - size / 2, s1=c + size / 2, z0=z, z1=z + size, cols=2, rows=2, depth=.75, reveal=m, frame="metal-dark")
+                             for c in (bay.L * .2, bay.L * .5, bay.L * .8) for z in (z0 + .75, z0 + fh + .85)])
+    for x, side in ((q0, "r"), (q1, "l")):
+        b.box(m, w, x - .001, x + .001, 0, out, z0, top, "fktb" + side)
+    b.box(m, w, q0, q1, 0, out, z0, z0 + .001, "fklrt")
+    b.box(m, w, q0, q1, -.4, out, top - .02, top, "b")
+    b.box(m, w, q0, q1, -.4, -.38, top - .45, top, "ftblr")
+
+
 def new_cis(t):
-    """Three storeys: white bays with beige upright strips, a projecting grey bay with six deep square windows, and a
-    tall dark glass strip over a recessed entrance with grey steps."""
+    """Three storeys. Facing the front, from left to right: a plain grey bay at the far end, white bays with beige upright
+    strips, a tall dark glass strip over a recessed entrance, white bays, the grey bay that carries the name, white bays."""
     b = t.start(t.seen_colours())
     b.colours |= {"paint-strip": t.look["trim"], "paint-accent": t.look["trim"], "concrete-trim": "#c9c5ba", "concrete-bay": t.look["accent"]}
     i = t.front
+    n = len(t.poly)
+    face = edges(t.poly)[i].n
+    left = max((k for k in range(n) if k != i and sum(x * y for x, y in zip(edges(t.poly)[k].n, face)) > .9), key=lambda k: edges(t.poly)[k].L)
+    end = max((k for k in range(n) if sum(x * y for x, y in zip(edges(t.poly)[k].u, face)) < -.9 and edges(t.poly)[k].L > 6), key=lambda k: edges(t.poly)[k].L)
+    z0, top = PLINTH + t.fh - .35, t.H + .35
 
-    def front(t, w, _, doors):
-        s = t.doors[i][0]  # the entrance; the grey bay stands to its left
-        g0, g1 = s - 2.0, s + 2.0
-        q1, q0 = g0 - .4, max(1.2, g0 - 10.6)
-        z0, top = PLINTH + t.fh - .35, t.H + .35
-        ops = [dict(s0=g0, s1=g1, z0=0, z1=3.3, kind="plain", depth=2.0, fill="glass-window", reveal="tile-grey"),
-               dict(s0=g0, s1=g1, z0=3.75, z1=t.roof - .1, depth=.25, cols=4, rows=7, frame="metal-dark", reveal="concrete-bay")]
-        at = [x for x in parts.bays(w, 1, 1, 3.3)]
+    def bays(t, w, ops, q0, q1, g0, g1):
+        """White bays with strips, pairs of AC units on the ground and potted palms; leaves q and g free."""
+        at = parts.bays(w, 1, 1, 3.3)
         for x in at:
             for k, z in enumerate(t.floors):
-                if x - 1.1 < g1 + .3 and x + 1.1 > (q0 - .3 if k else g0 - .3):
+                if (k and x + 1.0 > q0 and x - 1.0 < q1) or (x + 1.0 > g0 and x - 1.0 < g1):
                     continue
                 ops.append(dict(s0=x - .75, s1=x + .75, z0=z + .9, z1=z + 2.5, depth=.2, ajar=b.rng.random() < .15))
                 b.sill(w, x - .75, x + .75, z + .9, "plaster-white")
-                if k == 0 or b.rng.random() < .2:
-                    b.ac(w, x + (.2 if k else .72), z + (.12 if k else .3))
+                if k == 0:
+                    b.ac(w, x - .5, .12, .3)
+                    b.ac(w, x + .55, .12, .3)
+                elif b.rng.random() < .1:
+                    b.ac(w, x + .2, z + .12)
         b.wall("plaster-wall", w, 0, t.H, ops)
-        for j, x in enumerate(at):
+        for x in at:
             c = x + 1.65
-            if c < w.L - .4 and not q0 - .4 < c < g1 + .4:
-                b.box("paint-strip", w, c - .3, c + .3, 0, .1, 0, t.H - .15, "kb")
-        # Grey bay above head height.
-        o = w.out(1.15)
-        bay = Wall(o.xy(q0), o.xy(q1))
-        size = min(2.2, (bay.L - 1.6) / 3)
-        ops = [dict(s0=c - size / 2, s1=c + size / 2, z0=z, z1=z + size, cols=2, rows=2, depth=.75, reveal="concrete-bay", frame="metal-dark")
-               for c in (bay.L * .2, bay.L * .5, bay.L * .8) for z in (z0 + .75, z0 + t.fh + .85)]
-        b.wall("concrete-bay", bay, z0, top, ops)
-        for x, side in ((q0, "l"), (q1, "r")):
-            b.box("concrete-bay", w, x - .001, x + .001, 0, 1.15, z0, top, "fktb" + ("r" if side == "l" else "l"))
-        b.box("concrete-bay", w, q0, q1, 0, 1.15, z0, z0 + .001, "fklrt")
-        b.box("concrete-bay", w, q0, q1, -.4, 1.15, top - .02, top, "b")
-        b.box("concrete-bay", w, q0, q1, -.4, -.38, t.H - .1, top, "ftblr")
-        # Entrance: grey marble steps inside the recess, frames, a flat hood.
-        for k in range(3):
+            if c < w.L - .4 and not g0 - .3 < c < g1 + .3:
+                b.box("paint-strip", w, c - .3, c + .3, 0, .1, 0, z0 if q0 - .3 < c < q1 + .3 else t.H - .15, "kb")
+                pot_palm(b, w.xy(c, .75), b.rng.uniform(.85, 1.2))
+
+    def front(t, w, _, doors):
+        s = min(max(t.doors[i][0] - 2.2, 4.4), w.L - 16)
+        g0, g1 = s - 2.0, s + 2.0
+        q0 = min(g1 + 4.3, w.L - 8.6)
+        q1 = q0 + 5.5  # white bays go on beyond the bay with the name
+        ops = [dict(s0=g0, s1=g1, z0=0, z1=3.3, kind="plain", depth=2.0, fill="glass-window", reveal="tile-grey"),
+               dict(s0=g0, s1=g1, z0=3.75, z1=t.roof - .1, depth=.25, cols=4, rows=7, frame="metal-dark", reveal="concrete-bay")]
+        bays(t, w, ops, q0, q1, g0, g1)
+        grey_bay(b, w, q0, q1, z0, top, t.fh)
+        for k in range(3):  # grey marble steps inside the recess, frames, a flat hood
             b.box("tile-grey", w, g0, g1, -2.0, .55 - .3 * k, PLINTH * k / 3, PLINTH * (k + 1) / 3, "kb")
         for x in (g0 + .05, s - .95, s, s + .95, g1 - .05):
             b.box("metal-dark", w, x - .04, x + .04, -2.0, -1.9, PLINTH, 3.3, "ktb")
         b.box("metal-dark", w, g0, g1, -2.0, -1.91, 2.6, 2.68, "klr")
         b.box("plaster-white", w, g0, g1, -2.0, 0, 3.24, 3.3, "tfklr")
         b.box("concrete-bay", w, g0 - .3, g1 + .3, 0, .9, 3.35, 3.7, "k")
-        for x in (g0 - .8, g1 + .7, g1 + 2.3, g0 - 3.4, g0 - 6.2, g1 + 5.2):
-            if .5 < x < w.L - .5:
-                pot_palm(b, w.xy(x, .75), b.rng.uniform(.85, 1.2))
         t.taken.append((w.xy(s, -1), 2.5))
 
-    shell(t, spec(bay=3.1, ww=1.35, wh=1.45, hood="flat", hood_out=.35, band=False, strips=2, porch="slab", ac=.28, vents=10, solar=5, roof_ac=6,
-                  tanks=("lying", "lying"), walls={i: front}, no_porch=(i,)))
-    return "new CIS"
+    def far(t, w, _, doors):
+        q1 = min(7.6, w.L - 1)
+        bays(t, w, [], .5, q1, -9, -9)
+        grey_bay(b, w, .5, q1, z0, top, t.fh)
+
+    def grey_end(t, w, k, doors):
+        ops = [dict(s0=s - .65, s1=s + .65, z0=z + .95, z1=z + 2.4, depth=.2) for s in parts.bays(w, 1, 1, 3.3) for z in t.floors]
+        b.wall("concrete-bay", w, 0, t.H, ops)
+
+    shell(t, spec(bay=3.1, ww=1.35, wh=1.45, hood="flat", hood_out=.35, band=False, strips=2, porch="slab", ac=.28, vents=8, solar=8, roof_ac=6,
+                  tanks=("lying", "lying"), walls={left: far, end: grey_end, i: front}, no_porch=(i,)))
+    return "white with grey bays and a glass entrance"
 
 
 # --- White block with a blue glass corner --------------------------------------------------------------
@@ -352,11 +369,14 @@ def ribbed_band(b, mat, w, s0, s1, z0, z1, out, rib=.42):
 def dms_cafeteria(t):
     """Tall plain beige box with a projecting white roof edge and a deep yellow ribbed band below it, a square yellow
     entrance frame with a dark slatted panel, dark glass under a low white canopy, a lean-to on the south-east side,
-    a white spiral stair, and the garden with a fountain and a giant chessboard towards the roundabout."""
+    a white spiral stair. The garden in front belongs to the environment (lib/garden.py)."""
     b = t.start(t.seen_colours(), 8.6, .5)
     b.colours |= {"roof-lean": "#d9c787"}
-    front = t.front
-    box = {front, 5, 6, 7, 8}  # sides towards the garden
+    front, back = 9, 4  # the yellow entrance faces the fountain garden and the roundabout
+    box = {front, 4, 5, 6, 7, 8}
+    t.taken = []
+    main = Wall(t.poly[front], t.poly[0])
+    t.doors = {front: [main.L / 2], back: [math.dist(t.poly[4], t.poly[5]) / 2]}
     n = len(t.poly)
     ground = 3.0
 
@@ -371,6 +391,10 @@ def dms_cafeteria(t):
                 for j in range(k):
                     ops.append(dict(s0=a + (c - a) * j / k + .1, s1=a + (c - a) * (j + 1) / k - .1, z0=PLINTH + .1, z1=2.75, depth=.2, frame="metal-dark"))
                 b.box("plaster-white", w, a - .1, c + .1, 0, 1.0, ground - .1, ground + .12, "k")  # low white canopy
+        if i == back:  # plain glass door towards the median road
+            q = min(max(t.doors[back][0], 1.5), w.L - 1.5)
+            ops = [o for o in ops if o["s1"] < q - 1.2 or o["s0"] > q + 1.2] + [dict(s0=q - 1, s1=q + 1, z0=PLINTH, z1=2.8, kind="door", fill="glass-window", cols=2, depth=.3, frame="metal-dark")]
+            parts.steps(b, "paving-steps", w, q - 1.5, q + 1.5, 1.2, PLINTH)
         if s:
             ops.append(dict(s0=s - 1.5, s1=s + 1.5, z0=PLINTH, z1=2.85, kind="door", fill="glass-window", cols=4, depth=.5, frame="metal-dark"))
         b.wall("plaster-wall", w, 0, t.H, ops)
@@ -416,102 +440,18 @@ def dms_cafeteria(t):
         plain[i] = tall if i in box else lean if i in (0, 3) else (lambda t, w, i, d: (
             b.wall("plaster-wall", w, 0, t.H, [dict(s0=w.L / 2 - .8, s1=w.L / 2 + .8, z0=1.4, z1=2.6, depth=.2)] if w.L > 3 else []),
             ribbed_band(b, "paint-accent", w, 0, w.L, 6.5, 7.75, .22)))
-    doors, t.doors = t.doors, {front: t.doors[front]}
     spec_ = spec(porch="slab", band=False, walls=plain)
     for i, w in enumerate(edges(t.poly)):
         spec_["walls"][i](t, w, i, [])
-    t.doors = doors
     facade.flat_roof(b, "plaster-wall", t.poly, t.roof, t.H)
     b.ring("plaster-white", t.poly, -.3, .75, t.H - .02, t.H + .26, "")
     facade.clutter(b, t.poly, t.roof, 1, ("lying", "lying"), 6, 5, 0, "plaster-wall")
     # Spiral stair on the back annex.
-    w = Wall(t.poly[1], t.poly[2])
+    w = Wall(t.poly[5], t.poly[6])  # north-west side
     c = w.xy(1.5, 1.35)
     b.spiral_stair(c, 5.4, 1.05)
     b.box("metal-white", w, .8, 2.3, 0, .6, 5.32, 5.4, "k")
-    garden(b)
-    return "beige box with a yellow ribbed band, and the garden"
-
-
-def garden(b):
-    """The garden between the cafeteria, the roundabout and the avenue. Flat, so nobody trips over it."""
-    lawn = [(66.5, -16.5), (74, -9.5), (84, -3.8), (92.5, 1.0), (96.5, -3.2), (91.5, -11), (84.8, -20.5), (84.2, -24.5), (76, -23.5), (68, -21)]
-    lawn = geom.clean(lawn)
-    b.polygon("lawn-garden", lawn, .05)
-    b.ring("concrete-raw", lawn, 0, .14, 0, .13, "kb")
-    c, r = (80.5, -13.2), 2.6
-    # Wavy paved path from the terrace, round the fountain, to the north corner.
-    way = [(75.6, -23.3), (77.6, -20.2), (76.8, -17.0), (77.0, -14.4), (78.6, -10.6), (82.0, -9.0), (84.6, -7.4), (86.2, -4.6), (89.8, -2.6), (92.4, -.4)]
-    for q0, q1 in zip(way, way[1:]):
-        w = Wall(q0, q1)
-        b.box("paving-pavers", w, -.3, w.L + .3, -.65, .65, .05, .075, "kb")
-    b.cylinder("paving-pavers", c, r + 1.5, .05, .085, 24)
-    for a, z0, z1, m in ((r, 0, .5, "plaster-white"),):
-        b.cylinder(m, c, a, z0, z1, 24, top=False)
-    ring = [(c[0] + r * math.cos(2 * math.pi * k / 24), c[1] + r * math.sin(2 * math.pi * k / 24)) for k in range(24)]
-    b.ring("paint-rim", ring, -.34, .06, .46, .58, "")
-    inner = geom.offset(ring, -.34)
-    for w in edges(inner[::-1]):
-        b.face("tile-pool", w.p(0, 0, .2), w.p(w.L, 0, .2), w.p(w.L, 0, .46), w.p(0, 0, .46))
-    b.polygon("glass-water", inner, .4)
-    b.cylinder("plaster-white", c, .3, .2, 1.05, 10, r1=.16)
-    b.cylinder("paint-rim", c, .2, 1.05, 1.22, 14, r1=.85, bottom=True)
-    b.cylinder("plaster-white", c, .1, 1.22, 1.7, 8, r1=.05)
-    # Small fan palms in ring kerbs.
-    for q in ((71.5, -16.8), (87.2, -14.6), (80.8, -20.6), (88.6, -7.2), (74.2, -12.6), (84.2, -1.6 - 3.6)):
-        ring = [(q[0] + .75 * math.cos(2 * math.pi * k / 10), q[1] + .75 * math.sin(2 * math.pi * k / 10)) for k in range(10)]
-        b.ring("plaster-white", ring, -.14, 0, 0, .24, "b")
-        b.polygon("roof-soil", geom.offset(ring, -.14), .12)
-        h = b.rng.uniform(1.1, 1.9)
-        b.cylinder("wood-trunk", q, .17, .1, h, 7, r1=.11)
-        for j in range(11):
-            a, tilt = 2 * math.pi * j / 11 + b.rng.random() * .3, b.rng.uniform(-.15, .75)
-            d, s = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
-            stem = (q[0] + d[0] * .5, q[1] + d[1] * .5, h + .15 + tilt * .4)
-            tip = [(q[0] + d[0] * 1.15 + s[0] * x, q[1] + d[1] * 1.15 + s[1] * x, h + .1 + tilt * .8 - abs(x) * .35) for x in (-.42, 0, .42)]
-            for f in ((stem, tip[0], tip[1]), (stem, tip[1], tip[2])):
-                b.face("leaf-palm", *f)
-                b.face("leaf-palm", *f[::-1])
-            b.beam("leaf-palm", (q[0], q[1], h), stem, .015)
-    # Paved terrace: a giant chessboard, a coloured board of squares, picnic tables.
-    u = (math.cos(math.radians(31)), math.sin(math.radians(31)))
-    v = (-u[1], u[0])
-    o = (76.8, -30.4)
-
-    def at(x, y):
-        return (o[0] + u[0] * x + v[0] * y, o[1] + u[1] * x + v[1] * y)
-    b.free_box("paving-pavers", o, u, 8.2, 4.6, 0, .06)
-    g = .62
-    b.free_box("tile-white", at(-4.4, 0), u, 4 * g + .12, 4 * g + .12, .06, .068)
-    for i in range(8):
-        for j in range(8):
-            if (i + j) % 2 == 0:
-                q = at(-4.4 + (i - 3.5) * g, (j - 3.5) * g)
-                b.free_box("tile-black", q, u, g / 2, g / 2, .068, .074, "bfklr")
-    men = [(0, .85), (1, .6), (2, .68), (3, 1.0), (4, 1.05), (5, .68), (6, .6), (7, .85)]
-    for mat, row, pawn in (("plaster-white", 0, 1), ("paint-pot", 7, 6)):
-        for i, h in men:
-            q = at(-4.4 + (i - 3.5) * g, (row - 3.5) * g)
-            b.cylinder(mat, q, .17, .07, h * .75, 7, r1=.08, top=False)
-            b.cylinder(mat, q, .13, h * .75, h, 7, r1=.05)
-            if i not in (2, 5):  # some pawns are missing
-                q = at(-4.4 + (i - 3.5) * g, (pawn - 3.5) * g)
-                b.cylinder(mat, q, .14, .07, .34, 6, r1=.07, top=False)
-                b.cylinder(mat, q, .1, .34, .52, 6, r1=.05)
-    colours = ("tile-red", "tile-yellow", "tile-blue", "tile-green", "tile-white")
-    for i in range(8):
-        for j in range(8):
-            q = at(4.0 + (i - 3.5) * .5, (j - 3.5) * .5)
-            b.free_box(colours[(i * 3 + j * 2 + (i * j) % 3) % 5], q, u, .24, .24, .06, .068, "bfklr")
-    for q in ((93.6, -14.6), (90.6, -17.2), (96.0, -11.4)):  # picnic tables on the strip in front of the cafeteria
-        b.free_box("wood-table", q, u, .9, .38, .7, .76, "")
-        for k in (-.68, .68):
-            c0 = (q[0] + v[0] * k, q[1] + v[1] * k)
-            b.free_box("wood-table", c0, u, .9, .14, .42, .47, "")
-        for k in (-.6, .6):
-            c0 = (q[0] + u[0] * k, q[1] + u[1] * k)
-            b.free_box("wood-table", c0, u, .04, .72, .36, .42, "")
-            b.free_box("wood-table", c0, u, .04, .06, 0, .7, "tb")
+    return "beige box with a yellow ribbed band"
 
 
 # --- Students Facilities Centre -------------------------------------------------------------------------
@@ -533,7 +473,7 @@ def water_tower(t):
     c = (sum(q[0] for q in p) / 4, sum(q[1] for q in p) / 4)
     pl = edge_plan(t, t.front)
     w, u = pl.w, pl.w.u
-    half, top, m, step = 2.55, 18.0, "concrete-frame", 2.0
+    half, top, m, step = 2.55, 30.0, "concrete-frame", 2.5  # about 37 m in all, from the aerial
     s0 = (c[0] - w.a[0]) * u[0] + (c[1] - w.a[1]) * u[1]
     d0 = (c[0] - w.a[0]) * w.n[0] + (c[1] - w.a[1]) * w.n[1]
     levels = [step * k for k in range(1, int(top / step) + 1)]
@@ -703,7 +643,13 @@ def academic_block(t):
         b.box("concrete-trim", w, s - 1.05, s + 1.05, 0, .16, z, t.roof - .1, "klr")
         facade.drains(b, w, [.4, w.L - .4], t.roof)
 
-    shell(t, spec(bay=3.2, ww=1.6, hood="flat", band="roof", porch="portal", ac=.2, vents=7, walls={f: front}))
+    i = max((k for k in range(len(t.poly)) if k not in t.tags), key=lambda k: edges(t.poly)[k].n[1] * min(edges(t.poly)[k].L, 11))
+    c = edges(t.poly)[i].xy(edges(t.poly)[i].L / 2, -3)
+    if t.lod < 3:  # white stair box on the roof, behind the front
+        b.free_box("plaster-white", c, edges(t.poly)[f].u, 1.9, 1.4, t.roof, t.roof + 2.6)
+        b.free_box("concrete-trim", c, edges(t.poly)[f].u, 2.05, 1.55, t.roof + 2.6, t.roof + 2.75, "")
+        t.taken.append((c, 2.6))
+    shell(t, spec(bay=3.2, ww=1.6, hood="flat", band="roof", porch="portal", stairs=0, ac=.2, vents=7, walls={f: front}))
     return "cream with a dark centre strip"
 
 

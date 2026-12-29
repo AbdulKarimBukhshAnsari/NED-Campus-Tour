@@ -7,11 +7,14 @@ import random
 import campus
 import facade
 import geom
+import joined
 import parts
 from builder import Wall, edges
 from house import House
 
 PLINTH = .4
+# Storeys and height come from the layout: the newer vlogs corrected what research/looks.json says about these.
+NEWER = {"textile", "hostel-mbq", "electronic-2", "electronic-1"}
 HEIGHT = {1: 4.5, 2: 8.0, 3: 11.4, 4: 14.8}  # by storeys, parapet included
 with open(os.path.join(campus.ROOT, "research", "looks.json"), encoding="utf-8") as _f:
     SEEN = json.load(_f)
@@ -30,13 +33,14 @@ class Site:
         self.area = abs(geom.area(self.poly))
         self.around = campus.Surroundings(layout, b["id"]).near(self.poly)
         self.look = SEEN.get(self.id)
-        sure = self.look and self.look["confidence"] in ("confirmed", "likely") and self.look["storeys"]
+        sure = self.look and self.id not in NEWER and self.look["confidence"] in ("confirmed", "likely") and self.look["storeys"]
         self.levels = max(1, (self.look["storeys"] if sure else b["levels"]))
         self.H = HEIGHT[self.levels] if sure else b["height"]
         self.scale, self.lod = scale, lod
         self.at = [(e["x"], e["y"]) for e in b["entrances"]]
         self.cut, self.taken = (0, 0), []
         self.reshape(self.poly)
+        joined.prepare(self, layout)
 
     def reshape(self, poly):
         """Use another outline, such as one with a court cut out, and find the doors on it."""
@@ -151,7 +155,7 @@ def windows(t, w, i, spec, doors):
     if spec.get("piers"):
         wide, out = spec["piers"]
         for s in joints:
-            b.box("concrete-trim", w, s - wide / 2, s + wide / 2, 0, out, 0 if s in clear else PLINTH + 3.3, t.roof + .1, "kb")
+            b.box(spec.get("pier", "concrete-trim"), w, s - wide / 2, s + wide / 2, 0, out, 0 if s in clear else PLINTH + 3.3, t.roof + .1, "kb")
     if spec.get("strips"):  # flat painted strips between the bays
         for s in joints[::spec["strips"]]:
             b.box("paint-accent", w, s - .32, s + .32, 0, .05, 0 if s in clear else PLINTH + 3.3, t.H - .2, "kb")
@@ -184,8 +188,12 @@ def gallery(t, line, w, i, spec, setback):
     b.box("paving-steps", line, 0, line.L, -setback, 0, 0, PLINTH, "kb")
     for z in t.floors[1:]:
         b.box(trim, line, 0, line.L, -setback, .06, z - .38, z, "k")
-        b.box(wall, line, 0, line.L, -.14, 0, z, z + .92, "b")
-        b.box(trim, line, -.02, line.L + .02, -.19, .05, z + .92, z + 1.0, "")
+        if spec.get("rails"):  # two horizontal rails instead of a solid one
+            for h in (.5, .92):
+                b.box(trim, line, 0, line.L, -.16, -.04, z + h, z + h + .1, "lr")
+        else:
+            b.box(spec.get("rail", wall), line, 0, line.L, -.14, 0, z, z + .92, "b")
+            b.box(trim, line, -.02, line.L + .02, -.19, .05, z + .92, z + 1.0, "")
         if t.lod < 1:
             for c in cols[1:-1:2]:  # drain spouts
                 b.box("metal-pipe", line, c - .4, c - .33, 0, .28, z + .02, z + .08, "k")
@@ -193,7 +201,10 @@ def gallery(t, line, w, i, spec, setback):
             for c0, c1 in list(zip(cols, cols[1:]))[1::3]:
                 parts.screen(b, trim, line, c0 + size / 2, c1 - size / 2, z + 1.0, z + t.fh - .38, .2, .62)
     for c in cols:
-        b.box(trim, line, c - size / 2, c + size / 2, -size - .02, -.02, PLINTH, t.roof - .3, "tb")
+        if spec.get("round"):
+            b.cylinder(spec["round"], line.xy(c, -.2), .17, PLINTH, t.roof - .3, 8, top=False)
+            continue
+        b.box(spec.get("post", trim), line, c - size / 2, c + size / 2, -size - .02, -.02, PLINTH, t.roof - .3, "tb")
     off = (line.a[0] - w.a[0]) * w.u[0] + (line.a[1] - w.a[1]) * w.u[1]
     ops, c0 = [], at0 + off
     for k, z in enumerate(t.floors):
@@ -220,6 +231,18 @@ def gallery(t, line, w, i, spec, setback):
         b.downpipe(line, s, t.roof, d=.07)
 
 
+def corridor_corners(t, galleries, walls, lines, setback):
+    """Floors where two open corridors meet in an inner corner."""
+    n = len(t.poly)
+    for i in galleries:
+        j = (i + 1) % n
+        if j in galleries and geom.interior_angle(t.poly, j) > math.pi:
+            q = [t.poly[j], lines[j].xy(0, -setback), walls[j].a, lines[i].xy(lines[i].L, -setback)]
+            t.b.prism("paving-steps", q, 0, PLINTH)
+            for z in t.floors[1:]:
+                t.b.prism("concrete-trim", q, z - .38, z, bottom=True)
+
+
 def shell(t, spec, roof=True):
     """The whole footprint with one spec. Returns the edges that became open corridors."""
     b, body, setback = t.b, t.poly, 2.3
@@ -227,14 +250,22 @@ def shell(t, spec, roof=True):
     galleries = want if isinstance(want, (list, tuple)) else gallery_edges(t, want) if want else []
     for i in galleries:
         body = geom.shift_edge(body, i, -setback)
-    lines = edges(t.poly)
-    for i, w in enumerate(edges(body)):
+    lines, walls = edges(t.poly), edges(body)
+    if t.tags:
+        walls, extra = joined.body_walls(t.poly, dict.fromkeys(galleries, setback))
+        for w in extra:
+            b.wall("plaster-inside", w, 0, t.roof)
+        corridor_corners(t, galleries, walls, lines, setback)
+    for i, w in enumerate(walls):
         t.cut = (0, 0)
         if i in galleries:
             gallery(t, lines[i], w, i, spec, setback)
             continue
         doors = [] if i in spec.get("no_porch", ()) else [entrance(t, w, s, spec["porch"], i, spec) for s in t.doors.get(i, [])[:1]]
         own = spec.get("walls", {}).get(i)
+        if i in t.tags:  # another wing stands here
+            b.wall(spec.get("wall", "plaster-wall"), w, 0, t.roof if t.tags[i] == "same" else t.H, doors)
+            continue
         if own:
             own(t, w, i, doors)
         else:
@@ -244,12 +275,16 @@ def shell(t, spec, roof=True):
                 b.box(spec.get("band_mat", "concrete-trim"), w, 0, w.L, 0, .13, z - .36, z - .04, "k")
             if spec["band"] == "roof":
                 b.box("concrete-trim", w, 0, w.L, 0, .13, t.roof - .15, t.H - .14, "ktb")
-        if spec.get("corners"):  # painted upright edges
+        if spec.get("corners") and w.L > 3.5:  # painted upright edges
             for s in (0, w.L - .3):
                 b.box("paint-accent", w, s, s + .3, 0, .05, PLINTH, t.H - .1, "kb")
         b.box("concrete-dark", w, 0, w.L, 0, .045, 0, PLINTH - .05, "kb")
     if roof:
-        facade.flat_roof(b, spec.get("wall", "plaster-wall"), t.poly, t.roof, t.H, "concrete-trim", spec.get("rooftop", "roof-flat"))
+        if t.tags:
+            joined.roof(t, spec.get("wall", "plaster-wall"), spec.get("rooftop", "roof-flat"), spec.get("cap", "concrete-trim"))
+            joined.bridges(t, spec.get("wall", "plaster-wall"), spec.get("rooftop", "roof-flat"))
+        else:
+            facade.flat_roof(b, spec.get("wall", "plaster-wall"), t.poly, t.roof, t.H, spec.get("cap", "concrete-trim"), spec.get("rooftop", "roof-flat"))
         less = 1 if t.lod < 1 else .5
         facade.clutter(b, t.poly, t.roof, spec["stairs"], spec["tanks"], round(spec["vents"] * less), round(spec["roof_ac"] * less),
                        spec["solar"], spec.get("wall", "plaster-wall"), taken=t.taken)
