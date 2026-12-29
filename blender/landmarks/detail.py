@@ -13,7 +13,8 @@ house.SMOOTH |= {"leaf", "leaf-lime", "leaf-dark"}
 materials.PALETTE.update({
     "metal-letter": ("8E9294", .45, .5), "metal-letter-dark": ("4B5250", .5, .4), "metal-bronze": ("5E5145", .5, .3),
     "metal-alu": ("D2D5D3", .4, .3), "metal-gate": ("33413F", .5, .3), "metal-cream": ("E6E3D6", .6, .1),
-    "paint-terracotta": ("8E3B2C", .8, 0), "paint-hole": ("2A2926", .9, 0), "paint-sign-blue": ("1F3F73", .6, 0),
+    "paint-terracotta": ("8E3B2C", .8, 0), "paint-hole": ("2A2926", .9, 0), "tile-slate": ("4D5A6E", .6, 0), "tile-slate-dark": ("434F62", .6, 0), "tile-slate-soft": ("5B697D", .6, 0), "tile-slate-pale": ("93A0B0", .6, 0), "metal-letter-gold": ("A8743F", .55, 0), "metal-bars": ("8F9A98", .55, 0), "plaster-gatepost": ("E6E4E0", .9, 0), "paint-sign-green": ("1F4A40", .9, 0), "paint-kerb-yellow": ("C9A243", .9, 0), "paint-kerb-black": ("33322F", .9, 0), 
+    "paint-sign-blue": ("1F3F73", .6, 0),
     "leaf-lime": ("8C9A3C", 1, 0), "leaf-dark": ("35552B", 1, 0), "roof-bed": ("6E5B45", 1, 0),
     "glass-dark": ("1E2424", .15, .1), "concrete-seam": ("6F6A60", .95, 0), "concrete-booth": ("948D83", .95, 0),
     "metal-louvre": ("9A978E", .6, .2), "wood-plain": ("B48A58", .7, 0),

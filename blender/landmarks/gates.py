@@ -1,8 +1,9 @@
 """Campus gates. The main gate follows the videos (looks.json): a very long flat concrete slab about 6 m up, a centre
 pier on a wide block with the gear-shaped crest, a small room with corner windows in each side pier, a foot opening and
 an end pier at both ends, dark steel grid gates with cream frames, and green railings towards the bank. The gate to the
-University of Karachi follows one photo: two square posts, a lettered beam and green leaves. The south gate is low dark
-leaves without a beam (seen from far inside only). Barriers and other security equipment are left out on purpose.
+University of Karachi follows one photo: two square posts, a lettered beam and green leaves. The south gate (visitors'
+gate) has bar gates between white posts and no beam; long walls of blue-grey slate stand on both sides, the right one
+with the name and the round crest. Barriers and other security equipment are left out on purpose.
 
 blender/run.sh blender/landmarks/gates.py [gate-main]     exports web/public/models/gate-*.glb
 gate_plan() is also used by blender/environment to leave the right gaps in the boundary wall.
@@ -51,7 +52,10 @@ def gate_plan(layout, g):
         u = (d[1], -d[0])  # across the road; the campus is on the left
         u = (-u[0], -u[1]) if u[0] * -d[1] + u[1] * d[0] > 0 else u
         w = Wall(q, (q[0] + u[0], q[1] + u[1]))
-        return dict(wall=w, posts=[-LANE, LANE], lanes=[-LANE, LANE], skew=True, dir=d, q=q)
+        # join: how far from the gate the boundary wall takes over on the outer side. At the south gate that is the
+        # corner at University Road, so that nothing stands across the way in and the slate wall has its back covered.
+        return dict(wall=w, posts=[-LANE, LANE], lanes=[-LANE, LANE], skew=True, dir=d, q=q, ring=ring,
+                    join=23.3 if g["id"] == "gate-south" else 7.5)
     w = Wall(q, (q[0] + line.u[0], q[1] + line.u[1]))
     at = sorted((e[0] - q[0]) * w.u[0] + (e[1] - q[1]) * w.u[1] for e, _ in ways)
     lanes = [at[0] - LANE] + [(a + b) / 2 for a, b in zip(at, at[1:])] + [at[-1] + LANE]
@@ -320,15 +324,99 @@ def karachi_gate(b, plan):
     solar_lamp(b, w, c + 1.35, .9, -1.7)
 
 
+def slate_wall(b, w, line, h, thick=.27, tile=.3):
+    """Wall faced with slate along a line of (s, d) points; the face is on the right of the direction of travel.
+    Every tile is a face of its own, in one of four tones, with the dark wall showing between them."""
+    for p, q in zip(line, line[1:]):
+        f = Wall(w.xy(*p), w.xy(*q))
+        b.box("tile-slate-dark", f, 0, f.L, -thick, 0, 0, h, "b")
+        rows = round(h / tile)
+        for k in range(rows):
+            z0, z1, x = h * k / rows + .006, h * (k + 1) / rows - .006, 0
+            while x < f.L - .01:
+                y = min(f.L, x + b.rng.uniform(.24, .5))
+                y = f.L if f.L - y < .15 else y
+                t = b.rng.random()
+                m = "tile-slate-pale" if t > (.75 if k == rows - 1 else .985) else "tile-slate-dark" if t < .2 else "tile-slate-soft" if t < .5 else "tile-slate"
+                b.face(m, f.p(x + .006, .012, z0), f.p(y - .006, .012, z0), f.p(y - .006, .012, z1), f.p(x + .006, .012, z1))
+                x = y
+
+
+def striped_kerb(b, w, line, piece=.75):
+    """Low kerb in black and yellow lengths, 0.15 m high."""
+    n = 0
+    for p, q in zip(line, line[1:]):
+        f = Wall(w.xy(*p), w.xy(*q))
+        k = max(1, round(f.L / piece))
+        for j in range(k):
+            b.box(("paint-kerb-yellow", "paint-kerb-black")[n % 2], f, f.L * j / k, f.L * (j + 1) / k, -.16, 0, 0, .15, "b" if j in (0, k - 1) else "blr")
+            n += 1
+
+
 def visitor_gate(b, plan):
-    """South gate, seen only from far inside: low dark metal leaves between plain posts, and no beam above them."""
-    w, (a, c) = plan["wall"], (plan["lanes"][0], plan["lanes"][-1])
-    for s in (a, c):
-        post(b, w, s, .35, .35, 2.5)
-        b.box("concrete-gate", w, s - .42, s + .42, -.42, .42, 2.5, 2.62, "")
-    width = (c - a) / 2 - .5
-    for hinge, side, angle in ((a + .45, 1, 88), (c - .45, -1, 83)):
-        leaf(b, w, hinge, side, width, math.radians(angle), 1.9)
+    """South gate, as filmed from University Road: bar gates between square white posts, a foot opening on the right,
+    no beam; low slate walls on both sides, a name board at the left post and three flagpoles behind the left wall."""
+    w, a, c = plan["wall"], plan["lanes"][0], plan["lanes"][-1]
+    h, m = 2.4, "plaster-gatepost"
+    mid = c - 1.32  # post between the road and the foot opening
+    for s, half in ((a + .1, .27), (mid, .18), (c - .02, .18)):
+        b.box(m, w, s - half, s + half, -.27, .27, 0, h, "b")
+        b.box("concrete-dark", w, s - half - .01, s + half + .01, -.28, .28, 0, .18, "tb")
+    # Two leaves of upright bars, each with a round plate near its free end, standing open along the road.
+    x0, x1 = a + .42, mid - .1
+    width = (x1 - x0) / 2 - .06
+    for hinge, side, angle in ((x0, 1, 87), (x1, -1, 92)):
+        t = math.radians(angle)
+        leaf(b, w, hinge, side, width, t, 2.1, "metal-bars", tips=True, back=-.3)
+        ds, dd = math.cos(t) * side, -math.sin(t)
+        f = Wall(w.xy(hinge, -.3), w.xy(hinge + ds, -.3 + dd))
+        ring = [(width * .86 + .21 * math.cos(k * math.pi / 6), 1.45 + .21 * math.sin(k * math.pi / 6)) for k in range(12)]
+        b.face("metal-dark", *(f.p(s, .035, z) for s, z in ring))
+        b.face("metal-dark", *(f.p(s, -.035, z) for s, z in ring[::-1]))
+    leaf(b, w, mid + .24, 1, c - mid - .5, math.radians(90), 2.1, "metal-bars", tips=True, back=-.3)
+    # Right wall: from the end post out to the corner of the boundary, round it, and on along University Road.
+    local = [((x - w.a[0]) * w.u[0] + (y - w.a[1]) * w.u[1], (x - w.a[0]) * w.n[0] + (y - w.a[1]) * w.n[1]) for x, y in plan["ring"]]
+    i = min(range(len(local)), key=lambda k: math.dist(local[k], (6, 23)))
+    k0, k1 = local[i], local[(i + 1) % len(local)]
+    u = unit(k0, k1)
+    out = (-u[1], u[0])  # towards the road
+    off, start = .52, (c - .3, .95)
+    road = lambda s, d=off: (k0[0] + u[0] * s + out[0] * d, k0[1] + u[1] * s + out[1] * d)
+    corner = (k0[0] - off, k0[1] + off)
+    v = unit(start, corner)
+    p, q, r = (corner[0] - v[0] * .8, corner[1] - v[1] * .8), road(.3), .8
+    bend = [tuple((1 - t) ** 2 * p[j] + 2 * t * (1 - t) * corner[j] + t * t * q[j] for j in (0, 1)) for t in (.25, .5, .75)]
+    end = 24.5
+    slate_wall(b, w, [start, p, *bend, q, road(end)], h)
+    f = Wall(w.xy(*start), w.xy(*p))  # sloping end next to the foot opening
+    P = f.p
+    b.face("tile-slate", P(-.5, 0, 0), P(0, 0, 0), P(0, 0, h))
+    b.face("tile-slate", P(0, -.27, 0), P(-.5, -.27, 0), P(0, -.27, h))
+    b.face("tile-slate-dark", P(-.5, -.27, 0), P(-.5, 0, 0), P(0, 0, h), P(0, -.27, h))
+    f = Wall(w.xy(*road(0)), w.xy(*road(end)))
+    for text, z, big, wide in (("NED UNIVERSITY", 1.34, .27, 2.5), ("OF", 1.0, .23, .36), ("ENGINEERING & TECHNOLOGY", .63, .25, 4.4), ("KARACHI", .28, .24, 1.25)):
+        letters(b, "metal-letter-gold", f, text, 7.4 - wide / 2, z, big * .86, .012, .04, fit=wide, gap=.24, space=.6)
+    gear(b, f, end - 2.6, 1.3, .62, .012)
+    # Lawn strip with a painted kerb in front of the wall on the road side.
+    lawn = [road(.6), road(1.2, 3.4), road(end, 3.4), road(end)]
+    b.polygon("lawn", geom.clean([w.xy(*x) for x in lawn]), .07)
+    striped_kerb(b, w, [lawn[0], lawn[1], lawn[2], lawn[3]])
+    # Left wall, lower, turning gently away from the gate; the board and the flagpoles.
+    left = [(a - 16.5, 3.4), (a - 11, 2.9), (a - 6.5, 1.9), (a - 3.2, .5)]
+    slate_wall(b, w, left, 1.5)
+    striped_kerb(b, w, [(a - 16.5, 5.4), (a - 10.6, 4.9), (a - 6, 3.9), (a - 2.6, 2.3)])
+    ground = [w.xy(*x) for x in left + [(a - 2.6, 2.15), (a - 6, 3.75), (a - 10.6, 4.75), (a - 16.5, 5.25)]]
+    b.polygon("lawn", geom.clean(ground), .07)
+    s, d = a - 1.35, .9
+    for x in (-.55, .55):
+        b.box("metal-white", w, s + x - .03, s + x + .03, d - .03, d + .03, 0, 2.05, "b")
+    b.box("metal-white", w, s - .58, s + .58, d - .02, d + .02, 1.18, 2.08, "")
+    b.box("paint-sign-green", w, s - .53, s + .53, d - .03, d + .03, 1.23, 2.03, "")
+    letters(b, "paint-white", w, "VISITORS", s - .46, 1.71, .16, d + .03, .006, fit=.92, gap=.24, sides=False)
+    letters(b, "paint-white", w, "GATE", s - .25, 1.38, .16, d + .03, .006, fit=.5, gap=.24, sides=False)
+    for x in (4.4, 5.7, 7.0):
+        b.box("concrete-raw", w, a - x - .18, a - x + .18, -.88, -.52, 0, .25, "b")
+        b.cylinder("metal-white", w.xy(a - x, -.7), .045, .25, 7.2, 7, r1=.03)
 
 
 def main():

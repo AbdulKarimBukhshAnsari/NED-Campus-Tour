@@ -104,7 +104,7 @@ const NEAR = 75, SHOWN = 6, KEPT = 20;
 
 /** Names on the buildings around the player. Each sits on the wall that faces the player. */
 /** Gates whose models carry their name in real letters. */
-const LETTERED = new Set(['gate-main', 'gate-ku']);
+const LETTERED = new Set(['gate-main', 'gate-south', 'gate-ku']);
 
 export class Signs {
   readonly group = new Group();

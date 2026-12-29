@@ -27,13 +27,23 @@
  },
  "gate-south": {
   "look": "seen",
-  "confidence": "likely",
+  "confidence": "confirmed",
   "evidence": [
+   "f4e_g_Fwg_4@11:01",
+   "f4e_g_Fwg_4@11:03",
+   "f4e_g_Fwg_4@11:05",
+   "9OZKAg5Oyrk@01:45",
+   "9OZKAg5Oyrk@01:51",
+   "9OZKAg5Oyrk@01:53",
    "tzpDhLtVKkI@08:49",
    "-PHchS8sGPg@06:20"
   ],
-  "shown": "Low dark metal leaves at road level and no beam or arch above them, seen from far inside only.",
-  "assumed": "Posts, sizes, the outer side. Kept plain: no close view was found, and no sign was read."
+  "shown": "Two leaves of light grey upright bars with a round plate on each, between square white posts; a narrow foot opening on the right; no beam. Walls of blue-grey slate on both sides, the left one lower. The right wall has the name in gold letters nearer the gate and a round crest at its far end. Lawn strips with black and yellow kerbs, a green board on white posts at the left, three flagpoles behind the left wall.",
+  "signs": [
+   "NED UNIVERSITY / OF / ENGINEERING & TECHNOLOGY / KARACHI",
+   "VISITORS GATE"
+  ],
+  "assumed": "Sizes. The mapped gate stands about 23 m back from the road corner, so the right wall first runs out to that corner and is longer than the real one. How far the left wall goes, where the letters sit along the wall, the pattern of the tiles. The crest is only its gear outline. The date palm is an environment object. The cream house, the hedge and the tent roof behind the walls are not modelled; people and security equipment are left out."
  },
  "gate-ku": {
   "look": "seen",
@@ -42,7 +52,7 @@
   "signs": [
    "NED University of Engineering & Technology"
   ],
-  "assumed": "That this gate is the one towards the University of Karachi: the video does not say so, it is the only other named gate seen. Sizes and the inner side.",
+  "assumed": "That this gate is the one towards the University of Karachi. Newer research (research/vlogs/south2.md) places the filmed gate on Abul Hasan Isphahani Road, well beyond our point, so its place and name may be wrong. Sizes and the inner side.",
   "evidence": [
    "iXk9HjFT96I@00:07"
   ]
