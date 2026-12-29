@@ -6,10 +6,10 @@
  */
 import { DataArrayTexture, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping } from 'three/webgpu';
 
-export const LAYERS = ['plaster', 'concrete', 'asphalt', 'paving', 'soil', 'turf', 'damage', 'slabs'] as const;
+export const LAYERS = ['plaster', 'concrete', 'asphalt', 'paving', 'soil', 'turf', 'damage', 'slabs', 'leaves'] as const;
 export type Layer = (typeof LAYERS)[number];
 /** Metres that one repeat of each layer covers. */
-export const METRES: Record<Layer, number> = { plaster: 2.2, concrete: 2.4, asphalt: 1.3, paving: 1.5, soil: 1.9, turf: 1.7, damage: 4, slabs: 8 };
+export const METRES: Record<Layer, number> = { plaster: 2.2, concrete: 2.4, asphalt: 1.3, paving: 1.5, soil: 1.9, turf: 1.7, damage: 4, slabs: 8, leaves: 2.2 };
 
 const N = 512, LAYER = N * N * 4;
 /** rgb: colour relative to the paint of the surface, 128 is unchanged. */
@@ -188,6 +188,23 @@ function paintAll() {
     if (joint) return { h: p * 0.5 - 0.35, c: [0.5 + p * 0.3 + t * 0.14, 0.47 + p * 0.29 + t * 0.12, 0.42 + p * 0.27 + t * 0.09], r: 0.88 };
     const v = 1 + tone * 0.09 + c7[i] * 0.05 + c16[i] * 0.04 + c110[i] * 0.03 + c256[i] * 0.025;
     return { h: c110[i] * 0.06 + c256[i] * 0.05, c: [v * (1 + tone * 0.015), v, v * (1 - tone * 0.02)], r: 0.78 + c16[i] * 0.07 };
+  });
+
+  // The skin of a clipped bush: overlapping small leaves, each folded along its middle, with dark gaps between them.
+  const cells = 36, spot = Float32Array.from({ length: cells * cells * 4 }, random);
+  paint('leaves', 1.5, i => {
+    const x = ((i % N) / N) * cells, y = (((i / N) | 0) / N) * cells, ix = x | 0, iy = y | 0;
+    let rank = 0, h = 0, v = 0.3, warm = 0;
+    for (let j = -1; j < 2; j++) for (let k = -1; k < 2; k++) {
+      const o = (((iy + j + cells) % cells) * cells + ((ix + k + cells) % cells)) * 4, a = spot[o] * 6.283, s = Math.sin(a), c = Math.cos(a);
+      const dx = x - ix - k - 0.2 - spot[o + 1] * 0.6, dy = y - iy - j - 0.2 - spot[o + 2] * 0.6, wide = (dx * c + dy * s) / 0.42, long = (dy * c - dx * s) / 0.88, order = 0.1 + spot[o + 3];
+      if (order <= rank || wide * wide + long * long > 1) continue;
+      rank = order;
+      h = order * 0.45 + Math.abs(wide) * 0.16 + long * (spot[o + 1] - 0.5) * 0.4;
+      v = 0.5 + order * 0.6 + (spot[o + 2] - 0.5) * 0.24 - (Math.abs(wide) < 0.09 ? 0.1 : 0);
+      warm = spot[o] - 0.5;
+    }
+    return { h, c: [v * (1 + warm * 0.24), v, v * (1 - warm * 0.2)], r: 0.72 };
   });
 
   // Damage is not a picture but three masks. r: a fine net of cracks. g: a few long cracks. b: flakes, to compare with a limit.

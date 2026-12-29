@@ -226,9 +226,8 @@ class SkyLightNode extends AnalyticLightNode<SkyLight> {
     context.lightingModel.indirectRadiance?.((direction: V3, roughness: F) => {
       const soft = shading.around(direction).div(Math.PI), edge = roughness.mul(0.5).add(0.02);
       const sharp = mix(vec3(shading.groundGlow), shading.clear(direction), smoothstep(edge.negate(), edge, direction.y)).toVar();
-      // Windows see the trees and buildings opposite, not a bare horizon: a dark, uneven line above the ground.
-      const uneven = sin(direction.x.mul(23).add(direction.z.mul(17))).mul(0.035), opposite = smoothstep(0.17, 0.06, direction.y.abs().add(uneven)).mul(smoothstep(0.3, 0.15, roughness)).mul(0.6);
-      sharp.mulAssign(opposite.oneMinus());
+      // Windows see the trees and buildings opposite, not a bare horizon: darker towards the level line. Rough surfaces skip it.
+      sharp.mulAssign(clamp(direction.y.abs().mul(4).add(roughness.mul(4)), 0.4, 1));
       return mix(sharp, soft, smoothstep(0.15, 0.75, roughness)).mul(open);
     }, builder);
   }

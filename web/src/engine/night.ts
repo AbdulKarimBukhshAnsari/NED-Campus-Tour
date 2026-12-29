@@ -32,7 +32,7 @@ export class NightLights {
   readonly map: DataTexture;
   /** Brightness of the lamps, 0 by day. */
   private power = uniform(0);
-  readonly lamp = vec3(...LAMP).mul(this.power).mul(0.95) as unknown as Node<'vec3'>;
+  readonly lamp = vec3(...LAMP).mul(this.power).mul(0.68) as unknown as Node<'vec3'>;
   private pixels = new Uint8Array(PIXELS * PIXELS * 2);
   private heads: Vector3[] = [];
   private lights: PointLight[] = [];
@@ -123,7 +123,7 @@ export class NightLights {
       // Dimmed to nothing before a lamp leaves the nearest few, so that no light jumps.
       const last = Math.min(34, near[NEAR_LAMPS]?.d ?? 34), fade = e ? Math.min(1, Math.max(0, (last - e.d) / 7)) : 0;
       if (e) l.position.copy(e.h).setY(e.h.y - 0.25);
-      l.intensity = 13 * fade * this.power.value;
+      l.intensity = 9.5 * fade * this.power.value;
     });
   }
 

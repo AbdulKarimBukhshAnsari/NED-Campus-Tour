@@ -13,7 +13,7 @@ import {
 } from 'three/tsl';
 import { colorStack, type Layer, LAYERS, METRES, reliefStack } from './textures';
 
-export const KIND = { plain: 0, plaster: 1, concrete: 2, glass: 3, metal: 4, wood: 5, roof: 6, leaf: 7, paving: 8, soil: 9, turf: 10, asphalt: 11, path: 12, court: 13, kerb: 14, brick: 15, slabs: 16, track: 17, hoops: 18, cricket: 19, sand: 20, lawn: 21 } as const;
+export const KIND = { plain: 0, plaster: 1, concrete: 2, glass: 3, metal: 4, wood: 5, roof: 6, leaf: 7, paving: 8, soil: 9, turf: 10, asphalt: 11, path: 12, court: 13, kerb: 14, brick: 15, slabs: 16, track: 17, hoops: 18, cricket: 19, sand: 20, lawn: 21, shrub: 22 } as const;
 export type Kind = (typeof KIND)[keyof typeof KIND];
 
 /** Names come from blender/lib/materials.py and the landmark scripts. Blender may add ".001". */
@@ -24,6 +24,7 @@ export function kindOf(name: string): Kind {
   if (/^(metal|gold|steel)/.test(n)) return KIND.metal;
   if (/^wood/.test(n)) return KIND.wood;
   if (/^roof/.test(n)) return KIND.roof;
+  if (/^leaf(-dark|-lime)?$/.test(n)) return KIND.shrub; // Clipped bushes. Palms, hedges, lawns and leaf cards have their own look.
   if (/leaf|lawn|hedge/.test(n)) return KIND.leaf;
   if (/paving/.test(n)) return KIND.paving;
   if (/^brick/.test(n)) return KIND.brick;
@@ -127,7 +128,8 @@ function makeFacade(moving: boolean) {
   const kind = floor(paint.w), seed = fract(paint.w).mul(97);
   const is = (k: number): F => step(kind.sub(k).abs(), 0.5) as unknown as F;
   const flat = step(0.7, n.y.abs());
-  const along = p.x.mul(n.z).sub(p.z.mul(n.x)).div(max(vec2(n.x, n.z).length(), 1e-3));
+  // Bushes are round, and on a ball the distance along the wall would swirl, so they are painted along x or z.
+  const shrub = is(KIND.shrub), along = mix(p.x.mul(n.z).sub(p.z.mul(n.x)).div(max(vec2(n.x, n.z).length(), 1e-3)), mix(p.x, p.z, step(n.z.abs(), n.x.abs())), shrub);
   const at = mix(vec2(along, p.y), p.xz, flat) as unknown as V2;
   const left = panel.x, right = panel.y, down = panel.z, up = panel.w;
 
@@ -150,15 +152,16 @@ function makeFacade(moving: boolean) {
   const lit = step(0.66, fract(other.mul(3.7).add(chance))).mul(nightfall).mul(wall);
 
   // Plaster and concrete have their own close-up detail; a paving slab on a roof or step uses the pavers.
-  const layer = is(KIND.concrete).mul(number('concrete')).add(is(KIND.paving).mul(number('paving'))).add(is(KIND.roof).add(is(KIND.kerb)).mul(number('concrete'))) as unknown as F;
-  const textured = is(KIND.plaster).add(is(KIND.concrete)).add(is(KIND.kerb)).add(is(KIND.paving)).add(is(KIND.roof)).add(is(KIND.brick)) as unknown as F;
+  const layer = is(KIND.concrete).mul(number('concrete')).add(is(KIND.paving).mul(number('paving'))).add(is(KIND.roof).add(is(KIND.kerb)).mul(number('concrete'))).add(shrub.mul(number('leaves'))) as unknown as F;
+  const textured = is(KIND.plaster).add(is(KIND.concrete)).add(is(KIND.kerb)).add(is(KIND.paving)).add(is(KIND.roof)).add(is(KIND.brick)).add(shrub) as unknown as F;
   const near = detail(at.div(METRES.plaster) as unknown as V2, layer);
 
   // How badly a place has been looked after. It changes slowly, so some walls are nearly clean and others are not.
-  const age = smoothstep(0.38, 0.66, noise(p.xz.div(97) as unknown as V2).r), hurt = damage(at.div(3.1) as unknown as V2);
+  const years = noise(p.xz.div(97) as unknown as V2).r, age = smoothstep(0.38, 0.66, years), hurt = damage(at.div(3.1) as unknown as V2);
   // Paint lost near the ground, where damp rises. On kerbs: from knocks and tyres.
   const flakes = hurt.z.add(cloud.r.sub(0.5).mul(0.5));
-  const worn = flakes.add(age.mul(0.34)).sub(0.17).sub(p.y.mul(0.24)) as unknown as F;
+  // The films show clean feet on nearly all walls, so only the few oldest places peel at all.
+  const worn = flakes.add(smoothstep(0.66, 0.76, years).mul(0.32)).sub(0.36).sub(p.y.mul(0.24)) as unknown as F;
   const peel = smoothstep(0.6, 0.63, worn).mul(is(KIND.plaster)).mul(wall).mul(moving ? 0 : 1) as unknown as F;
   const chip = smoothstep(0.65, 0.69, hurt.z.mul(0.75).add(blotch.r.mul(0.35)).add(smoothstep(0.1, 0.15, p.y).mul(0.05))).mul(is(KIND.kerb)) as unknown as F;
 
@@ -191,7 +194,7 @@ function makeFacade(moving: boolean) {
       // Bare cement where paint has come off, with a pale lip of old paint around it, and a damp band at the foot.
       c.assign(mix(c, vec3(0.3, 0.275, 0.235).mul(near.color).mul(blotch.r.mul(0.35).add(0.8)), peel.mul(0.88)));
       c.mulAssign(smoothstep(0.55, 0.6, worn).mul(peel.oneMinus()).mul(plaster).mul(wall).mul(0.14).add(1));
-      c.mulAssign(smoothstep(cloud.r.mul(0.9).add(0.1), 0, p.y).mul(plaster).mul(wall).mul(age).mul(0.32).oneMinus());
+      c.mulAssign(smoothstep(cloud.r.mul(0.9).add(0.1), 0, p.y).mul(plaster).mul(wall).mul(age).mul(0.22).oneMinus());
       // Kerbs: chipped paint, black rubber on the upper edge, sand at the foot.
       const kerb = is(KIND.kerb);
       c.assign(mix(c, vec3(0.31, 0.295, 0.265).mul(near.color), chip.mul(0.6)));
@@ -199,7 +202,7 @@ function makeFacade(moving: boolean) {
       c.assign(mix(c, DUST, smoothstep(blotch.r.mul(0.13).add(0.03), 0, p.y).mul(0.75).add(blotch.g.mul(0.2)).mul(kerb).min(1)));
     }
     // Uneven paint, then darker water marks that start under each ledge and thin out below it.
-    c.mulAssign(cloud.r.sub(0.5).mul(0.2).add(blotch.r.sub(0.5).mul(0.1)).add(grain.g.sub(0.5).mul(0.09)).mul(kind.min(1)).mul(plaster.mul(age.mul(0.4).sub(0.7)).add(1)).add(1));
+    c.mulAssign(cloud.r.sub(0.5).mul(0.2).add(blotch.r.sub(0.5).mul(0.1)).add(grain.g.sub(0.5).mul(0.09)).mul(kind.min(1)).mul(shrub.oneMinus()).mul(plaster.mul(age.mul(0.4).sub(0.7)).add(1)).add(1));
     const tall = smoothstep(0.7, 2, high).mul(wall);
     const under = down.div(1.1).negate().exp().mul(0.75).add(down.div(5).negate().exp().mul(0.35));
     // Water finds the same few ways down, so most of a wall stays clean.
@@ -221,6 +224,10 @@ function makeFacade(moving: boolean) {
     // Dust: thrown up from the ground, and lying on everything that is flat.
     const dust = smoothstep(cloud.r.mul(1.1).add(0.5), 0, p.y).mul(0.55).mul(wall).add(blotch.r.mul(0.3).mul(flat).mul(step(0, n.y))).mul(rough.add(metal.mul(0.4)).min(1)).mul(moving ? 0.35 : 1);
     c.assign(mix(c, DUST, dust));
+    // Bushes: lime ones calmed to the yellow-green of young leaves, undersides and the foot in their own shade.
+    const lime = smoothstep(0.12, 0.24, paint.r), young = blotch.g, clump = smoothstep(0.28, 0.68, blotch.r).mul(0.75).add(0.5);
+    const bush = mix(paint.rgb, vec3(0.128, 0.182, 0.036), lime).mul(mix(vec3(0.86, 0.97, 0.9), vec3(1.2, 1.08, 0.85), young)).mul(near.color).mul(clump).mul(smoothstep(-0.8, 0.6, n.y).mul(0.55).add(0.5));
+    c.assign(mix(c, bush, shrub));
     const inside = mix(paint.rgb.mul(0.45), cloth, curtain).mul(smoothstep(0, 0.3, drop).mul(0.45).add(0.55));
     c.assign(mix(c, mix(inside, vec3(0.3, 0.3, 0.29), frame), glass));
     return vec4(c, 1);
@@ -235,9 +242,12 @@ function makeFacade(moving: boolean) {
   m.metalnessNode = is(KIND.metal).mul(0.35);
 
   // Bumps: the slope of the noise, turned into the plane of the wall.
-  const slope = near.slope.mul(textured).mul(is(KIND.plaster).mul(-0.4).add(0.7)).add(grain.zw.sub(0.5).mul(is(KIND.wood).mul(0.4).add(is(KIND.leaf).mul(1.6)))) as unknown as V2;
+  const slope = near.slope.mul(textured).mul(is(KIND.plaster).mul(-0.4).add(shrub.mul(0.5)).add(0.7)).add(grain.zw.sub(0.5).mul(is(KIND.wood).mul(0.4).add(is(KIND.leaf).mul(1.6)))).add(blotch.zw.sub(0.5).mul(shrub.mul(2.4))) as unknown as V2;
   const side = mix(vec3(n.z, 0, n.x.negate()), vec3(1, 0, 0), flat), upward = mix(vec3(0, 1, 0), vec3(0, 0, 1), flat);
   if (!moving) {
+    // Uneven outline. The same place always moves the same way, so no seam opens.
+    const o = positionLocal, bumpy = fract(vec3(o.y.add(o.z), o.x.add(o.z), o.x.add(o.y)).mul(5.3)).sub(0.5).mul(0.11);
+    m.positionNode = o.add(bumpy.mul(shrub)) as unknown as typeof m.positionNode;
     const world = normalWorldGeometry.add(side.mul(slope.x)).add(upward.mul(slope.y)).add(tilt.mul(is(KIND.glass))).normalize();
     m.normalNode = (cameraViewMatrix as unknown as { mul(v: unknown): V4 }).mul(vec4(world, 0)).xyz.normalize();
   }
