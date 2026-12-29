@@ -183,13 +183,66 @@ def extract(osm_path, ov_path, out):
 
 
 # ---------- buildings ----------
-# Missing from the footprint data, shown on the NED campus map between buildings that are mapped.
-# (id, name, kind, centre, half length along the campus grid, half width, levels, height)
-PLACED = [
-    ('auditorium', 'Main Auditorium', 'landmark', (-87, -66), 15, 10, 1, 9),
-    ('electrical', 'Department of Electrical Engineering', 'department', (-110, -66), 22, 5, 2, 8),
-    ('mechanical', 'Department of Mechanical Engineering', 'department', (-139, -77), 22, 6, 2, 8),
+# Missing from the footprint data. Outlines were measured in aerial video against neighbours with real footprints, to
+# about 3 m: see research/vlogs/plaza.md. (id, name, kind, outline, levels, height)
+MEASURED = [
+    ('auditorium', 'Main Auditorium', 'landmark', [(-93.5, -92.4), (-79.9, -89.1), (-76.5, -86.9), (-68.0, -75.9), (-71.2, -70.9), (-86.7, -56.6), (-103.5, -67.5), (-96.7, -87.5)], 2, 11.5),
+    ('electrical', 'Department of Electrical Engineering', 'department', [(-107.6, -97.4), (-97.7, -91.1), (-112.5, -66.2), (-123.7, -68.2)], 2, 8),
+    ('classrooms-a2', 'Classroom row A, rear (name not confirmed)', 'lecture', [(-114.7, -67.6), (-105.1, -63.3), (-120.8, -35.9), (-130.9, -42.6)], 2, 8),
+    ('mechanical', 'Department of Mechanical Engineering', 'department', [(-124.5, -107.7), (-114.8, -101), (-129.5, -76.7), (-140.5, -83.1)], 1, 5),
+    ('classrooms-b2', 'Classroom row B, rear (name not confirmed)', 'lecture', [(-132.7, -76.8), (-122.3, -71), (-139.1, -46.8), (-148.1, -52.4)], 1, 5),
+    ('classrooms-c1', 'Classroom row C, front (name not confirmed)', 'lecture', [(-141.4, -118.4), (-131, -111.9), (-145.3, -88.3), (-157.2, -91)], 1, 5),
+    ('classrooms-c2', 'Classroom row C, rear (name not confirmed)', 'lecture', [(-147.3, -89), (-138.1, -83.2), (-152.3, -59.8), (-162, -66.1)], 1, 5),
+    ('lecture-hall-1', 'Eight-sided hall 1 (name not confirmed)', 'lecture', [(-167.5, -84.9), (-157.6, -86.7), (-153.5, -82.7), (-156.8, -74.8), (-166.3, -73.4), (-170.4, -79.4)], 1, 6),
+    ('lecture-hall-2', 'Eight-sided hall 2 (name not confirmed)', 'lecture', [(-182.3, -61), (-168.1, -56.1), (-174.7, -45.7), (-185.9, -50.2)], 1, 6),
+    ('atm-habib-metro', 'Habib Metro ATM', 'service', [(-261.5, 34), (-258.5, 34), (-258.5, 38), (-261.5, 38)], 1, 3),
+    ('electronic-west', 'Department of Electronic Engineering, west link', 'department', [(-38.8, 152.5), (-23.3, 126.3), (-15.6, 131.1), (-31.0, 157.4)], 3, 11.4),
+    ('electronic-spine', 'Department of Electronic Engineering, middle link', 'department', [(-19.5, 171.3), (-11.7, 173.4), (10.0, 132.8), (9.3, 124.6)], 2, 7),
+    ('electronic-north', 'Department of Electronic Engineering, north range', 'department', [(-13.1, 174.2), (14.4, 191.5), (20.0, 182.5), (-7.7, 164.7)], 2, 8),
+    ('textile-west', 'Department of Textile Engineering, west link', 'department', [(14.4, 112.1), (20.7, 115.7), (29.4, 101.7), (24.8, 95.7)], 3, 11.4),
+    ('textile-east', 'Department of Textile Engineering, east wing', 'department', [(35.8, 127.4), (41.3, 131.3), (66.6, 87.0), (60.7, 81.6)], 3, 11.4),
+    ('automotive-south', 'Department of Automotive and Marine Engineering, south wing', 'department', [(17.0, 60.0), (28.5, 67.5), (44.0, 37.5), (34.0, 30.5)], 2, 8),
+    ('central-store-ruin', 'Roofless frame beside the Central Store', 'other', [(62, 7), (88, 27), (85, 36), (59, 20)], 1, 4),
+    ('library-kiosk', 'Library car park kiosk', 'service', [(-248.5, 99.5), (-243.5, 99.5), (-243.5, 104.5), (-248.5, 104.5)], 1, 3.5),
 ]
+# The ones not measured for plaza.md: west.md, avenue.md and departments.md, placed by eye against their neighbours.
+MEASURED_FROM = {
+    "atm-habib-metro": [
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=386s",
+        "https://www.youtube.com/watch?v=-PHchS8sGPg&t=393s"
+    ],
+    "library-kiosk": [
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=370s",
+        "https://www.youtube.com/watch?v=0m3t1RFEv78&t=314s"
+    ],
+    "central-store-ruin": [
+        "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=5s",
+        "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=14s"
+    ],
+    "electronic-west": ["https://www.youtube.com/watch?v=6c4yF5992KE&t=263s", "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=29s"],
+    "electronic-spine": ["https://www.youtube.com/watch?v=6c4yF5992KE&t=263s", "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=38s"],
+    "electronic-north": ["https://www.youtube.com/watch?v=6c4yF5992KE&t=263s", "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=38s"],
+    "textile-west": ["https://www.youtube.com/watch?v=iaAcPn-oGZE&t=558s", "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=550s"],
+    "textile-east": ["https://www.youtube.com/watch?v=6c4yF5992KE&t=263s", "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=23s"],
+    "automotive-south": ["https://www.youtube.com/watch?v=6c4yF5992KE&t=263s", "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=29s"]}
+# Footprints that the same videos show to have another shape: eight-sided halls about 14 m across, and labs drawn too long.
+EIGHT_SIDED = {'cis-lecture-hall': 7.5, 'electrical-lecture-hall': 7}
+ROUND = {'building-09': ((-66, -253), 9.5)}      # drum of the unfinished block
+RESHAPED = {'environmental-2': [(-88.6, 187.6), (-72.5, 161.0), (-64.8, 165.7), (-75.8, 183.8), (-64.8, 190.6), (-43.8, 156.6), (-36.1, 161.3), (-62.2, 203.9)], 'telecom-labs': [(-89.7, 23.5), (-72.5, 35.3), (-84.9, 53.8), (-102.2, 43.2)], 'building-21': [(-258, -92), (-249, -105), (-242, -119), (-232, -131), (-220, -131), (-213, -124), (-225, -117), (-228, -112), (-229, -106), (-239, -97), (-250, -86)], 'humanities': [(-233, -93), (-230, -100), (-223, -109), (-214, -112), (-205, -108), (-212, -92), (-218, -86), (-227, -86)]}
+# In the footprint data, but not buildings: the plaza fountain, two covered walks, a clipped hedge and the cricket nets (20).
+# 17 is the open car shade beside CIS, 19 is part of the Electronic north range, and 35 and 49 are bare ground in every aerial.
+# 27 and 28 are parts of the long block that is now building-21.
+NOT_BUILDINGS = {'building-17', 'building-19', 'building-35', 'building-49', 'building-20', 'building-27', 'building-28', 'building-22', 'building-31', 'building-36', 'building-41'}
+EXTRA_AREAS = [('dms-garden', 'grass', [(80, 2), (70, -5), (64, -13), (63, -21), (66, -28), (71, -36), (82, -30), (90, -13)]), ('admin-lawn', 'grass', [(-275, 21), (-267, -6), (-253, -26), (-243, -19), (-262, 22)]), ('stem-lawn', 'grass', [(-235, -13), (-225, -29), (-212, -18), (-223, 0)]), ('west-car-park', 'parking', [(-376, 67), (-353, 30), (-320, 51), (-308, 93), (-320, 112)])]
+# Main doors seen in videos: (point near the door, where it is seen).
+VIDEO_DOORS = {'sports-cafeteria': ((83, -31), 'https://www.youtube.com/watch?v=eAmoM-ba8C4&t=5s'), 'library': ((-242, 52), 'https://www.youtube.com/watch?v=tzpDhLtVKkI&t=388s'), 'auditorium': ((-78.2, -88), 'https://www.youtube.com/watch?v=6c4yF5992KE&t=73s')}
+# The yard road is mapped through the Automotive south wing, but the aerials show no gap there, so it ends on both sides of it.
+STOPS_AT = {1342260051: 'automotive-south'}
+# Tall halls with a single storey.
+SEEN_HEIGHT = {'textile-labs-1': 8, 'textile-labs-2': 8}
+# Road widths in metres, scaled from the HPCC footprint in aerial video: the avenue north-west of the roundabout and the road behind HPCC.
+SEEN_WIDTH = {182032258: 11, 996232821: 7}
+PLAZA = [(-91, -97), (-55, -73), (-22, -119), (-60, -141)]
 GRID = (0.532, -0.847)      # direction of the building rows, along the main circular road
 
 
@@ -210,18 +263,30 @@ def make_buildings(raw, names, osm_levels):
             note += (' Floor count is from %s.' % (n.get('levelsFrom', 'the student handbook') if n['levels'] else 'OpenStreetMap')) + ' Height is assumed.'
         else: note += ' Floors and height are assumed.'
         if n['merge']: fp = fp if area(fp) > 0 else fp[::-1]
-        out.append({'id': n['id'], 'name': n['name'], 'kind': n['kind'], 'footprint': fp, 'levels': lv, 'height': round(h, 1),
+        out.append({'id': n['id'], 'name': n['name'], 'kind': n['kind'], 'footprint': fp, 'levels': lv, 'height': SEEN_HEIGHT.get(n['id'], round(h, 1)),
                     'entrances': [], 'confidence': {'position': n['position'], 'look': LOOK.get(n['id'], 'approximate')},
                     'sources': src + n['sources'], 'note': note + ' Entrance is assumed.'})
-    u, v = GRID, (-GRID[1], GRID[0])
-    for i, name, kind, c, a, b, lv, h in PLACED:
-        shape = [(-a, -b), (a, -b * .55), (a, b * .55), (-a, b)] if i == 'auditorium' else [(-a, -b), (a, -b), (a, b), (-a, b)]
-        fp = [(c[0] + s * u[0] + t * v[0], c[1] + s * u[1] + t * v[1]) for s, t in shape]
-        out.append({'id': i, 'name': name, 'kind': kind, 'footprint': fp if area(fp) > 0 else fp[::-1], 'levels': lv, 'height': h,
-                    'entrances': [], 'confidence': {'position': 'approximate', 'look': LOOK.get(i, 'approximate')},
-                    'sources': ['https://www.neduet.edu.pk/campus-map'],
-                    'note': 'No open footprint exists. The position is estimated from its neighbours on the NED campus map and the '
-                            'outline is a placeholder, so size, shape and height are all guesses. Entrance is assumed.'})
+    out = [b for b in out if b['id'] not in NOT_BUILDINGS]
+    for b in out:
+        if b['id'] in EIGHT_SIDED:
+            x, y = (sum(p[k] for p in b['footprint']) / len(b['footprint']) for k in (0, 1))
+            r, t0 = EIGHT_SIDED[b['id']] / math.cos(math.pi / 8), math.atan2(GRID[1], GRID[0]) + math.pi / 8
+            b['footprint'] = [(x + r * math.cos(t0 + k * math.pi / 4), y + r * math.sin(t0 + k * math.pi / 4)) for k in range(8)]
+        elif b['id'] in ROUND:
+            (x, y), r = ROUND[b['id']]
+            b['footprint'] = [(x + r * math.cos(k * math.pi / 8), y + r * math.sin(k * math.pi / 8)) for k in range(16)]
+        elif b['id'] in RESHAPED: b['footprint'] = list(RESHAPED[b['id']])
+        else: continue
+        if area(b['footprint']) < 0: b['footprint'].reverse()
+        b['note'] += ' The outline was corrected from aerial video.'
+    for i, name, kind, fp, lv, h in MEASURED:
+        out.append({'id': i, 'name': name, 'kind': kind, 'footprint': list(fp) if area(fp) > 0 else list(fp)[::-1], 'levels': lv, 'height': h,
+                    'entrances': [], 'confidence': {'position': 'likely', 'look': LOOK.get(i, 'approximate')},
+                    'sources': MEASURED_FROM.get(i) or ['https://www.neduet.edu.pk/campus-map', 'https://www.youtube.com/watch?v=6c4yF5992KE&t=260s',
+                                                        'https://www.youtube.com/watch?v=V6_uXQGVT2Q&t=262s'],
+                    'note': ('Placed from video against its neighbours; size and height are estimates.' if i in MEASURED_FROM else
+                             'Outline measured in aerial video to about 3 m. Height is an estimate.')
+                            + (' Which department uses it is not confirmed.' if kind in ('department', 'lecture') and i not in MEASURED_FROM else '') + ' Entrance is assumed.'})
     # neighbours that overlap slightly: trim the less certain one
     rank = {'confirmed': 0, 'likely': 1, 'approximate': 2}
     out.sort(key=lambda b: (rank[b['confidence']['position']], b['id'].startswith('building-'), -area(b['footprint'])))
@@ -279,6 +344,14 @@ class Graph:
             for b, w in A[a]:
                 if d + w < D.get(b, 1e9): D[b] = d + w; heapq.heappush(q, (d + w, b))
         return D
+
+
+def tidy_line(line):
+    """the same line without points that lie on a straight part"""
+    out = [line[0]]
+    for a, b in zip(line[1:], line[2:]):
+        if dist(out[-1], a) > .01 and pt_seg(a, out[-1], b)[0] > .02: out.append(a)
+    return out + [line[-1]]
 
 
 def clip_line(line, ring):
@@ -379,12 +452,25 @@ def build(rawdir):
                 elif runs[-1]: runs.append([])
             pieces = [r for r in runs if r]
         else: pieces = clip_line(line(way[i]), ring)
+        if i in STOPS_AT:
+            wall, cut = next(b['footprint'] for b in blds if b['id'] == STOPS_AT[i]), []
+            for pts in pieces:
+                run = []
+                for a, b in zip(pts, pts[1:]):
+                    n = max(1, math.ceil(dist(a, b) / .5))
+                    for k in range(n + 1):
+                        q = lerp(a, b, k / n)
+                        if seg_poly(q, q, wall) > 3: run.append(q)
+                        elif run: cut.append(run); run = []
+                cut.append(run)
+            pieces = [tidy_line(c) for c in cut if len(c) > 1]
         for n, pts in enumerate(pieces):
             if sum(dist(a, b) for a, b in zip(pts, pts[1:])) < 3: continue
             pts = [rnd(p) for p in pts]
             gap = min(seg_poly(a, b, o['footprint']) for a, b in zip(pts, pts[1:]) for o in blds)
-            w = min(ROAD_WIDTH[kind], math.floor(max(0, gap - .2) * 20) / 10)
-            if w < ROAD_WIDTH[kind]:
+            wide = SEEN_WIDTH.get(i, ROAD_WIDTH[kind])
+            w = min(wide, math.floor(max(0, gap - .2) * 20) / 10)
+            if w < wide:
                 near = min(blds, key=lambda o: min(seg_poly(a, b, o['footprint']) for a, b in zip(pts, pts[1:])))
                 print('road', i, kind, 'narrowed to', w, 'by', near['id'], round(gap, 1))
             roads.append({'id': 'osm-%d%s' % (i, '' if len(pieces) == 1 else '-%d' % (n + 1)),
@@ -450,8 +536,9 @@ def build(rawdir):
             n = ((c[1] - a[1]) / l, -(c[0] - a[0]) / l)      # outward, footprint is counter-clockwise
             m = lerp(a, c, .5)
             cost = 1e6
-            if b['id'] in doors:
-                m = lerp(a, c, pt_seg(doors[b['id']][0][0], a, c)[1]); cost = pt_seg(doors[b['id']][0][0], a, c)[0] * 100
+            at = VIDEO_DOORS[b['id']][0] if b['id'] in VIDEO_DOORS else doors[b['id']][0][0] if b['id'] in doors else None
+            if at:
+                m = lerp(a, c, pt_seg(at, a, c)[1]); cost = pt_seg(at, a, c)[0] * 100
             door, out = (m[0] + .6 * n[0], m[1] + .6 * n[1]), (m[0] + 2.2 * n[0], m[1] + 2.2 * n[1])
             others = [o['footprint'] for o in blds if o is not b]
             if not gr.clear(door, door, .5) or any(seg_poly(door, out, o) < .5 for o in others): continue
@@ -469,7 +556,8 @@ def build(rawdir):
         door = rnd(door)
         join(trace(prev, hit), door)
         b['entrances'] = [{'id': b['id'] + '-main', 'x': door[0], 'y': door[1], 'node': G.node(door)}]
-        if b['id'] in doors:
+        if b['id'] in VIDEO_DOORS: b['sources'].append(VIDEO_DOORS[b['id']][1])
+        elif b['id'] in doors:
             b['sources'].append('osm:node/%d' % doors[b['id']][0][1])
             b['note'] = b['note'].replace(' Entrance is assumed.', ' Entrance position is from OpenStreetMap.')
 
@@ -516,7 +604,8 @@ def build(rawdir):
         roads.append({'id': 'approx-path-%03d' % n, 'kind': 'path', 'width': min(2.0, max(.8, math.floor(gap * 20 - 1) / 10)), 'points': pts})
 
     # areas
-    areas, used = [], set()
+    areas, used = [{'id': 'auditorium-plaza', 'kind': 'plaza', 'polygon': PLAZA if area(PLAZA) > 0 else PLAZA[::-1]}], set()
+    areas += [{'id': i, 'kind': k, 'polygon': p if area(p) > 0 else p[::-1]} for i, k, p in EXTRA_AREAS]
     named = {182031656: 'football-ground', 363334341: 'cricket-ground', 182032120: 'sports-court', 383739782: 'ned-ground',
              996232815: 'parking-civil-labs', 996232820: 'parking-library'}
     for i in sorted(way):

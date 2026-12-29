@@ -97,17 +97,18 @@
         "END"
       ],
       "type": "department",
-      "buildingId": "environmental-1",
+      "buildingId": "environmental-2",
       "floor": null,
       "room": null,
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
         "https://end.neduet.edu.pk/",
         "https://www.neduet.edu.pk/faculties_and_departments",
-        "https://www.neduet.edu.pk/campus-map"
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.youtube.com/watch?v=6c4yF5992KE&t=263s"
       ],
-      "checked": "2026-12-26",
-      "note": "Two blocks are matched to number 20. The office block is not confirmed."
+      "checked": "2026-12-27",
+      "note": "Its name board stands at the avenue corner of this block. The office room is not confirmed."
     },
     {
       "id": "dept-electrical",
@@ -162,17 +163,18 @@
         "TE Telecom"
       ],
       "type": "department",
-      "buildingId": "telecom-labs",
+      "buildingId": "electronic-2",
       "floor": null,
       "room": null,
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
         "https://tcd.neduet.edu.pk/",
         "https://www.neduet.edu.pk/faculties_and_departments",
-        "https://www.neduet.edu.pk/campus-map"
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=537s"
       ],
-      "checked": "2026-12-26",
-      "note": "The campus map only names the Telecom labs (19B). The department office is not confirmed."
+      "checked": "2026-12-27",
+      "note": "Its sign is on the south-west end of this block, facing the car yard. Its labs are in a separate block (19B). The office room is not confirmed."
     },
     {
       "id": "dept-cis",
@@ -235,17 +237,18 @@
         "BE Software"
       ],
       "type": "department",
-      "buildingId": null,
+      "buildingId": "it-department",
       "floor": null,
       "room": null,
-      "confidence": "approximate",
+      "confidence": "likely",
       "sources": [
         "https://se.neduet.edu.pk/",
         "https://www.neduet.edu.pk/faculties_and_departments",
-        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Orientation%20Sessions%20Detail%202026.pdf"
+        "https://www.neduet.edu.pk/sites/default/files/users/student_affairs/Orientation%20Sessions%20Detail%202026.pdf",
+        "https://www.youtube.com/watch?v=sWTYJgzXAvs&t=152s"
       ],
-      "checked": "2026-12-26",
-      "note": "On the main campus, but its building is not confirmed. Ask at the department or check your timetable. It is not on the campus map. In timetables \"SE\" can also mean Second Year."
+      "checked": "2026-12-27",
+      "note": "A department video goes into this block and up to its upper floors. The office room is not confirmed. In timetables \"SE\" can also mean Second Year."
     },
     {
       "id": "dept-mechanical",
@@ -447,17 +450,17 @@
         "DPH"
       ],
       "type": "department",
-      "buildingId": null,
+      "buildingId": "petroleum-2",
       "floor": null,
       "room": null,
-      "confidence": "approximate",
+      "confidence": "likely",
       "sources": [
         "https://dph.neduet.edu.pk/",
         "https://www.neduet.edu.pk/faculties_and_departments",
         "https://dph.neduet.edu.pk/contact-us"
       ],
-      "checked": "2026-12-26",
-      "note": "The department gives its address as the Capt. Naseem-ul-Haque Academic Block. Where that block stands on the map is not confirmed."
+      "checked": "2026-12-27",
+      "note": "The department gives its address as the Capt. Naseem-ul-Haque Academic Block, and that name is on the wall of this building. The office room is not confirmed."
     },
     {
       "id": "dept-chemistry",
@@ -469,17 +472,18 @@
         "Kemia"
       ],
       "type": "department",
-      "buildingId": null,
+      "buildingId": "csit-offices",
       "floor": null,
       "room": null,
-      "confidence": "approximate",
+      "confidence": "likely",
       "sources": [
         "https://dcy.neduet.edu.pk/",
         "https://www.neduet.edu.pk/faculties_and_departments",
-        "https://fed.neduet.edu.pk/sites/default/files/TT_Fall26/FE-16sept26.pdf"
+        "https://fed.neduet.edu.pk/sites/default/files/TT_Fall26/FE-16sept26.pdf",
+        "https://www.youtube.com/watch?v=b0wV7BCQTac&t=59s"
       ],
-      "checked": "2026-12-26",
-      "note": "A 2026 timetable puts Chemistry in the Capt. Naseem-ul-Haq Building. Where that block stands on the map is not confirmed."
+      "checked": "2026-12-27",
+      "note": "Its board hangs over the north-west door, beside Mathematics. A 2026 timetable puts Chemistry classes in the Capt. Naseem-ul-Haque Academic Block, so check your timetable."
     },
     {
       "id": "dept-mathematics",
@@ -492,18 +496,19 @@
         "Computational Finance"
       ],
       "type": "department",
-      "buildingId": "csit",
+      "buildingId": "csit-offices",
       "floor": null,
       "room": null,
-      "confidence": "approximate",
+      "confidence": "likely",
       "sources": [
         "https://dmt.neduet.edu.pk/",
         "https://www.neduet.edu.pk/faculties_and_departments",
         "https://www.neduet.edu.pk/campus-map",
-        "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=104s"
+        "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=104s",
+        "https://www.youtube.com/watch?v=b0wV7BCQTac&t=59s"
       ],
-      "checked": "2026-12-26",
-      "note": "The printed campus board lists it with Computer Science and IT. The board is old, so it may have moved."
+      "checked": "2026-12-27",
+      "note": "Its board hangs over the north-west door, reached by the covered walk. The office room is not confirmed."
     },
     {
       "id": "dept-economics-management",
@@ -516,17 +521,18 @@
         "Economics and Finance"
       ],
       "type": "department",
-      "buildingId": null,
+      "buildingId": "environmental-1",
       "floor": null,
       "room": null,
-      "confidence": "approximate",
+      "confidence": "likely",
       "sources": [
         "https://emd.neduet.edu.pk/",
         "https://www.neduet.edu.pk/faculties_and_departments",
-        "https://www.neduet.edu.pk/campus-map"
+        "https://www.neduet.edu.pk/campus-map",
+        "https://www.youtube.com/watch?v=I1r23YNmXQs&t=3s"
       ],
-      "checked": "2026-12-26",
-      "note": "On the main campus, but its building is not confirmed. Ask at the department or check your timetable. The older campus map shows a \"Humanities and Management\" building (30); whether this department is there now is not confirmed."
+      "checked": "2026-12-27",
+      "note": "Likely the newer block beside Environmental Engineering. No sign could be read, so ask at the department or check your timetable."
     },
     {
       "id": "dept-english",
@@ -538,16 +544,17 @@
         "English Linguistics"
       ],
       "type": "department",
-      "buildingId": null,
+      "buildingId": "humanities",
       "floor": null,
       "room": null,
-      "confidence": "approximate",
+      "confidence": "confirmed",
       "sources": [
         "https://del.neduet.edu.pk/",
-        "https://www.neduet.edu.pk/faculties_and_departments"
+        "https://www.neduet.edu.pk/faculties_and_departments",
+        "https://www.youtube.com/watch?v=KzVWRctprKQ&t=1064s"
       ],
-      "checked": "2026-12-26",
-      "note": "On the main campus, but its building is not confirmed. Ask at the department or check your timetable."
+      "checked": "2026-12-27",
+      "note": "Its sign is over the porch of this building. The office room is not confirmed."
     },
     {
       "id": "dept-essential-studies",

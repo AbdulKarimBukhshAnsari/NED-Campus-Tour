@@ -206,11 +206,13 @@
    ],
    "merge": false,
    "position": "confirmed",
-   "levels": null,
+   "levels": 2,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=Pt_EgNgqbJM&t=78s"
    ],
-   "note": "Named in OpenStreetMap and on the NED campus map (5A)."
+   "note": "Named in OpenStreetMap and on the NED campus map (5A).",
+   "levelsFrom": "videos"
   },
   {
    "id": "csit-offices",
@@ -221,11 +223,13 @@
    ],
    "merge": false,
    "position": "confirmed",
-   "levels": null,
+   "levels": 3,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=Pt_EgNgqbJM&t=78s"
    ],
-   "note": "Named in OpenStreetMap. The NED campus map also places Maths and Basic Sciences around here (5)."
+   "note": "Named in OpenStreetMap. The NED campus map also places Maths and Basic Sciences around here (5).",
+   "levelsFrom": "videos"
   },
   {
    "id": "gymnasium",
@@ -321,11 +325,14 @@
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
+   "levels": 2,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=-PHchS8sGPg&t=377s",
+    "https://www.youtube.com/watch?v=-PHchS8sGPg&t=380s"
    ],
-   "note": "Matched to the numbered building on the NED campus map; not checked on site. (25)"
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (25)",
+   "levelsFrom": "videos"
   },
   {
    "id": "medical",
@@ -853,11 +860,12 @@
     "7JP9W4M7+6H4H"
    ],
    "merge": false,
-   "position": "approximate",
+   "position": "likely",
    "levels": 2,
    "sources": [
     "https://www.neduet.edu.pk/campus-map",
-    "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=5s"
+    "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=5s",
+    "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=19s"
    ],
    "note": "Position on the NED campus map only roughly agrees with this footprint. The map also puts an Automotive block (18A) beside it.",
    "levelsFrom": "videos"
@@ -871,11 +879,13 @@
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
+   "levels": 3,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=558s"
    ],
-   "note": "Matched to the numbered building on the NED campus map; not checked on site. (17)"
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (17)",
+   "levelsFrom": "videos"
   },
   {
    "id": "textile-2",
@@ -886,11 +896,13 @@
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
+   "levels": 3,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=6c4yF5992KE&t=263s"
    ],
-   "note": "Matched to the numbered building on the NED campus map; not checked on site. (17)"
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (17)",
+   "levelsFrom": "videos"
   },
   {
    "id": "textile-labs-1",
@@ -901,11 +913,13 @@
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
+   "levels": 1,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=23s"
    ],
-   "note": "Matched to the numbered building on the NED campus map; not checked on site. (17A)"
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (17A)",
+   "levelsFrom": "videos"
   },
   {
    "id": "textile-labs-2",
@@ -916,11 +930,13 @@
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
+   "levels": 1,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=23s"
    ],
-   "note": "Matched to the numbered building on the NED campus map; not checked on site. (17A)"
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (17A)",
+   "levelsFrom": "videos"
   },
   {
    "id": "petroleum-labs",
@@ -948,11 +964,13 @@
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
+   "levels": 3,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=eAmoM-ba8C4&t=22s"
    ],
-   "note": "Matched to the numbered building on the NED campus map; not checked on site. (16)"
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (16)",
+   "levelsFrom": "videos"
   },
   {
    "id": "petroleum-2",
@@ -981,11 +999,13 @@
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
+   "levels": 3,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=6c4yF5992KE&t=263s"
    ],
-   "note": "Matched to the numbered building on the NED campus map; not checked on site. (16)"
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (16)",
+   "levelsFrom": "videos"
   },
   {
    "id": "petroleum-4",
@@ -1011,26 +1031,30 @@
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
+   "levels": 3,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=6c4yF5992KE&t=263s"
    ],
-   "note": "Matched to the numbered building on the NED campus map; not checked on site. (19)"
+   "note": "Matched to the numbered building on the NED campus map; not checked on site. (19)",
+   "levelsFrom": "videos"
   },
   {
    "id": "electronic-2",
-   "name": "Department of Electronic Engineering, block 2",
+   "name": "Department of Telecommunications Engineering, in the Electronic block",
    "kind": "department",
    "records": [
     "7JP9W4M7+G8P7"
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
+   "levels": 3,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=537s"
    ],
-   "note": "Matched to the numbered building on the NED campus map; not checked on site. (19)"
+   "note": "Telecommunications sign read in video at the south-west end. The rest belongs to Electronic Engineering.",
+   "levelsFrom": "videos"
   },
   {
    "id": "electronic-labs",
@@ -1049,7 +1073,7 @@
   },
   {
    "id": "environmental-1",
-   "name": "Department of Environmental Engineering, block 1",
+   "name": "Economics and Management Sciences block (likely)",
    "kind": "department",
    "records": [
     "7JP9W4M7+J4WV"
@@ -1059,25 +1083,28 @@
    "levels": 3,
    "sources": [
     "https://www.neduet.edu.pk/campus-map",
-    "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=455s"
+    "https://www.youtube.com/watch?v=iaAcPn-oGZE&t=455s",
+    "https://www.youtube.com/watch?v=I1r23YNmXQs&t=3s"
    ],
-   "note": "Matched to the numbered building on the NED campus map; not checked on site. (20)",
+   "note": "Newer block beside Environmental. The name is judged from video, not from a sign that could be read.",
    "levelsFrom": "videos"
   },
   {
    "id": "environmental-2",
-   "name": "Department of Environmental Engineering, block 2",
+   "name": "Department of Environmental Engineering",
    "kind": "department",
    "records": [
     "7JP9W4M7+Q3C8"
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
+   "levels": 3,
    "sources": [
-    "https://www.neduet.edu.pk/campus-map"
+    "https://www.neduet.edu.pk/campus-map",
+    "https://www.youtube.com/watch?v=6c4yF5992KE&t=263s"
    ],
-   "note": "Matched to the numbered building on the NED campus map; not checked on site. (20)"
+   "note": "Name board read in video. Outline from aerial video, about 4 m error.",
+   "levelsFrom": "videos"
   },
   {
    "id": "dean-offices-1",
@@ -1270,12 +1297,14 @@
    ],
    "merge": false,
    "position": "confirmed",
-   "levels": null,
+   "levels": 2,
    "sources": [
     "https://www.neduet.edu.pk/campus-map",
-    "osm:node/4773096218"
+    "osm:node/4773096218",
+    "https://www.youtube.com/watch?v=mY6aSNUCQWc&t=1s"
    ],
-   "note": "Named in OpenStreetMap as a point next to this footprint and shown on the NED campus map (1)."
+   "note": "Named in OpenStreetMap as a point next to this footprint and shown on the NED campus map (1).",
+   "levelsFrom": "videos"
   },
   {
    "id": "bank-habib-metro",
@@ -1297,16 +1326,19 @@
   },
   {
    "id": "building-01",
-   "name": "Building 1 (name not confirmed)",
+   "name": "Walled yard beside the hostel (name not confirmed)",
    "kind": "other",
    "records": [
     "7JP9W4P7+38FJ"
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
-   "sources": [],
-   "note": "Next to the M.B.Q. Hostel; not on the NED campus map. Footprint is real data; name and use are unknown."
+   "levels": 1,
+   "sources": [
+    "https://www.youtube.com/watch?v=6c4yF5992KE&t=263s"
+   ],
+   "note": "Roofless or unfinished compound, seen from above.",
+   "levelsFrom": "videos"
   },
   {
    "id": "building-02",
@@ -1369,9 +1401,12 @@
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
-   "sources": [],
-   "note": "Between the two hostels; not on the NED campus map. Footprint is real data; name and use are unknown."
+   "levels": 3,
+   "sources": [
+    "https://www.youtube.com/watch?v=fB3mJHh6Yk4&t=131s"
+   ],
+   "note": "Between the two hostels; not on the NED campus map. Footprint is real data; name and use are unknown.",
+   "levelsFrom": "videos"
   },
   {
    "id": "building-06",
@@ -1388,42 +1423,50 @@
   },
   {
    "id": "building-07",
-   "name": "Building 7 (name not confirmed)",
+   "name": "Unfinished block (name not confirmed)",
    "kind": "other",
    "records": [
     "7JP9W4J7+6576"
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
-   "sources": [],
-   "note": "Not on the NED campus map, so probably newer than it. Footprint is real data; name and use are unknown."
+   "levels": 3,
+   "sources": [
+    "https://www.youtube.com/watch?v=-PHchS8sGPg&t=371s",
+    "https://www.youtube.com/watch?v=-PHchS8sGPg&t=374s"
+   ],
+   "note": "Raw concrete block under construction, seen in videos.",
+   "levelsFrom": "videos"
   },
   {
    "id": "building-08",
-   "name": "Building 8 (name not confirmed)",
+   "name": "Building under construction (name not confirmed)",
    "kind": "other",
    "records": [
     "7JP9W4M6+XGQ8"
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
-   "sources": [],
-   "note": "The NED campus map shows parking here, so it may be a parking shed. Footprint is real data; name and use are unknown."
+   "levels": 2,
+   "sources": [
+    "https://www.youtube.com/watch?v=6c4yF5992KE&t=263s"
+   ],
+   "note": "Unfinished concrete frame in the latest video that shows it. Its present state is not known.",
+   "levelsFrom": "videos"
   },
   {
    "id": "building-09",
-   "name": "Building 9 (name not confirmed)",
+   "name": "Unfinished block, round part (name not confirmed)",
    "kind": "other",
    "records": [
     "7JP9W4J7+44G5"
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
+   "levels": 3,
    "sources": [],
-   "note": "Not on the NED campus map, so probably newer than it. Footprint is real data; name and use are unknown."
+   "note": "Round drum of the same unfinished block, about 19 m across.",
+   "levelsFrom": "videos"
   },
   {
    "id": "building-10",
@@ -1573,16 +1616,19 @@
   },
   {
    "id": "building-21",
-   "name": "Building 21 (name not confirmed)",
+   "name": "Long block behind Humanities (name not confirmed)",
    "kind": "other",
    "records": [
     "7JP9W4J6+MCVX"
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
-   "sources": [],
-   "note": "Footprint is real data; name and use are unknown."
+   "levels": 2,
+   "sources": [
+    "https://www.youtube.com/watch?v=6c4yF5992KE&t=264s"
+   ],
+   "note": "Seen from the air only.",
+   "levelsFrom": "videos"
   },
   {
    "id": "building-22",
@@ -1635,22 +1681,29 @@
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
-   "sources": [],
-   "note": "Footprint is real data; name and use are unknown."
+   "levels": 2,
+   "sources": [
+    "https://www.youtube.com/watch?v=fB3mJHh6Yk4&t=127s"
+   ],
+   "note": "Footprint is real data; name and use are unknown.",
+   "levelsFrom": "videos"
   },
   {
    "id": "building-26",
-   "name": "Building 26 (name not confirmed)",
+   "name": "Library entrance wing",
    "kind": "other",
    "records": [
     "7JP9W4M6+8982"
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
-   "sources": [],
-   "note": "Footprint is real data; name and use are unknown."
+   "levels": 1,
+   "sources": [
+    "https://www.youtube.com/watch?v=6c4yF5992KE&t=89s",
+    "https://www.youtube.com/watch?v=-PHchS8sGPg&t=393s"
+   ],
+   "note": "Low wing that joins the library on the avenue side.",
+   "levelsFrom": "videos"
   },
   {
    "id": "building-27",
@@ -1748,16 +1801,20 @@
   },
   {
    "id": "building-34",
-   "name": "Building 34 (name not confirmed)",
-   "kind": "other",
+   "name": "NED Stationery Store",
+   "kind": "service",
    "records": [
     "7JP9W4J6+5VFF"
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
-   "sources": [],
-   "note": "The NED campus map shows a store near here. Footprint is real data; name and use are unknown."
+   "levels": 1,
+   "sources": [
+    "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=523s",
+    "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=502s"
+   ],
+   "note": "Named by its sign in video.",
+   "levelsFrom": "videos"
   },
   {
    "id": "building-35",
@@ -1852,16 +1909,20 @@
   },
   {
    "id": "building-42",
-   "name": "Building 42 (name not confirmed)",
-   "kind": "other",
+   "name": "Mech Corner canteen",
+   "kind": "food",
    "records": [
     "7JP9W4J6+JJ7F"
    ],
    "merge": false,
    "position": "likely",
-   "levels": null,
-   "sources": [],
-   "note": "Footprint is real data; name and use are unknown."
+   "levels": 1,
+   "sources": [
+    "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=448s",
+    "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=451s"
+   ],
+   "note": "Open-air canteen, seen in videos.",
+   "levelsFrom": "videos"
   },
   {
    "id": "building-43",
