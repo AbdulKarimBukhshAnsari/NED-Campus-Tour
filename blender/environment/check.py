@@ -70,12 +70,12 @@ def in_wall(p, q):
     return bool(r.any())
 
 
-def touched(q, roads, walls, ways, hits, slack=0, solid=0):
-    """Adds what the points q stand on to hits."""
+def touched(q, roads, walls, ways, hits, slack=0, solid=0, roof=False):
+    """Adds what the points q stand on to hits. roof: posts of a covered walk stand on the edge of the path itself, clear of its middle."""
     hits |= {w for p, w in walls if w not in hits and in_wall(p, q)}
     q = q[q[:, 2] < HEAD, :2]
     if len(q):
-        hits |= {w for a, b, h, w in roads if w not in hits and on_way(q, a, b, solid if solid and w.startswith("walkway") else h - slack)}
+        hits |= {w for a, b, h, w in roads if w not in hits and on_way(q, a, b, solid if solid and (w.startswith("walkway") or roof and w.startswith("path")) else h - slack)}
         hits |= {w for p, w in ways if w not in hits and on_way(q, p, p, 1.5)}
 
 
@@ -120,7 +120,7 @@ def main():
             flat = tris[:, :, :2].reshape(-1, 2)
             cx, cy = map(float, (flat.min(0) + flat.max(0)) / 2)
             wide, foot = (float(np.hypot(*(t[:, :, :2].reshape(-1, 2) - (cx, cy)).T).max(initial=0)) for t in (tris, low))
-            hits = set()
+            hits, roof = set(), name.startswith("prop-canopy")
             if wide < size:
                 cell = [near[int(cx // size) + i, int(cy // size) + j] for i in (-1, 0, 1) for j in (-1, 0, 1)]
                 paved = name.startswith("flat-") and "kerb" not in name
@@ -129,14 +129,14 @@ def main():
                 walls = {w: p for c in cell for p, w in c[1] if geom.inside(p, (cx, cy)) or geom.edge_dist(p, (cx, cy)) < wide}
                 if roads or ways or walls:
                     for q in points(tris if walls else low):
-                        touched(q, roads, [(p, w) for w, p in walls.items()], ways, hits, slack, solid)
+                        touched(q, roads, [(p, w) for w, p in walls.items()], ways, hits, slack, solid, roof)
             else:
                 for q in points(pieces(tris)):
                     cells, of = np.unique((q[:, :2] // size).astype(int), axis=0, return_inverse=True)
                     order = np.argsort(of, kind="stable")
                     for c, part in zip(cells, np.split(q[order], np.flatnonzero(np.diff(of[order])) + 1)):
                         if tuple(c) in near:
-                            touched(part, *near[tuple(c)], hits, slack, solid)
+                            touched(part, *near[tuple(c)], hits, slack, solid, roof)
             for h in hits:
                 bad[f"{name} on {h}"] += 1
     print("checked", dict(count))
@@ -171,4 +171,5 @@ def gate(name):
     return [(name, tris[tris[:, :, 2].max(1) > FLAT])]  # the gate stops lie flat in the road on purpose
 
 
-main()
+if __name__ == "__main__":
+    main()

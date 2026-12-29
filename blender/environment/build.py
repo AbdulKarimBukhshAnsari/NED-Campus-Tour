@@ -44,6 +44,7 @@ import glb  # noqa: E402
 import plants  # noqa: E402
 import props  # noqa: E402
 import sites  # noqa: E402
+import west  # noqa: E402
 from builder import Builder, Wall, edges  # noqa: E402
 from gates import LANE, POST, gate_plan  # noqa: E402
 
@@ -56,13 +57,14 @@ TRUNK = {"neem": .23, "gulmohar": .22, "ashoka": .12, "date-palm": .26, "coconut
 SHRUBS = ("bougainvillea", "round", "verge", "flower-bed", "bougainvillea-pink", "bougainvillea-white")
 AVENUE = ("osm-1042968598", "osm-1042968599")  # the two carriageways from the main gate to the roundabout
 WEST = "osm-182032320"  # the avenue past the library and the Medical Centre
+sites.KINDS |= west.KINDS
+sites.FLAT += west.FLAT
+sites.AWAY |= west.AWAY
 OPEN = ("auditorium-plaza", "dms-garden")  # areas that sites.py furnishes: no other plants or props there
-# How far steps, porches and terraces reach out of the footprint, in metres (blender/STATUS.md). Plants stay behind that.
-REACH = {"building-01": 2.9, "building-04": 1.5, "building-08": 2.9, "chemical": 4.5, "civil-1": 2.9, "electronic-labs": 2.9, "girls-gymnasium": 1.9, "gymnasium": 2.9, "humanities": 3.5, "materials": 2.1,
-         "metallurgy-1": 2.3, "polymer": 4.1, "sports-cafeteria": 2.4, "students-cafeteria": 5.9, "textile-labs-1": 2.9, "video-conferencing": 2.9}
 JUNCTION = (47, -24, 11.3)  # x, y, radius: open asphalt at the roundabout, as the app draws it
 SEEN_DOORS = {"textile": sites.TEXTILE_DOOR, "csit-offices": (20.3, -175.0)}  # doors in the films that the map has on another side
 FLOWERS = ("admin-block", "library", "mosque", "food-centre", "students-cafeteria", "auditorium", "medical", "cis-labs", "building-04")
+GATE_PALM = (20.2, -413.2)  # in front of the slate wall at the south gate, outside the boundary
 GOALS = [(339.4, -84.7), (362.4, -177.9)]
 FIELDS = [((-62, 222), 34)]  # (middle, reach) of open ground that the map does not mark as a lawn
 
@@ -96,8 +98,10 @@ class Space:
         self._add(JUNCTION[:2], JUNCTION[:2], JUNCTION[2], "road")
         self.areas = {k: [geom.clean(a["polygon"]) for a in layout["areas"] if a["kind"] == k] for k in ("grass", "sports", "parking", "plaza")}
         self.open = [geom.clean(a["polygon"]) for a in layout["areas"] if a["id"] in OPEN]
-        self.reach = [(p, REACH[b["id"]] - .5) for b, p in zip(layout["buildings"], self.buildings) if b["id"] in REACH]
         self.taken, self.fixed = {}, {}
+        with open(os.path.join(HERE, "porches.json"), encoding="utf-8") as f:  # steps, porches and gardens of the building models
+            for q in json.load(f):
+                self.fix(tuple(q), 1.4)
         self.wires = []
 
     def kept_out(self, q, room=0):
@@ -127,6 +131,10 @@ class Space:
         """Distance to the closest road or walkway edge (at most about 12 m away)."""
         return min((geom.seg_dist(q, a, b)[0] - h for a, b, h, k in self.cells.get((int(q[0] // 12), int(q[1] // 12)), ()) if k == kind), default=12)
 
+    def walkers(self, q):
+        """Distance to the closest line of the walkway graph."""
+        return min((geom.seg_dist(q, a, b)[0] for a, b, h, _ in self.cells.get((int(q[0] // 12), int(q[1] // 12)), ()) if h == .3), default=12)
+
     def building(self, q, reach=12):
         d = reach
         for p, (x0, y0, x1, y1) in zip(self.buildings, self.boxes):
@@ -135,7 +143,7 @@ class Space:
         return d
 
     def free(self, q, road, path, building, spacing, entrance=4, edge=2.0, sports=True, parking=True):
-        if self.kept_out(q, 1) or self.bumps(q) or any(geom.edge_dist(p, q) < o for p, o in self.reach) or not geom.inside(self.ring, q) or geom.edge_dist(self.ring, q) < edge:
+        if self.kept_out(q, 1) or self.bumps(q) or not geom.inside(self.ring, q) or geom.edge_dist(self.ring, q) < edge:
             return False
         if self.way(q, "road") < road or self.way(q, "path") < path or self.building(q) < building:
             return False
@@ -319,7 +327,7 @@ def avenue(layout, sc, sp, rng):
                 o, k = 3 + row + rng.uniform(-.1, .2), rng.uniform(.75, 1.25)
                 z = (q[0] + u[1] * o * s, q[1] - u[0] * o * s)
                 if rng.random() < chance and all(math.dist(z, e) > 5 for e in sp.entrances) and all(math.dist(z, g) > 20 for g in sp.gates) and \
-                        sp.clear(z, u, .55 * k, .55 * k, .58, .8, near=.75):
+                        sp.clear(z, u, .55 * k, .55 * k, .75, .8, near=.75):
                     sp.take(z, .9)
                     sc.put("verge", z, rng.uniform(0, 6.28), (k, k, k * rng.uniform(.8, 1.35)), tint(rng))
     for n, (q, u) in enumerate(walk(a, 1.35, 4)):
@@ -393,6 +401,10 @@ def place_sites(layout, sp, sc):
     sites.car_shade(mine, sp, rng)
     sites.hostel_lane(mine, sp, [tuple(p) for p in next(r for r in layout["roads"] if r["id"] == "osm-803327763")["points"]], rng)
     sites.textile_entrance(mine)
+    west.entrance(mine, sp, layout, walk, rng)
+    west.canteen(mine, layout, rng)
+    west.car_park_way(mine, sp, layout, walk)
+    mine.put("date-palm", GATE_PALM, 1, 1.05)
     sp.open += [geom.clean(q) for q in sites.courtyards(mine, sp, rng)]
     for q, u in walk(a, 27, 14):  # tall lamps on the median
         o, s = line_gap(q, c) / 2, median_side(q, u, c)
@@ -432,12 +444,20 @@ def boundary_wall(layout, sp):
             ok[i % size] = False
             i += ahead
             i %= size
-        while math.dist(marks[back][0], q0) < 7.5:
+        while math.dist(marks[back][0], q0) < plan["join"]:
             ok[back] = False
             back = (back - ahead) % size
         for m in (marks[i][0], marks[back][0]):
             s = LANE if side(m) > 0 else -LANE
-            pieces.append((gw.xy(s + math.copysign(POST * .5, s)), m))
+            p, start = gw.xy(s + math.copysign(POST * .5, s)), None
+            for q, _ in list(walk([p, m], .25)) + [(m, 0)]:  # open where a way crosses the short piece
+                free = sp.way(q, "path") > .5
+                if free and q != m:
+                    start = start or q
+                elif start:
+                    if math.dist(start, q) > .5:
+                        pieces.append((start, q))
+                    start = None
     # Join samples that follow each other on the same edge.
     run = None
     for good, (q, w, a, c) in zip(ok + [False], marks + [marks[0]]):
@@ -615,7 +635,7 @@ def export(layout, sp, sc, singles, shapes):
     for kind, copies in sorted(sc.copies.items()):
         if kind in plain:
             name, shape = plain[kind]
-            near.append(dict(name=name, mesh=shape.arrays(), copies=copies, double=kind in ("rubbish", "leaf-pile", "planter", "dustbin-drum", "pot", "clay-pot", "bowl", "ground-fence", "cage-net", "cage-top")))
+            near.append(dict(name=name, mesh=shape.arrays(), copies=copies, double=kind in ("rubbish", "leaf-pile", "planter", "dustbin-drum", "pot", "clay-pot", "bowl", "ground-fence", "mesh-fence", "yellow-shrub", "canteen-roof", "cage-net", "cage-top")))
             if kind == "lamp":
                 near.append(dict(name="prop-lamp-glow", mesh=plants.lamp(True).arrays(), copies=copies, glow=True))
             if kind == "lamp-double":

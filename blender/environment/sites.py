@@ -581,7 +581,7 @@ KINDS = {
     "display": (display_panel, "prop-display-panel"), "hoop": (hoop, "prop-hoop"), "bowl": (bowl, "prop-flower-bowl"), "pot": (pot, "prop-flower-pot"), "cart": (cart, "prop-old-cart"),
     "round-table": (round_table, "prop-round-table"), "seat": (curved_seat, "prop-curved-seat"), "stone-wall": (terrace_wall, "prop-stone-wall"), "dms-terrace": (dms_terrace, "flat-dms-terrace")}
 FLAT = ("court-round", "footpath", "garden-path", "pad", "chessboard", "colour-board", "dms-terrace")
-PLANT = {"clipped": (.78, .36), "round": (.45, .45), "flower-bed": (.5, .35), "bougainvillea-pink": (.6, .6), "bougainvillea-white": (.6, .6), "fan-palm": (.3, .3), "neem": (.3, .3), "young-tree": (.3, .3), "car-small": (1, 2.1), "car-sedan": (1, 2.2)}
+PLANT = {"verge": (.6, .6), "clipped": (.78, .36), "round": (.45, .45), "flower-bed": (.5, .35), "bougainvillea-pink": (.6, .6), "bougainvillea-white": (.6, .6), "fan-palm": (.3, .3), "neem": (.3, .3), "young-tree": (.3, .3), "car-small": (1, 2.1), "car-sedan": (1, 2.2)}
 AWAY = {"walk-roof": 3.4, "walk-roof-36": 3.4, "cage-top": 3.6, "cage-net": 3, "footpath": 1.25, "court-wall": 2}  # room for tree trunks
 paved = []  # polygons for paving.json
 
@@ -1018,7 +1018,7 @@ def settle(sp, mine, shapes, sc):
                         yield c[0] + co * x - si * y, c[1] + si * x + co * y
             why = "building" if any(sp.building(q, 1) < .06 for q in grid(box)) else ""
             if not why and low:
-                road, path = (.1, -99) if kind in FLAT else (-.1, .3) if kind.startswith("kerb") else (.05 if kind in ("bowl", "pot") else .2, .65)
+                road, path = (.1, -99) if kind in FLAT else (.2, -99) if kind == "canopy-post" else (-.1, .3) if kind.startswith("kerb") else (.05 if kind in ("bowl", "pot") else .2, .65)
                 for q in grid(low):
                     if sp.way(q, "road") < road and math.dist(q, ISLAND) > 2.3:
                         why = "road"
