@@ -13,7 +13,7 @@ import {
 } from 'three/tsl';
 import { colorStack, type Layer, LAYERS, METRES, reliefStack } from './textures';
 
-export const KIND = { plain: 0, plaster: 1, concrete: 2, glass: 3, metal: 4, wood: 5, roof: 6, leaf: 7, paving: 8, soil: 9, turf: 10, asphalt: 11, path: 12, court: 13, kerb: 14, brick: 15 } as const;
+export const KIND = { plain: 0, plaster: 1, concrete: 2, glass: 3, metal: 4, wood: 5, roof: 6, leaf: 7, paving: 8, soil: 9, turf: 10, asphalt: 11, path: 12, court: 13, kerb: 14, brick: 15, slabs: 16, track: 17, hoops: 18, cricket: 19, sand: 20, lawn: 21 } as const;
 export type Kind = (typeof KIND)[keyof typeof KIND];
 
 /** Names come from blender/lib/materials.py and the landmark scripts. Blender may add ".001". */
@@ -87,10 +87,15 @@ function detail(at: V2, layer: F) {
   const c = stackOf(colorStack), r = stackOf(reliefStack);
   return { color: c.rgb.mul(2).mul(r.a.div(0.86)) as unknown as V3, slope: r.xy.sub(0.502).mul(2) as unknown as V2, rough: r.z as F };
 }
+/** Metres. The outline on the map is narrower than a real 400 m track, so lanes and pitch are a little small. */
+const TRACK = { margin: 2.6, lane: 1.05, pitch: [26.4, 48] as [number, number] };
+const HOOPS = { length: 12.7, width: 7.2, apart: 8.3 };
 const number = (l: Layer) => LAYERS.indexOf(l);
 /** Masks from textures.ts. x: a net of fine cracks, y: long cracks, z: flakes. */
 const damage = (at: V2): V3 => (texture(colorStack, at) as unknown as { depth(l: unknown): V4 }).depth(number('damage')).rgb as unknown as V3;
 const DUST = vec3(0.4, 0.31, 0.2);
+/** Campus roads in the films: sun-bleached and full of dust, about as bright as the soil beside them and never blue. */
+const BLEACHED = vec3(0.262, 0.23, 0.192);
 
 /** A line of `width` metres that repeats every `every` metres. It fades instead of flickering when it gets too thin. */
 const seam = (at: F, every: number, width: number): F => {
@@ -104,11 +109,12 @@ const rim = (distance: F, width: number): F => {
 };
 
 /** Watered campus lawn, yellow-green to deep green, with a few worn spots. Also used by the grass blades, so that they match the ground they stand on. */
-export const turf = (xz: V2, base: V3): { color: V3; bare: F } => {
+/** `lawn` is 1 where gardeners water and cut the grass: greener, more even, hardly any bare soil. */
+export const turf = (xz: V2, base: V3, lawn: F = float(0) as unknown as F): { color: V3; bare: F } => {
   const wide = noise(xz.div(61)).r, mid = noise(xz.yx.div(17.3)).r, small = noise(xz.div(4.7)).r;
   const lush = clamp(wide.mul(0.9).add(mid.mul(0.6)).sub(0.45), 0, 1);
-  const bare = smoothstep(0.66, 0.86, mid.mul(0.62).add(small.mul(0.36)).add(wide.oneMinus().mul(0.22)));
-  const grass = mix(vec3(0.2, 0.235, 0.05), vec3(0.075, 0.165, 0.032), lush).mul(small.mul(0.5).add(0.75));
+  const bare = smoothstep(0.66, 0.86, mid.mul(0.62).add(small.mul(0.36)).add(wide.oneMinus().mul(0.22)).sub(lawn.mul(0.14)));
+  const grass = mix(vec3(0.115, 0.15, 0.034), vec3(0.042, 0.106, 0.02), max(lush, lawn.mul(small.mul(0.35).add(0.62)))).mul(small.mul(0.5).add(0.75));
   const tinted = mix(grass, base, 0.08);
   return { color: mix(tinted, vec3(0.3, 0.232, 0.152), bare.mul(0.7)), bare };
 };
@@ -152,11 +158,13 @@ function makeFacade(moving: boolean) {
   const age = smoothstep(0.38, 0.66, noise(p.xz.div(97) as unknown as V2).r), hurt = damage(at.div(3.1) as unknown as V2);
   // Paint lost near the ground, where damp rises. On kerbs: from knocks and tyres.
   const flakes = hurt.z.add(cloud.r.sub(0.5).mul(0.5));
-  const peel = smoothstep(0.6, 0.63, flakes.add(age.mul(0.16)).sub(p.y.mul(0.24))).mul(is(KIND.plaster)).mul(wall).mul(moving ? 0 : 1) as unknown as F;
-  const chip = smoothstep(0.5, 0.54, hurt.z.mul(0.75).add(blotch.r.mul(0.35)).add(smoothstep(0.1, 0.15, p.y).mul(0.05))).mul(is(KIND.kerb)) as unknown as F;
+  const worn = flakes.add(age.mul(0.34)).sub(0.17).sub(p.y.mul(0.24)) as unknown as F;
+  const peel = smoothstep(0.6, 0.63, worn).mul(is(KIND.plaster)).mul(wall).mul(moving ? 0 : 1) as unknown as F;
+  const chip = smoothstep(0.65, 0.69, hurt.z.mul(0.75).add(blotch.r.mul(0.35)).add(smoothstep(0.1, 0.15, p.y).mul(0.05))).mul(is(KIND.kerb)) as unknown as F;
 
   m.colorNode = Fn(() => {
-    const c = paint.rgb.mul(mix(vec3(1), near.color, textured)).toVar();
+    // Paint fills the pores of plaster, so from a few steps away a wall is one even colour.
+    const c = paint.rgb.mul(mix(vec3(1), near.color, textured.mul(is(KIND.plaster).mul(-0.55).add(1)))).toVar();
     const plaster = is(KIND.plaster), concrete = is(KIND.concrete), glass = is(KIND.glass), metal = is(KIND.metal), wood = is(KIND.wood), roof = is(KIND.roof), leaf = is(KIND.leaf), paving = is(KIND.paving);
     const brick = is(KIND.brick), rough = plaster.add(concrete).add(brick).min(1);
     // Brickwork: courses of 7.6 cm, every second one moved by half a brick. No two bricks were fired alike.
@@ -182,22 +190,23 @@ function makeFacade(moving: boolean) {
       c.assign(mix(c, vec3(0.2, 0.1, 0.045), drip.mul(smoothstep(0.06, 0, off)).mul(0.3)));
       // Bare cement where paint has come off, with a pale lip of old paint around it, and a damp band at the foot.
       c.assign(mix(c, vec3(0.3, 0.275, 0.235).mul(near.color).mul(blotch.r.mul(0.35).add(0.8)), peel.mul(0.88)));
-      c.mulAssign(smoothstep(0.55, 0.6, flakes.add(age.mul(0.16)).sub(p.y.mul(0.24))).mul(peel.oneMinus()).mul(plaster).mul(wall).mul(0.14).add(1));
+      c.mulAssign(smoothstep(0.55, 0.6, worn).mul(peel.oneMinus()).mul(plaster).mul(wall).mul(0.14).add(1));
       c.mulAssign(smoothstep(cloud.r.mul(0.9).add(0.1), 0, p.y).mul(plaster).mul(wall).mul(age).mul(0.32).oneMinus());
       // Kerbs: chipped paint, black rubber on the upper edge, sand at the foot.
       const kerb = is(KIND.kerb);
-      c.assign(mix(c, vec3(0.31, 0.295, 0.265).mul(near.color), chip.mul(0.92)));
+      c.assign(mix(c, vec3(0.31, 0.295, 0.265).mul(near.color), chip.mul(0.6)));
       c.mulAssign(smoothstep(0.56, 0.72, run.r.add(blotch.r.mul(0.2))).mul(smoothstep(0.05, 0.13, p.y)).mul(kerb).mul(0.45).oneMinus());
       c.assign(mix(c, DUST, smoothstep(blotch.r.mul(0.13).add(0.03), 0, p.y).mul(0.75).add(blotch.g.mul(0.2)).mul(kerb).min(1)));
     }
     // Uneven paint, then darker water marks that start under each ledge and thin out below it.
-    c.mulAssign(cloud.r.sub(0.5).mul(0.2).add(blotch.r.sub(0.5).mul(0.1)).add(grain.g.sub(0.5).mul(0.09)).mul(kind.min(1)).add(1));
+    c.mulAssign(cloud.r.sub(0.5).mul(0.2).add(blotch.r.sub(0.5).mul(0.1)).add(grain.g.sub(0.5).mul(0.09)).mul(kind.min(1)).mul(plaster.mul(age.mul(0.4).sub(0.7)).add(1)).add(1));
     const tall = smoothstep(0.7, 2, high).mul(wall);
     const under = down.div(1.1).negate().exp().mul(0.75).add(down.div(5).negate().exp().mul(0.35));
-    const streak = smoothstep(0.42, 0.8, run.r.add(grain.g.sub(0.5).mul(0.12))).mul(under).mul(tall).mul(rough);
-    c.mulAssign(mix(vec3(1), vec3(0.42, 0.39, 0.34), streak.mul(age.mul(0.45).add(0.5))));
+    // Water finds the same few ways down, so most of a wall stays clean.
+    const streak = smoothstep(0.42, 0.8, run.r.add(grain.g.sub(0.5).mul(0.12)).add(cloud.r.sub(0.62).mul(0.5))).mul(under).mul(tall).mul(rough);
+    c.mulAssign(mix(vec3(1), vec3(0.42, 0.39, 0.34), streak.mul(age.mul(0.6).add(0.16))));
     // Rust or damp in a few places only.
-    c.mulAssign(mix(vec3(1), vec3(0.76, 0.66, 0.53), smoothstep(0.68, 0.9, cloud.r).mul(blotch.r).mul(rough).mul(0.7)));
+    c.mulAssign(mix(vec3(1), vec3(0.76, 0.66, 0.53), smoothstep(0.68, 0.9, cloud.r).mul(blotch.r).mul(rough).mul(age.mul(0.6).add(0.1))));
     // Concrete is cast in panels of 2.4 x 1.2 m.
     const slab = seam(at.x as F, 2.4, 0.025).max(seam(at.y as F, 1.2, 0.02)).mul(concrete).mul(step(2.2, wide)).mul(step(1.6, high));
     c.mulAssign(slab.mul(0.42).oneMinus());
@@ -226,7 +235,7 @@ function makeFacade(moving: boolean) {
   m.metalnessNode = is(KIND.metal).mul(0.35);
 
   // Bumps: the slope of the noise, turned into the plane of the wall.
-  const slope = near.slope.mul(textured).mul(0.7).add(grain.zw.sub(0.5).mul(is(KIND.wood).mul(0.4).add(is(KIND.leaf).mul(1.6)))) as unknown as V2;
+  const slope = near.slope.mul(textured).mul(is(KIND.plaster).mul(-0.4).add(0.7)).add(grain.zw.sub(0.5).mul(is(KIND.wood).mul(0.4).add(is(KIND.leaf).mul(1.6)))) as unknown as V2;
   const side = mix(vec3(n.z, 0, n.x.negate()), vec3(1, 0, 0), flat), upward = mix(vec3(0, 1, 0), vec3(0, 0, 1), flat);
   if (!moving) {
     const world = normalWorldGeometry.add(side.mul(slope.x)).add(upward.mul(slope.y)).add(tilt.mul(is(KIND.glass))).normalize();
@@ -247,12 +256,23 @@ export function makeGround(kind: Kind, below: number) {
   const along = lane.x, across = lane.y, half = lane.z, edge = half.sub(across.abs());
 
   // Each material is read twice at different sizes and angles, so that no repeat shows.
-  const grass = kind === KIND.turf || kind === KIND.soil ? turf(at, paint.rgb as unknown as V3) : null;
-  const layer: F = kind === KIND.turf ? mix(float(number('turf')), number('soil'), step(0.5, smoothstep(0.35, 0.6, grass!.bare.add(blotch.g.sub(0.5).mul(0.5))))) as unknown as F
-    : float(number(road ? 'asphalt' : kind === KIND.path ? 'paving' : 'soil')) as unknown as F;
+  const green = kind === KIND.turf || kind === KIND.lawn || kind === KIND.cricket;
+  const grass = green || kind === KIND.soil ? turf(at, paint.rgb as unknown as V3, float(kind === KIND.lawn ? 1 : 0) as unknown as F) : null;
+  // Fields and courts carry their own coordinates: metres from their middle across (x) and along (y), and half their size.
+  const local = lane.xy, out = (w: number, h: number) => max(local.x.abs().sub(w), local.y.abs().sub(h)) as unknown as F;
+  const oval = local.div(lane.zw).length().add(blotch.r.sub(0.5).mul(0.16)).add(cloud.r.sub(0.5).mul(0.12)) as unknown as F;
+  // The running track: a straight on both sides and half a circle at each end. Negative inside.
+  const outer = lane.z.sub(TRACK.margin), round = vec2(local.x, max(local.y.abs().sub(lane.w.sub(TRACK.margin).sub(outer)), 0)).length().sub(outer) as unknown as F;
+  const layer: F = kind === KIND.track ? mix(mix(float(number('turf')), number('asphalt'), step(-TRACK.lane * 8, round)), number('paving'), step(0, round)) as unknown as F
+    : kind === KIND.cricket ? mix(float(number('turf')), number('soil'), step(0.5, smoothstep(0.62, 0.74, oval))) as unknown as F
+    : green ? mix(float(number('turf')), number('soil'), step(0.5, smoothstep(0.35, 0.6, grass!.bare.add(blotch.g.sub(0.5).mul(0.5))))) as unknown as F
+    : float(number(road ? 'asphalt' : kind === KIND.path || kind === KIND.hoops ? 'paving' : kind === KIND.slabs ? 'slabs' : 'soil')) as unknown as F;
   const turned = vec2(at.x.mul(0.8).sub(at.y.mul(0.6)), at.x.mul(0.6).add(at.y.mul(0.8))) as unknown as V2;
-  const close = detail(at.div(1.6) as unknown as V2, layer), wider = detail(turned.div(4.3) as unknown as V2, layer);
-  const mingled = mix(close.color, wider.color, 0.38) as unknown as V3;
+  const slabbed = kind === KIND.slabs;
+  // A second reading would show ghosts of the slab joints, so there it is fine stone instead.
+  const close = detail(at.div(slabbed ? METRES.slabs : 1.6) as unknown as V2, layer), wider = detail(turned.div(slabbed ? 1.9 : 4.3) as unknown as V2, slabbed ? float(number('paving')) as unknown as F : layer);
+  // Paint and rubber hide most of what is below them.
+  const mingled = mix(vec3(1), slabbed ? close.color.mul(mix(vec3(1), wider.color, 0.5)) : mix(close.color, wider.color, 0.38), road ? 0.32 : kind === KIND.hoops ? 0.45 : kind === KIND.track ? 0.6 : 1) as unknown as V3;
 
   const age = smoothstep(0.36, 0.64, noise(at.div(131)).r), hurt = damage(at.div(4.6) as unknown as V2), long = damage(turned.div(13) as unknown as V2).y;
   const isRoad = step(0.01, half), side = across.sign().mul(0.5).add(0.5);
@@ -264,24 +284,24 @@ export function makeGround(kind: Kind, below: number) {
       const soilColor = paint.rgb.mul(cloud.r.mul(0.35).add(blotch.r.mul(0.3)).add(speck.mul(0.35)).add(0.68));
       // Grass creeps in from both sides of the bare strip along a road.
       const creep = float(kind === KIND.soil ? 1 : 0).mul(step(0.01, half)).mul(step(edge, blotch.r.mul(0.75).add(grain.g.mul(0.3)).sub(0.22)));
-      c.assign(mix(soilColor, grass.color.mul(speck.mul(0.7).add(1)), kind === KIND.turf ? 1 : creep));
+      c.assign(mix(soilColor, grass.color.mul(speck.mul(0.7).add(1)), green ? 1 : creep));
     }
 
     // Asphalt: grey stones, worn wheel tracks, repairs, cracks, oil, and sand along the edges.
     if (road) {
-      const a = paint.rgb.mul(cloud.r.mul(0.35).add(0.75)).mul(speck.mul(0.75).add(1)).toVar();
+      const a = mix(paint.rgb, BLEACHED, 0.86).mul(cloud.r.mul(0.2).add(blotch.r.mul(0.12)).add(0.84)).mul(speck.mul(0.4).add(1)).toVar();
       const track = smoothstep(0.75, 0.1, across.abs().sub(half.mul(0.5)).abs().sub(0.75).abs()).mul(step(2.4, half));
-      a.mulAssign(track.mul(0.1).add(1));
+      a.mulAssign(track.mul(-0.07).add(1)); // Tyres rub the dust off.
       const cell = floor(along.div(6.5)), luck = hash(cell.add(floor(half.mul(31))).add(300)) as unknown as F, place = hash(luck.mul(5113)) as unknown as F;
       const px = fract(along.div(6.5)).mul(6.5).sub(place.mul(2.5).add(2)).abs().sub(luck.mul(2).add(0.7)), py = across.sub(place.sub(0.5).mul(half)).abs().sub(place.mul(0.5).add(0.5));
       const box = max(px, py), repair = step(luck, age.mul(0.3).add(0.06)).mul(isRoad), soften = max(fwidth(across).mul(1.5), 0.03);
-      a.mulAssign(mix(float(1), 0.72, smoothstep(soften, 0, box).mul(repair)));
+      a.mulAssign(mix(float(1), 0.8, smoothstep(soften, 0, box).mul(repair)));
       a.mulAssign(mix(float(1), 0.7, smoothstep(soften.add(0.05), 0.02, box.abs()).mul(repair)));
       // A few long cracks almost anywhere, some of them sealed with tar; crazed nets only where the road has given way.
-      a.mulAssign(long.mul(smoothstep(0.42, 0.55, cloud.r)).mul(age.mul(0.35).add(0.25)).oneMinus());
+      a.mulAssign(long.mul(smoothstep(0.5, 0.63, cloud.r)).mul(age.mul(0.35).add(0.15)).oneMinus());
       a.mulAssign(smoothstep(0.02, 0.012, noise(turned.div(31) as unknown as V2).r.sub(0.47).abs().mul(3)).mul(smoothstep(0.6, 0.7, cloud.r)).mul(0.3).mul(isRoad).oneMinus());
-      const broken = smoothstep(0.56, 0.68, blotch.r.mul(0.55).add(cloud.r.mul(0.5)).add(track.mul(0.05)).add(age.mul(0.1)).sub(0.04)).mul(isRoad);
-      a.mulAssign(hurt.x.mul(broken).mul(0.6).oneMinus());
+      const broken = smoothstep(0.64, 0.76, blotch.r.mul(0.55).add(cloud.r.mul(0.5)).add(track.mul(0.05)).add(age.mul(0.1)).sub(0.04)).mul(isRoad);
+      a.mulAssign(hurt.x.mul(broken).mul(0.4).oneMinus());
       a.assign(mix(a, DUST.mul(0.75), broken.mul(smoothstep(0.64, 0.8, hurt.z)).mul(0.38)));
       // Skid marks: pairs of dark lines, rare, that fade at both ends.
       const reach = floor(along.div(38)), braked = hash(reach.add(floor(half.mul(17))).add(5000)) as unknown as F, s = fract(along.div(38)).mul(38), swerve = braked.sub(0.17).mul(3).mul(half).add(s.mul(s).mul(0.0009));
@@ -297,23 +317,86 @@ export function makeGround(kind: Kind, below: number) {
       // Paint, half worn away by tyres.
       const worn = smoothstep(0.68, 0.4, grain.g.mul(0.55).add(blotch.r.mul(0.55)).add(track.mul(0.1)).add(age.mul(0.14))).mul(lane.w).mul(sand.oneMinus()).mul(smoothstep(0, soften, box).mul(repair).add(repair.oneMinus()));
       const dash = smoothstep(0, 0.06, fract(along.div(7.5)).mul(7.5)).mul(smoothstep(3.06, 3, fract(along.div(7.5)).mul(7.5)));
-      a.assign(mix(a, vec3(0.5, 0.49, 0.45), rim(across.abs(), 0.065).mul(dash).mul(worn).mul(0.85).mul(step(2.9, half))));
-      a.assign(mix(a, vec3(0.42, 0.35, 0.17), rim(edge.sub(0.32).abs(), 0.06).mul(worn).mul(0.65).mul(step(2.9, half))));
+      a.assign(mix(a, vec3(0.58, 0.56, 0.5), rim(across.abs(), 0.065).mul(dash).mul(worn).mul(0.85).mul(step(2.9, half))));
+      a.assign(mix(a, vec3(0.5, 0.39, 0.17), rim(edge.sub(0.5).abs(), 0.06).mul(smoothstep(0.86, 0.5, grain.g.mul(0.55).add(blotch.r.mul(0.55)))).mul(lane.w).mul(sand.mul(-0.4).add(1)).mul(0.9).mul(step(2.9, half))));
       c.assign(a);
     }
 
     // Footpaths: concrete pavers with sand in the joints and grass creeping in from the sides.
     if (kind === KIND.path) {
       const slabs = seam(along, 0.5, 0.022).max(seam(across.add(0.25), 0.5, 0.022)), one = hash(floor(along.mul(2).add(0.5)).add(floor(across.mul(2).add(1)).mul(911)).add(4000)) as unknown as F;
-      const pave = paint.rgb.mul(one.sub(0.5).mul(0.17).mul(smoothstep(0.4, 0.05, fwidth(along))).add(1)).mul(cloud.r.mul(0.25).add(0.82)).mul(speck.mul(0.4).add(1)).mul(slabs.mul(0.4).oneMinus()).toVar();
+      const pave = paint.rgb.mul(vec3(1.12, 1.01, 0.84)).mul(one.sub(0.5).mul(0.17).mul(smoothstep(0.4, 0.05, fwidth(along))).add(1)).mul(cloud.r.mul(0.25).add(0.82)).mul(speck.mul(0.4).add(1)).mul(slabs.mul(0.4).oneMinus()).toVar();
       pave.assign(mix(pave, vec3(0.32, 0.26, 0.15), smoothstep(blotch.r.mul(0.34), 0, edge).mul(0.8)));
       c.assign(pave);
     }
     if (kind === KIND.court) c.assign(paint.rgb.mul(cloud.r.mul(0.3).add(blotch.r.mul(0.22)).add(0.76)).mul(speck.mul(0.45).add(1)));
+    const wear = cloud.r.mul(0.24).add(blotch.r.mul(0.2)).add(0.78).mul(speck.mul(0.35).add(1));
+    if (kind === KIND.sand) {
+      // Driven sand: pale ruts one way, grey gravel showing through, a few oil drips.
+      const rut = noise(vec2(turned.x.div(3.4), turned.y.div(52)) as unknown as V2).r, stony = smoothstep(0.5, 0.72, blotch.r.mul(0.6).add(cloud.r.mul(0.5)));
+      c.assign(paint.rgb.mul(wear).mul(rut.sub(0.5).mul(0.42).add(1)));
+      c.assign(mix(c, vec3(0.27, 0.25, 0.22), stony.mul(0.45)));
+      c.mulAssign(smoothstep(0.74, 0.9, blotch.r.mul(0.7).add(grain.g.mul(0.35))).mul(0.3).oneMinus());
+    }
+    if (kind === KIND.slabs) {
+      // Dust in the low places and a drain with a steel grating from the auditorium to the fountain.
+      c.assign(paint.rgb.mul(wear));
+      c.assign(mix(c, DUST.mul(1.15), smoothstep(0.5, 0.85, cloud.r).mul(0.3)));
+      const inDrain = step(0, local.y).mul(step(local.y, lane.z)), channel = local.x.abs() as unknown as F;
+      c.assign(mix(c, vec3(0.34, 0.32, 0.28), rim(channel, 0.26).mul(inDrain)));
+      c.assign(mix(c, mix(vec3(0.13, 0.13, 0.125), vec3(0.02), seam(local.y as unknown as F, 0.06, 0.03)), rim(channel, 0.15).mul(inDrain)));
+    }
+    if (kind === KIND.track) {
+      const x = local.x, y = local.y, line = (d: F, wide = 0.06) => rim(d.abs() as unknown as F, wide), chalk = vec3(0.62, 0.62, 0.59);
+      const only = (d: F) => step(d, 0) as unknown as F, lanes = round.negate().div(TRACK.lane);
+      // Rubber: faded red, darker in the inner lanes that everybody uses.
+      const rubber = vec3(0.29, 0.075, 0.048).mul(wear).mul(smoothstep(8, 4, lanes).mul(0.14).add(0.86)).toVar();
+      rubber.assign(mix(rubber, DUST, blotch.r.mul(0.2)));
+      const ring = fract(lanes.add(0.5)).sub(0.5).abs().mul(TRACK.lane) as unknown as F, inTrack = smoothstep(-0.06, 0, lanes).mul(smoothstep(8.06, 8, lanes));
+      rubber.assign(mix(rubber, chalk, rim(ring, 0.03).mul(0.85)));
+      // Finish line across the lanes of one straight.
+      rubber.assign(mix(rubber, chalk, line(y.sub(lane.w.sub(lane.z)) as unknown as F, 0.05).mul(step(0, x)).mul(0.85)));
+      // Artificial grass, in broad bands, with the lines of a football pitch.
+      const [w, h] = TRACK.pitch, band = step(0.5, fract(y.div(12))).mul(0.12).add(0.94);
+      const pitch = vec3(0.05, 0.135, 0.042).mul(wear).mul(band).toVar();
+      const near = float(h).sub(y.abs()) as unknown as F, spot = vec2(x, near.sub(11)).length() as unknown as F;
+      const inField = only(out(w + 0.06, h + 0.06));
+      const lines = line(out(w, h)).max(line(y as unknown as F)).max(line(vec2(x, y).length().sub(9.15) as unknown as F)).max(rim(vec2(x, y).length() as unknown as F, 0.16))
+        .max(line(max(x.abs().sub(20.16), near.sub(16.5)) as unknown as F)).max(line(max(x.abs().sub(9.16), near.sub(5.5)) as unknown as F)).max(rim(spot, 0.14))
+        .max(line(spot.sub(9.15) as unknown as F).mul(step(16.5, near)));
+      pitch.assign(mix(pitch, chalk, lines.mul(inField).mul(0.88)));
+      const paved = vec3(0.3, 0.295, 0.28).mul(wear).mul(seam(at.x as unknown as F, 0.2, 0.012).max(seam(at.y as unknown as F, 0.1, 0.012)).mul(0.35).oneMinus());
+      c.assign(mix(mix(pitch, rubber, inTrack), paved, step(0, round)));
+    }
+    if (kind === KIND.hoops) {
+      // Two courts side by side: one teal with pink, the other cream with teal. Sizes in metres, baseline to baseline 25.4.
+      const second = step(0, local.y), x = local.x, y = local.y.abs().sub(HOOPS.apart), near = float(HOOPS.length).sub(x.abs()) as unknown as F;
+      const line = (d: F) => rim(d.abs() as unknown as F, 0.03), inCourt = step(max(x.abs().sub(HOOPS.length), y.abs().sub(HOOPS.width)), 0.03) as unknown as F;
+      const pink = vec3(0.42, 0.17, 0.17), teal = vec3(0.065, 0.225, 0.225), cream = vec3(0.56, 0.5, 0.38);
+      const key = max(near.sub(5.8), y.abs().sub(2.45)) as unknown as F, throwing = vec2(near.sub(5.8), y).length().sub(1.8) as unknown as F, middle = vec2(x, y).length().sub(1.8) as unknown as F;
+      const hoop = vec2(near.sub(1.575), y).length().sub(6.3) as unknown as F, filled = step(min(key, middle), 0);
+      const floorOf = mix(mix(teal, pink, filled), mix(cream, teal, filled), second), apron = mix(cream, pink, second);
+      const lines = line(max(x.abs().sub(HOOPS.length), y.abs().sub(HOOPS.width)) as unknown as F).max(line(x as unknown as F)).max(line(middle)).max(line(key)).max(line(throwing).mul(step(5.8, near))).max(line(hoop).mul(step(0, near)));
+      c.assign(mix(apron, floorOf, inCourt));
+      c.assign(mix(c, mix(vec3(0.68), vec3(0.09, 0.16, 0.17), second), lines.mul(inCourt).mul(0.9)));
+      // Sun-bleached and scuffed; concrete shows where the paint has gone.
+      c.mulAssign(wear);
+      c.assign(mix(c, vec3(0.36, 0.34, 0.3), smoothstep(0.7, 0.78, hurt.z.add(cloud.r.sub(0.5).mul(0.5))).mul(0.45)));
+      c.assign(mix(c, DUST, blotch.r.mul(0.16)));
+    }
+    if (kind === KIND.cricket) {
+      // Watered grass in the middle with brown patches, then a ring of bare earth. The pitch has its own worn oval.
+      const earth = vec3(0.36, 0.2, 0.095).mul(wear), tired = smoothstep(0.42, 0.72, blotch.r.mul(0.6).add(cloud.r.mul(0.5)));
+      c.assign(mix(c, vec3(0.27, 0.2, 0.09).mul(wear), tired.mul(0.6)));
+      c.assign(mix(c, earth, smoothstep(0.58, 0.76, oval)));
+      const square = vec2(local.x.div(9), local.y.div(17)).length().add(blotch.r.sub(0.5).mul(0.3));
+      c.assign(mix(c, vec3(0.33, 0.27, 0.16).mul(wear), smoothstep(1.05, 0.75, square).mul(0.75)));
+      c.assign(mix(c, vec3(0.42, 0.37, 0.29).mul(speck.mul(0.5).add(1)), rim(max(local.x.abs().sub(1.52), local.y.abs().sub(11)).add(1) as unknown as F, 1)));
+    }
     c.mulAssign(mingled);
     return vec4(c, 1);
   })();
-  const slope = close.slope.add(wider.slope.mul(0.6)).mul(-0.8) as unknown as V2;
+  const slope = close.slope.add(wider.slope.mul(0.6)).mul(kind === KIND.hoops ? -0.3 : road ? -0.34 : -0.8) as unknown as V2;
   m.normalNode = (cameraViewMatrix as unknown as { mul(v: unknown): V4 }).mul(vec4(slope.x.negate(), 1, slope.y.negate(), 0)).xyz.normalize();
   // Tyres polish the road a little.
   m.roughnessNode = road ? close.rough.sub(blotch.r.mul(0.12)) : close.rough;

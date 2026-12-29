@@ -7,7 +7,7 @@ const balance = uniform(new Vector3(1, 1, 1)).setGroup(renderGroup) as unknown a
 
 const film = Fn(([color, exposure]: [Node<'vec3'>, Node<'float'>]) => {
   const c = pow(agxToneMapping(color.mul(balance), exposure) as Node<'vec3'>, vec3(1.36)).toVar();
-  return clamp(mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, 1.16), 0, 1);
+  return clamp(mix(vec3(dot(c, vec3(0.2126, 0.7152, 0.0722))), c, 1.26), 0, 1);
 }) as unknown as (color: unknown, exposure: unknown) => unknown;
 
 /** Multiply by this to give something the same brightness on the screen at every time of day, such as signs and the route. */

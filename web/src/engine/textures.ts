@@ -6,10 +6,10 @@
  */
 import { DataArrayTexture, LinearFilter, LinearMipmapLinearFilter, RepeatWrapping } from 'three/webgpu';
 
-export const LAYERS = ['plaster', 'concrete', 'asphalt', 'paving', 'soil', 'turf', 'damage'] as const;
+export const LAYERS = ['plaster', 'concrete', 'asphalt', 'paving', 'soil', 'turf', 'damage', 'slabs'] as const;
 export type Layer = (typeof LAYERS)[number];
 /** Metres that one repeat of each layer covers. */
-export const METRES: Record<Layer, number> = { plaster: 2.2, concrete: 2.4, asphalt: 1.3, paving: 1.5, soil: 1.9, turf: 1.7, damage: 4 };
+export const METRES: Record<Layer, number> = { plaster: 2.2, concrete: 2.4, asphalt: 1.3, paving: 1.5, soil: 1.9, turf: 1.7, damage: 4, slabs: 8 };
 
 const N = 512, LAYER = N * N * 4;
 /** rgb: colour relative to the paint of the surface, 128 is unchanged. */
@@ -79,6 +79,24 @@ function cracks(cells: number, width: number, wide: Float32Array, fine: Float32A
     out[o] = Math.max(0, 1 - (two - one) / (width * (1.2 + fine[o])));
   }
   return out;
+}
+
+/** Seamless straight-sided pieces: distance to the nearest edge, in cells, and the number of the piece. */
+function slabs(cells: number) {
+  const px = Float32Array.from({ length: cells * cells }, () => 0.14 + random() * 0.72), py = Float32Array.from({ length: cells * cells }, () => 0.14 + random() * 0.72), edge = new Float32Array(N * N), id = new Uint16Array(N * N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const fx = (x / N) * cells, fy = (y / N) * cells, ix = fx | 0, iy = fy | 0, near: [number, number][] = [];
+    let one = 9, ax = 0, ay = 0;
+    for (let j = -2; j < 3; j++) for (let i = -2; i < 3; i++) {
+      const c = ((iy + j + cells) % cells) * cells + ((ix + i + cells) % cells), dx = ix + i + px[c] - fx, dy = iy + j + py[c] - fy, d = Math.hypot(dx, dy);
+      near.push([dx, dy]);
+      if (d < one) { one = d; ax = dx; ay = dy; id[y * N + x] = c; }
+    }
+    let least = 9;
+    for (const [dx, dy] of near) { const l = Math.hypot(dx - ax, dy - ay); if (l > 1e-4) least = Math.min(least, (((ax + dx) / 2) * (dx - ax) + ((ay + dy) / 2) * (dy - ay)) / l); }
+    edge[y * N + x] = least;
+  }
+  return { edge, id, tone: Float32Array.from({ length: cells * cells }, () => random() * 2 - 1) };
 }
 
 /** Thin curved lines, such as blades of dead grass or cracks, drawn over both the colour and the height. */
@@ -161,6 +179,15 @@ function paintAll() {
   paint('turf', 0.6, i => {
     const b = blade[i], k = kind[i], dry = k > 0.86 ? 1 : 0, v = (0.35 + b * 0.75) * (0.82 + (k * 7 % 1) * 0.36) * (1 + c16[i] * 0.12);
     return { h: b, c: b ? [v * (dry ? 1.14 : 0.94), v * (dry ? 1.04 : 1.02), v * (dry ? 0.8 : 0.8)] : [0.36, 0.42, 0.26], r: 0.95 };
+  });
+
+  // Big pale slabs with crooked edges, set in a bed of small pebbles.
+  const slab = slabs(4), pebble = stones(150, 0.62);
+  paint('slabs', 1.0, i => {
+    const joint = slab.edge[i] < 0.035 + c40[i] * 0.006, p = pebble.height[i], t = pebble.tone[pebble.id[i]], tone = slab.tone[slab.id[i]];
+    if (joint) return { h: p * 0.5 - 0.35, c: [0.5 + p * 0.3 + t * 0.14, 0.47 + p * 0.29 + t * 0.12, 0.42 + p * 0.27 + t * 0.09], r: 0.88 };
+    const v = 1 + tone * 0.09 + c7[i] * 0.05 + c16[i] * 0.04 + c110[i] * 0.03 + c256[i] * 0.025;
+    return { h: c110[i] * 0.06 + c256[i] * 0.05, c: [v * (1 + tone * 0.015), v, v * (1 - tone * 0.02)], r: 0.78 + c16[i] * 0.07 };
   });
 
   // Damage is not a picture but three masks. r: a fine net of cracks. g: a few long cracks. b: flakes, to compare with a limit.

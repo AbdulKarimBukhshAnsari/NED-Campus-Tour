@@ -39,8 +39,8 @@ const NIGHT_TOP: RGB = [0.006, 0.011, 0.027], NIGHT_LOW: RGB = [0.036, 0.035, 0.
 const STAGE_MOON: Direction = { elevation: 38 * RAD, azimuth: 62 * RAD }, STAGE_MOON_SUN = new Vector3(-0.8, -0.3, -0.1).normalize();
 const MOONLIGHT: RGB = [0.13, 0.17, 0.25];
 const DUST: RGB = [1.05, 1, 0.94];
-/** Sunlit dry grass, soil and paving, seen from a distance. */
-const GROUND: RGB = [0.24, 0.215, 0.15];
+/** Sunlit pale roads, soil and lawns, seen from a distance. */
+const GROUND: RGB = [0.29, 0.25, 0.175];
 
 /** Tiling noise in four channels: r broad clouds, g fine detail, b streaks, a stains on the moon. */
 function cloudNoise() {
@@ -111,7 +111,8 @@ class SkyShading {
     const turn = acos(clamp(dot(flat, this.sunFlat as unknown as V2), -1, 1)).div(Math.PI);
     const at = vec2(sqrt(turn), sqrt(asin(y).div(Math.PI / 2))).mul((VIEW - 1) / VIEW).add(0.5 / VIEW);
     const dark = mix(vec3(...NIGHT_LOW), vec3(...NIGHT_TOP), pow(y, 0.38)) as V3;
-    return texture(this.view, at).level(float(0)).rgb.add(dark.mul(f1(this.night))) as V3;
+    // Dust in front of the blue makes the real sky brighter than clean air would be.
+    return texture(this.view, at).level(float(0)).rgb.mul(1.28).add(dark.mul(f1(this.night))) as V3;
   }
 
   /** How much of the sun gets through the clouds at a point on the ground. */
@@ -224,7 +225,10 @@ class SkyLightNode extends AnalyticLightNode<SkyLight> {
     // Shiny materials mirror the sky without an environment picture.
     context.lightingModel.indirectRadiance?.((direction: V3, roughness: F) => {
       const soft = shading.around(direction).div(Math.PI), edge = roughness.mul(0.5).add(0.02);
-      const sharp = mix(vec3(shading.groundGlow), shading.clear(direction), smoothstep(edge.negate(), edge, direction.y));
+      const sharp = mix(vec3(shading.groundGlow), shading.clear(direction), smoothstep(edge.negate(), edge, direction.y)).toVar();
+      // Windows see the trees and buildings opposite, not a bare horizon: a dark, uneven line above the ground.
+      const uneven = sin(direction.x.mul(23).add(direction.z.mul(17))).mul(0.035), opposite = smoothstep(0.17, 0.06, direction.y.abs().add(uneven)).mul(smoothstep(0.3, 0.15, roughness)).mul(0.6);
+      sharp.mulAssign(opposite.oneMinus());
       return mix(sharp, soft, smoothstep(0.15, 0.75, roughness)).mul(open);
     }, builder);
   }
@@ -303,7 +307,7 @@ export class Sky {
     // Large dust grains scatter all colours alike, which the model leaves out: the real sky over Karachi is pale.
     for (let i = 0; i < this.raw.length; i += 3) {
       const grey = bright(this.raw.subarray(i, i + 3));
-      for (let c = 0; c < 3; c++) this.raw[i + c] += (grey * DUST[c] - this.raw[i + c]) * 0.42;
+      for (let c = 0; c < 3; c++) this.raw[i + c] += (grey * DUST[c] - this.raw[i + c]) * 0.26;
     }
     for (let i = 0; i < VIEW * VIEW; i++) for (let c = 0; c < 3; c++) s.pixels[i * 4 + c] = DataUtils.toHalfFloat(this.raw[i * 3 + c]);
     s.view.needsUpdate = true;
@@ -348,6 +352,8 @@ export class Sky {
       }
     }
     s.hazeGlow.value.set(low[0] / lowWeight, low[1] / lowWeight, low[2] / lowWeight);
+    // Shade on the campus is lit by dusty air and pale walls as much as by blue sky, and films show it nearly neutral.
+    for (const side of sides) for (let c = 0, grey = bright(side.toArray()); c < 3; c++) side.setComponent(c, side.getComponent(c) + (grey * DUST[c] - side.getComponent(c)) * 0.4 * (1 - night));
     // Ground light: sun and sky on dry soil, some of it in the shade of trees and buildings.
     const up = sides[2], down = Math.max(0, this.direction.y);
     const flat = [0, 1, 2].map(c => up.getComponent(c) + main[c] * down);
@@ -363,7 +369,7 @@ export class Sky {
     const ground = (0.25 / Math.PI) * bright(flat), sky = bright(low) / lowWeight;
     this.exposure = 1.12 * (ground * 0.65 + sky * 0.35) ** -0.8 * (1 - 0.24 * ramp(20, 2, el) - 0.51 * night);
     setExposure(this.renderer, this.exposure, flat);
-    s.haze.value = 0.0013 + 0.0005 * ramp(25, 4, el);
+    s.haze.value = 0.001 + 0.0006 * ramp(25, 4, el);
     // Window glass has its own mirror, which only needs a few colours.
     const mirror = (k: 'top' | 'horizon', height: number, dark: RGB) => {
       readView(this.raw, height * RAD, 2, out);
