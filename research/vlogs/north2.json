@@ -1,0 +1,273 @@
+[
+ {
+  "id": "petroleum-3",
+  "problem": "West side was only probable.",
+  "status": "found: west side and north entrance corner",
+  "correct": "This west wing carries the Petroleum name. West face: 3 storeys, pale yellow wall, grey-brown concrete floor bands and parapet, windows in close pairs, each window inside its own deep concrete hood that slopes outward at the top. Black capitals DEPARTMENT OF PETROLEUM ENGINEERING on the band above the ground-floor windows. At the left (north) end the wall steps back: blank yellow wall, a tall strip of patterned concrete screen on each upper floor, and a door under a projecting concrete slab with the same name in two lines. Door: open dark frame with a folding metal gate, 4 pale steps, see-through to the green court.",
+  "position": [
+   76,
+   68
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#e6dca0",
+  "trim": "#98938a",
+  "window": "#6f6a5e",
+  "roof": null,
+  "signs": [
+   "DEPARTMENT OF PETROLEUM ENGINEERING (black capitals on the band)",
+   "DEPARTMENT OF PETROLEUM / ENGINEERING (two lines, on the slab over the door)"
+  ],
+  "nearby": "Terracotta pots with pink-flowered plants and spiky dracaena beside the steps, palms and shrubs along the wall, split air-conditioner boxes, a small round emblem painted on the wall.",
+  "evidence": [
+   "GtykR6xqPTk@00:18",
+   "GtykR6xqPTk@00:21",
+   "GtykR6xqPTk@00:22",
+   "GtykR6xqPTk@00:25",
+   "GtykR6xqPTk@00:28"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "environmental-1",
+  "problem": "Which side carries the Economics and Management Sciences sign.",
+  "status": "found: avenue side",
+  "correct": "The full name is on the avenue (south-west) face, not the south-east end. Order along the avenue face from left (north-west, next to Environmental) to right: a projecting box about 4 m wide, 3 storeys plus high parapet, two plain windows per floor under small flat hoods and the letters EMD between ground and first floor; a deep recess with dark steps, a door and metal grille at ground level, glazed landings above and open concrete beams at the top; then the named front, 3 storeys, with one narrow single window line and then hooded window pairs. ECONOMICS AND MANAGEMENT SCIENCES DEPARTMENT stands in black serif-style capitals on the grey band above the ground floor of the named front. This order fits the jogs of the present footprint. The south-east end facing the car yard is plain. Corrects the note in video-notes.md that the named front faces south-east.",
+  "position": [
+   -66,
+   148
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#eadb9e",
+  "trim": "#8f8a82",
+  "window": "#4b4238",
+  "roof": null,
+  "signs": [
+   "ECONOMICS AND MANAGEMENT SCIENCES DEPARTMENT",
+   "EMD"
+  ],
+  "nearby": "Low grey plinth with a planted bed and red clay pots, sandy yard, yellow-flowered shrubs, black and orange bin, round no-parking style road sign.",
+  "evidence": [
+   "gdRWivnX2t4@01:57",
+   "gdRWivnX2t4@01:59",
+   "ZQecjFPJiNw@00:16",
+   "iaAcPn-oGZE@08:14",
+   "iaAcPn-oGZE@08:26",
+   "iaAcPn-oGZE@08:34"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "electronic-2",
+  "problem": "Telecommunications front: exact signs and door.",
+  "status": "found: south-west front",
+  "correct": "3 storeys, pale cream-yellow with thin grey-brown bands. Left part: three hooded window pairs per floor (dark frames, side-tilted hoods). At the junction a dark green-framed double glass door, one or two steps, steel rail on its left. Right of the door a blank wall rising higher than the rest, with a white rectangular panel in a thin blue line frame: DEPARTMENT OF / TELECOMMUNICATIONS ENGINEERING in black. The newer film also shows a long white board on the roof edge above the windows: Department of Telecommunications Engineering, black serif letters.",
+  "position": [
+   -18,
+   119
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#e2d3a6",
+  "trim": "#94897b",
+  "window": "#3a3a38",
+  "signs": [
+   "DEPARTMENT OF / TELECOMMUNICATIONS ENGINEERING (framed panel beside the door)",
+   "Department of Telecommunications Engineering (white board on the roof edge)"
+  ],
+  "nearby": "Forecourt in pink and grey paving, bush at the right corner, air-conditioner over the left ground-floor window, trees in front.",
+  "evidence": [
+   "-XvaykHsMmQ@00:12",
+   "-XvaykHsMmQ@00:16",
+   "-XvaykHsMmQ@00:18",
+   "lt6EXGrR_sY@00:15",
+   "lt6EXGrR_sY@00:18"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "environmental-2",
+  "problem": "Name wall close view.",
+  "status": "found",
+  "correct": "The name wall is of thin purple-brown brick courses with white painted block capitals in two lines: ENVIRONMENTAL / ENGINEERING. In front of it a small rock fountain with a clay jar lying on top, a round pool edged with white stones, pebble ground, a palm trunk on the right and potted plants. A dark green climbing frame and an entrance passage are behind it to the right.",
+  "position": [
+   -80,
+   166
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#7d6a66",
+  "signs": [
+   "ENVIRONMENTAL / ENGINEERING"
+  ],
+  "evidence": [
+   "nMR-z6F4jnc@00:23",
+   "nMR-z6F4jnc@00:26",
+   "nMR-z6F4jnc@00:29"
+  ],
+  "confidence": "confirmed",
+  "note": "Position is only the avenue corner given in departments.json; not measured again."
+ },
+ {
+  "id": "chemical",
+  "problem": "Front details.",
+  "status": "found: front",
+  "correct": "Entrance bay: 3 levels in a thick grey-beige square frame, pale yellow wall, 3 windows across on each of the two upper floors, green glass in dark frames with 6 panes. Below them a flat canopy on round white columns with CHEMICAL ENGINEERING DEPARTMENT in black capitals on its white edge, about 8 wide pale pink steps with steel rails, yellow wall behind with green-glazed doors. Wings each side: 2 storeys, grey-beige, lower than the bay, narrow dark green windows. Roofs flat and pale, with a green court behind.",
+  "position": [
+   -210,
+   300
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#e6dfbb",
+  "trim": "#a79c88",
+  "window": "#1f5a3e",
+  "signs": [
+   "CHEMICAL ENGINEERING DEPARTMENT"
+  ],
+  "nearby": "Yellow and black kerb and the road directly in front, tall leafy trees on the left, creeper on a pole left of the steps.",
+  "evidence": [
+   "tEjBowjRrPo@00:18",
+   "tEjBowjRrPo@00:22",
+   "tEjBowjRrPo@00:28",
+   "tEjBowjRrPo@00:31",
+   "C7aZcQH0vpc@00:23"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "building-02",
+  "problem": "Storeys and front details.",
+  "status": "found: front from drone",
+  "correct": "3 storeys of windows under a tall grey top band (layout says 4 storeys). White tiled front with small square brown-framed windows, four per floor on each side of a recessed centre bay, and thin tile lines. Centre bay: glazed landings on each floor above a wide marble step block. Grey plain end slabs stand slightly forward at both ends. FOOD ENGINEERING DEPARTMENT in grey-brown capitals between the first and second rows of the right half. A smaller grey roof block sits behind the parapet.",
+  "position": [
+   -303,
+   240
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#e9ede6",
+  "trim": "#a3a9a8",
+  "window": "#5a4638",
+  "signs": [
+   "FOOD ENGINEERING DEPARTMENT"
+  ],
+  "nearby": "Pale paved apron with black bollards, garden with crossing paths, clipped hedges and round trees between it and the road, zebra crossing opposite the Chemical steps, lamp posts with double arms, roundabout kerb and small white kiosk at the road bend.",
+  "evidence": [
+   "_EkB0lgH8Lg@00:14",
+   "_EkB0lgH8Lg@00:17",
+   "_EkB0lgH8Lg@00:27",
+   "_EkB0lgH8Lg@00:33"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "polymer",
+  "problem": "Road side details.",
+  "status": "found: road side",
+  "correct": "Low white-grey block, one main storey with a thin grey band under the parapet and plain rectangular windows with dark or green glass. A taller white box about 2 storeys high stands at the road end, its road face filled by a leaning green-glass curtain wall, 6 panes wide and about 5 high, in brown frames. A second white box rises from the roof further back. Entrance: green glass porch with frame doors and white steps on the mosque side.",
+  "position": [
+   -282,
+   205
+  ],
+  "outline": null,
+  "storeys": 2,
+  "wall": "#e4e6e1",
+  "trim": "#a9acab",
+  "window": "#1d6b47",
+  "evidence": [
+   "QOzq9mwhc2E@00:17",
+   "QOzq9mwhc2E@00:19",
+   "QOzq9mwhc2E@00:22",
+   "QOzq9mwhc2E@00:27"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "textile-labs-1",
+  "problem": "South-east end not seen near the ground.",
+  "status": "partly seen: south-east end, low drone view",
+  "correct": "The end facing the Petroleum garden is a plain pale yellow wall about one tall storey high with a thick grey-brown roof band, flat pale grey roof with small vents, and one grey steel double door near the middle under a thin projecting concrete strip. A concrete path runs along it and closes the garden. A narrow gap with a full dark tree separates it from the next hall.",
+  "position": [
+   88,
+   104
+  ],
+  "outline": null,
+  "storeys": 1,
+  "wall": "#e3dbb5",
+  "trim": "#8c867f",
+  "window": null,
+  "roof": "#b9b6b4",
+  "evidence": [
+   "WMi6RPDmafA@00:13",
+   "WMi6RPDmafA@00:14"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "textile-labs-2",
+  "problem": "South-east end not seen near the ground.",
+  "status": "partly seen: south-east end, low drone view",
+  "correct": "Its end wall stands just beyond the north-west end of petroleum-labs: pale yellow, grey-brown roof band, a tall opening with a dark door and a small window above, an air-conditioner or lamp on the wall, a concrete lane in front. Rubble slope and scrub lie behind it to the north-east.",
+  "position": [
+   108,
+   118
+  ],
+  "outline": null,
+  "storeys": 1,
+  "wall": "#e3dbb5",
+  "trim": "#8c867f",
+  "roof": "#c4c0ba",
+  "evidence": [
+   "WMi6RPDmafA@00:04",
+   "WMi6RPDmafA@00:05",
+   "WMi6RPDmafA@00:13"
+  ],
+  "confidence": "likely"
+ },
+ {
+  "id": "petroleum-labs",
+  "problem": "Garden front and road end.",
+  "status": "found: garden front from drone",
+  "correct": "2 storeys. Garden side: open corridor on both floors with grey round columns, white solid rail walls, pale yellow walls set back, grey double doors and dark strip windows. One grey-sided straight stair with a white sloping rail wall runs up to the first floor near the middle, with small square holes in its side wall. Planted beds at the foot. Flat roof, patched pale grey, white parapet, air-conditioner boxes at the edges. Road end: white 2-storey box with a grey parapet band, small windows.",
+  "position": [
+   130,
+   92
+  ],
+  "outline": null,
+  "storeys": 2,
+  "wall": "#e6dcb6",
+  "trim": "#8d8b92",
+  "roof": "#cfcaca",
+  "nearby": "Lawn with one very large round tree, small shrubs, a purple-flowered bush, a hedged square bed, concrete paths; a red and white lattice radio mast behind; yellow and black kerbs on the road.",
+  "evidence": [
+   "WMi6RPDmafA@00:02",
+   "WMi6RPDmafA@00:04",
+   "WMi6RPDmafA@00:13",
+   "WMi6RPDmafA@00:21"
+  ],
+  "confidence": "confirmed"
+ },
+ {
+  "id": "petroleum-1",
+  "problem": "East side confirmed and roof.",
+  "status": "found: garden side",
+  "correct": "3 storeys. The side facing the garden is a cream frame filled on every floor with patterned screen panels. The roof is covered in patchy pale pink-red tiles with two white water tanks near the road end. The road end shows cream walls with two thick grey bands and a narrow dark opening per floor.",
+  "position": [
+   100,
+   74
+  ],
+  "outline": null,
+  "storeys": 3,
+  "wall": "#e6dfc2",
+  "trim": "#87817c",
+  "roof": "#cfa79c",
+  "evidence": [
+   "WMi6RPDmafA@00:08",
+   "WMi6RPDmafA@00:13",
+   "WMi6RPDmafA@00:21"
+  ],
+  "confidence": "likely"
+ }
+]

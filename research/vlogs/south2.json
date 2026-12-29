@@ -1,0 +1,410 @@
+[
+ {
+  "id": "building-50",
+  "problem": "Never seen before.",
+  "correct": "Single-storey cream block just past the SFC yard, on the lane along the boundary wall. End wall towards the yard is plain plaster with small square openings high up and three low concrete benches against it; the lane side has upright pilasters, a dark doorway, outdoor air-conditioner boxes and a thick pale projecting roof band. A trunk-heavy tree and yellow-flowered shrubs stand by the lane.",
+  "position": [
+   -121,
+   -274
+  ],
+  "outline": null,
+  "evidence": [
+   "a8-TulW7Yyw@05:58",
+   "a8-TulW7Yyw@06:02",
+   "a8-TulW7Yyw@06:05"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: north-west end and south-west (lane) side",
+  "storeys": 1,
+  "colours": {
+   "wall": "#cfc5ae",
+   "roof": "#dcd8cc",
+   "window": "#3a3c3a"
+  },
+  "features": [
+   "thick pale roof band",
+   "3 concrete benches on the end wall",
+   "AC units on lane side"
+  ],
+  "note": "Matched by its place in the drive between the SFC yard and the blue-grey block. building-37 follows it and may be the last part of the same wall."
+ },
+ {
+  "id": "building-37",
+  "problem": "Never seen before.",
+  "correct": "Only a short length of cream wall under the same thick pale roof band is seen behind bushes, just before the blue-grey block. No door or sign seen.",
+  "position": [
+   -98,
+   -276
+  ],
+  "outline": null,
+  "evidence": [
+   "a8-TulW7Yyw@06:05",
+   "a8-TulW7Yyw@06:07"
+  ],
+  "confidence": "unsure",
+  "status": "partly seen: south-west side, mostly hidden by shrubs",
+  "storeys": 1,
+  "colours": {
+   "wall": "#cfc5ae",
+   "roof": "#dcd8cc"
+  },
+  "features": []
+ },
+ {
+  "id": "admission-centre",
+  "problem": "Back side was unknown.",
+  "correct": "The south-west side on the boundary lane is two storeys, pale blue-grey, with small square recessed windows, a ledge between the storeys, outdoor AC units and a white container-like box on the grass at the north-west end. A strip of lawn separates it from the lane. No sign seen.",
+  "position": [
+   -87,
+   -298
+  ],
+  "outline": null,
+  "evidence": [
+   "a8-TulW7Yyw@06:10",
+   "a8-TulW7Yyw@06:13",
+   "a8-TulW7Yyw@06:18"
+  ],
+  "confidence": "likely",
+  "status": "found: south-west side",
+  "storeys": 2,
+  "colours": {
+   "wall": "#b9c0cc",
+   "trim": "#9aa3b3",
+   "window": "#4a4f57"
+  },
+  "features": [
+   "ledge between storeys",
+   "AC units",
+   "grass strip"
+  ]
+ },
+ {
+  "id": null,
+  "problem": "The lane between the boundary wall and the SFC, building-50 and the admission centre is missing or unknown.",
+  "correct": "One-car asphalt lane with a pale kerb edge. South-west side: wall of stacked horizontal concrete panels between posts, about 2.5 m, in places smooth grey plaster, with trees and pink bougainvillea hanging over it. It joins the west avenue opposite the unfinished block, beside a small dark shed under trees (06:23).",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "a8-TulW7Yyw@05:46",
+   "a8-TulW7Yyw@05:55",
+   "a8-TulW7Yyw@06:07",
+   "a8-TulW7Yyw@06:23",
+   "a8-TulW7Yyw@06:31"
+  ],
+  "confidence": "likely",
+  "status": "found",
+  "storeys": null,
+  "colours": {
+   "road": "#7d7468",
+   "wall": "#a79c8c"
+  },
+  "features": [],
+  "key": "boundary-lane"
+ },
+ {
+  "id": "food-centre",
+  "problem": "Back side was unknown.",
+  "correct": "South-west (lane) side: a cream wall of two to three storeys right on the lane, with tall narrow framed window recesses at ground level and rows of small openings above; a white balcony end faces north-west over a clipped hedge.",
+  "position": [
+   -136,
+   -227
+  ],
+  "outline": null,
+  "evidence": [
+   "a8-TulW7Yyw@05:43",
+   "a8-TulW7Yyw@05:49",
+   "a8-TulW7Yyw@05:52"
+  ],
+  "confidence": "likely",
+  "status": "found: south-west and north-west sides",
+  "storeys": 2,
+  "colours": {
+   "wall": "#d8d1c1",
+   "window": "#4a4742"
+  },
+  "features": [],
+  "note": "Matched by order along the drive only."
+ },
+ {
+  "id": "building-21",
+  "problem": "No eye-level view before.",
+  "correct": "South-west side faces a wide yard with a long car shade. Cream-yellow, two tall storeys, vertical piers, wide blank or shuttered bays below and small paired windows above; the end nearest the avenue has a big dark window under a blank wall. Low cream wings and an upper box step up behind trees at the north-west end.",
+  "position": [
+   -235,
+   -111
+  ],
+  "outline": null,
+  "evidence": [
+   "a8-TulW7Yyw@05:07",
+   "a8-TulW7Yyw@05:15",
+   "a8-TulW7Yyw@05:20"
+  ],
+  "confidence": "likely",
+  "status": "found: south-west side",
+  "storeys": 2,
+  "colours": {
+   "wall": "#d6c69c",
+   "trim": "#c2b189",
+   "window": "#44443f"
+  },
+  "features": [],
+  "note": "Matched by order along the drive only."
+ },
+ {
+  "id": null,
+  "problem": "Not in the layout.",
+  "correct": "Two long car shades behind Humanities: a thin pale concrete canopy tilted upward toward the yard, on a single row of thick posts, with letters or bay numbers on the front edge. A tree-planted island lies between them.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "a8-TulW7Yyw@05:11",
+   "a8-TulW7Yyw@05:20",
+   "a8-TulW7Yyw@05:37"
+  ],
+  "confidence": "likely",
+  "status": "found; position approximate, south-west of building-21",
+  "storeys": null,
+  "colours": {
+   "canopy": "#c9c5ba"
+  },
+  "features": [],
+  "key": "staff-car-shade"
+ },
+ {
+  "id": null,
+  "problem": "Boundary wall seen from the Karachi University side.",
+  "correct": "Plain wall of large flat concrete panels with thin joints and a dark, weathered top strip, creepers in places, rubble and bare earth in front. The NED water tower shows above it.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "3DD8Fq0yLsc@00:04",
+   "3DD8Fq0yLsc@00:08"
+  ],
+  "confidence": "likely",
+  "status": "found; no gate visible in it",
+  "storeys": null,
+  "colours": {
+   "wall": "#9c8265",
+   "top": "#5d4a3c"
+  },
+  "features": [],
+  "key": "ku-wall"
+ },
+ {
+  "id": "girls-common-room-2",
+  "problem": "No look known.",
+  "correct": "Single-storey cream-yellow plastered block with a plain flat roof edge. A blue board with white letters reads G.C.R CANTEEN, high on a blank wall section above a two-step concrete platform; a round vent sits beside it and pipes run down the wall. A white block with large brown-framed windows and an electric box joins it on the right. In front: bare earth yard, a neem-like tree and round wire tree guards.",
+  "position": [
+   -25,
+   -110
+  ],
+  "outline": null,
+  "evidence": [
+   "O-ei8xGKzY0@00:11",
+   "O-ei8xGKzY0@00:12"
+  ],
+  "confidence": "likely",
+  "status": "partly seen: one side with the canteen sign",
+  "storeys": 1,
+  "colours": {
+   "wall": "#e3d7ac",
+   "white_wing": "#e6e7e4",
+   "window": "#4b4240",
+   "sign": "#3f5fae"
+  },
+  "features": [
+   "sign G.C.R CANTEEN",
+   "blank wall with 2-step platform",
+   "round vent"
+  ],
+  "note": "The clip is titled Civil Department and also shows a counter board GCR-II PPC SHOP (00:15), so this is the second common room near Civil, not the plaza one. Which side faces the yard is not shown."
+ },
+ {
+  "id": "football-ground",
+  "problem": "Track shape was estimated.",
+  "correct": "Eight lanes, confirmed by painted numbers 1 to 8 (white, about lane-high) at the start line on the outer straight. Red-brown rubber surface, white lines about 5 cm, some short blue marks. Inside kerb: slatted grey drain channel, then bright green artificial pitch; the D-shaped ends between pitch and bend are dry wild grass, not turf. Outside the numbered straight: wide grey herringbone block paving with a red-brown brick edge. Outside one bend: sloping pale concrete bank with a row of trees above. A long-jump pit with a pale turquoise edge and a water pit (steeplechase) lie beside the track. White steps with stone-faced side walls lead up to the road.",
+  "position": [
+   348,
+   -132
+  ],
+  "outline": null,
+  "evidence": [
+   "nfoDUsRpM6Y@04:14",
+   "nfoDUsRpM6Y@04:28",
+   "nfoDUsRpM6Y@01:45",
+   "nfoDUsRpM6Y@02:07",
+   "nfoDUsRpM6Y@04:19",
+   "PdD4yjGmnjI@00:05",
+   "PdD4yjGmnjI@03:02",
+   "QT1kZviDq_w@00:11"
+  ],
+  "confidence": "confirmed",
+  "status": "found: track, pitch, paving and edges at ground level; no overhead view",
+  "storeys": 0,
+  "colours": {
+   "track": "#a8513f",
+   "track_wet": "#8f2f2c",
+   "turf": "#3f8f35",
+   "paving": "#a5a49c",
+   "grass_ends": "#b39c5c",
+   "bank": "#b7b1a2"
+  },
+  "features": [
+   "8 numbered lanes",
+   "slatted drain on the inside",
+   "dry grass D-ends",
+   "herringbone paving",
+   "concrete bank"
+  ]
+ },
+ {
+  "id": "sports-court",
+  "problem": "Floor pattern and entrance.",
+  "correct": "Cream-yellow walled court, plain wall about 3 m with shallow piers and railing on top. Floor painted in large flowing areas of salmon pink and teal-green with a pale worn cream part and white lines; black single-post hoops with white square boards, small football goals. Entrance is a covered portico: round column with a pale ring, flat concrete roof, black metal gate with rows of circles. A second barred double gate between a cream wall panel with a diamond ornament and a pale post faces the road on the track side.",
+  "position": [
+   273,
+   14
+  ],
+  "outline": null,
+  "evidence": [
+   "X_AKL7jTN40@04:05",
+   "X_AKL7jTN40@04:40",
+   "X_AKL7jTN40@05:15",
+   "X_AKL7jTN40@03:30",
+   "pZdmoRiUV2w@00:02",
+   "PdD4yjGmnjI@08:37",
+   "PdD4yjGmnjI@11:04"
+  ],
+  "confidence": "likely",
+  "status": "found: inside, road-side wall and gates",
+  "storeys": 0,
+  "colours": {
+   "wall": "#e2cf98",
+   "floor_pink": "#c99d90",
+   "floor_teal": "#7fa59b",
+   "floor_cream": "#b7a987",
+   "gate": "#26282a"
+  },
+  "features": []
+ },
+ {
+  "id": null,
+  "problem": "The road past the track and courts is only a path in the layout.",
+  "correct": "Smooth dark asphalt two-way road with a white dashed centre line, white edge lines, painted parking bays and black-and-yellow kerbs. It runs from the track paving, past the court wall (cream, left) with the boundary wall (grey concrete panels, trees above, right), through an open black steel gate, then to the Capt. Naseem academic block and the roundabout.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "PdD4yjGmnjI@08:31",
+   "PdD4yjGmnjI@10:47",
+   "PdD4yjGmnjI@10:55",
+   "PdD4yjGmnjI@11:08",
+   "PdD4yjGmnjI@11:24",
+   "PdD4yjGmnjI@12:06"
+  ],
+  "confidence": "likely",
+  "status": "found",
+  "storeys": null,
+  "colours": {
+   "road": "#4a4a4b",
+   "wall": "#a9a59b",
+   "court_wall": "#d5cba8"
+  },
+  "features": [],
+  "key": "sports-road"
+ },
+ {
+  "id": "building-30",
+  "problem": "No look known.",
+  "correct": "A long, low, pale cream one-storey cabin with a flat roof and a few small dark windows stands at the bend of the sports road, against the boundary wall, with marked parking bays in front. It is either this footprint or building-43; the video does not settle which.",
+  "position": [
+   315,
+   -24
+  ],
+  "outline": null,
+  "evidence": [
+   "PdD4yjGmnjI@08:31",
+   "PdD4yjGmnjI@10:47",
+   "PdD4yjGmnjI@03:34"
+  ],
+  "confidence": "unsure",
+  "status": "possibly seen: long side towards the track",
+  "storeys": 1,
+  "colours": {
+   "wall": "#d3cebf",
+   "window": "#4a4d4f"
+  },
+  "features": []
+ },
+ {
+  "id": "library-kiosk",
+  "problem": "",
+  "correct": "",
+  "position": [
+   -246,
+   102
+  ],
+  "outline": null,
+  "evidence": [],
+  "confidence": "not seen",
+  "status": "not found in new videos",
+  "storeys": null,
+  "colours": {},
+  "features": []
+ },
+ {
+  "id": "gate-ku",
+  "problem": "No road gate was known; our point is approximate.",
+  "correct": "Going north-west past the Materials block, the unfinished frame, Chemical, Food Engineering and the coach park, the road passes a line of red-and-white bollards and a small white booth, then runs a long way (about 50 seconds by motorbike, one unbroken shot) between two white-painted walls, and ends at a real road gate. The gate: one flat, deep, plain brown-grey concrete beam on two square panelled posts, no lettering on the campus side; tall black steel bar gates, each leaf with a round plate; orange crowd barriers in the middle; a cream wall panel with a notice on the right; a low kiosk with a flat roof on the left; yellow-striped speed bump under the beam. It opens on a public road with rickshaws, overhead cables and a wall opposite. So the gate stands well beyond our point. The outer face, the road name and the distance are not shown.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "6LDZPm5lzkk@01:45",
+   "6LDZPm5lzkk@01:54",
+   "6LDZPm5lzkk@01:59",
+   "6LDZPm5lzkk@02:44",
+   "6LDZPm5lzkk@02:50",
+   "6LDZPm5lzkk@02:53",
+   "6LDZPm5lzkk@02:56"
+  ],
+  "confidence": "likely",
+  "status": "found: campus side only; exact place unknown",
+  "storeys": 0,
+  "colours": {
+   "beam": "#7a675c",
+   "post": "#a08d7d",
+   "gate": "#2b2a2a",
+   "wall": "#ecebea",
+   "barrier": "#d9792e"
+  },
+  "features": [
+   "flat plain beam",
+   "black bar gates",
+   "orange barriers",
+   "striped speed bump",
+   "kiosk on the left"
+  ],
+  "note": "No sign names this gate. Whether it is the one people call the Karachi University gate is not confirmed."
+ },
+ {
+  "id": null,
+  "problem": "Road beyond the coach park has no look.",
+  "correct": "Two-way asphalt, yellow double centre line, black-and-orange kerb and footpath on the south side at first, then white-painted concrete panel walls about 2 m high on both sides, trees leaning over the right wall, striped speed bumps.",
+  "position": null,
+  "outline": null,
+  "evidence": [
+   "6LDZPm5lzkk@01:59",
+   "6LDZPm5lzkk@02:13",
+   "6LDZPm5lzkk@02:40"
+  ],
+  "confidence": "likely",
+  "status": "found",
+  "storeys": null,
+  "colours": {
+   "road": "#7e7b78",
+   "wall": "#ecebea",
+   "line": "#d39a3a"
+  },
+  "features": [],
+  "key": "north-west-road"
+ }
+]
