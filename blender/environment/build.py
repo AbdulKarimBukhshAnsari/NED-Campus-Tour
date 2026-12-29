@@ -10,10 +10,12 @@ Level of detail. Plants are grouped by area: a square of AREA metres named by co
   <group>-<species>-near-<area>-v<variant>   in environment.glb       for example tree-neem-near-b2-v1
   <group>-<species>-far-<area>-v<variant>    in environment-far.glb   for example tree-neem-far-b2-v1
 Groups are tree (neem, date-palm, coconut-palm, gulmohar, ashoka, champa, eucalyptus,
-young-tree), shrub (bougainvillea, round, verge, flower-bed) and hedge (clipped). A near node and the far node of the same name hold the same plants in the same order, places and sizes, so
+young-tree, fan-palm), shrub (bougainvillea and its -pink and -white forms, round, verge, flower-bed) and hedge (clipped). A near node and the far node of the same name hold the same plants in the same order, places and sizes, so
 the app shows one of the two for each area: replace "-near-" by "-far-" in the name. Never show both.
 Other nodes have no light version: prop-<name>, flat-<name> (speed bumps, covers and drains that people pass over),
-wall-ac-unit, wires, litter-<area> and litter-a-<name>, boundary-wall, fountain, cricket-pitch.
+wall-ac-unit, wires, litter-<area> and litter-a-<name>, boundary-wall, cricket-pitch.
+sites.py builds the places with measured positions (fountain plaza, DMS garden, nets, covered walks, avenue strips, courts).
+paving.json lists the paving of those places as polygons in campus metres, so that the app can keep grass off it.
 Plants use the material "leaf-card": quads with TEXCOORD_0 and TEXCOORD_1 that the app cuts to leaf outlines (cards.py).
 trunks.json, next to this file, lists every tree trunk as {x, y, r} in campus metres, so that the camera can avoid them.
 prop-lamp-glow is the light under the lamp heads and is the only node with the material "lamp-glow". The app makes
@@ -41,6 +43,7 @@ import geom  # noqa: E402
 import glb  # noqa: E402
 import plants  # noqa: E402
 import props  # noqa: E402
+import sites  # noqa: E402
 from builder import Builder, Wall, edges  # noqa: E402
 from gates import LANE, POST, gate_plan  # noqa: E402
 
@@ -48,19 +51,20 @@ AREA = 290  # metres
 TREES = {  # species: (smallest size, largest size, crown radius, distance to the next tree, most lean in radians)
     "neem": (.85, 1.18, 4.0, 8, .035), "gulmohar": (.85, 1.15, 4.5, 8.5, .03), "ashoka": (.8, 1.12, 1.0, 3.2, .012),
     "date-palm": (.85, 1.15, 2.9, 6.5, .04), "coconut-palm": (.85, 1.1, 3.6, 6.5, .06), "champa": (.8, 1.2, 1.95, 4.5, .04),
-    "eucalyptus": (.85, 1.15, 2.9, 6.5, .04), "young-tree": (.85, 1.15, 1.7, 4.5, .05)}
-TRUNK = {"neem": .23, "gulmohar": .22, "ashoka": .12, "date-palm": .26, "coconut-palm": .2, "champa": .12, "eucalyptus": .2, "young-tree": .09}  # radius
-SHRUBS = ("bougainvillea", "round", "verge", "flower-bed")
+    "eucalyptus": (.85, 1.15, 2.9, 6.5, .04), "young-tree": (.85, 1.15, 1.7, 4.5, .05), "fan-palm": (.9, 1.1, 1.8, 4, .03)}
+TRUNK = {"neem": .23, "gulmohar": .22, "ashoka": .12, "date-palm": .26, "coconut-palm": .2, "champa": .12, "eucalyptus": .2, "young-tree": .09, "fan-palm": .2}  # radius
+SHRUBS = ("bougainvillea", "round", "verge", "flower-bed", "bougainvillea-pink", "bougainvillea-white")
 AVENUE = ("osm-1042968598", "osm-1042968599")  # the two carriageways from the main gate to the roundabout
 WEST = "osm-182032320"  # the avenue past the library and the Medical Centre
-KEEP_OUT = [(66, -35, 97, 1)]  # x0, y0, x1, y1: the garden of the cafeteria belongs to its own model
+OPEN = ("auditorium-plaza", "dms-garden")  # areas that sites.py furnishes: no other plants or props there
+# How far steps, porches and terraces reach out of the footprint, in metres (blender/STATUS.md). Plants stay behind that.
+REACH = {"building-01": 2.9, "building-04": 1.5, "building-08": 2.9, "chemical": 4.5, "civil-1": 2.9, "electronic-labs": 2.9, "girls-gymnasium": 1.9, "gymnasium": 2.9, "humanities": 3.5, "materials": 2.1,
+         "metallurgy-1": 2.3, "polymer": 4.1, "sports-cafeteria": 2.4, "students-cafeteria": 5.9, "textile-labs-1": 2.9, "video-conferencing": 2.9}
+JUNCTION = (47, -24, 11.3)  # x, y, radius: open asphalt at the roundabout, as the app draws it
+SEEN_DOORS = {"textile": sites.TEXTILE_DOOR, "csit-offices": (20.3, -175.0)}  # doors in the films that the map has on another side
 FLOWERS = ("admin-block", "library", "mosque", "food-centre", "students-cafeteria", "auditorium", "medical", "cis-labs", "building-04")
+GOALS = [(339.4, -84.7), (362.4, -177.9)]
 FIELDS = [((-62, 222), 34)]  # (middle, reach) of open ground that the map does not mark as a lawn
-FOUNTAIN_FRONT = 16  # metres in front of the auditorium's wide end
-
-
-def kept_out(q, room=0):
-    return any(x0 - room < q[0] < x1 + room and y0 - room < q[1] < y1 + room for x0, y0, x1, y1 in KEEP_OUT)
 
 
 class Space:
@@ -77,6 +81,10 @@ class Space:
             for e in b["entrances"]:
                 q = (e["x"], e["y"])
                 self.fronts.append((q, min(edges(p), key=lambda w: geom.seg_dist(q, w.a, w.b)[0]).n, b))
+        for i, q in SEEN_DOORS.items():
+            b, p = next((b, p) for b, p in zip(layout["buildings"], self.buildings) if b["id"] == i)
+            self.entrances.append(q)
+            self.fronts.append((q, min(edges(p), key=lambda w: geom.seg_dist(q, w.a, w.b)[0]).n, b))
         self.gates = [(g["x"], g["y"]) for g in layout["gates"]]
         nodes = {n["id"]: (n["x"], n["y"]) for n in layout["graph"]["nodes"]}
         self.cells = {}
@@ -85,9 +93,23 @@ class Space:
                 self._add(tuple(a), tuple(b), r["width"] / 2, "road" if r["kind"] == "road" else "path")
         for a, b in layout["graph"]["edges"]:
             self._add(nodes[a], nodes[b], .3, "path")
+        self._add(JUNCTION[:2], JUNCTION[:2], JUNCTION[2], "road")
         self.areas = {k: [geom.clean(a["polygon"]) for a in layout["areas"] if a["kind"] == k] for k in ("grass", "sports", "parking", "plaza")}
-        self.taken = {}
+        self.open = [geom.clean(a["polygon"]) for a in layout["areas"] if a["id"] in OPEN]
+        self.reach = [(p, REACH[b["id"]] - .5) for b, p in zip(layout["buildings"], self.buildings) if b["id"] in REACH]
+        self.taken, self.fixed = {}, {}
         self.wires = []
+
+    def kept_out(self, q, room=0):
+        return any(geom.inside(p, q) or room and geom.edge_dist(p, q) < room for p in self.open)
+
+    def fix(self, q, r):
+        """Keeps trunks and posts at least r away from q, a part of something in sites.py. Crowns may reach over it."""
+        self.fixed.setdefault((int(q[0] // 10), int(q[1] // 10)), []).append((q, r))
+
+    def bumps(self, q, less=0.0):
+        c = (int(q[0] // 10), int(q[1] // 10))
+        return any(math.dist(q, p) < r - less for i in (-1, 0, 1) for j in (-1, 0, 1) for p, r in self.fixed.get((c[0] + i, c[1] + j), ()))
 
     def _add(self, a, b, half, kind):
         n = max(1, math.ceil(math.dist(a, b) / 8))
@@ -113,7 +135,7 @@ class Space:
         return d
 
     def free(self, q, road, path, building, spacing, entrance=4, edge=2.0, sports=True, parking=True):
-        if kept_out(q, 1) or not geom.inside(self.ring, q) or geom.edge_dist(self.ring, q) < edge:
+        if self.kept_out(q, 1) or self.bumps(q) or any(geom.edge_dist(p, q) < o for p, o in self.reach) or not geom.inside(self.ring, q) or geom.edge_dist(self.ring, q) < edge:
             return False
         if self.way(q, "road") < road or self.way(q, "path") < path or self.building(q) < building:
             return False
@@ -139,7 +161,7 @@ class Space:
         for s in (-1, -.5, 0, .5, 1):
             for t in (-1, 0, 1):
                 z = (q[0] + u[0] * half * s - u[1] * deep * t, q[1] + u[1] * half * s + u[0] * deep * t)
-                if kept_out(z) or min(self.way(z, "road"), self.way(z, "path")) < gap or self.building(z) < wall or not geom.inside(self.ring, z) or \
+                if self.kept_out(z) or self.bumps(z, .4) or min(self.way(z, "road"), self.way(z, "path")) < gap or self.building(z) < wall or not geom.inside(self.ring, z) or \
                         geom.edge_dist(self.ring, z) < 1 or any(math.dist(z, e) < door for e in self.entrances) or \
                         any(math.dist(z, g) < 9 for g in self.gates) or \
                         any(math.dist(z, p) < near for i in (-1, 0, 1) for j in (-1, 0, 1)
@@ -150,7 +172,7 @@ class Space:
 
     def open_lawn(self, q):
         """True where a hedge may stand: inside the boundary, away from entrances, sports areas, parking and tree trunks."""
-        return not kept_out(q, .5) and geom.inside(self.ring, q) and geom.edge_dist(self.ring, q) > 1 and all(math.dist(q, e) > 3.2 for e in self.entrances) and \
+        return not self.kept_out(q, .5) and not self.bumps(q, .3) and geom.inside(self.ring, q) and geom.edge_dist(self.ring, q) > 1 and all(math.dist(q, e) > 3.2 for e in self.entrances) and \
             not any(geom.inside(p, q) for k in ("sports", "parking") for p in self.areas[k]) and \
             all(math.dist(q, p) > min(r, 1.0) for i in (-1, 0, 1) for j in (-1, 0, 1)
                 for p, r in self.taken.get((int(q[0] // 10) + i, int(q[1] // 10) + j), ()))
@@ -192,8 +214,8 @@ def plant_tree(sc, sp, rng, kind, q, **k):
     s = rng.uniform(small, large)
     crown *= s
     low = crown + .2 if kind == "champa" else 0  # its leaves hang where people walk
-    need = dict(road=max(.9, low, crown + .5 if kind == "ashoka" else 0), path=max(.8, low, crown + .5 if kind == "ashoka" else 0), building=crown + .9, spacing=gap)
-    if kept_out(q, crown) or not sp.free(q, **(need | k)) or sp.hides_front(q, crown) or \
+    need = dict(road=max(2.2 if kind == "date-palm" else 1.4, low, crown + .62 if kind == "ashoka" else 0), path=max(.8, low, crown + .62 if kind == "ashoka" else 0), building=crown + .9, spacing=gap)
+    if sp.kept_out(q, crown) or not sp.free(q, **(need | k)) or sp.hides_front(q, crown) or \
             kind != "champa" and any(geom.seg_dist(q, a[:2], c[:2])[0] < crown * .6 + .6 for a, c in sp.wires):
         return False
     sp.take(q, {"ashoka": 3.2, "champa": 4, "young-tree": 3}.get(kind, 5.5))
@@ -254,7 +276,7 @@ def furnish(layout, sc, sp, rng):
 def lamps(layout, sp, sc):
     """Street lamps along the roads, on alternating sides."""
     done = []
-    for r in sorted((r for r in layout["roads"] if r["kind"] == "road"), key=lambda r: -r["width"]):
+    for r in sorted((r for r in layout["roads"] if r["kind"] == "road" and r["id"] not in AVENUE), key=lambda r: -r["width"]):
         off = r["width"] / 2 + .95
         for k, (q, u) in enumerate(walk([tuple(q) for q in r["points"]], 27, 9)):
             for s in ((1, -1) if k % 2 else (-1, 1)):
@@ -266,34 +288,46 @@ def lamps(layout, sp, sc):
                     break
 
 
+def line_gap(q, line):
+    return min(geom.seg_dist(q, m, n)[0] for m, n in zip(line, line[1:]))
+
+
+def median_side(q, u, other):
+    """1 if the median lies to the left of the direction u, otherwise -1."""
+    return 1 if line_gap((q[0] - u[1], q[1] + u[0]), other) < line_gap(q, other) else -1
+
+
 def avenue(layout, sc, sp, rng):
-    """Main avenue as in the videos: small trees on the narrow median, dark shade trees on both sides at uneven
-    distances, and rows of bushy shrubs with bare soil between them."""
+    """Plants of the main avenue as in the videos: clipped shrubs, flowering bushes and a few small trees on the median,
+    shade trees and bushes between kerb and footpath, more trees behind the footpath. The strips are in sites.py."""
     a, c = ([tuple(p) for p in next(r for r in layout["roads"] if r["id"] == i)["points"]] for i in AVENUE)
-
-    def gap(q, line):
-        return min(geom.seg_dist(q, m, n)[0] for m, n in zip(line, line[1:]))
-
-    def middle(q, u, other):  # side on which the median lies
-        return 1 if gap((q[0] - u[1], q[1] + u[0]), other) < gap(q, other) else -1
     for line, other in ((a, c), (c, a)):
         for q, u in walk(line, 1, 3):
-            s = middle(q, u, other)
-            if line is a and rng.random() < .3:
-                o = gap(q, other) / 2
-                plant_tree(sc, sp, rng, "young-tree", (q[0] - u[1] * o * s, q[1] + u[0] * o * s), road=.9, entrance=0, spacing=rng.uniform(4.5, 7))
+            s = median_side(q, u, other)
+
+            def out(o):
+                return (q[0] + u[1] * o * s, q[1] - u[0] * o * s)
+            if line is a and rng.random() < .1:
+                plant_tree(sc, sp, rng, "young-tree", out(-line_gap(q, other) / 2), road=1.5, entrance=0, spacing=rng.uniform(6, 9))
+            if rng.random() < .3:
+                plant_tree(sc, sp, rng, rng.choice(("neem", "neem", "neem", "gulmohar")), out(3 + rng.uniform(1.0, 2.4)), spacing=rng.uniform(6, 8))
             if rng.random() < .25:
-                o = 3 + rng.uniform(2.6, 5.2)
-                plant_tree(sc, sp, rng, rng.choice(("neem", "neem", "neem", "gulmohar")), (q[0] + u[1] * o * s, q[1] - u[0] * o * s), spacing=rng.uniform(6.5, 8.5))
-        for row, step, chance in ((1.75, 1.45, .86), (3.2, 2.3, .5)):
+                plant_tree(sc, sp, rng, rng.choice(("neem", "gulmohar", "eucalyptus")), out(3 + rng.uniform(8, 10)), spacing=rng.uniform(6.5, 8.5))
+        for row, step, chance in ((1.7, 1.2, .92), (3.1, 2.1, .5), (7.7, 1.9, .7)):
             for q, u in walk(line, step, 4):
-                s = middle(q, u, other)
-                o = 3 + row + rng.uniform(-.15, .3)
-                z, k = (q[0] + u[1] * o * s, q[1] - u[0] * o * s), rng.uniform(.75, 1.25)
+                s = median_side(q, u, other)
+                o, k = 3 + row + rng.uniform(-.1, .2), rng.uniform(.75, 1.25)
+                z = (q[0] + u[1] * o * s, q[1] - u[0] * o * s)
                 if rng.random() < chance and all(math.dist(z, e) > 5 for e in sp.entrances) and all(math.dist(z, g) > 20 for g in sp.gates) and \
-                        sp.clear(z, u, .55 * k, .55 * k, .5, .8, near=.75):
+                        sp.clear(z, u, .55 * k, .55 * k, .58, .8, near=.75):
                     sp.take(z, .9)
                     sc.put("verge", z, rng.uniform(0, 6.28), (k, k, k * rng.uniform(.8, 1.35)), tint(rng))
+    for n, (q, u) in enumerate(walk(a, 1.35, 4)):
+        o, s = line_gap(q, c) / 2, median_side(q, u, c)
+        z = (q[0] - u[1] * o * s, q[1] + u[0] * o * s)
+        if all(math.dist(z, g) > 12 for g in sp.gates) and sp.clear(z, u, .4, .4, .55, .8, near=.8):
+            sp.take(z, .9)
+            sc.put(("round", "round", "bougainvillea-pink", "round", "round", "bougainvillea-white")[n // 3 % 6], z, rng.uniform(0, 6.28), .62 if n // 3 % 3 == 2 else (.68, .68, .8), tint(rng, .08))
 
 
 def beds(sc, sp, rng):
@@ -339,21 +373,32 @@ def field(sc, sp, rng, c, reach):
                     sc.put("clipped", z, math.atan2(u[1], u[0]), (.98, 1, rng.uniform(.95, 1.05)), tint(rng, .05))
 
 
-def fountain(layout, sp, sc):
-    """Fountain in front of the auditorium's wide end, with benches round it. Returns its place."""
-    hall = next(b for b in layout["buildings"] if b["id"] == "auditorium")["footprint"]
-    p = geom.clean(hall)
-    wide = edges(p)[max((1, 3), key=lambda i: math.dist(p[i], p[(i + 1) % 4]))]
-    f = wide.xy(wide.L / 2, FOUNTAIN_FRONT)
-    assert sp.free(f, 5.3, 5.3, 6, 0), "no room for the fountain"
-    for k in range(6):
-        a = 2 * math.pi * (k + .5) / 6
-        q = (f[0] + 7.2 * math.cos(a), f[1] + 7.2 * math.sin(a))
-        if sp.free(q, 1.3, 1.1, 1.5, 0):
-            sc.put("bench", q, a + math.pi / 2)
-            sp.take(q, 2)
-    sp.take(f, 9.5)
-    return f
+def place_sites(layout, sp, sc):
+    """Everything from sites.py, minus the pieces that would stand in a way. Call this before anything else is placed."""
+    rng, mine, area = random.Random(12), Scene(), {a["id"]: a["polygon"] for a in layout["areas"]}
+    a, c = ([tuple(p) for p in next(r for r in layout["roads"] if r["id"] == i)["points"]] for i in AVENUE)
+    sites.paved.clear()
+    sites.plaza(mine, sp, area["auditorium-plaza"])
+    sites.nets(mine, sp)
+    sites.covered_walk(mine, sp, sites.WALK_41, "walk-roof")
+    sites.covered_walk(mine, sp, sites.WALK_36, "walk-roof-36")
+    sites.bed(mine)
+    sites.garden(mine, sp, rng)
+    sites.terrace(mine, sp, layout)
+    sites.avenue_strips(mine, sp, a, c, median_side, walk, False)
+    sites.avenue_strips(mine, sp, c, a, median_side, walk, True)
+    sites.courts(mine, sp, area["sports-court"])
+    sites.library_walk(mine, sp)
+    sites.lawns(mine, sp, rng)
+    sites.car_shade(mine, sp, rng)
+    sites.hostel_lane(mine, sp, [tuple(p) for p in next(r for r in layout["roads"] if r["id"] == "osm-803327763")["points"]], rng)
+    sites.textile_entrance(mine)
+    sp.open += [geom.clean(q) for q in sites.courtyards(mine, sp, rng)]
+    for q, u in walk(a, 27, 14):  # tall lamps on the median
+        o, s = line_gap(q, c) / 2, median_side(q, u, c)
+        mine.put("lamp-double", (q[0] - u[1] * o * s, q[1] + u[0] * o * s), math.atan2(u[1], u[0]))
+    shapes = {k: make() for k, (make, _) in sites.KINDS.items()}
+    return shapes, sites.settle(sp, mine, shapes, sc)
 
 
 def boundary_wall(layout, sp):
@@ -444,8 +489,9 @@ def main():
     rng = random.Random(1921)
     layout = campus.load()
     sp, sc = Space(layout), Scene()
-    f = fountain(layout, sp, sc)
-    singles = [("fountain", plants.fountain(), f, 0)]
+    shapes, lost = place_sites(layout, sp, sc)
+    print("  left out, and what is in the way:", {" ".join(k): v if len(v) < 8 else len(v) for k, v in lost.items()})
+    singles = []
     furnish(layout, sc, sp, rng)
     # Sports areas.
     for a in layout["areas"]:
@@ -454,18 +500,18 @@ def main():
         q = geom.clean(a["polygon"])
         c = (sum(x for x, _ in geom.grid(q, 3)) / len(geom.grid(q, 3)), sum(y for _, y in geom.grid(q, 3)) / len(geom.grid(q, 3)))
         if a["id"] == "cricket-ground":
-            turn = max((math.pi * k / 24 for k in range(24)), key=lambda t: min(
-                min(sp.way(s, "road"), sp.way(s, "path"), sp.building(s)) for m in range(-6, 7)
-                for s in [(c[0] - math.sin(t) * 2 * m, c[1] + math.cos(t) * 2 * m)]))
+            c, turn = sites.middle(q), 0  # the app paints the pitch there, from north to south
             singles.append(("cricket-pitch", plants.cricket_pitch(), c, turn))
         elif a["id"] == "football-ground":
-            best = max((math.pi * k / 36 for k in range(36)), key=lambda t: sum(geom.inside(q, (c[0] + math.cos(t) * m, c[1] + math.sin(t) * m)) for m in range(-100, 101, 2)))
-            d = (math.cos(best), math.sin(best))
-            for s in (1, -1):
-                r = next(r for r in range(70, 10, -1) if all(
-                    geom.inside(q, z) and geom.edge_dist(q, z) > .8 and min(sp.way(z, "road"), sp.way(z, "path"), sp.building(z)) > .8
-                    for x in (-3.8, 0, 3.8) for y in (0, 2.2) for z in [(c[0] + s * d[0] * (r + y) - d[1] * x, c[1] + s * d[1] * (r + y) + d[0] * x)]))
-                sc.put("goal", (c[0] + s * d[0] * r, c[1] + s * d[1] * r), best + (math.pi / 2 if s > 0 else -math.pi / 2))
+            # Ends of the pitch that the app paints inside the running track, about 53 x 96 m.
+            for z, o in ((GOALS[0], GOALS[1]), (GOALS[1], GOALS[0])):
+                sc.put("goal", z, math.atan2(o[1] - z[1], o[0] - z[0]) - math.pi / 2)
+        elif a["id"] == "sports-court":  # two courts; where the hoops stand is a guess
+            (x, y), (co, si), half = sites.frame(q)
+            print(f"  courts: middle ({x:.1f}, {y:.1f}), half width {half:.1f}")
+            for m in (-8.3, 8.3):
+                for k in (-12.98, 12.98):  # as the app paints them: 25.4 m long, 8.3 m to each side of the middle
+                    sc.put("hoop", (x + co * k - si * m, y + si * k + co * m), math.atan2(si, co) + (math.pi / 2 if k > 0 else -math.pi / 2))
     beds(sc, sp, rng)
     avenue(layout, sc, sp, rng)
     # Trees along the roads.
@@ -515,7 +561,7 @@ def main():
         for z in spots:
             z = (z[0] + rng.uniform(-1, 1), z[1] + rng.uniform(-1, 1))
             if geom.inside(q, z) and geom.edge_dist(q, z) > 2:
-                if not plant_tree(sc, sp, rng, rng.choice(["neem", "neem", "gulmohar", "date-palm", "champa", "champa"]), z) and rng.random() < .4 and sp.free(z, 1.35, 1.35, 1.4, 2.5):
+                if not plant_tree(sc, sp, rng, rng.choice(["neem", "neem", "gulmohar", "date-palm", "champa", "champa"]), z) and rng.random() < .4 and sp.free(z, 1.5, 1.5, 1.4, 2.5):
                     plant_shrub(sc, sp, rng, z)
     for c, reach in FIELDS:
         field(sc, sp, rng, c, reach)
@@ -530,7 +576,7 @@ def main():
                     plant_tree(sc, sp, rng, rng.choice(("neem", "neem", "gulmohar", "champa", "ashoka")), q)
             for along in (5, 6.6, 8.2, 11, 12.8):
                 q = (e[0] + u[0] * along * s + n[0] * 1.6, e[1] + u[1] * along * s + n[1] * 1.6)
-                if rng.random() < .5 and sp.free(q, 1.35, 1.35, 1.3, 1.5):
+                if rng.random() < .5 and sp.free(q, 1.5, 1.5, 1.3, 1.5):
                     plant_shrub(sc, sp, rng, q)
     # A loose scatter on the open ground, and a line inside the boundary wall.
     pts = sp.ring + [sp.ring[0]]
@@ -540,12 +586,12 @@ def main():
     spots = geom.grid(sp.ring, 6)
     rng.shuffle(spots)
     spots.sort(key=lambda z: sp.building(z, 22) >= 22)  # first between the buildings, where people walk
-    room = 262
+    room = 78
     for z in spots:
         z = (z[0] + rng.uniform(-2, 2), z[1] + rng.uniform(-2, 2))
         if room and rng.random() < .85 and plant_tree(sc, sp, rng, rng.choice(["neem", "neem", "gulmohar", "ashoka", "champa", "young-tree", "young-tree", "young-tree"]), z, spacing=6.5):
             room -= 1
-        elif rng.random() < .035 and sp.free(z, 1.35, 1.35, 1.4, 3):
+        elif rng.random() < .035 and sp.free(z, 1.5, 1.5, 1.4, 3):
             plant_shrub(sc, sp, rng, z)
     # Dry leaves and stones under some trees, kept off roads and paths.
     for kind in ("neem", "gulmohar", "date-palm"):
@@ -553,12 +599,14 @@ def main():
             room = min(sp.way(c[:2], "road"), sp.way(c[:2], "path")) - .1
             if room > .75 and rng.random() < .5:
                 sc.put("litter", c, rng.uniform(0, 6.28), min(1.5, room, rng.uniform(1, 1.5)))
-    export(layout, sp, sc, singles)
+    export(layout, sp, sc, singles, shapes)
 
 
-def export(layout, sp, sc, singles):
+def export(layout, sp, sc, singles, shapes):
     plain = {"lamp": ("prop-light-pole", plants.lamp()), "goal": ("prop-goal", plants.goal())}
     plain |= {k: (name, make()) for k, (make, name, *_) in props.TYPES.items() if k in sc.copies}
+    plain |= {k: (sites.KINDS[k][1], shapes[k]) for k in shapes if k in sc.copies}
+    plain["bench-white"] = ("prop-bench-white", plants.bench())
     trunks = [{"x": round(c[0], 2), "y": round(c[1], 2), "r": round(TRUNK[k] * c[4][0], 2)} for k in TREES for c in sc.copies.get(k, ())]
     with open(os.path.join(HERE, "trunks.json"), "w", encoding="utf-8") as f:
         f.write("[\n" + ",\n".join(map(json.dumps, trunks)) + "\n]\n")
@@ -567,9 +615,11 @@ def export(layout, sp, sc, singles):
     for kind, copies in sorted(sc.copies.items()):
         if kind in plain:
             name, shape = plain[kind]
-            near.append(dict(name=name, mesh=shape.arrays(), copies=copies, double=kind in ("rubbish", "leaf-pile", "planter", "dustbin-drum")))
+            near.append(dict(name=name, mesh=shape.arrays(), copies=copies, double=kind in ("rubbish", "leaf-pile", "planter", "dustbin-drum", "pot", "clay-pot", "bowl", "ground-fence", "cage-net", "cage-top")))
             if kind == "lamp":
                 near.append(dict(name="prop-lamp-glow", mesh=plants.lamp(True).arrays(), copies=copies, glow=True))
+            if kind == "lamp-double":
+                near.append(dict(name="prop-lamp-glow-double", mesh=sites.double_lamp(True).arrays(), copies=copies, glow=True))
             print(f"  {kind}: {len(copies)} copies x {len(shape.idx) // 3} triangles")
             continue
         group = "tree" if kind in TREES else "shrub" if kind in SHRUBS else "hedge"
@@ -596,6 +646,8 @@ def export(layout, sp, sc, singles):
                 nodes.append(dict(name=f"{group}-{kind}-{level}-{area}-v{v}", kind=f"{kind}-{level}-v{v}", mesh=mesh, copies=some, double=True))
                 total[k] += len(mesh[3]) // 3 * len(some)
         print(f"  {kind}: {len(copies)} copies, {total[0]} triangles near, {total[1]} far, {len(areas)} draw calls")
+    with open(os.path.join(HERE, "paving.json"), "w", encoding="utf-8") as f:
+        f.write("[\n" + ",\n".join(map(json.dumps, sites.paved)) + "\n]\n")
     pieces, open_part = boundary_wall(layout, sp)
     near.append(dict(name="boundary-wall", mesh=glb.arrays(wall_mesh(pieces), WALL)))
     print(f"  boundary wall: {len(pieces)} pieces, {open_part:.1%} of the boundary left open")

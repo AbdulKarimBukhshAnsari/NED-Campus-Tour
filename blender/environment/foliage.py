@@ -435,6 +435,32 @@ def coconut_palm(seed, near=True):
     return s
 
 
+def fan_palm(seed, near=True):
+    """Low palm with a stout trunk and round fan leaves on long stalks."""
+    r, s = random.Random(seed * 71), Shape()
+    h, bark = (2.6, 3.2)[seed - 1], rgb("75644F")
+    tip = flat_dir(r.uniform(0, TAU)) * .08 + UP * h
+    n = 9 if near else 2
+    s.tube(curve((0, 0, 0), tip, Vector((.03, 0, 0)), n), [.2] + [.15 + .012 * (i % 2) for i in range(n)], 8 if near else 5, [bark * (.7 if i % 2 else 1) for i in range(n + 1)], r)
+    dark, green, dry = rgb("2F4A22"), rgb("7C9E48"), rgb("9A8258")
+    count = 26 if near else 11
+    for k in range(count):
+        t = k / (count - 1)
+        d = flat_dir(2.39996 * k + r.uniform(-.2, .2))
+        lift = 1.25 - 2.0 * t
+        out = (d * math.cos(lift) + UP * math.sin(lift)).normalized()
+        c = tip + UP * .1 + out * r.uniform(.75, .95)
+        tone = dry * r.uniform(.8, 1.1) if t > .88 else dark.lerp(green, r.uniform(.5, 1) * (1 - .3 * t))
+        if near:
+            s.tube([tip + UP * .05, c], [.018, .012], 3, green * .7)
+        across = UP.cross(out).normalized()
+        l = r.uniform(1.05, 1.25) * (1 if near else 1.3)
+        n_ = lambda q, tip=tip: ((q - tip).normalized() * .6 + UP * .5).normalized()  # noqa: E731
+        way = (out * .75 - UP * (.35 + .4 * t)).normalized()
+        s.card("rosette", c - way * l * .32, way, across, (l * 1.1, l), n_, tone * .85, tone * 1.15, r)
+    return s
+
+
 def bougainvillea(seed, near=True):
     """Loose arching shrub; most outer sprays are coloured bracts."""
     r, s = random.Random(seed * 41), Shape()
@@ -534,4 +560,5 @@ def litter(seed):
 
 NEAR_FAR = {  # species: (function, number of variants)
     "neem": (neem, 3), "date-palm": (date_palm, 3), "coconut-palm": (coconut_palm, 3), "gulmohar": (gulmohar, 3), "ashoka": (ashoka, 3),
-    "champa": (champa, 2), "eucalyptus": (eucalyptus, 3), "young-tree": (young_tree, 2), "verge": (verge_shrub, 2), "bougainvillea": (bougainvillea, 3), "round": (round_shrub, 2), "clipped": (hedge, 2), "flower-bed": (flower_bed, 3)}
+    "champa": (champa, 2), "eucalyptus": (eucalyptus, 3), "young-tree": (young_tree, 2), "verge": (verge_shrub, 2), "bougainvillea": (bougainvillea, 3), "round": (round_shrub, 2), "clipped": (hedge, 2), "flower-bed": (flower_bed, 3), "fan-palm": (fan_palm, 2),
+    "bougainvillea-pink": (lambda seed, near=True: bougainvillea(1, near), 1), "bougainvillea-white": (lambda seed, near=True: bougainvillea(3, near), 1)}

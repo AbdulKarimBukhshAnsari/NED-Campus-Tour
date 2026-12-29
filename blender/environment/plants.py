@@ -104,34 +104,6 @@ def notice_board():
     return s
 
 
-def fountain():
-    """Eight-sided tiered fountain with a rim wide enough to sit on."""
-    b = Builder("fountain")
-
-    def tier(mat, prof, n=8):
-        for (r0, z0), (r1, z1) in zip(prof, prof[1:]):
-            for k in range(n):
-                a, c = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
-                p = [(r0 * math.cos(a), r0 * math.sin(a), z0), (r0 * math.cos(c), r0 * math.sin(c), z0),
-                     (r1 * math.cos(c), r1 * math.sin(c), z1), (r1 * math.cos(a), r1 * math.sin(a), z1)]
-                b.face(mat, *(p if r0 > 1e-6 and r1 > 1e-6 else p[:3] if r1 <= 1e-6 else (p[0], p[2], p[3])))
-    tier("stone", [(5.0, 0), (5.0, .1), (4.1, .1)])
-    tier("concrete", [(4.1, .1), (4.1, .5)])
-    tier("stone", [(4.2, .5), (4.2, .62), (3.55, .62), (3.55, .3)])
-    tier("water", [(3.55, .46), (0, .46)])
-    tier("stone", [(.75, .3), (.45, .7), (.4, 1.35), (1.55, 1.7), (1.6, 1.85), (1.42, 1.85), (1.35, 1.75)], 12)
-    tier("water", [(1.42, 1.78), (0, 1.78)], 12)
-    tier("stone", [(.3, 1.75), (.2, 2.3), (.75, 2.55), (.78, 2.65), (.65, 2.65)], 10)
-    tier("water", [(.66, 2.62), (0, 2.62)], 10)
-    tier("spray", [(.05, 2.6), (.1, 3.3), (0, 3.6)], 6)
-    for k in range(12):  # thin arcs of water falling from the upper bowl
-        a = 2 * math.pi * k / 12
-        p = [Vector((math.cos(a) * q, math.sin(a) * q, z)) for q, z in ((1.55, 1.84), (1.95, 1.75), (2.25, 1.2), (2.4, .47))]
-        for u, v in zip(p, p[1:]):
-            limb(b, "spray", u, v, .03, .035, 3)
-    return b
-
-
 def goal():
     """Football goal 7.32 m wide, opening towards +y."""
     b = Shape()

@@ -387,6 +387,16 @@ def rubbish(seed=1):
     return s
 
 
+def slab(b, mat, q, t):
+    """Flat board from four corners, counter-clockwise from above, t thick downwards."""
+    q = [Vector(p) for p in q]
+    b.face(mat, *map(tuple, q))
+    b.face(mat, *(tuple(p - UP * t) for p in q[::-1]))
+    for k in range(4):
+        p, o = q[k], q[(k + 1) % 4]
+        b.face(mat, tuple(p - UP * t), tuple(o - UP * t), tuple(o), tuple(p))
+
+
 def hump_sign():
     """Warning sign: red-edged white triangle on a slim pole."""
     s = Shape()

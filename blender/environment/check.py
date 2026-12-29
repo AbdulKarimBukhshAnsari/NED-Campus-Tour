@@ -21,6 +21,8 @@ import glb  # noqa: E402
 
 ROOT = os.path.join(HERE, "..", "..")
 HEAD, STEP = 2.3, .25
+JUNCTION = (47, -24, 11)  # open asphalt; the flower island in its middle is the only thing on it
+CLEAR, LEAVES = .88, .7  # solid things keep this far from the walkway graph; the app makes bushes and hedges narrower than their leaves
 FLAT = .08  # nothing named flat- may be higher than this
 
 
@@ -68,12 +70,12 @@ def in_wall(p, q):
     return bool(r.any())
 
 
-def touched(q, roads, walls, ways, hits):
+def touched(q, roads, walls, ways, hits, slack=0, solid=0):
     """Adds what the points q stand on to hits."""
     hits |= {w for p, w in walls if w not in hits and in_wall(p, q)}
     q = q[q[:, 2] < HEAD, :2]
     if len(q):
-        hits |= {w for a, b, h, w in roads if w not in hits and on_way(q, a, b, h)}
+        hits |= {w for a, b, h, w in roads if w not in hits and on_way(q, a, b, solid if solid and w.startswith("walkway") else h - slack)}
         hits |= {w for p, w in ways if w not in hits and on_way(q, p, p, 1.5)}
 
 
@@ -83,6 +85,7 @@ def main():
     nodes = {n["id"]: (n["x"], n["y"]) for n in layout["graph"]["nodes"]}
     lines = [(tuple(a), tuple(b), r["width"] / 2, r["kind"] + " " + r["id"]) for r in layout["roads"] for a, b in zip(r["points"], r["points"][1:])]
     lines += [(nodes[a], nodes[b], .25, f"walkway {a}-{b}") for a, b in layout["graph"]["edges"]]
+    lines.append((JUNCTION[:2], JUNCTION[:2], JUNCTION[2], "road junction"))
     houses = [(geom.clean(b["footprint"]), b["id"]) for b in layout["buildings"]]
     doors = [((e["x"], e["y"]), e["id"]) for b in layout["buildings"] for e in b["entrances"]]
     size, near = 10, collections.defaultdict(lambda: ([], [], []))
@@ -106,7 +109,9 @@ def main():
             count[name.split("-near-")[0].split("-far-")[0] + (" far" if "far" in model else "")] += 1
             tris = np.asarray(tris, float)
             low = tris[tris[:, :, 2].min(1) < HEAD]
-            if name.startswith("flat-"):  # speed bumps, covers and drains belong on roads, so only their height matters there
+            slack = .12 if "kerb" in name else 0  # kerb stones touch the edge of their own road
+            solid = LEAVES if name.startswith(("hedge", "shrub")) else CLEAR if name.startswith("prop-") and "goal" not in name else 0
+            if name.startswith("flat-") and "kerb" not in name:  # speed bumps, covers and drains belong on roads, so only their height matters there
                 top = tris[:, :, 2].max()
                 if top > FLAT:
                     bad[f"{name} is {top:.2f} m high"] += 1
@@ -118,19 +123,20 @@ def main():
             hits = set()
             if wide < size:
                 cell = [near[int(cx // size) + i, int(cy // size) + j] for i in (-1, 0, 1) for j in (-1, 0, 1)]
-                roads = {l for c in cell for l in c[0] if geom.seg_dist((cx, cy), l[0], l[1])[0] < l[2] + foot}
-                ways = {d for c in cell for d in c[2] if math.dist(d[0], (cx, cy)) < 1.5 + foot}
+                paved = name.startswith("flat-") and "kerb" not in name
+                roads = set() if paved or name.startswith("prop-flower") and math.dist(JUNCTION[:2], (cx, cy)) < 2.2 else {l for c in cell for l in c[0] if geom.seg_dist((cx, cy), l[0], l[1])[0] < max(l[2], CLEAR) + foot}
+                ways = set() if paved else {d for c in cell for d in c[2] if math.dist(d[0], (cx, cy)) < 1.5 + foot}
                 walls = {w: p for c in cell for p, w in c[1] if geom.inside(p, (cx, cy)) or geom.edge_dist(p, (cx, cy)) < wide}
                 if roads or ways or walls:
                     for q in points(tris if walls else low):
-                        touched(q, roads, [(p, w) for w, p in walls.items()], ways, hits)
+                        touched(q, roads, [(p, w) for w, p in walls.items()], ways, hits, slack, solid)
             else:
                 for q in points(pieces(tris)):
                     cells, of = np.unique((q[:, :2] // size).astype(int), axis=0, return_inverse=True)
                     order = np.argsort(of, kind="stable")
                     for c, part in zip(cells, np.split(q[order], np.flatnonzero(np.diff(of[order])) + 1)):
                         if tuple(c) in near:
-                            touched(part, *near[tuple(c)], hits)
+                            touched(part, *near[tuple(c)], hits, slack, solid)
             for h in hits:
                 bad[f"{name} on {h}"] += 1
     print("checked", dict(count))

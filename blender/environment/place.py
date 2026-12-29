@@ -34,7 +34,7 @@ def main():
     skip = old.get("noTypical", [])
     items = [i for i in old["items"] if i["source"] == "seen"]
     sp = build.Space(layout)
-    build.fountain(layout, sp, build.Scene())
+    build.place_sites(layout, sp, build.Scene())
     for i in items:
         build.reserve(sp, i)
     build.lamps(layout, sp, build.Scene())
