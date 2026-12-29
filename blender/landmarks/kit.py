@@ -114,7 +114,7 @@ class Kit(House):
 def outside(b, poly):
     """(largest distance outside the footprint below head height, the same above it)."""
     low = high = 0.0
-    for x, y, z in b.v:
+    for x, y, z in b.v[:getattr(b, "yard", None)]:  # b.yard: where things that stand outside begin
         if not geom.inside(poly, (x, y)):
             d = geom.edge_dist(poly, (x, y))
             if z < HEAD:

@@ -1,7 +1,8 @@
-"""Campus gates. The main gate follows the videos (looks.json): one very long flat concrete beam on square posts,
-a thick centre pier with a gear-shaped crest, white grid gates standing open, a foot opening and a slim post at the
-right end, and green railings on a low wall towards the bank. The other two gates have not been seen: they are
-plain, shorter versions.
+"""Campus gates. The main gate follows the videos (looks.json): a very long flat concrete slab about 6 m up, a centre
+pier on a wide block with the gear-shaped crest, a small room with corner windows in each side pier, a foot opening and
+an end pier at both ends, dark steel grid gates with cream frames, and green railings towards the bank. The gate to the
+University of Karachi follows one photo: two square posts, a lettered beam and green leaves. The south gate is low dark
+leaves without a beam (seen from far inside only). Barriers and other security equipment are left out on purpose.
 
 blender/run.sh blender/landmarks/gates.py [gate-main]     exports web/public/models/gate-*.glb
 gate_plan() is also used by blender/environment to leave the right gaps in the boundary wall.
@@ -15,11 +16,15 @@ from kit import Kit, finish  # noqa: E402
 import campus  # noqa: E402
 import geom  # noqa: E402
 from builder import Wall  # noqa: E402
+from detail import letters, seams  # noqa: E402
 
 LANE = 4.7  # from the middle of the road to the middle of a post
 POST = .55
-LEFT, FOOT, RAIL = 3.9, 2.1, 24.0  # main gate: panel bay on the left, foot opening on the right, railing beyond it
-COLOURS = {"plaster-round": "#d6d0c4", "concrete-gate": "#c3b8a8", "plaster-post": "#d6d0c4", "concrete-panel": "#a89b8b"}
+ROOM, STRIP, FOOT, END, RAIL = 2.9, .6, 1.7, .85, 20.6  # main gate, from a lane outward: strip, room, strip, foot opening, end pier; then a railing on the right
+SIDE = 3.4  # half the clear width of a lane
+BEAM = "NED University <of> Engineering <&> Technology"
+COLOURS = {"concrete-gate": "#c6bda9", "plaster-post": "#cfc6b0", "concrete-panel": "#8f8a80", "concrete-booth": "#a39c90", "metal-letter": "#8b9092",
+           "metal-crest": "#737c84", "glass-green-tall": "#23493f", "concrete-seam": "#8a8375"}
 
 
 def unit(a, b):
@@ -50,32 +55,43 @@ def gate_plan(layout, g):
     w = Wall(q, (q[0] + line.u[0], q[1] + line.u[1]))
     at = sorted((e[0] - q[0]) * w.u[0] + (e[1] - q[1]) * w.u[1] for e, _ in ways)
     lanes = [at[0] - LANE] + [(a + b) / 2 for a, b in zip(at, at[1:])] + [at[-1] + LANE]
-    posts = [lanes[0] - LEFT, *lanes, lanes[-1] + FOOT, lanes[-1] + FOOT + RAIL] if g["id"] == "gate-main" else lanes
+    posts = lanes
+    if g["id"] == "gate-main":
+        side = SIDE + 2 * STRIP + ROOM + FOOT + END
+        posts = [at[0] - side, *lanes, at[-1] + side, at[-1] + side + RAIL]
     return dict(wall=w, posts=posts, lanes=lanes, skew=False, dir=d, q=q)
 
 
-def leaf(b, w, hinge, side, width, angle, h=2.6):
-    """White steel grid gate leaf, swung into the campus by angle (0 = closed). side: 1 opens towards +s."""
-    a = w.xy(hinge, -.1)
+def leaf(b, w, hinge, side, width, angle, h=2.75, m="metal-gate", inner=None, frames=3, back=-.1, tips=False):
+    """Steel grid gate leaf, swung into the campus by angle (0 = closed). side: 1 opens towards +s.
+    inner: colour of the upright frames welded into it. tips: pointed bars above the top rail."""
+    a = w.xy(hinge, back)
     ds, dd = math.cos(angle) * side * width, -math.sin(angle) * width
-    f = Wall(a, w.xy(hinge + ds, -.1 + dd))
-    m, t = "metal-white", .03
-    for s in (0, width / 2, width):
-        b.box(m, f, s - t, s + t, -t, t, .12, h, "b")
-    for z in (.14, h * .5, h - .06):
-        b.box(m, f, 0, width, -t, t, z, z + .06, "lr")
-    n = round(width / .17)
+    f = Wall(a, w.xy(hinge + ds, back + dd))
+    t = .03
+    for s in (0, width):
+        b.box(m, f, s - t, s + t, -t, t, .1, h, "b")
+    for z in (.12, h - .05):
+        b.box(m, f, 0, width, -t, t, z, z + .05, "lr")
+    n = max(3, round(width / .3))
     for k in range(1, n):
         s = width * k / n
-        b.box(m, f, s - .009, s + .009, -.009, .009, .2, h - .06, "tb")
-    for k in range(1, 9):
-        z = .2 + (h - .3) * k / 9
-        if abs(z - h * .5) > .1:
-            b.box(m, f, 0, width, -.008, .008, z - .008, z + .008, "lrb")
-    b.box("metal-dark", f, width - .1, width + .02, -.05, .05, .02, .14, "")  # wheel
-    b.box("metal-dark", f, width - .16, width - .06, -.05, .05, h * .46, h * .56, "")  # lock box
+        b.box(m, f, s - .011, s + .011, -.011, .011, .16, h + (.12 if tips else -.05), "b" if tips else "tb")
+    for k in range(1, 7):
+        z = .15 + (h - .2) * k / 7
+        b.box(m, f, 0, width, -.009, .009, z - .009, z + .009, "lrb")
+    if inner:
+        u = width / frames
+        for k in range(frames):
+            x0, x1, z0, z1 = u * k + u * .14, u * (k + 1) - u * .14, .42, h - .22
+            for q in ((x0, x0 + .045, z0, z1), (x1 - .045, x1, z0, z1)):
+                b.box(inner, f, q[0], q[1], -.024, .024, q[2], q[3], "tb")
+            for z in (z0, z1 - .045):
+                b.box(inner, f, x0, x1, -.024, .024, z, z + .045, "")
+    b.box("metal-dark", f, width - .1, width + .02, -.05, .05, .02, .12, "")  # wheel
+    b.box("metal-dark", f, width - .16, width - .05, -.05, .05, h * .42, h * .5, "")  # lock box
     for z in (.5, h - .5):
-        b.box("metal-dark", f, -.06, .1, -.05, .05, z, z + .1, "")
+        b.box("metal-dark", f, -.08, .08, -.045, .045, z, z + .1, "")
 
 
 def gear(b, w, s, z, r, d, teeth=16):
@@ -115,54 +131,126 @@ def post(b, w, s, half, depth, z1, mat="plaster-post"):
     b.box("concrete-dark", w, s - half - .012, s + half + .012, -depth - .012, depth + .012, z1 - .32, z1 - .27, "")
 
 
-def beam(b, w, a, c, half, z0, z1, piece=3.0):
-    """Flat concrete beam cast in pieces with open joints, a drip edge below and a cap on top."""
-    n = max(1, round((c - a) / piece))
-    b.box("concrete-dark", w, a + .03, c - .03, -half + .04, half - .04, z0 + .03, z1, "")
-    for k in range(n):
-        x0, x1 = a + (c - a) * k / n + .012, a + (c - a) * (k + 1) / n - .012
-        b.box("concrete-gate", w, x0, x1, -half, half, z0, z1, "")
-        for d0, d1 in ((half - .1, half - .06), (-half + .06, -half + .1)):  # drip strips
-            b.box("concrete-gate", w, x0, x1, d0, d1, z0 - .04, z0, "t")
-    b.box("concrete-gate", w, a - .06, c + .06, -half - .06, half + .06, z1, z1 + .12, "")
+def clad(b, w, s0, s1, d0, d1, z0, z1, mat, at_z=(), at_s=(), at_d=(), skip="b"):
+    """Box in concrete panels: open joints on all four sides."""
+    b.box(mat, w, s0, s1, d0, d1, z0, z1, skip)
+    f, r = Wall(w.xy(s0, d1), w.xy(s1, d1)), Wall(w.xy(s1, d1), w.xy(s1, d0))
+    k, l = Wall(w.xy(s1, d0), w.xy(s0, d0)), Wall(w.xy(s0, d0), w.xy(s0, d1))
+    for q, at in ((f, at_s), (k, [s0 + s1 - s for s in at_s]), (r, at_d), (l, at_d)):
+        seams(b, q, 0, q.L, z0, z1, [x - s0 for x in at] if q in (f, k) else [q.L * x for x in at], at_z)
+
+
+def slab(b, w, a, c, d0, d1, z0, z1, piece=1.9, ribs=(), end=0):
+    """Hollow concrete slab over the gate: edge beams all round, a raised underside with cross beams, lamps below the front edge."""
+    n, t = max(1, round((c - a) / piece)), .34
+    joints = [a + (c - a) * k / n for k in range(1, n)]
+    for x0, x1 in ((d1 - t, d1), (d0, d0 + t)):
+        b.box("concrete-gate", w, a, c, x0, x1, z0, z1, "tlr")
+    for s0, s1 in ((a, a + t), (c - t, c)):
+        b.box("concrete-gate", w, s0, s1, d0, d1, z0, z1, "tfk")
+    P = w.p
+    b.face("concrete-panel", P(a + t, d0 + t, z0 + .42), P(c - t, d0 + t, z0 + .42), P(c - t, d1 - t, z0 + .42), P(a + t, d1 - t, z0 + .42))
+    b.box("concrete-panel", w, a + t, c - t, (d0 + d1) / 2 - .15, (d0 + d1) / 2 + .15, z0 + .1, z0 + .42, "tlr")  # beam along the middle
+    for s in ribs:
+        b.box("concrete-panel", w, s - .1, s + .1, d0 + t, d1 - t, z0 + .16, z0 + .42, "tfk")
+    b.box("roof-old", w, a, c, d0, d1, z1 - .06, z1, "klrbf")
+    f, k = Wall(w.xy(a, d1), w.xy(c, d1)), Wall(w.xy(c, d0), w.xy(a, d0))
+    for q in (f, k):
+        seams(b, q, 0, q.L, z0, z1, [s - a if q is f else c - s for s in joints])
+    for s in joints:  # small lamps
+        b.box("metal-dark", w, s - .03, s + .03, d1 - .3, d1 - .24, z0 - .1, z0, "t")
+        b.box("metal-frame", w, s - .045, s + .045, d1 - .315, d1 - .225, z0 - .2, z0 - .1, "")
+
+
+def booth(b, w, s0, s1, d0, d1, top):
+    """Small room in a side pier: a window round both front corners, a flush door with its own hood, and a step."""
+    m = "concrete-booth"
+    wide, back, z0, z1 = .78, .8, 1.35, 3.0
+    front = Wall(w.xy(s0, d1), w.xy(s1, d1))
+    L, mid = front.L, (s1 - s0) / 2
+    walls = ((front, [(0, wide), (L - wide, L)]), (Wall(w.xy(s1, d1), w.xy(s1, d0)), [(0, back)]),
+             (Wall(w.xy(s1, d0), w.xy(s0, d0)), []), (Wall(w.xy(s0, d0), w.xy(s0, d1)), [(d1 - d0 - back, d1 - d0)]))
+    for f, holes in walls:
+        ops = []
+        for a, c in holes:
+            ops.append(dict(s0=a, s1=c, z0=z0, z1=z1, kind="plain", fill="glass-green-tall", reveal=m, depth=.1))
+            for x in (a, c - .05):
+                b.box("metal-bronze", f, x, x + .05, -.1, .0, z0, z1, "kb")
+            b.box("metal-bronze", f, a, c, -.1, -.02, z0 + .36, z0 + .42, "klr")
+            b.box("metal-bronze", f, (a + c) / 2 - .025, (a + c) / 2 + .025, -.1, -.03, z0, z0 + .36, "ktb")
+        if f is front:
+            ops.append(dict(s0=mid - .45, s1=mid + .45, z0=.18, z1=2.32, kind="plain", fill="concrete-panel", reveal=m, depth=.07))
+            b.box("metal-dark", f, mid + .3, mid + .36, -.07, -.02, 1.15, 1.3, "k")
+            b.box("metal-pipe", f, mid + .24, mid + .36, -.02, 0, 1.24, 1.27, "")
+            b.box(m, f, mid - .55, mid + .55, 0, .28, 2.45, 2.62, "k")
+            b.box("concrete-gate", f, mid - .75, mid + .75, 0, .42, 0, .16, "kb")
+        b.wall(m, f, 0, top, ops)
+    for a, c, e in ((s0 - .18, s0 + wide + .1, 1), (s1 - wide - .1, s1 + .18, 1)):  # hoods and sills round the corners
+        for z, h in ((z1, .2), (z0 - .18, .18)):
+            b.box("metal-cream", w, a, c, d1 - back - .1, d1 + .18, z, z + h, "")
+    t = .14  # low rim round the flat roof
+    b.box("roof-old", w, s0 + t, s1 - t, d0 + t, d1 - t, top - .35, top - .22, "fklrb")
+    for q in ((s0 + t, s1 - t, d0 + t, d0 + t + .001, "ktblr"), (s0 + t, s1 - t, d1 - t - .001, d1 - t, "ftblr"),
+              (s0 + t - .001, s0 + t, d0 + t, d1 - t, "fktbl"), (s1 - t, s1 - t + .001, d0 + t, d1 - t, "fktbr")):
+        b.box(m, w, *q[:4], top - .25, top, q[4])
+    for q in ((s0, s1, d1 - t, d1), (s0, s1, d0, d0 + t), (s0, s0 + t, d0 + t, d1 - t), (s1 - t, s1, d0 + t, d1 - t)):
+        b.box(m, w, *q, top - .01, top, "fklrb")
+
+
+def side_pier(b, w, s, sign, z0, d0, d1):
+    """From the edge s of a lane outward (sign): cream strip, room with a dark panel above it, cream strip, foot opening
+    with its gate, end pier."""
+    def span(a, c):
+        return sorted((s + sign * a, s + sign * c))
+    a, c = span(0, STRIP)
+    joints = (1.3, 2.6, 3.95, 5.0)
+    e = d1 - .85  # front of the strips and the panel
+    clad(b, w, a, c, d0 + .5, e, 0, z0 + .02, "plaster-post", joints)
+    r0, r1 = span(STRIP - .12, STRIP + ROOM + .02)
+    booth(b, w, r0, r1, d0 + .6, e + .75, 3.55)
+    p0, p1 = span(STRIP, STRIP + ROOM)
+    clad(b, w, p0, p1, d0 + .9, e - .28, 3.3, z0 + .02, "concrete-panel", (4.6,), ((p0 + p1) / 2,))
+    a, c = span(STRIP + ROOM, 2 * STRIP + ROOM)
+    clad(b, w, a, c, d0 + .5, e, 0, z0 + .02, "plaster-post", joints)
+    f0 = 2 * STRIP + ROOM
+    a, c = span(f0 + FOOT, f0 + FOOT + END)
+    clad(b, w, a, c, d0, d1 - .002, 0, z0 + .02, "concrete-gate", (1.25, 2.45, 3.7, 4.95), (), (.5,))
+    leaf(b, w, s + sign * (f0 + .06), sign, FOOT - .14, math.radians(72), 2.7, inner="metal-cream", frames=1, back=.2)
 
 
 def main_gate(b, plan):
     w, lanes = plan["wall"], plan["lanes"]
-    z0, z1, half = 4.35, 5.75, .62
-    left, foot = lanes[0] - LEFT, lanes[-1] + FOOT
-    for k, s in enumerate(lanes):
-        mid = 0 < k < len(lanes) - 1
-        post(b, w, s, .95 if mid else .5, .72 if mid else .5, z0)
-        if mid:
-            gear(b, w, s, 3.15, .72, .72)
-            b.box("plaster-post", w, s - .95, s + .95, half, half + .1, z0, z1 - .12, "k")
-    post(b, w, left, .45, .45, z0)
-    post(b, w, foot, .24, .24, z0)
-    beam(b, w, left - .5, foot + .32, half, z0, z1)
-    # Darker panel between the posts on the left, with a coping and board marks.
-    a, c = left + .45, lanes[0] - .5
-    b.box("concrete-panel", w, a, c, -.14, .14, 0, 3.5, "b")
-    for k in range(1, 3):
-        b.box("concrete-dark", w, a + (c - a) * k / 3 - .015, a + (c - a) * k / 3 + .015, -.146, .146, .3, 3.5, "tb")
-    b.box("concrete-gate", w, a, c, -.22, .22, 3.5, 3.64, "lr")
-    b.box("concrete-dark", w, a, c, -.18, .18, 0, .3, "b")
-    # Lane gates: two leaves each, pushed open by slightly different angles.
-    for k, (x0, x1) in enumerate(zip(lanes, lanes[1:])):
-        h0, h1 = x0 + (.95 if k else .5) + .1, x1 - (.95 if k + 2 < len(lanes) else .5) - .1
-        width = (h1 - h0) / 2 - .06
-        leaf(b, w, h0, 1, width, math.radians((86, 92)[k % 2]))
-        leaf(b, w, h1, -1, width, math.radians((90, 79)[k % 2]))
-        # Worn steel stop and guide rail in the road.
-        b.box("metal-dark", w, (h0 + h1) / 2 - .1, (h0 + h1) / 2 + .1, -.2, 0, 0, .05, "b")
-    # Foot opening with one narrow leaf.
-    leaf(b, w, lanes[-1] + .56, 1, FOOT - .24 - .62, math.radians(74), 2.2)
-    b.box("concrete-gate", w, lanes[-1] + .5, foot - .24, -.3, .3, 0, .06, "b")
-    # A pipe for the lamp cable and two flood lamps under the beam's edge.
-    b.box("metal-pipe", w, lanes[0] + .1, lanes[0] + .14, .5, .54, .45, z0, "k")
-    b.conduit(w, lanes[0] + .1, lanes[1] - .95, z0 - .06, .5, "metal-pipe")
+    z0, z1, d0, d1 = 5.95, 7.2, -1.55, 1.75
+    centre = lanes[1]
+    left, right = plan["posts"][0], plan["posts"][-2]
+    l0, r0 = left + END + FOOT + 2 * STRIP + ROOM, right - END - FOOT - 2 * STRIP - ROOM  # outer edges of the two lanes
+    ribs = [left + END + .2, l0 - .3, (l0 + centre) / 2 - 1.7, (l0 + centre) / 2 + 1.7, centre - .75, centre + .75, (r0 + centre) / 2 - 1.7, (r0 + centre) / 2 + 1.7, r0 + .3, right - END - .2]
+    slab(b, w, left, right, d0, d1, z0, z1, ribs=ribs)
+    # Raised letters: left end about a seventh of the way along, right end short of four fifths, as in the videos.
+    total = right - left
+    letters(b, "metal-letter", w, BEAM, left + total * .148, z0 + .27, .8, d1, .07, fit=total * .637, space=.3)
+    side_pier(b, w, l0, -1, z0, d0, d1)
+    side_pier(b, w, r0, 1, z0, d0, d1)
+    # Centre pier: wide block with a hollow top, crest on its front; two posts with a recessed web up to the slab.
+    h, half = 3.35, .95
+    clad(b, w, centre - half, centre + half, -1.9, 1.95, 0, h, "plaster-post", (.95, 1.9), (centre - .32, centre + .32), (.33, .66))
+    b.box("concrete-dark", w, centre - half + .16, centre + half - .16, -1.7, 1.75, h, h + .012, "fklrb")
+    for q in ((centre - half, centre + half, 1.79, 1.95), (centre - half, centre + half, -1.9, -1.74), (centre - half, centre - half + .16, -1.74, 1.79), (centre + half - .16, centre + half, -1.74, 1.79)):
+        b.box("plaster-post", w, *q, h, h + .14, "b")
+    for s in (-1, 1):
+        a, c = sorted((centre + s * .28, centre + s * .82))
+        clad(b, w, a, c, -.7, .7, h, z0 + .02, "concrete-gate", (4.7,))
+    b.box("concrete-panel", w, centre - .28, centre + .28, -.35, .35, h, z0 + .02, "tb")
+    gear(b, w, centre, 2.42, .56, 1.95)
+    # Lane gates: two leaves each, standing open.
+    for k, (x0, x1) in enumerate(((l0, centre - half), (centre + half, r0))):
+        width = (x1 - x0) / 2 - .1
+        # The way out turns left just inside, so its left leaf hangs behind the pier and opens past a right angle.
+        leaf(b, w, x0 + (-.15, .08)[k], 1, width, math.radians((97, 88)[k]), inner="metal-cream", back=(-1.12, -.9)[k])
+        leaf(b, w, x1 - .08, -1, width, math.radians((87, 80)[k]), inner="metal-cream", back=-1.0)
+        b.box("metal-dark", w, (x0 + x1) / 2 - .08, (x0 + x1) / 2 + .08, -.98, -.82, 0, .04, "b")  # stop in the road
     # Low wall with green railings towards the bank.
-    r0, r1 = foot + .24, plan["posts"][-1]
+    r0, r1 = right, plan["posts"][-1]
     b.box("plaster-post", w, r0, r1, -.12, .12, 0, .62, "b")
     b.box("concrete-gate", w, r0, r1, -.17, .17, .62, .7, "b")
     n = round((r1 - r0) / 3)
@@ -176,18 +264,71 @@ def main_gate(b, plan):
         m = round((s - p) / .15)
         for j in range(1, m):
             x = p + (s - .12 - p) * j / m
-            b.box("metal-green", w, x - .009, x + .009, -.009, .009, .7, 1.95, "tb")
+            b.box("metal-green", w, x - .011, x + .011, -.011, .011, .7, 1.98, "tb")
+    entrance_board(b, w, l0 - 1.9, d1 + 2.6)
 
 
-def small_gate(b, plan):
-    """Unseen gates: two plain posts, a thin beam and open leaves."""
+def entrance_board(b, w, s, d):
+    """Blue board on a bent white tube frame in front of the left pier; its words were read in the videos."""
+    for x in (-.72, .72):
+        b.box("metal-white", w, s + x - .022, s + x + .022, d - .022, d + .022, 0, 1.55, "b")
+    for z in (.62, 1.51):
+        b.box("metal-white", w, s - .72, s + .72, d - .022, d + .022, z, z + .044, "lr")
+    b.box("paint-sign-blue", w, s - .68, s + .68, d - .012, d + .012, .68, 1.49, "")
+    letters(b, "paint-white", w, "MAIN GATE", s - .58, 1.22, .17, d + .012, .006, fit=1.16, sides=False)
+    letters(b, "paint-white", w, "IN", s - .47, .76, .36, d + .012, .006, fit=.52, stroke=.22, sides=False)
+    letters(b, "paint-white", w, "^", s + .27, .76, .36, d + .012, .006, sides=False)
+
+
+def solar_lamp(b, w, s, d, out):
+    """Street lamp with its own solar panel and battery box; the arm reaches along the road by out."""
+    P = w.p
+    b.box("concrete-raw", w, s - .2, s + .2, d - .2, d + .2, 0, .2, "b")
+    b.cylinder("metal-frame", w.xy(s, d), .075, .2, 6.1, 8, r1=.05)
+    b.beam("metal-frame", P(s, d, 6.05), P(s + out * .35, d, 6.45), .035)
+    b.beam("metal-frame", P(s + out * .35, d, 6.45), P(s + out, d, 6.62), .035)
+    x0, x1 = sorted((s + out, s + out * 1.45))
+    b.box("metal-white", w, x0, x1, d - .13, d + .13, 6.56, 6.7, "")
+    t = -1 if out > 0 else 1  # panel on the side away from the road
+    q = [P(s + t * .1, d + .5, 5.65), P(s + t * .1, d - .5, 5.65), P(s + t * 1.45, d - .5, 5.05), P(s + t * 1.45, d + .5, 5.05)]
+    q = q if t < 0 else q[::-1]
+    b.face("glass-solar", *q[::-1])
+    b.face("metal-frame", *((x, y, z - .04) for x, y, z in q))
+    b.beam("metal-frame", P(s, d, 4.55), P(s + t * 1.2, d, 5.1), .025)
+    x0, x1 = sorted((s + t * .1, s + t * .5))
+    b.box("metal-frame", w, x0, x1, d - .2, d + .2, 4.15, 4.6, "")
+
+
+def karachi_gate(b, plan):
+    """One span: two square posts in cream concrete panels, a lettered beam on top, tall green leaves, solar lamps outside."""
+    w, (a, c) = plan["wall"], (plan["lanes"][0], plan["lanes"][-1])
+    z0, z1 = 5.6, 6.75
+    for s in (a, c):
+        clad(b, w, s - .5, s + .5, -.5, .5, 0, z0 + .05, "concrete-gate", (1.5, 2.85, 4.2))
+    e0, e1 = a - .72, c + .72
+    b.box("concrete-gate", w, e0, e1, -.85, .85, z0, z1, "")
+    n = 4
+    f, k = Wall(w.xy(e0, .85), w.xy(e1, .85)), Wall(w.xy(e1, -.85), w.xy(e0, -.85))
+    for q in (f, k):
+        seams(b, q, 0, q.L, z0, z1, [q.L * j / n for j in range(1, n)])
+    b.box("concrete-panel", w, a + .5, c - .5, -.6, .6, z0 - .16, z0, "t")
+    letters(b, "metal-cream", w, BEAM, e0 + .25, z0 + .34, .62, .85, .06, fit=e1 - e0 - .5, space=.24)
+    width = (c - a) / 2 - .62
+    leaf(b, w, a + .56, 1, width, math.radians(80), 2.7, "metal-green", tips=True, back=.1)
+    leaf(b, w, c - .56, -1, width, math.radians(94), 2.7, "metal-green", tips=True, back=.1)
+    solar_lamp(b, w, a - 1.35, .9, 1.7)
+    solar_lamp(b, w, c + 1.35, .9, -1.7)
+
+
+def visitor_gate(b, plan):
+    """South gate, seen only from far inside: low dark metal leaves between plain posts, and no beam above them."""
     w, (a, c) = plan["wall"], (plan["lanes"][0], plan["lanes"][-1])
     for s in (a, c):
-        post(b, w, s, .5, .45, 4.3)
-    beam(b, w, a - .75, c + .75, .45, 4.3, 5.0)
-    width = (c - a) / 2 - .65
-    leaf(b, w, a + .6, 1, width, math.radians(88))
-    leaf(b, w, c - .6, -1, width, math.radians(83))
+        post(b, w, s, .35, .35, 2.5)
+        b.box("concrete-gate", w, s - .42, s + .42, -.42, .42, 2.5, 2.62, "")
+    width = (c - a) / 2 - .5
+    for hinge, side, angle in ((a + .45, 1, 88), (c - .45, -1, 83)):
+        leaf(b, w, hinge, side, width, math.radians(angle), 1.9)
 
 
 def main():
@@ -199,7 +340,7 @@ def main():
         campus.reset()
         b = Kit(g["id"], COLOURS)
         plan = gate_plan(layout, g)
-        (main_gate if g["id"] == "gate-main" else small_gate)(b, plan)
+        {"gate-main": main_gate, "gate-south": visitor_gate, "gate-ku": karachi_gate}[g["id"]](b, plan)
         print(g["id"], "posts", [round(s, 1) for s in plan["posts"]], "across the road" if plan["skew"] else "on the boundary")
         finish(b)
 

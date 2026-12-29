@@ -1,100 +1,126 @@
 {
-  "_about": "What the hand-made models are based on. 'seen' models follow research/looks.json; the evidence IDs are video@time. 'typical' models use what is common here, because nobody has filmed the real one yet.",
-  "gate-main": {
-    "look": "seen",
-    "confidence": "confirmed",
-    "evidence": [
-      "tzpDhLtVKkI@00:14",
-      "Z5CK3V6GbfI@00:03",
-      "Z5CK3V6GbfI@00:07",
-      "Z5CK3V6GbfI@00:17"
-    ],
-    "shown": "One very long flat beam with cast joints, square posts, a thick centre pier with a plain gear shape, a darker panel between posts, white grid gates, a foot opening and a slim end post on the right, green railings on a low wall beyond it.",
-    "assumed": "Exact sizes, the panel bay on the left, the length of the railing. The crest's picture and the letters are left out."
-  },
-  "gate-south": {
-    "look": "typical",
-    "note": "Plain posts and beam in the main gate's materials."
-  },
-  "gate-ku": {
-    "look": "typical",
-    "note": "Plain posts and beam in the main gate's materials."
-  },
-  "admin-block": {
-    "look": "seen",
-    "confidence": "confirmed",
-    "evidence": [
-      "tzpDhLtVKkI@06:23",
-      "fB3mJHh6Yk4@02:50",
-      "iaAcPn-oGZE@02:24",
-      "KzVWRctprKQ@19:28",
-      "6c4yF5992KE@00:13",
-      "6c4yF5992KE@00:17",
-      "o4qZFpq6RZA@02:22"
-    ],
-    "shown": "Three storeys, long plain front, raised centre, rows of small dark windows, small porch on square posts, blue panels at one corner. Panelled stair towers with green glass and the outline on the side wall come from a photo (research/buildings.md).",
-    "assumed": "Tower positions, which corner has the blue panels, courts and roof items. The flag is left out."
-  },
-  "library": {
-    "look": "seen",
-    "confidence": "confirmed",
-    "evidence": [
-      "tzpDhLtVKkI@06:37",
-      "c3pmg8T911o@00:19",
-      "c3pmg8T911o@02:27",
-      "SqJ0lHejuaM@06:16",
-      "KzVWRctprKQ@19:28",
-      "6c4yF5992KE@01:27",
-      "6c4yF5992KE@01:31",
-      "A8XFuZhuknQ@02:36"
-    ],
-    "shown": "Cream walls, wide pale beam over a glass front with slim pale frames, four low steps, handrails, ramp on the right, red-pink screen on the left, diamond grilles.",
-    "assumed": "Upper windows and shades, the exact pattern of the screen, roof items."
-  },
-  "library-circulation": {
-    "look": "seen",
-    "confidence": "likely",
-    "evidence": [
-      "fB3mJHh6Yk4@02:50",
-      "fB3mJHh6Yk4@02:54"
-    ],
-    "shown": "Two storeys, long bands of windows, large plain roof with rows of vents.",
-    "assumed": "Entrance and grilles."
-  },
-  "auditorium": {
-    "look": "seen",
-    "confidence": "confirmed",
-    "evidence": [
-      "tzpDhLtVKkI@09:28",
-      "eAmoM-ba8C4@00:22",
-      "SqJ0lHejuaM@00:59",
-      "6c4yF5992KE@01:09",
-      "o4qZFpq6RZA@03:10"
-    ],
-    "shown": "Plain beige many-sided mass that leans out, grey-mauve sloping soffit, glazed ground floor behind tall round columns, flat pale roof.",
-    "assumed": "Number of columns, back doors. The plan is the layout's footprint."
-  },
-  "mosque": {
-    "look": "seen",
-    "confidence": "confirmed",
-    "evidence": [
-      "tzpDhLtVKkI@06:01",
-      "tzpDhLtVKkI@06:10",
-      "fB3mJHh6Yk4@02:50",
-      "iaAcPn-oGZE@04:04",
-      "iaAcPn-oGZE@04:40"
-    ],
-    "shown": "White ribbed dome with small openings at its base, four slim stepped minarets, separate square ribbed tower with a flat cap, low arcade with pointed arches, dark steel pergola, blue pyramid skylights in two rows, small two-part block.",
-    "assumed": "Heights, window pattern, number of arches and ribs. The two-part block stands at the back because the footprint has room only there."
-  },
-  "environment": {
-    "look": "assumed",
-    "sourced": "A fountain in front of the auditorium (campus map). Roads, lawns, sports areas and boundary line come from data/layout.json.",
-    "assumed": "Every tree, hedge, lamp, bench and goal, the cricket pitch position, the fountain's shape and exact position, and the look of the wall."
-  },
-  "bike": {
-    "look": "assumed",
-    "sourced": "",
-    "assumed": "Original design, not a real model."
-  }
+ "_about": "What the hand-made models are based on. 'seen' models follow research/looks.json; the evidence IDs are video@time. 'typical' models use what is common here, because nobody has filmed the real one yet.",
+ "gate-main": {
+  "look": "seen",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@00:14",
+   "Z5CK3V6GbfI@00:03",
+   "Z5CK3V6GbfI@00:07",
+   "Z5CK3V6GbfI@00:17",
+   "6c4yF5992KE@00:20",
+   "-PHchS8sGPg@00:26",
+   "-PHchS8sGPg@09:10",
+   "iXk9HjFT96I@00:05",
+   "mY6aSNUCQWc@00:02",
+   "bpDsLkN23cc@00:33",
+   "bpDsLkN23cc@00:35"
+  ],
+  "shown": "One very long flat pale beam with cast joints, square posts, the crest as a plain gear shape on a wide low block with the narrower brown centre pier above it, darker panels between posts, white grid gates, a foot opening and a slim end post on the right, green railings on a low wall beyond it.",
+  "assumed": "Exact sizes, the panel bay on the left, the length of the railing. The crest's picture and the letters are left out."
+ },
+ "gate-south": {
+  "look": "seen",
+  "confidence": "likely",
+  "evidence": [
+   "tzpDhLtVKkI@08:49",
+   "-PHchS8sGPg@06:20"
+  ],
+  "shown": "Low dark metal leaves at road level and no beam or arch above them, seen from far inside only.",
+  "assumed": "Posts, sizes, the outer side."
+ },
+ "gate-ku": {
+  "look": "typical",
+  "note": "Plain posts and beam in the main gate's materials."
+ },
+ "admin-block": {
+  "look": "seen",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@06:23",
+   "fB3mJHh6Yk4@02:50",
+   "iaAcPn-oGZE@02:24",
+   "KzVWRctprKQ@19:28",
+   "6c4yF5992KE@00:13",
+   "6c4yF5992KE@00:17",
+   "o4qZFpq6RZA@02:22",
+   "fB3mJHh6Yk4@02:46",
+   "o4qZFpq6RZA@02:21",
+   "-PHchS8sGPg@06:29",
+   "-PHchS8sGPg@06:33"
+  ],
+  "shown": "Three storeys, panelled stair towers with tall blue-green glass at both front corners, rows of small dark windows, an open ground-floor walk behind square posts, small porch, climbing plants, rows of solar panels on the roof.",
+  "assumed": "Exact tower size, side and back walls, roof items other than the solar panels. The flag is left out."
+ },
+ "library": {
+  "look": "seen",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@06:37",
+   "c3pmg8T911o@00:19",
+   "c3pmg8T911o@02:27",
+   "SqJ0lHejuaM@06:16",
+   "KzVWRctprKQ@19:28",
+   "6c4yF5992KE@01:27",
+   "6c4yF5992KE@01:31",
+   "A8XFuZhuknQ@02:36",
+   "-PHchS8sGPg@06:31"
+  ],
+  "shown": "Cream walls, upper floors slightly in front of a glass ground floor with slim pale frames, tall paired windows with brown frames and diamond mesh, wide pale beam, four low steps, handrails, ramp on the right, red-pink screen on the left. The entrance is on the avenue side, beside the low terrace wing (building-26).",
+  "assumed": "The exact pattern of the screen, back walls, roof items."
+ },
+ "library-circulation": {
+  "look": "seen",
+  "confidence": "likely",
+  "evidence": [
+   "fB3mJHh6Yk4@02:50",
+   "fB3mJHh6Yk4@02:54"
+  ],
+  "shown": "Two storeys, long bands of windows, large plain roof with rows of vents.",
+  "assumed": "Entrance and grilles."
+ },
+ "auditorium": {
+  "look": "seen",
+  "confidence": "likely",
+  "evidence": [
+   "6c4yF5992KE@01:09",
+   "6c4yF5992KE@01:13",
+   "6c4yF5992KE@04:20",
+   "GVx59qI3cH4@00:43",
+   "SqJ0lHejuaM@00:59",
+   "V6_uXQGVT2Q@04:22",
+   "eAmoM-ba8C4@00:17",
+   "eAmoM-ba8C4@00:18",
+   "eAmoM-ba8C4@00:22",
+   "eAmoM-ba8C4@00:26",
+   "o4qZFpq6RZA@03:06",
+   "o4qZFpq6RZA@03:10",
+   "tzpDhLtVKkI@09:28"
+  ],
+  "shown": "Fan-shaped outline measured from the air; two wide cream front panels and a narrow grey one between them, leaning out over a set-back glass ground floor, sloping grey soffit, two slim pale blue columns, blue-grey side walls, low terrace. The I heart NED sign is an environment object.",
+  "assumed": "Height (about 1 m either way), side and back walls, doors. The lower block behind the hall (about 7 m high) is not in the layout and not modelled."
+ },
+ "mosque": {
+  "look": "seen",
+  "confidence": "confirmed",
+  "evidence": [
+   "tzpDhLtVKkI@06:01",
+   "tzpDhLtVKkI@06:10",
+   "fB3mJHh6Yk4@02:50",
+   "iaAcPn-oGZE@04:04",
+   "iaAcPn-oGZE@04:40"
+  ],
+  "shown": "White ribbed dome with small openings at its base, four slim stepped minarets, separate square ribbed tower with a flat cap, low arcade with pointed arches, dark steel pergola, blue pyramid skylights in two rows, small two-part block.",
+  "assumed": "Heights, window pattern, number of arches and ribs. The two-part block stands at the back because the footprint has room only there."
+ },
+ "environment": {
+  "look": "assumed",
+  "sourced": "A fountain in front of the auditorium (campus map). Roads, lawns, sports areas and boundary line come from data/layout.json.",
+  "assumed": "Every tree, hedge, lamp, bench and goal, the cricket pitch position, the fountain's shape and exact position, and the look of the wall."
+ },
+ "bike": {
+  "look": "assumed",
+  "sourced": "",
+  "assumed": "Original design, not a real model."
+ }
 }
