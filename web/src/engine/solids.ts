@@ -34,6 +34,9 @@ export function closestEdge(p: Vec2[], x: number, y: number) {
   return best;
 }
 
+/** Height of the campus wall in metres. */
+const WALL = 2.6;
+
 export class Solids {
   private solids: Solid[];
   private boundary: Vec2[];
@@ -68,8 +71,9 @@ export class Solids {
         const p = Solids.push(s.footprint, x, y, r, 1);
         if (p) { [x, y] = p; moved = true; }
       }
-      if (!above && this.boundary.length) {
-        const p = Solids.push(this.boundary, x, y, r, -1);
+      // The campus wall has a thickness, which matters to a camera that slides along it.
+      if (above < WALL && this.boundary.length) {
+        const p = Solids.push(this.boundary, x, y, above ? r + 0.3 : r, -1);
         if (p) { [x, y] = p; moved = true; }
       }
       if (!moved) return [x, y];

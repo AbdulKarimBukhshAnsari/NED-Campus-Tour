@@ -103,6 +103,9 @@ interface Sign { id: string; name: string; anchors: Anchor[]; sprite?: Sprite; a
 const NEAR = 75, SHOWN = 6, KEPT = 20;
 
 /** Names on the buildings around the player. Each sits on the wall that faces the player. */
+/** Gates whose models carry their name in real letters. */
+const LETTERED = new Set(['gate-main', 'gate-ku']);
+
 export class Signs {
   readonly group = new Group();
   private signs: Sign[];
@@ -120,7 +123,7 @@ export class Signs {
     });
     for (const g of layout.gates) {
       // Inside a gate building the building's own sign is enough.
-      if (layout.buildings.some(b => inside(b.footprint, g.x, g.y))) continue;
+      if (layout.buildings.some(b => inside(b.footprint, g.x, g.y)) || LETTERED.has(g.id)) continue;
       this.signs.push({ id: g.id, name: g.name, anchors: [{ x: g.x, y: g.y, z: 7.4, nx: 0, ny: 0 }], aspect: 1, used: 0 });
     }
   }
