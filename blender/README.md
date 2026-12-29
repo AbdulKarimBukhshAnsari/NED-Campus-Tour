@@ -31,11 +31,13 @@ After new evidence, compare the building with its entry, rebuild it, look at an 
 - `lib/parts.py`: steps, shades, box surrounds, roofs, stair heads.
 - `lib/campus.py`: layout loading, clearance checks, GLB export and file statistics.
 - `lib/garden.py`: outdoor objects for the environment to reuse: the I heart NED sign, the DMS garden, cafeteria tables and pots. No building model uses it.
+- `landmarks/detail.py`: pieces for the landmarks: raised letters, panel joints, bronze windows with mesh, glass fronts, trays, shrubs, pots and beds.
 - `departments/block.py`: one building in the making, with entrances, open corridors and the outer shell.
 - `departments/specs.py`: settings for filmed buildings with ordinary shapes. `specials.py`: buildings with a shape of their own.
 - `departments/filmed.py`: more filmed buildings with a shape of their own, one function each.
 - `departments/vlogs.py`: buildings identified by the newer vlogs (`research/vlogs/`), with their colours.
 - `departments/wings.py`: the Electronic, Textile, Petroleum and Environmental groups and the last buildings from `research/vlogs/departments.json`.
+- `departments/closer.py`: buildings redone from the closer views in `research/vlogs/north2.json` and `south2.json`.
 - `departments/joined.py`: wings that belong to one block: shared walls without windows, roofs without a parapet between them, bridges over gaps.
 - `departments/typical.py`: buildings nobody has filmed, in ten kinds of construction seen elsewhere on campus. Neighbours never share a kind if another one fits.
 
@@ -45,7 +47,7 @@ After new evidence, compare the building with its entry, rebuild it, look at an 
 - Material names start with the surface: `plaster-`, `concrete-`, `glass-`, `metal-`, `wood-`, `brick-`, `tile-`, `paint-`, `roof-`, `paving-`, `leaf-`.
   The app chooses its weathered surfaces from these names (`kindOf` in `web/src/engine/surfaces.ts`).
 - Window bars stand where the app's glass shader draws its frames: a post every 1.15 m and a rail at 68 % of the height.
-- No letters or logos: the app draws names.
+- No letters or logos: the app draws names. Only landmarks and gates carry raised letters, and only words that were read in a video (`signs` in `landmarks/looks.json`).
 - Random details use a fixed seed per ID, so rebuilds give the same result.
 - Budgets in triangles: 30,000 for landmarks and gates, 12,000 for filmed buildings, 4,000 for others, and 20 MB for all files.
   `departments/build.py` first leaves out small parts, then widens the bays, until a building fits.

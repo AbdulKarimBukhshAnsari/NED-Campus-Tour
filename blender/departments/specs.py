@@ -21,7 +21,7 @@ SPECS = {
     "bank-habib-metro": spec(bay=4.2, ww=2.4, hood=None, sill=.5, wh=2.1, porch="wide", band=False, ac=.1, vents=3, stairs=0),
     "building-24": spec(bay=3.4, ww=1.3, wh=1.1, sill=1.2, hood=None, band=True, porch="small", stairs=0, vents=2, roof_ac=1),
     "building-32": spec(bay=2.5, ww=.7, sill=1.5, wh=.7, hood=None, band=False, porch="small", stairs=0, tanks=("pair",), vents=5, roof_ac=0),
-    "gymnasium": spec(bay=4.6, ww=2.6, sill=1.6, wh=1.2, hood="flat", band=False, piers=(.5, .4), porch="posts", stairs=0, vents=10, ac=.05),
+    "gymnasium": spec(bay=4.6, ww=2.6, sill=3.9, wh=1.5, hood="flat", band=False, piers=(.5, .4), porch="posts", stairs=0, vents=10, ac=.05),
     "central-store": spec(bay=4.6, ww=2.2, sill=1.3, wh=1.3, hood="flat", band=False, piers=(.35, .22), porch="slab", stairs=0, vents=20, ac=.08),
     "petroleum-labs": spec(bay=3.8, ww=2.0, hood="flat", gallery=1, porch="slab", vents=10, tanks=("lying", "box")),
     "automotive": spec(bay=3.4, ww=1.9, hood="flat", hood_out=.45, porch="slab", solar=5, vents=7, ac=.2),

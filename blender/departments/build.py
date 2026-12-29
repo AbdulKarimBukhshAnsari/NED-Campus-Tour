@@ -22,8 +22,9 @@ from specs import SPECS  # noqa: E402
 from typical import typical  # noqa: E402
 from vlogs import VLOGS, evidence  # noqa: E402
 from wings import WINGS  # noqa: E402
+from closer import CLOSER  # noqa: E402
 
-SPECIAL |= FILMED | VLOGS | WINGS
+SPECIAL |= FILMED | VLOGS | WINGS | CLOSER
 LOOKS = os.path.join(HERE, "looks.json")
 SEEN_LIMIT, WING_LIMIT, OTHER_LIMIT = 12000, 7000, 4000
 
@@ -82,7 +83,7 @@ def main():
     missing = ids - {b["id"] for b in todo}
     if missing or not todo:
         sys.exit(f"Nothing to build for: {', '.join(sorted(missing)) or 'no buildings chosen, use --only or --all'}")
-    known = evidence(set(VLOGS) | set(WINGS) | {"petroleum-2", "building-04", "humanities", "boys-hostel-1"})
+    known = evidence(set(VLOGS) | set(WINGS) | set(CLOSER) | {"food-centre", "petroleum-2", "building-04", "humanities", "boys-hostel-1"})
     done, size, tris, start = {}, 0, 0, time.time()
     for b in todo:
         campus.reset()

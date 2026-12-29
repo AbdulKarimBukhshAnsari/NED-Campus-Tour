@@ -91,25 +91,27 @@ def telecom(t):
     """Telecommunications: hooded windows and grey bands, a taller blank stair block at the right-hand end, a framed name panel
     beside the door, steps with a steel rail, a white strip along the roof edge. Paired square windows and solar panels
     on the south-east side."""
-    b = t.start(("#e9dfc0", "#a79f92", "#a79f92", "#3f4040"))
+    b = t.start(("#e2d3a6", "#94897b", "#94897b", "#3a3a38"))
     f = next(i for i in facing(t, -148) if i in t.doors)
     se = facing(t, -58, 15)[0]
 
     def front(t, w, i, doors):
         d = doors[0]
-        x = w.L - 4.2
-        name = d["s0"] - 3.6
-        t.cut = (min(t.cut[0], name - .5), t.cut[1])  # no ground-floor window behind the panel
-        pairs(t, w, i, doors, [(x - .2, w.L)])
-        bands(t, w)
-        b.box("plaster-wall", w, x, w.L + .02, -4.4, .22, 0, t.H + 2.5, "b")  # stair block
+        d["frame"] = "metal-green"
+        x = d["s1"] + .45
+        step = (d["s0"] - 1.0) / 3
+        facade.window_wall(b, w, "plaster-wall", 0, t.H, t.floors, [.5 + step * (k + .5) + o * .5 for k in range(3) for o in (-1, 1)], .82, .95, 1.5, doors)
+        for z in t.floors[1:]:
+            b.box("concrete-trim", w, 0, x, 0, .1, z - .28, z - .06, "k")
+        b.box("plaster-wall", w, x, w.L + .02, -4.4, .22, 0, t.H + 2.5, "b")  # blank wall that rises above the roof
         b.box("concrete-trim", w, x - .1, w.L + .1, -4.5, .32, t.H + 2.5, t.H + 2.68, "")
-        z = PLINTH + 1.2
-        b.box("concrete-trim", w, name - .1, name + 2.9, 0, .1, z - .1, z + 1.5, "k")
-        b.box("plaster-white", w, name, name + 2.8, .1, .13, z, z + 1.4, "k")
-        b.box("paint-white", w, .4, x - .3, .02, .07, t.roof - .1, t.H - .12, "k")
-        b.slope_rail(w, d["s1"] + .9, .1, PLINTH, 1.5, 0)
-        t.taken.append((w.xy(x + 2, -2.2), 3.4))
+        n0, z = x + .9, PLINTH + 1.3
+        b.box("paint-blue", w, n0 - .06, n0 + 3.46, .22, .25, z - .06, z + 1.36, "k")  # thin blue frame
+        b.box("paint-white", w, n0, n0 + 3.4, .25, .27, z, z + 1.3, "k")
+        b.box("paint-white", w, .4, x - .4, .02, .09, t.roof + .05, t.H - .08, "k")  # long board on the roof edge
+        b.slope_rail(w, d["s0"] - .5, .1, PLINTH, 1.5, 0)
+        b.ac(w, 1.6, 3.12)
+        t.taken.append((w.xy((x + w.L) / 2, -2.2), 4.6))
 
     def square(t, w, i, doors):
         at = parts.bays(w, 1.2, 1.2, 3.4 * t.scale)
@@ -144,28 +146,47 @@ TEXTILE = ("#e9d9a0", "#958b80", "#958b80", "#4a453c")
 
 
 def textile(t):
-    """Front block. On the south-west side, from the left: a stair box behind close grey slats, the recessed door under a
-    small blue sign with a tall panel of diamond blocks above it and a paved ramp, then hooded pairs of windows."""
-    b = t.start(TEXTILE)
+    """Front block. South-west side from the left: a blank wall with a rough band and a gold plate; an open door with a folding
+    gate and pale steps under a slab with the blue sign, a patterned screen on each upper floor; then windows in deep hoods between
+    pale yellow piers over a long raised planter with purple-leaved plants."""
+    b = t.start(("#e4dfa6", "#8f938b", "#8f938b", "#45463f"))
+    b.colours |= {"leaf-palm": "#5d3a52"}
     i = facing(t, -148, 10)[0]
 
     def front(t, w, j, doors):
-        g0, g1 = 3.0, 5.4
-        top, low = t.roof - .4, 3.5
-        ops = [stair_slats(b, w, .7, 2.5, top),
-               dict(s0=g0, s1=g1, z0=0, z1=2.95, kind="plain", depth=1.5, fill="glass-window", reveal="plaster-wall"),
-               dict(s0=g0, s1=g1, z0=low, z1=top, kind="plain", depth=.35, fill=DARK)]
-        b.lattice(w, g0, g1, low, top, -.04, .55, "concrete-trim", .07)
-        parts.surround(b, "concrete-trim", w, g0, g1, low, top, .2, .12)
-        b.box("paint-blue", w, g0 + .1, g1 - .1, 0, .08, 2.98, 3.32, "k")
-        for x in (g0 + .05, (g0 + g1) / 2, g1 - .05):
-            b.box("metal-dark", w, x - .04, x + .04, -1.5, -1.42, PLINTH, 2.95, "ktb")
-        b.box("paving-steps", w, g0, g1, -1.5, 0, 0, PLINTH, "kb")
-        b.ramp(w, g0 + .1, g1 - .1, 0, t.limit_out(w, 4.2, 2.6), PLINTH)
-        pairs(t, w, j, doors, [(0, 5.8)], ops=ops)
+        g0, g1, r = 3.2, 5.4, b.rng
+        ops = [dict(s0=g0, s1=g1, z0=PLINTH, z1=2.95, kind="plain", depth=1.5, fill="concrete-dark", reveal="plaster-wall")]
+        for z in t.floors[1:]:
+            a, c = z + .2, z + t.fh - .5
+            ops.append(dict(s0=g0, s1=g1, z0=a, z1=c, kind="plain", depth=.35, fill=DARK))
+            b.lattice(w, g0, g1, a, c, -.04, .55, "concrete-trim", .07)
+            parts.surround(b, "concrete-trim", w, g0, g1, a, c, .16, .1)
+        at = pairs(t, w, j, doors, [(0, 5.9)], ops=ops, hood="cheeks", bay=3.3)
+        b.lattice(w, g0, g0 + .7, PLINTH, 2.95, -.1, .3, "metal-dark", .02)  # folding gate
+        b.box("concrete-trim", w, g0 - .4, g1 + .4, 0, .75, 3.0, 3.16, "k")
+        b.box("paint-blue", w, g0 - .4, g1 + .4, .75, .8, 2.98, 3.4, "k")  # the app writes the name
+        for k in range(4):
+            b.box("tile-white", w, g0 - .3, g1 + .3, 0, 1.35 - .33 * k, PLINTH * k / 4, PLINTH * (k + 1) / 4, "kb")
+        b.box("concrete-raw", w, 0, g0 - .5, 0, .05, t.floors[1] - .75, t.floors[1] - .36, "k")  # rough band
+        b.box("metal-gold", w, 1.0, 2.1, 0, .04, 1.55, 2.2, "k")
+        gap = at[1] - at[0] if len(at) > 1 else 3.3
+        for s in [at[0] - gap / 2, *(s + gap / 2 for s in at)]:
+            if s < w.L - .15:
+                b.box("plaster-wall", w, s - .15, s + .15, 0, .3, 0, t.roof, "kb")
+        s0, s1 = 6.1, w.L - .5
+        b.box("concrete-raw", w, s0, s1, .32, 1.15, 0, .5, "b")
+        for k in range(round((s1 - s0) / .45)):
+            q = w.xy(s0 + .3 + .45 * k + r.uniform(-.12, .12), r.uniform(.5, .95))
+            h, wide = r.uniform(.75, 1.25), r.uniform(.2, .36)
+            for k in range(7):  # upright pointed leaves
+                x, y = math.cos(k * .9 + h) * wide, math.sin(k * .9 + h) * wide
+                tip, side = (q[0] + x, q[1] + y, h + r.uniform(-.1, .15)), (-y * .35, x * .35)
+                foot = [(q[0] + side[0], q[1] + side[1], .48), (q[0] - side[0], q[1] - side[1], .48)]
+                b.face("leaf-palm", foot[0], foot[1], tip)
+                b.face("leaf-palm", foot[1], foot[0], tip)
         bands(t, w)
     shell(t, hooded(walls={i: front}, vents=5, porch="small", tanks=("lying", "lying")))
-    return "hooded pairs, slatted stair box and a diamond panel"
+    return "blank wall, screened door bay, deep hoods over a planter"
 
 
 def textile_wing(t):
@@ -191,8 +212,8 @@ def textile_hall(t):
     """One tall workshop hall with a low office strip across the north-west end. textile-labs-1 has six wide bands of solar
     panels on the roof; textile-labs-2 shows six roof bays between thin ridges. White vents run down the middle of both."""
     solar = t.id == "textile-labs-1"
-    b = t.start(("#dcd2b4", "#b9ae95", "#b9ae95", "#474a48") if solar else ("#d5ccb2", "#b5aa95", "#b5aa95", "#474a48"), 8.0, .6)
-    b.colours |= {"roof-flat": "#b9ac98" if solar else "#b5aa9a", "glass-solar": "#5d6b80"}
+    b = t.start(("#e3dbb5", "#8c867f", "#8c867f", "#474a48"), 8.0, .6)
+    b.colours |= {"roof-flat": "#b9b6b4" if solar else "#c4c0ba", "glass-solar": "#5d6b80"}
     e = edges(t.poly)
     side = max(range(len(e)), key=lambda i: e[i].L)
     w = e[side]
@@ -223,6 +244,21 @@ def textile_hall(t):
                     b.wall("plaster-wall", f, 3.0, H)
                 continue
             ops, t.cut = [], (0, 0)
+            south = tall and f.n[0] * .53 - f.n[1] * .85 > .9
+            if tall:
+                b.box("concrete-trim", f, 0, f.L, 0, .1, H - 1.0, H - .14, "ktb")  # thick roof band
+            if south:  # plain wall towards the Petroleum garden, one door near the middle
+                c = f.L / 2
+                if solar:
+                    ops = [dict(s0=c - .95, s1=c + .95, z0=.12, z1=2.5, kind="door", fill="metal-pipe", cols=2, depth=.15, top=0)]
+                else:
+                    ops = [dict(s0=c - 1.0, s1=c + 1.0, z0=.12, z1=3.6, kind="shutter", fill="metal-dark", depth=.35), dict(s0=c - .5, s1=c + .5, z0=4.5, z1=5.3, depth=.2)]
+                    b.ac(f, c + 2.6, 3.0)
+                b.box("concrete-trim", f, c - 1.9, c + 1.9, 0, .7, 2.75 if solar else 3.8, 2.85 if solar else 3.9, "k")
+                b.wall("plaster-wall", f, 0, H, ops)
+                b.box(DARK, f, 0, f.L, 0, .045, 0, PLINTH - .05, "kb")
+                facade.drains(b, f, [.4, f.L - .4], H - .6)
+                continue
             door = next((s for k, v in t.doors.items() for s in [(e[k].xy(v[0])[0] - f.a[0]) * f.u[0] + (e[k].xy(v[0])[1] - f.a[1]) * f.u[1]]
                          if abs((e[k].xy(v[0])[0] - f.a[0]) * f.n[0] + (e[k].xy(v[0])[1] - f.a[1]) * f.n[1]) < .1 and 0 < s < f.L), None)
             if door:
@@ -237,8 +273,6 @@ def textile_hall(t):
                     c = x + 2.3 * t.scale
                     if c < f.L - .4 and not (t.cut[0] < c < t.cut[1]):
                         b.box("concrete-trim", f, c - .16, c + .16, 0, .18, 0, H - .2, "kb")
-            elif f.L < 5 or t.blocked(f, 1, f.L - 1):
-                pass  # the end wall is blank
             b.wall("plaster-wall", f, 0, H, ops)
             b.box(DARK, f, 0, f.L, 0, .045, 0, PLINTH - .05, "kb")
             facade.drains(b, f, [f.L - .4] if f.L > 6 else [], H - .6)
@@ -298,40 +332,86 @@ def screen_grid(t, w, doors=(), step=3.2, stair=False, mat="concrete-screen", de
 
 def petroleum_1(t):
     """Long narrow wing: a cream grid of patterned screens towards petroleum-labs, dark recessed openings at the road end."""
-    b = t.start(("#d9cda8", "#dcd6c6", "#a59c8d", "#4b4f50"))
-    b.colours |= {"concrete-screen": "#b9ae98", "plaster-back": "#9a9384"}
+    b = t.start(("#e6dfc2", "#dcd6c6", "#87817c", "#4b4f50"))
+    b.colours |= {"concrete-screen": "#c4b9a2", "plaster-back": "#9a9384", "roof-pink": "#cfa79c"}
     garden, road = facing(t, 32, 10)[0], facing(t, -58)[0]
 
     def end(t, w, i, doors):
-        ops = [dict(s0=.8, s1=w.L - .8, z0=z + .9, z1=z + 2.5, kind="plain", depth=.9, fill=DARK, reveal="plaster-wall") for z in t.floors[1:]]
+        c = w.L / 2
+        ops = [dict(s0=c - .55, s1=c + .55, z0=z + .7, z1=z + 2.7, kind="plain", depth=.9, fill=DARK, reveal="plaster-wall") for z in t.floors[1:]]
         b.wall("plaster-wall", w, 0, t.H, [*doors, *ops])
-        bands(t, w)
-    shell(t, hooded(walls={garden: lambda t, w, i, doors: screen_grid(t, w, doors, stair=True), road: end}, hood=None, ww=.7, wh=1.1, porch="small", vents=7, tanks=("lying",)))
+        for z in t.floors[1:]:  # two thick grey bands
+            b.box("paint-accent", w, 0, w.L, 0, .16, z - .6, z + .1, "k")
+    e = edges(t.poly)[road]
+    for x in (-1.5, 1.5):
+        q = e.xy(e.L / 2 + x, -5)
+        t.taken.append((q, 1.6))
+    shell(t, hooded(walls={garden: lambda t, w, i, doors: screen_grid(t, w, doors, stair=True), road: end}, hood=None, ww=.7, wh=1.1, porch="small", vents=7, tanks=(), rooftop="roof-pink"))
+    for x in (-1.5, 1.5):
+        b.lying_tank(e.xy(e.L / 2 + x, -5), e.n, t.roof)
     return "cream grid with patterned screens"
 
 
 def petroleum_3(t):
-    """West wing: hooded pairs and grey bands towards Textile, small dark windows to the court."""
-    b = t.start(("#e9d9a0", "#958b80", "#958b80", "#4b4f50"))
+    """West wing with the department's name. Avenue side: pairs of windows in deep hoods, grey-brown bands, a deeper band over the
+    ground floor. At the left end the wall steps back: a screen on each upper floor over the door with its projecting slab."""
+    b = t.start(("#e6dca0", "#98938a", "#98938a", "#6f6a5e"))
+    b.colours |= {"plaster-back": "#8d8778"}
     court = facing(t, 32, 8)[:1]
+    face = facing(t, -148, 10)[0]
 
     def small(t, w, i, doors):
         facade.window_wall(b, w, "plaster-wall", 0, t.H, t.floors, parts.bays(w, 1, 1, 2.6), .8, 1.2, .9, doors, None)
-    shell(t, hooded(walls=dict.fromkeys(court, small), vents=3, stairs=0, tanks=("lying",)))
-    return "hooded pairs towards the avenue"
+
+    def avenue(t, w, i, doors):
+        a, c, deep, z1 = .35, 5.2, 1.2, t.roof - .35
+        niche = dict(s0=a, s1=c, z0=.02, z1=z1, kind="plain", depth=deep, fill="plaster-wall")
+        pairs(t, w, i, doors, [(0, c + .2)], ops=[niche], hood="cheeks", bay=3.5)
+        g = w.out(-deep)
+        x0, x1, d0, d1 = a + .6, a + 2.2, a + .5, a + 2.3  # the screens stand over the door
+        for z in t.floors[1:]:  # patterned screens
+            b.box("plaster-back", g, x0, x1, 0, .02, z + .35, z + t.fh - .45, "kb")
+            b.lattice(g, x0, x1, z + .35, z + t.fh - .45, .1, .5, "concrete-trim", .07)
+            parts.surround(b, "concrete-trim", g, x0, x1, z + .35, z + t.fh - .45, .16, .1)
+            b.box("concrete-trim", g, a, c, 0, .1, z - .36, z - .04, "klr")
+        b.box("concrete-dark", g, d0, d1, 0, .02, PLINTH, 2.9, "kb")  # open doorway, dark frame and folding gate
+        for s in (d0, d1 - .08):
+            b.box("metal-dark", g, s, s + .08, 0, .12, PLINTH, 2.98, "kb")
+        b.box("metal-dark", g, d0, d1, 0, .12, 2.9, 2.98, "klr")
+        b.lattice(g, d0 + .08, d0 + .75, PLINTH, 2.9, .09, .3, "metal-dark", .02)
+        b.box("concrete-trim", w, a, c, -deep, .7, 3.1, 3.75, "k")  # slab; the app writes the name in two lines
+        for k in range(4):
+            b.box("tile-white", w, d0 - .3, d1 + .3, -deep, .95 - .33 * k, PLINTH * k / 4, PLINTH * (k + 1) / 4, "kb")
+        bands_from(t, w, c)
+        z = t.floors[1]
+        b.box("concrete-trim", w, c + .1, w.L, 0, .16, z - .5, z + .28, "k")  # the app writes the name here
+        b.cylinder("metal-pipe", w.xy(c + .5, .12), .05, .2, t.roof, 6)
+    shell(t, hooded(walls=dict.fromkeys(court, small) | {face: avenue}, band=False, vents=3, stairs=0, tanks=("lying",), porch="small", no_porch=(face,)))
+    return "named front with deep hoods and a stepped-back door"
+
+
+def bands_from(t, w, s):
+    for z in t.floors[1:]:
+        t.b.box("concrete-trim", w, s, w.L, 0, .13, z - .36, z - .04, "k")
 
 
 def petroleum_4(t):
-    t.start(("#d8cfb6", "#b9b09c", "#b9b09c", "#4b4f50"))
-    shell(t, spec(bay=3.6, ww=1.4, hood="flat", band=False, porch="small", stairs=0, vents=4, tanks=(), ac=.08))
-    return "plain low range"
+    """Plain range behind the court. The west end beside the named door is a blank pale yellow wall with one grey-brown band."""
+    b = t.start(("#e6dca0", "#98938a", "#98938a", "#4b4f50"))
+    end = facing(t, -148, 5)
+
+    def blank(t, w, i, doors):
+        b.wall("plaster-wall", w, 0, t.H, doors)
+        bands(t, w)
+    shell(t, spec(bay=3.6, ww=1.4, hood="flat", band=False, porch="small", stairs=0, vents=4, tanks=(), ac=.08, walls=dict.fromkeys(end, blank)))
+    return "plain low range with a blank west end"
 
 
 def petroleum_labs(t):
     """Garden side: two open corridors on round grey columns with white solid rails and a white outside stair; the far half
     of the same side has tall slanted concrete fins under a deep roof edge. A small white stair annex at the road end."""
-    b = t.start(("#e6d9a6", "#c0b8a6", "#8f8b83", "#4b4f50"))
-    b.colours |= {"concrete-column": "#8f8c86", "wood-door": "#8a8c8c"}
+    b = t.start(("#e6dcb6", "#c0b8a6", "#8d8b92", "#4b4f50"))
+    b.colours |= {"roof-flat": "#cfcaca", "concrete-column": "#8f8c86", "wood-door": "#8a8c8c"}
     g = facing(t, -148, 20)[0]
     w = edges(t.poly)[g]  # s=0 is the far end, s=L the road end
     m = w.L * .42
@@ -364,13 +444,29 @@ def petroleum_labs(t):
     def end(t, f, i, doors):
         b.wall("plaster-wall", f, 0, t.H, [*doors, *(dict(s0=s - .7, s1=s + .7, z0=z + 1, z1=z + 2.3, depth=.2) for s in parts.bays(f, 5.5, 1, 3.6) for z in t.floors)])
         b.box("plaster-white", f, .05, 4.4, -3.4, .12, 0, t.H + 1.0, "b")
-        b.box("concrete-trim", f, -.02, 4.5, -3.5, .2, t.H + 1.0, t.H + 1.14, "")
+        b.box("paint-accent", f, -.02, 4.5, -3.5, .2, t.H + .35, t.H + 1.1, "b")  # grey parapet band
+        for z in t.floors:
+            for s in (1.3, 3.1):
+                b.box("glass-window", f, s - .35, s + .35, .12, .14, z + 1.2, z + 2.0, "kb")
+                parts.surround(b, "metal-frame", f, s - .35, s + .35, z + 1.2, z + 2.0, .18, .05)
         t.taken.append((f.xy(2, -1.7), 3))
     shell(t, spec(bay=3.8, ww=1.8, hood="flat", band=True, porch="slab", vents=8, tanks=("lying", "box"), gallery=[walk], room=3.8, round="concrete-column",
                   rail="plaster-white", walls={fins: slanted, road: end}))
     f = edges(t.poly)[walk]
-    b.flight(f, f.L - 9.6, f.L - 4.6, .1, 1.0, 0, t.floors[1], "plaster-white", rail=t.lod < 2, n=14)
-    b.box("plaster-white", f, f.L - 4.6, f.L - 3.4, .06, 1.0, t.floors[1] - .16, t.floors[1], "k")
+    # Straight stair near the middle: grey side wall with small square holes, a solid white rail that slopes with it.
+    s0, s1, zt = f.L * .3, f.L * .3 + 5.2, t.floors[1]
+    b.flight(f, s0, s1, .1, 1.0, 0, zt, "concrete-raw", rail=False, n=14)
+    b.box("concrete-raw", f, s1, s1 + 1.3, .06, 1.06, zt - .16, zt, "k")
+    for d, front in ((1.12, True), (1.0, False)):
+        q = [f.p(s0, d, 0), f.p(s1, d, 0), f.p(s1, d, zt - .1), f.p(s0, d, .1)]
+        b.face("concrete-column", *(q if front else q[::-1]))
+        q = [f.p(s0, d, .1), f.p(s1, d, zt - .1), f.p(s1, d, zt + .95), f.p(s0, d, 1.1)]
+        b.face("plaster-white", *(q if front else q[::-1]))
+    b.face("plaster-white", f.p(s0, 1.12, 1.1), f.p(s1, 1.12, zt + .95), f.p(s1, 1.0, zt + .95), f.p(s0, 1.0, 1.1))
+    b.box("plaster-white", f, s1, s1 + 1.3, 1.0, 1.12, zt - .1, zt + .95, "")
+    for k in range(2, 6):
+        s = s0 + (s1 - s0) * k / 6
+        b.box(DARK, f, s - .12, s + .12, 1.12, 1.13, zt * k / 6 * .55, zt * k / 6 * .55 + .24, "kb")
     return "open corridors on round columns, slanted fins"
 
 
@@ -391,6 +487,7 @@ def environmental_2(t):
             b.box("plaster-wall", w, s - .2, s + .2, 0, .24, PLINTH + 3.3 if doors and t.cut[0] < s < t.cut[1] else 0, t.roof, "kb")
     walls = {i: (lambda t, w, i, doors: screen_grid(t, w, doors, 3.1, depth=.9)) for i in screens} | dict.fromkeys(avenue, side)
     shell(t, spec(bay=3.8, ww=1.5, hood="flat", hood_mat="plaster-white", band=True, porch="slab", vents=6, roof_ac=4, tanks=("lying", "lying"), walls=walls))
+    name_garden(t, edges(t.poly)[avenue[0]])
     e = edges(t.poly)[screens[0]]
     c = e.xy(e.L * .45, -4.5)
     b.cylinder("metal-pipe", c, .05, t.roof, t.roof + 1.1, 6)
@@ -399,10 +496,17 @@ def environmental_2(t):
 
 
 def economics(t):
-    """environmental-1: strong dark parapet band all round. The car park side is blank on both sides of a recessed grey strip;
-    the avenue side has narrow windows in deep hoods and a recessed stair with open landings."""
-    b = t.start(("#e6d58f", "#77736c", "#77736c", "#4a4540"))
-    car, avenue = facing(t, -59, 15)[0], t.front
+    """environmental-1: strong dark parapet band all round. Avenue side from the left: a projecting box with a high parapet and
+    two plain windows a floor, a deep recess with dark steps, a door and glazed landings, then the named front with one narrow
+    line of windows and hooded pairs. The car park side is blank on both sides of a recessed grey strip."""
+    b = t.start(("#eadb9e", "#8f8a82", "#6f6b65", "#4b4238"))
+    car = facing(t, -59, 15)[0]
+    west = sorted((i for i, w in enumerate(edges(t.poly)) if w.n[0] < -.75 and w.n[1] < -.35), key=lambda i: -edges(t.poly)[i].L)
+    named, box, back = west[:3]  # by length
+    n = len(t.poly)
+
+    def plain(t, w, i, doors):
+        b.wall("plaster-wall", w, 0, t.H, doors)
 
     def strip(t, w, i, doors):
         c = w.L / 2
@@ -415,21 +519,75 @@ def economics(t):
                 parts.surround(b, "metal-frame", g, c + x - .5, c + x + .5, z + .9, z + 2.4, .08, .05)
         facade.drains(b, w, [.4, w.L - .4], t.roof)
 
-    def stair(t, w, i, doors):
-        d = doors[0]
-        s0, s1 = d["s0"] - .2, d["s1"] + .2
-        z0 = t.floors[1] + .45
-        ops = [dict(s0=s0, s1=s1, z0=z0, z1=t.roof - .5, kind="plain", depth=1.4, fill="plaster-back", reveal="plaster-wall")]
-        for z in t.floors[2:]:
-            b.box("concrete-trim", w, s0, s1, -1.4, -.05, z - .2, z, "klr")
-        for z in (z0, *t.floors[2:]):
-            b.rail(w, s0 + .03, s1 - .03, -.12, z, .9, "metal-dark", bars=3)
-        pairs(t, w, i, doors, [(s0 - .3, s1 + .3)], ops=ops, hood="cheeks", ww=.75, bay=3.4)
-    shell(t, spec(bay=3.4, ww=.75, wh=1.5, pair=True, hood="cheeks", hood_out=.7, band="roof", ac=.12, vents=4, roof_ac=3, walls={car: strip, avenue: stair}))
+    def tower(t, w, i, doors):
+        facade.window_wall(b, w, "plaster-wall", 0, t.H, t.floors, [w.L * .28, w.L * .72], .85, 1.0, 1.3, doors, "flat", hood_out=.35)
+
+    def recess(t, w, i, doors):
+        c = w.L / 2
+        ops = [dict(s0=c - .8, s1=c + .8, z0=1.0, z1=3.2, kind="plain", depth=.3, fill=DARK)]
+        ops += [dict(s0=.35, s1=w.L - .35, z0=z + .5, z1=z + 2.7, cols=3, rows=2, depth=.15) for z in t.floors[1:]]
+        b.wall("plaster-wall", w, 0, t.H, ops)
+        for k in range(6):  # dark steps inside the recess
+            b.box("concrete-dark", w, .05, w.L - .05, 0, 2.6 - .34 * k, k / 6, (k + 1) / 6, "kb")
+        b.lattice(w, c - .8, c + .8, 1.0, 3.2, .03, .28, "metal-dark", .018)
+        for z in t.floors[1:]:
+            b.box("concrete-trim", w, .02, w.L - .02, 0, .9, z - .2, z, "klr")
+            b.rail(w, .05, w.L - .05, .85, z, .9, "metal-dark", bars=3)
+        for d in (1.2, 2.4, 3.6):  # open beams over the recess
+            b.box("concrete-trim", w, 0, w.L, d, d + .25, t.H - .75, t.H - .2, "lr")
+
+    def name(t, w, i, doors):
+        z = t.floors[1]
+        line = 1.3
+        ops = [dict(s0=line - .3, s1=line + .3, z0=q + .95, z1=q + 2.45, cols=1, depth=.2) for q in t.floors]
+        pairs(t, w, i, doors, [(0, 2.1)], ops=ops, hood="cheeks", ww=.75, bay=3.2)
+        b.box("concrete-trim", w, 0, w.L, 0, .17, z - .55, z + .25, "k")  # the app writes the name here
+
+    shell(t, spec(bay=3.4, ww=.75, wh=1.5, pair=True, hood="cheeks", hood_out=.7, band=True, ac=.12, vents=4, roof_ac=3, porch="small",
+                  walls={(back - 1) % n: plain, (back + 1) % n: plain, car: strip, box: tower, back: recess, named: name}))
     for i, w in enumerate(edges(t.poly)):  # the band is deeper and darker than on the older blocks
         if not t.blocked(w, .5, w.L - .5, .8):
-            b.box("concrete-trim", w, 0, w.L, 0, .16, t.roof - .55, t.H - .14, "k")
-    return "yellow with a dark parapet band"
+            b.box("paint-accent", w, 0, w.L, 0, .16, t.roof - .55, t.H - .14, "k")
+    w = edges(t.poly)[box]  # high parapet of the box
+    b.box("plaster-wall", w, 0, w.L, -2.6, 0, t.H - .1, t.H + 1.1, "b")
+    b.box("paint-accent", w, -.05, w.L + .05, -2.65, .08, t.H + 1.1, t.H + 1.25, "")
+    return "yellow with a dark parapet band and a named avenue front"
+
+
+def name_garden(t, w):
+    """In front of the avenue corner of environmental-2: a wall of thin brick painted pink-red with two lines of white capitals (written
+    by the app), a rock fountain with a clay jar lying on top, a round pool edged with white stones, pebbles and a palm trunk."""
+    b, r = t.b, t.b.rng
+    b.colours |= {"brick-wall": "#b5264a", "tile-red": "#a8643f", "roof-soil": "#a39a88"}
+    c = w.L - 9.5  # along the wall, near the south-east corner
+    out = max(1.8, min(4.6, t.around.road_gap(w.xy(c)) - .6))
+    d = out - 2.6 if out > 3.4 else .5
+    b.box("brick-wall", w, c - 2.6, c + 2.6, d - .3, d, 0, 1.75, "b")
+    for k in range(1, 7 if t.lod < 2 else 4):  # courses
+        z = 1.75 * k / 7
+        b.box("brick-wall", w, c - 2.6, c + 2.6, d, d + .012, z - .012, z + .012, "klr")
+    b.box("concrete-trim", w, c - 2.68, c + 2.68, d - .36, d + .06, 1.75, 1.83, "b")
+    m = w.xy(c - .5, d + 1.25)
+    ring = lambda rad, n=14: [(m[0] + rad * math.cos(2 * math.pi * k / n), m[1] + rad * math.sin(2 * math.pi * k / n)) for k in range(n)]  # noqa: E731
+    b.polygon("roof-soil", ring(1.32), .03)
+    b.polygon("glass-water", ring(.95), .1)
+    for q in ring(1.05, 16):  # white stones
+        b.cylinder("plaster-white", q, r.uniform(.12, .17), 0, r.uniform(.14, .22), 6, r1=.07)
+    for x, y, rad, h in ((0, 0, .5, .55), (.32, .1, .3, .4), (-.3, .15, .33, .45), (.05, -.3, .3, .38)):
+        b.cylinder("concrete-raw", (m[0] + x, m[1] + y), rad, 0, h, 7, r1=rad * .55)
+    a, e = (m[0] - w.u[0] * .3, m[1] - w.u[1] * .3), (m[0] + w.u[0] * .3, m[1] + w.u[1] * .3)
+    b.beam("tile-red", (*a, .72), (*e, .68), .17, .17, caps=True)  # clay jar on its side
+    b.beam("tile-red", (*e, .68), (e[0] + w.u[0] * .14, e[1] + w.u[1] * .14, .67), .1, .1, caps=True)
+    b.cylinder("wood-trunk", w.xy(c + 2.0, d + .7), .15, 0, 2.6, 8, r1=.11)
+    for k in range(9):
+        q = 2 * math.pi * k / 9
+        p0 = w.xy(c + 2.0, d + .7)
+        tip = (p0[0] + 1.3 * math.cos(q), p0[1] + 1.3 * math.sin(q), 2.35)
+        mid = (p0[0] + .7 * math.cos(q), p0[1] + .7 * math.sin(q), 2.95)
+        side = (-math.sin(q) * .16, math.cos(q) * .16)
+        for f in (1, -1):
+            pts = [(*p0, 2.6), (mid[0] + side[0], mid[1] + side[1], mid[2]), tip, (mid[0] - side[0], mid[1] - side[1], mid[2])]
+            b.face("leaf-palm", *pts[::f])
 
 
 # --- Laboratories and workshops ----------------------------------------------------------------------------------------------------
@@ -619,16 +777,19 @@ def light_well(t):
 
 
 def new_frame(t):
-    """building-08: concrete frame under construction: two open floors on square columns, bare rods above."""
+    """building-08: concrete frame under construction: three floors on square columns. On the road side a block
+    stands forward: open below, hollow blockwork in the two floors above, higher than the rest. Beside it a bare stair, blockwork with
+    square openings on the top floor, and a deep open slab with bars standing out of it."""
     b = t.start(("#8f8b83", "#8f8b83", "#8f8b83", "#4a4d50"))
-    b.colours |= {"concrete-raw": "#8f8b83"}
+    b.colours |= {"concrete-raw": "#a39c8e", "concrete-back": "#8d8c88"}
+    t.levels = 3
     e = edges(t.poly)
     w, m, fh = max(e, key=lambda x: x.L), "concrete-raw", 3.5
     slab = geom.offset(t.poly, -.4)
     pts = [(s, d) for s in [.9 + 4.9 * k for k in range(9)] for d in [-.9 - 4.7 * k for k in range(6)]]
     pts = [q for q in pts if geom.inside(slab, w.xy(*q)) and geom.edge_dist(slab, w.xy(*q)) > .3]
     b.prism(m, geom.offset(slab, -.1), 0, .2)
-    for k in range(2):
+    for k in range(3):
         z = .2 + fh * (k + 1)
         b.prism(m, slab, z - .2, z, bottom=True)
         for s, d in pts:
@@ -637,7 +798,7 @@ def new_frame(t):
                 b.box(m, w, s, s + 4.9, d - .15, d + .15, z - .6, z - .2, "tlr")
             if any(abs(q[0] - s) < .01 and abs(q[1] - d + 4.7) < .01 for q in pts):
                 b.box(m, w, s - .15, s + .15, d - 4.7, d, z - .6, z - .2, "tkf")
-    top = .2 + 2 * fh
+    top = .2 + 3 * fh
     for s, d in pts:
         b.box(m, w, s - .2, s + .2, d - .2, d + .2, top, top + b.rng.choice((0, .3, 1.2)), "b")
         for x, y in ((-.13, -.13), (.13, .13), (-.13, .13), (.13, -.13)):
@@ -646,7 +807,27 @@ def new_frame(t):
         b.cylinder("wood-trunk", q, .045, .2, fh, 5, top=False)
     for q in [q for q in geom.grid(t.poly, 3) if geom.edge_dist(t.poly, q) > .8][::9][:4]:
         b.cylinder("roof-soil", q, b.rng.uniform(.6, .8), .2, b.rng.uniform(.5, .8), 7, r1=.1)
-    return "concrete frame under construction"
+    g = min((x for x in e if x.L > 15), key=lambda x: t.around.road_gap(x.xy(x.L / 2)))  # road side
+    s0, s1, high = g.L * .36, g.L * .36 + 8.2, top + 1.6
+    for k in (1, 2):  # projecting block: blockwork between columns and beams
+        z = .2 + fh * k
+        b.box("concrete-back", g, s0 + .1, s1 - .1, -4.5, .45, z, z + fh if k == 1 else high - .3, "")
+    for z in (.2 + fh, .2 + 2 * fh, top, high):
+        b.box(m, g, s0 - .05, s1 + .05, -4.6, .56, z - .35, z, "")
+    for s in (s0 + .2, (s0 + s1) / 2, s1 - .2):
+        for d in (.36, -4.4):
+            b.box(m, g, s - .2, s + .2, d - .2, d + .2, .2 if d < 0 else 0, high, "tb")
+    z = .2 + 2 * fh  # top floor beside the block, with square openings
+    q = g.out(-.75)
+    b.wall("concrete-back", q, z, top - .2, [dict(s0=s - .6, s1=s + .6, z0=z + 1.0, z1=z + 2.2, kind="plain", depth=.25, fill=DARK) for s in parts.bays(q, 1.6, 1.6, 3.4)
+                                             if not s0 - .8 < s < s1 + .8])
+    b.flight(g, s0 - 6.2, s0 - 1.2, -2.6, -1.4, .2, .2 + fh, m, rail=False, n=16)
+    b.box(m, g, s1 + .1, min(g.L - .5, s1 + 8), -.5, 1.5, .2 + 2 * fh - .25, .2 + 2 * fh, "")  # deep open slab with bars
+    x = s1 + .5
+    while x < min(g.L - .7, s1 + 7.8):
+        b.box("metal-dark", g, x - .012, x + .012, 1.38, 1.404, .2 + 2 * fh, .2 + 2 * fh + b.rng.uniform(.6, 1.0), "b")
+        x += .45
+    return "three-storey concrete frame under construction"
 
 
 def long_low(t):

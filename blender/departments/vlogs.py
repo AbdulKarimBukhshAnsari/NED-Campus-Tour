@@ -33,11 +33,13 @@ def evidence(ids):
         with open(path, encoding="utf-8") as f:
             for x in json.load(f):
                 own = x.get("id")
-                own = next((v for k, v in NAMES.items() if (own or x["problem"]).startswith(k)), own)
-                wing = next((v for k, v in PART_OF.items() if x["problem"].startswith(k)), None)
+                own = next((v for k, v in NAMES.items() if (own or x.get("problem", "")).startswith(k)), own)
+                wing = next((v for k, v in PART_OF.items() if x.get("problem", "").startswith(k)), None)
                 for k in {own, wing} & ids if x["evidence"] else ():
                     if x["confidence"] in ("confirmed", "likely"):
-                        found[k] = dict(confidence=x["confidence"], evidence=x["evidence"])
+                        old = found.get(k, dict(confidence="likely", evidence=[]))
+                        sure = "confirmed" if "confirmed" in (x["confidence"], old["confidence"]) else "likely"
+                        found[k] = dict(confidence=sure, evidence=[*old["evidence"], *(e for e in x["evidence"] if e not in old["evidence"])])
     return found
 
 
@@ -92,8 +94,8 @@ def blue_bands(t):
 def admission(t):
     """Two storeys round a small court open to the avenue: pale blue-grey, small square windows, skylight boxes on the roof."""
     t.levels = 2
-    b = t.start(("#c3ccd2", "#dfe1de", "#9aa6ad", "#3b4348"), 7.5, .5)
-    shell(t, spec(bay=3.0, ww=1.0, wh=1.0, sill=1.2, hood=None, band=False, porch="slab", ac=.12, vents=3, roof_ac=3, stairs=0, tanks=("lying",)))
+    b = t.start(("#b9c0cc", "#9aa3b3", "#9aa3b3", "#4a4f57"), 7.5, .5)
+    shell(t, spec(bay=3.0, ww=1.0, wh=1.0, sill=1.2, hood=None, depth=.28, band=True, porch="slab", ac=.2, vents=3, roof_ac=3, stairs=0, tanks=("lying",)))
     pts, u = [q for q in geom.grid(t.poly, 2.0) if geom.edge_dist(t.poly, q) > 2.2], edges(t.poly)[0].u
     done = []
     for q in pts:
@@ -387,6 +389,8 @@ PART = {
 
 ROW = (("#d3c9ae", "#a39a88", "#a39a88", "#4a4d4a"), dict(bay=3.0, ww=1.5, sill=1.7, wh=.8, hood=None, band=False, porch="slab", stairs=0, vents=7, tanks=("lying",)))
 PART |= {k: ROW for k in ("mechanical", "classrooms-a2", "classrooms-b2", "classrooms-c1", "classrooms-c2")}
+# These two end at the covered walk of the signed west entrance, so their end doors keep a shallow porch.
+PART |= {k: (ROW[0], ROW[1] | dict(porch="small", door=2.0, leaf="glass-window")) for k in ("mechanical", "classrooms-c1")}
 
 
 def part_seen(t):

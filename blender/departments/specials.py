@@ -624,35 +624,6 @@ def mechanical(t):
     return "covered entrance under a deep beam"
 
 
-def academic_block(t):
-    """Cream block with a grey roof band and a dark strip of windows down the middle of the avenue side."""
-    b = t.start(t.seen_colours())
-    f = t.front
-
-    def front(t, w, i, doors):
-        s = w.L / 2 if abs(w.L / 2 - t.doors[f][0]) > 4 else t.doors[f][0]
-        low = PLINTH + 3.4 if t.cut[0] < s + 1.6 and s - 1.6 < t.cut[1] else 0
-        ops = [*doors, *(dict(s0=s - 1.05, s1=s + 1.05, z0=z + .85, z1=z + 2.5, cols=2, rows=2, depth=.3, frame="metal-dark", reveal="concrete-trim") for z in t.floors[1:3])]
-        b.wall("plaster-wall", w, 0, t.H, ops)  # the rest is a long blank wall
-        for x0, x1 in ((s - 1.6, s - 1.05), (s + 1.05, s + 1.6)):
-            b.box("concrete-trim", w, x0, x1, 0, .16, low, t.roof - .1, "kb")
-        z = low
-        for a in t.floors[1:3]:
-            b.box("concrete-trim", w, s - 1.05, s + 1.05, 0, .16, z, a + .85, "klr")
-            z = a + 2.5
-        b.box("concrete-trim", w, s - 1.05, s + 1.05, 0, .16, z, t.roof - .1, "klr")
-        facade.drains(b, w, [.4, w.L - .4], t.roof)
-
-    i = max((k for k in range(len(t.poly)) if k not in t.tags), key=lambda k: edges(t.poly)[k].n[1] * min(edges(t.poly)[k].L, 11))
-    c = edges(t.poly)[i].xy(edges(t.poly)[i].L / 2, -3)
-    if t.lod < 3:  # white stair box on the roof, behind the front
-        b.free_box("plaster-white", c, edges(t.poly)[f].u, 1.9, 1.4, t.roof, t.roof + 2.6)
-        b.free_box("concrete-trim", c, edges(t.poly)[f].u, 2.05, 1.55, t.roof + 2.6, t.roof + 2.75, "")
-        t.taken.append((c, 2.6))
-    shell(t, spec(bay=3.2, ww=1.6, hood="flat", band="roof", porch="portal", stairs=0, ac=.2, vents=7, walls={f: front}))
-    return "cream with a dark centre strip"
-
-
 def ribbed_roof(t):
     """Small cream block with a grey band, one slanted dark window and raised beams across the roof."""
     b = t.start(t.seen_colours())
@@ -678,6 +649,6 @@ def ribbed_roof(t):
     return "roof with raised beams"
 
 
-SPECIAL = {"csit": csit, "mechanical": mechanical, "petroleum-2": academic_block, "building-16": ribbed_roof, "building-41": covered_walk, "electrical-labs": vault_labs, "mechanical-labs-1": vault_labs, "mechanical-labs-2": vault_labs, "survey-lab": vault_labs,
+SPECIAL = {"csit": csit, "mechanical": mechanical, "building-16": ribbed_roof, "building-41": covered_walk, "electrical-labs": vault_labs, "mechanical-labs-1": vault_labs, "mechanical-labs-2": vault_labs, "survey-lab": vault_labs,
            "civil-labs-row": vault_labs, "cis-labs": cis_labs, "building-04": new_cis, "building-03": white_corner,
            "sports-cafeteria": dms_cafeteria, "building-53": water_tower}

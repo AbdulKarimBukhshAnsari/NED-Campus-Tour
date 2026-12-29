@@ -14,7 +14,7 @@ from house import House
 
 PLINTH = .4
 # Storeys and height come from the layout: the newer vlogs corrected what research/looks.json says about these.
-NEWER = {"textile", "hostel-mbq", "electronic-2", "electronic-1"}
+NEWER = {"textile", "hostel-mbq", "electronic-2", "electronic-1", "mechanical"}
 HEIGHT = {1: 4.5, 2: 8.0, 3: 11.4, 4: 14.8}  # by storeys, parapet included
 with open(os.path.join(campus.ROOT, "research", "looks.json"), encoding="utf-8") as _f:
     SEEN = json.load(_f)

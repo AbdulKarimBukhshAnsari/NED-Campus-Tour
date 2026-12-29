@@ -173,8 +173,8 @@ def materials(t):
 
 # --- Metallurgy: folded corner entrance -----------------------------------------------------------------------
 def metallurgy(t):
-    b = t.start(t.seen_colours())
-    b.colours |= {"glass-green-tall": "#2c4a40"}
+    b = t.start(("#dfe0d6", "#c9c9bf", "#7f9a90", "#1f5a3c"))
+    b.colours |= {"glass-green-tall": "#1f5a3c", "tile-pink": "#e3dcc8"}
     p, n = t.poly, len(t.poly)
     # The folded corner: an outward corner between two short edges.
     fold = [k for k in range(n) if geom.interior_angle(p, k) < 2 and max(math.dist(p[k - 1], p[k]), math.dist(p[k], p[(k + 1) % n])) < 5.5]
@@ -187,8 +187,12 @@ def metallurgy(t):
             return
         z1 = t.floors[1] - .1
         at = parts.bays(w, .7, .7, 3.3 * t.scale)
-        facade.window_wall(b, w, "plaster-wall", 0, z1, t.floors[:1], at, 2.3, .85, 1.6, doors, "box", hood_out=.12, ac=.15,
+        facade.window_wall(b, w, "plaster-wall", 0, z1, t.floors[:1], at, 2.3, .85, 1.6, doors, "box", hood_out=.12, ac=.15, grille=("bars",),
                            skip=lambda s, k: doors and t.cut[0] < s + 1.2 and s - 1.2 < t.cut[1])
+        gap = at[1] - at[0] if len(at) > 1 else 3.3
+        for s in [at[0] - gap / 2, *(s + gap / 2 for s in at)]:  # white piers
+            if .2 < s < w.L - .2 and not (doors and t.cut[0] < s < t.cut[1]):
+                b.box("plaster-white", w, s - .17, s + .17, 0, .12, 0, z1, "kb")
         gap = 1.12 * t.scale
         up = parts.bays(w, .5, .5, gap)
         b.wall("plaster-wall", w, z1, t.H, [dict(s0=s - .32, s1=s + .32, z0=t.floors[1] + .7, z1=t.floors[1] + 2.5, cols=1, depth=.2) for s in up])
@@ -222,18 +226,18 @@ def metallurgy(t):
             return (p[v][0] + a.n[0] * d + w.n[0] * e, p[v][1] + a.n[1] * d + w.n[1] * e)
         b.prism("concrete-trim", [p[v], off(.4, 0), off(.4), off(0, .4)], 0, t.H + .5)
         b.prism("concrete-trim", geom.offset([off(-.75), off(.35, -.75), off(.35), off(-.75, .35)], .06), t.H + .5, t.H + .62)
-        for k in range(3):
-            o = 2.5 - .38 * k
+        for k in range(6):  # wide fan of cream steps
+            o = 3.0 - .3 * k
             q = [a.xy(.15), a.xy(.15, o), off(o), w.xy(w.L - .15, o), w.xy(w.L - .15), p[v]]
-            b.prism("tile-red", geom.offset(q, .02), PLINTH * k / 3 + .07, PLINTH * (k + 1) / 3 - .004)
-            b.prism("paving-steps", q, 0, PLINTH * (k + 1) / 3)
+            b.prism("tile-pink", q, PLINTH * k / 6, PLINTH * (k + 1) / 6)
+        b.box("paint-blue", w, .28, .78, .4, .43, 1.7, 2.1, "k")  # small sign beside the glass
         q = [off(.5), off(1.6, .5), off(1.6), off(.5, 1.6)]  # stone planter in front of the pier
         b.prism("concrete-raw", q, 0, PLINTH + .55, "roof-soil")
         b.cylinder("leaf-palm", off(1.05), .3, PLINTH + .5, PLINTH + .9, 8, r1=.55, top=False)
         b.cylinder("leaf-palm", off(1.05), .55, PLINTH + .9, PLINTH + 1.4, 8, r1=.15)
         b.slope_rail(a, 1.9, .9, PLINTH, 2.5, .05)
         b.slope_rail(w, w.L - 1.9, .9, PLINTH, 2.5, .05)
-    return "beige block with fins" + (" and a folded corner entrance" if v is not None else "")
+    return "pale grey-white block with fins" + (" and a folded corner entrance" if v is not None else "")
 
 
 # --- Building 2: Food Engineering ---------------------------------------------------------------------------------
@@ -634,7 +638,7 @@ def common_room(t):
             b.lattice(w, a, c, 1.0, 2.95, -.06, .3 * t.scale + .12 * t.lod, "concrete-trim", .035)  # small diamonds
             b.sill(w, a, c, 1.0)
 
-    shell(t, spec(porch="small", band=False, stairs=0, vents=3, roof_ac=1, tanks=("lying",), board="paint-blue", walls={i: jali for i in range(len(t.poly))}))
+    shell(t, spec(porch="small", band=False, stairs=0, vents=3, roof_ac=1, tanks=("lying",), walls={i: jali for i in range(len(t.poly))}))
     b.ring("concrete-trim", t.poly, -.05, .75, 3.2, 3.36, "k")
     if t.id == "girls-common-room-1":  # plaza side: a plain concrete band for the name, slanted roof lights in a row, climbers
         w = min(edges(t.poly), key=lambda e: e.n[0] * .85 + e.n[1] * .53 if e.L > 8 else 9)
@@ -797,10 +801,37 @@ def facilities_centre(t):
             b.ac(f, f.L - 1.3, 3.0)
             b.ac(f, f.L - 2.6, 3.0)
 
+    def lane(t, f, i, doors):
+        """South-west side on the boundary lane: tall narrow framed recesses below, rows of small openings above."""
+        ops = [*doors]
+        for s in parts.bays(f, 1, 1, 2.7 * t.scale):
+            ops.append(dict(s0=s - .45, s1=s + .45, z0=.5, z1=3.0, depth=.35, cols=1, rows=3))
+            parts.surround(b, "plaster-white", f, s - .45, s + .45, .5, 3.0, .12, .1)
+        for z in (fl + .7, fl + 1.9):
+            ops += [dict(s0=s - .3, s1=s + .3, z0=z, z1=z + .6, kind="plain", depth=.2, fill="concrete-dark") for s in parts.bays(f, .8, .8, 1.5 * t.scale)]
+        b.wall("plaster-wall", f, 0, H, ops)
+        b.downpipe(f, .4, t.roof)
+        b.downpipe(f, f.L - .4, t.roof)
+
+    def balcony(t, f, i, doors):
+        """North-west end: white balcony over the hedge."""
+        at = [s for s in parts.bays(f, 1.4, 1.4, 3.4 * t.scale)]
+        ops = [dict(s0=s - .8, s1=s + .8, z0=PLINTH + .9, z1=PLINTH + 2.4, depth=.2) for s in at if not (doors and t.cut[0] < s + .9 and s - .9 < t.cut[1])]
+        ops += [dict(s0=s - .85, s1=s + .85, z0=fl + .02, z1=fl + 2.5, kind="door", fill="glass-window", cols=2, depth=.2, top=0) for s in at]
+        b.wall("plaster-wall", f, 0, H, [*doors, *ops])
+        b.box("plaster-white", f, .3, f.L - .3, 0, 1.3, fl - .3, fl - .02, "k")
+        b.box("plaster-white", f, .3, f.L - .3, 1.18, 1.3, fl - .02, fl + .95, "b")
+        for s in (.3, f.L - .42):
+            b.box("plaster-white", f, s, s + .12, 0, 1.18, fl - .02, fl + .95, "bk")
+
     n = len(t.poly)
+    e = edges(t.poly)
+    rear = {}
+    for x, fn in (((-.85, -.53), lane), ((-.53, .85), balcony)):
+        rear[max(range(n), key=lambda i: e[i].L * (e[i].n[0] * x[0] + e[i].n[1] * x[1] > .93))] = fn
     side = k - 1  # the end wall on the avenue side, left of the court
     shell(t, spec(bay=3.4, ww=1.9, hood="flat", band=True, porch="slab", vents=8, roof_ac=7, tanks=("lying", "lying"), ac=.25,
-                  walls={first + j: curve for j in range(seg)} | {side % n: rough}))
+                  walls={first + j: curve for j in range(seg)} | {side % n: rough} | rear))
     # Round court, and the gallery that follows the curve.
     b.polygon("paving-pavers", pl.poly(*arc), .05)
     inner = [(c - (r - 1.6) * math.cos(math.pi * j / seg), (r - 1.6) * math.sin(math.pi * j / seg)) for j in range(seg + 1)]

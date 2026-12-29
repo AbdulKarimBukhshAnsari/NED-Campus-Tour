@@ -1,21 +1,27 @@
 # State of the building models
 
 All 139 buildings in `data/layout.json` and the three gates have a model built from the current outlines and doors.
-**seen**: follows its video evidence (82). **partly**: only the roof or one side was filmed, the rest is common campus
-construction (33). **typical**: nobody has filmed it, so its look is not real (24). Evidence IDs are in the two `looks.json` files.
+**seen**: follows its video evidence (85). **partly**: only the roof or one side was filmed, the rest is common campus
+construction (34). **typical**: nobody has filmed it, so its look is not real (20). Evidence IDs are in the two `looks.json` files.
 
 ## Models no longer needed
 These left the layout. The files are still in `web/public/models/`; nothing here deletes them: `building-17.glb`, `building-19.glb`, `building-20.glb`, `building-22.glb`, `building-27.glb`, `building-28.glb`, `building-31.glb`, `building-35.glb`, `building-36.glb`, `building-41.glb`, `building-49.glb`.
 
 ## Parts outside the mapped footprint
 The player is only stopped inside the footprint. These models have parts between 0.4 and 2.1 m above the ground that reach further out (metres, over 0.8):
-automotive-south 1.1, automotive 1.1, bank-nbp 1.2, building-03 1.0, building-04 1.5, building-10 1.1, building-13 1.1, building-23 1.1, building-29 1.1, building-34 1.0, chemical 4.5, civil-1 2.9, civil-labs-1 1.1, csit-offices 1.1, electronic-1 1.1, electronic-2 1.5, food-centre 1.1, girls-gymnasium 1.9, gymnasium 2.9, humanities 3.5, it-department 1.1, lecture-hall-2 1.1, materials-testing-lab 1.0, materials 2.1, mechanical-block 0.8, mechanical-south 1.1, medical 1.3, metallurgy-1 2.3, petroleum-1 1.0, petroleum-3 1.1, petroleum-labs 1.0, polymer 4.1, sports-cafeteria 2.4, students-cafeteria 1.0, video-conferencing 2.9.
+automotive-south 1.1, automotive 2.8, bank-nbp 1.2, building-02 1.6, building-03 1.0, building-04 1.5, building-10 1.1, building-13 1.1, building-23 1.1, building-29 1.1, building-34 1.0, chemical 5.1, civil-1 2.9, civil-labs-1 1.1, csit-offices 1.1, electronic-1 1.1, electronic-2 1.5, environmental-2 3.6, food-centre 1.1, girls-gymnasium 1.9, gymnasium 2.9, humanities 3.5, it-department 1.1, lecture-hall-2 1.1, library 5.2, materials-testing-lab 1.0, materials 2.1, mechanical-block 0.8, mechanical-south 1.1, medical 1.3, metallurgy-1 2.3, petroleum-1 1.0, petroleum-2 1.7, petroleum-labs 1.1, polymer 2.3, sports-cafeteria 2.4, students-cafeteria 1.0, textile 1.2, video-conferencing 2.9.
 
 - sports-cafeteria: steps, awning, canopy posts and spiral stair.
 - students-cafeteria: terrace paving, 0.07 m high, with corners (-111.4, 207.9), (-98.3, 215.3), (-95.4, 210.2), (-108.5, 202.8). The low wall along its edge is a solid object of the environment, not part of the model.
 - Bridges: the mapped outlines leave gaps of 1.5 to 6 m between some wings that are joined in the videos. The upper floors run
   across, and the ground below stays open and walkable: electronic-spine to electronic-1 and -2, electronic-north to electronic-labs,
   textile-west to textile, textile-east to textile, textile-2 to textile-east, automotive-south to automotive (`departments/joined.py`).
+- library 5.6: the red-pink memorial, on the forecourt against the low wing (building-26): four fins, 3.0 m high, within x -245.9 to -242.0, y 51.4 to 54.2.
+- gate-main has no footprint in the layout. Solid parts, all clear of the roads (`environment/check.py`): end piers, side rooms, centre block, open gate leaves,
+  and the entrance board on the forecourt in front of the left side room.
+- gate-south has no footprint: posts, open leaves, the board, three flagpoles, and the slate walls. The right wall runs from (3.9, -394.8) to (16.8, -413.5)
+  and on to about (38.8, -401.7); the left wall from (-6.8, -401.0) to (-16.4, -410.6). Date palm for the environment: (20.2, -413.2).
+- gate-ku has no footprint either: two posts, two open leaves, and a lamp pole beyond each post.
 - The others: porch posts, handrails, stair walls, sloping piers, potted plants, AC units.
 
 ## Outdoor objects for the environment
@@ -33,18 +39,28 @@ Not in the building models any more. Their geometry is in `lib/garden.py`.
 - building-42: the real canteen island is larger and further west than the outline.
 - building-53: now about 37 m high, as measured from the air.
 - csit: a note that it may be lower than four storeys is marked unsure, so it is unchanged.
-- textile: the video shows the entrance at the left end of the south-west side, where the model has it. The door in the layout is on the south-east side; it has a small plain porch.
-- csit-offices: the door with the Mathematics and Chemistry boards is at the north-west end; the layout has only the south-east door. Both are modelled.
-- petroleum-3, petroleum-labs: which side was filmed is judged from the neighbours, not from a sign.
-- hostel-mbq: the block wall along the lane, and textile's planted beds and clay pots, belong to the environment.
-- gate-ku: the road gate was not found in any video.
+- petroleum-labs: which side was filmed is judged from the neighbours, not from a sign.
+- The layout door of chemical, building-02 and petroleum-3 is now the filmed entrance. These still have a filmed entrance besides the layout door, which has a small plain porch: petroleum-2 (Physics, south-west recess, likely), environmental-1 (recess on the avenue side, likely), textile (left end of the south-west side; the note could also mean its right end), csit-offices (north-west end).
+- mechanical and classrooms-c1: shallow end porches beside the covered walk of the signed west entrance, which the environment builds. mechanical now has one storey, as in the layout.
+- girls-common-room-1: letters go on the plain concrete band of its long south-west side; no board. building-03 has no name board.
+- gymnasium: 7.5 m hall with high windows; their position is a guess.
+- petroleum-4: a note says three storeys at the west end, marked unsure; still two.
+- automotive: the new raw concrete frame at the avenue end is not modelled.
+- environmental-2: name wall, fountain, pool and palm stand 0.2 to 2.8 m outside the footprint, near (-77, 169). An approximate footpath passes just in front.
+- automotive: the curved low wing on columns fills the lawn corner outside the footprint, up to 2.8 m.
+- hostel-mbq: the block wall along the lane belongs to the environment. The spiral stair of a boys' hostel is left out, as its wing is not known.
+- admission-centre: a white container stands on the grass at its north-west end (environment).
+- gate-ku: follows a gate seen in iXk9HjFT96I@00:07. That it is this gate is inferred; `research/vlogs/south2.md` places it on Abul Hasan Isphahani Road, beyond our point.
+- gate-main: the left end pier now stands further out than before, so the boundary wall of the environment must be rebuilt when the gate plan changes.
+- library-circulation: still no close view.
+- gate-south: `gate_plan` gives `join`, the distance at which the boundary wall takes over. `environment/build.py` must use it (it has 7.5 written in), or the cream wall stands in front of the slate wall.
 
 ## Gates
 | ID | State | Confidence | Not known |
 |---|---|---|---|
-| gate-main | seen | confirmed | Exact sizes, the panel bay on the left, the length of the railing. The crest's picture and the letters are lef |
-| gate-south | seen | likely | Posts, sizes, the outer side. |
-| gate-ku | typical | - | Plain posts and beam in the main gate's materials. |
+| gate-main | seen | confirmed | Exact sizes, length of the railing, back of the side rooms. Security equipment is left out. |
+| gate-south | seen | confirmed | Sizes, length of the walls. The mapped gate is set back from the road corner. |
+| gate-ku | seen | likely | That it is this gate, sizes, the inner side. |
 
 ## Buildings
 | ID | State | Confidence | Model |
@@ -52,8 +68,8 @@ Not in the building models any more. Their geometry is in `lib/garden.py`.
 | admin-block | seen | confirmed | hand-made landmark |
 | admission-centre | seen | likely | pale blue-grey court block with skylights |
 | atm-habib-metro | seen | likely | glass bank machine booth |
-| auditorium | seen | likely | hand-made landmark |
-| automotive | seen | likely | own settings from research/looks.json |
+| auditorium | seen | confirmed | hand-made landmark |
+| automotive | seen | confirmed | curved low wing on round columns, balcony corner and stair tower |
 | automotive-south | seen | confirmed | workshop wing with wide doors |
 | bank-habib-metro | seen | confirmed | own settings from research/looks.json |
 | bank-nbp | seen | likely | plain white box with slots |
@@ -63,13 +79,13 @@ Not in the building models any more. Their geometry is in `lib/garden.py`.
 | boys-hostel-4 | seen | likely | own settings from research/looks.json |
 | boys-hostel-5 | seen | likely | own settings from research/looks.json |
 | building-01 | partly | likely | roofless compound |
-| building-02 | seen | confirmed | cream panels, grey bands and a glazed stair bay |
+| building-02 | seen | confirmed | white tiled front under a tall grey band |
 | building-03 | seen | likely | white with a blue glass corner |
 | building-04 | seen | confirmed | white with grey bays and a glass entrance |
 | building-05 | partly | likely | plain block with a light well |
 | building-06 | typical | - | plain, not found in any video |
 | building-07 | seen | unsure | unfinished concrete wing |
-| building-08 | seen | likely | concrete frame under construction |
+| building-08 | seen | likely | three-storey concrete frame under construction |
 | building-09 | seen | unsure | raw concrete drum with an open ring beam |
 | building-10 | partly | likely | long low block with a higher end |
 | building-11 | typical | - | grey-beige, fins |
@@ -79,17 +95,17 @@ Not in the building models any more. Their geometry is in `lib/garden.py`.
 | building-15 | typical | - | high small windows |
 | building-16 | seen | likely | roof with raised beams |
 | building-18 | typical | - | high small windows |
-| building-21 | partly | likely | cream with a white parapet |
+| building-21 | seen | likely | cream block with piers and shuttered bays |
 | building-23 | typical | - | white with beige strips |
 | building-24 | seen | likely | own settings from research/looks.json |
 | building-25 | partly | likely | white block with a lower part |
 | building-26 | partly | likely | low terrace wing of the library |
 | building-29 | typical | - | pale with a blue door band |
-| building-30 | typical | - | plain, not found in any video |
+| building-30 | partly | unsure | long low cabin |
 | building-32 | seen | likely | own settings from research/looks.json |
 | building-33 | partly | likely | two huts side by side |
 | building-34 | seen | likely | small shop under two stacked slabs |
-| building-37 | typical | - | cream, sloping hoods |
+| building-37 | partly | unsure | low cream block under a thick pale roof band |
 | building-38 | typical | - | plain, not found in any video |
 | building-39 | partly | likely | plain white cabin |
 | building-40 | partly | likely | small cream hut |
@@ -100,14 +116,14 @@ Not in the building models any more. Their geometry is in `lib/garden.py`.
 | building-46 | typical | - | plain, not found in any video |
 | building-47 | typical | - | plain, not found in any video |
 | building-48 | partly | likely | small cream hut |
-| building-50 | typical | - | white with beige strips |
+| building-50 | partly | likely | low cream block under a thick pale roof band |
 | building-51 | typical | - | plain, not found in any video |
 | building-52 | typical | - | pale with a blue door band |
 | building-53 | seen | likely | eight-sided water tower |
 | bus-shed | seen | likely | open shed with a pale sheet roof |
 | central-store | seen | likely | long hall with high openings |
 | central-store-ruin | partly | likely | roofless frame |
-| chemical | seen | confirmed | block round a green court |
+| chemical | seen | confirmed | low wings round a court and a framed entrance bay |
 | cis-classrooms | partly | likely | partly seen |
 | cis-electrical-block | partly | likely | partly seen |
 | cis-labs | seen | likely | STEM front with green wall and white fins |
@@ -140,11 +156,11 @@ Not in the building models any more. Their geometry is in `lib/garden.py`.
 | electronic-north | seen | confirmed | open corridor on the court side |
 | electronic-spine | seen | confirmed | low link with an open corridor |
 | electronic-west | seen | confirmed | long hooded yard front |
-| environmental-1 | seen | likely | yellow with a dark parapet band |
+| environmental-1 | seen | likely | yellow with a dark parapet band and a named avenue front |
 | environmental-2 | seen | confirmed | U round a court, screens towards CIS |
-| food-centre | seen | confirmed | curved round a paved court, with twin stairs |
+| food-centre | seen | likely | curved round a paved court, with twin stairs |
 | girls-common-room-1 | seen | unsure | patterned blocks under a flat roof |
-| girls-common-room-2 | typical | - | patterned blocks under a flat roof |
+| girls-common-room-2 | partly | likely | cream block with a canteen board and a white part |
 | girls-gymnasium | seen | confirmed | tall hall with sloping piers |
 | gymnasium | seen | unsure | own settings from research/looks.json |
 | hostel-mbq | seen | likely | pale cream frame with plain brick panels |
@@ -160,27 +176,27 @@ Not in the building models any more. Their geometry is in `lib/garden.py`.
 | library-kiosk | typical | - | small cream kiosk |
 | materials | seen | confirmed | piers with tall openings round a planted court |
 | materials-testing-lab | typical | - | paired windows |
-| mechanical | partly | confirmed | partly seen |
+| mechanical | seen | likely | partly seen |
 | mechanical-block | seen | likely | own settings from research/looks.json |
 | mechanical-labs-1 | seen | confirmed | barrel vaults |
 | mechanical-labs-2 | seen | likely | barrel vaults |
 | mechanical-south | partly | likely | partly seen |
 | medical | seen | confirmed | own settings from research/looks.json |
-| metallurgy-1 | seen | confirmed | beige block with fins and a folded corner entrance |
-| metallurgy-2 | seen | likely | beige block with fins |
+| metallurgy-1 | seen | confirmed | pale grey-white block with fins and a folded corner entrance |
+| metallurgy-2 | seen | likely | pale grey-white block with fins |
 | mosque | seen | confirmed | hand-made landmark |
 | petroleum-1 | seen | likely | cream grid with patterned screens |
-| petroleum-2 | seen | likely | cream with a dark centre strip |
-| petroleum-3 | partly | unsure | hooded pairs towards the avenue |
-| petroleum-4 | partly | likely | plain low range |
-| petroleum-labs | seen | likely | open corridors on round columns, slanted fins |
-| polymer | seen | confirmed | green glass front between lower wings |
+| petroleum-2 | seen | confirmed | cream with a dark strip, a Physics front with balconies and a finned arm |
+| petroleum-3 | seen | confirmed | named front with deep hoods and a stepped-back door |
+| petroleum-4 | partly | unsure | plain low range with a blank west end |
+| petroleum-labs | seen | confirmed | open corridors on round columns, slanted fins |
+| polymer | seen | confirmed | low white block with a leaning green glass wall |
 | sports-cafeteria | seen | confirmed | beige box with a yellow ribbed band |
 | staff-centre | partly | likely | partly seen |
 | students-cafeteria | seen | likely | white tower part, low cream wing and terrace |
 | survey-lab | seen | likely | barrel vaults |
 | telecom-labs | partly | likely | flat block with paired square windows |
-| textile | seen | confirmed | hooded pairs, slatted stair box and a diamond panel |
+| textile | seen | confirmed | blank wall, screened door bay, deep hoods over a planter |
 | textile-2 | seen | confirmed | three open corridors with double rails |
 | textile-east | seen | confirmed | hooded pairs of windows |
 | textile-labs-1 | partly | likely | tall workshop hall with solar bands |
