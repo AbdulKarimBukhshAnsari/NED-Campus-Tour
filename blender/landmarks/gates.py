@@ -312,7 +312,7 @@ def karachi_gate(b, plan):
     for q in (f, k):
         seams(b, q, 0, q.L, z0, z1, [q.L * j / n for j in range(1, n)])
     b.box("concrete-panel", w, a + .5, c - .5, -.6, .6, z0 - .16, z0, "t")
-    letters(b, "metal-cream", w, BEAM, e0 + .25, z0 + .34, .62, .85, .06, fit=e1 - e0 - .5, space=.24)
+    letters(b, "metal-cream", w, BEAM, e0 + .25, z0 + .36, .47, .85, .05, fit=e1 - e0 - .5, space=.4)
     width = (c - a) / 2 - .62
     leaf(b, w, a + .56, 1, width, math.radians(80), 2.7, "metal-green", tips=True, back=.1)
     leaf(b, w, c - .56, -1, width, math.radians(94), 2.7, "metal-green", tips=True, back=.1)

@@ -14,10 +14,16 @@
    "iXk9HjFT96I@00:05",
    "mY6aSNUCQWc@00:02",
    "bpDsLkN23cc@00:33",
-   "bpDsLkN23cc@00:35"
+   "bpDsLkN23cc@00:35",
+   "mY6aSNUCQWc@00:03",
+   "mY6aSNUCQWc@00:12"
   ],
-  "shown": "One very long flat pale beam with cast joints, square posts, the crest as a plain gear shape on a wide low block with the narrower brown centre pier above it, darker panels between posts, white grid gates, a foot opening and a slim end post on the right, green railings on a low wall beyond it.",
-  "assumed": "Exact sizes, the panel bay on the left, the length of the railing. The crest's picture and the letters are left out."
+  "shown": "Very long hollow slab about 6 m up in pale panels with open joints, cross beams and small lamps under the front edge; raised metal letters; wide centre block with the gear outline and two posts above it; on each side a small room with windows round the corners, pale hoods and sills and a flush door, a dark panel above it, a foot opening and an end pier; dark steel grid gates with cream frames; green railings on a low wall; blue entrance board on a white tube frame.",
+  "assumed": "Exact sizes, the length of the railing, the back of the side rooms. The crest is only its gear outline. Barriers and other security equipment are left out on purpose. The left lane's gate is opened wider than a right angle to keep the road clear.",
+  "signs": [
+   "NED University of Engineering & Technology",
+   "MAIN GATE IN (arrow)"
+  ]
  },
  "gate-south": {
   "look": "seen",
@@ -27,11 +33,19 @@
    "-PHchS8sGPg@06:20"
   ],
   "shown": "Low dark metal leaves at road level and no beam or arch above them, seen from far inside only.",
-  "assumed": "Posts, sizes, the outer side."
+  "assumed": "Posts, sizes, the outer side. Kept plain: no close view was found, and no sign was read."
  },
  "gate-ku": {
-  "look": "typical",
-  "note": "Plain posts and beam in the main gate's materials."
+  "look": "seen",
+  "confidence": "likely",
+  "shown": "Two square posts in pale panels, a beam with raised pale letters, tall green grid leaves with pointed bars standing open, a solar street lamp on each side.",
+  "signs": [
+   "NED University of Engineering & Technology"
+  ],
+  "assumed": "That this gate is the one towards the University of Karachi: the video does not say so, it is the only other named gate seen. Sizes and the inner side.",
+  "evidence": [
+   "iXk9HjFT96I@00:07"
+  ]
  },
  "admin-block": {
   "look": "seen",
@@ -49,8 +63,8 @@
    "-PHchS8sGPg@06:29",
    "-PHchS8sGPg@06:33"
   ],
-  "shown": "Three storeys, panelled stair towers with tall blue-green glass at both front corners, rows of small dark windows, an open ground-floor walk behind square posts, small porch, climbing plants, rows of solar panels on the roof.",
-  "assumed": "Exact tower size, side and back walls, roof items other than the solar panels. The flag is left out."
+  "shown": "Three white storeys. The top one stands forward as a long panel with three deep-set wide windows on each side of an open loggia; window pairs with flat hoods below; a recess with four upright windows over a flat car porch on square posts; steps and three dark doors; pale blue-grey clad towers with stacked dark windows, a strip of dark green glass, a door, steps and a railed ramp; planting along the front; a climbing plant in a round-topped outline and sloping hoods on the south-east end; white stair block with a wooden door, floodlights, solar panels.",
+  "assumed": "Exact tower size, the other sides and courts, what the doors look like in detail, roof items other than the solar panels and the stair block. Red letters above the loggia could not be read, so they are left out; the flag is left out too."
  },
  "library": {
   "look": "seen",
@@ -64,10 +78,15 @@
    "6c4yF5992KE@01:27",
    "6c4yF5992KE@01:31",
    "A8XFuZhuknQ@02:36",
-   "-PHchS8sGPg@06:31"
+   "-PHchS8sGPg@06:31",
+   "c3pmg8T911o@00:12",
+   "0m3t1RFEv78@01:34"
   ],
-  "shown": "Cream walls, upper floors slightly in front of a glass ground floor with slim pale frames, tall paired windows with brown frames and diamond mesh, wide pale beam, four low steps, handrails, ramp on the right, red-pink screen on the left. The entrance is on the avenue side, beside the low terrace wing (building-26).",
-  "assumed": "The exact pattern of the screen, back walls, roof items."
+  "shown": "Cream walls with deep bands at the second floor and the roof, windows in threes plus a wider one with brown frames and diamond mesh, a long tray over the lower ones, upright ribs on the south side. Entrance: grey beam with raised letters and two spot lamps, a terrace with AC units and three windows above it, white-framed glass, four steps, a ramp with a steel handrail and a wooden door on the right, a planter on the left, and the red-pink memorial fins with three framed plaques.",
+  "assumed": "Back walls, sizes, the tank and AC units on the roof, how many windows each long wall has. The plaques are plain: their text and picture are not copied.",
+  "signs": [
+   "ENGR. ABUL KALAM LIBRARY"
+  ]
  },
  "library-circulation": {
   "look": "seen",
@@ -76,12 +95,12 @@
    "fB3mJHh6Yk4@02:50",
    "fB3mJHh6Yk4@02:54"
   ],
-  "shown": "Two storeys, long bands of windows, large plain roof with rows of vents.",
-  "assumed": "Entrance and grilles."
+  "shown": "Two storeys, bays of long window bands between wide upright piers, large plain roof with rows of vents.",
+  "assumed": "Entrance, window frames, everything at eye level: it was only seen from the air."
  },
  "auditorium": {
   "look": "seen",
-  "confidence": "likely",
+  "confidence": "confirmed",
   "evidence": [
    "6c4yF5992KE@01:09",
    "6c4yF5992KE@01:13",
@@ -95,10 +114,16 @@
    "eAmoM-ba8C4@00:26",
    "o4qZFpq6RZA@03:06",
    "o4qZFpq6RZA@03:10",
-   "tzpDhLtVKkI@09:28"
+   "tzpDhLtVKkI@09:28",
+   "o4qZFpq6RZA@03:08",
+   "PCr6aNZi2UA@00:15",
+   "PCr6aNZi2UA@00:32",
+   "GVx59qI3cH4@00:56",
+   "sWTYJgzXAvs@02:32"
   ],
-  "shown": "Fan-shaped outline measured from the air; two wide cream front panels and a narrow grey one between them, leaning out over a set-back glass ground floor, sloping grey soffit, two slim pale blue columns, blue-grey side walls, low terrace. The I heart NED sign is an environment object.",
-  "assumed": "Height (about 1 m either way), side and back walls, doors. The lower block behind the hall (about 7 m high) is not in the layout and not modelled."
+  "shown": "Fan-shaped outline measured from the air; two wide cream front panels with cream ribs beside a narrow grey one, leaning out over a pale soffit with small lamps; two slab-shaped columns; white-framed glass with louvres above and three pairs of doors; tiled terrace, steps, planting beds and potted plants. The I heart NED sign is an environment object.",
+  "assumed": "Height (about 1 m either way), side and back walls. The lower block behind the hall (about 7 m high) is not in the layout and not modelled.",
+  "changes": "Columns: pale blue-white in 2017 (6c4yF5992KE@01:09) and in a video published in August 2021 (GVx59qI3cH4@00:56); sand-beige in videos published in October 2021 (PCr6aNZi2UA@00:32), 2022 (o4qZFpq6RZA@03:08), 2024 (sWTYJgzXAvs@02:32) and 2025 (tzpDhLtVKkI@09:28). The model uses the newer beige."
  },
  "mosque": {
   "look": "seen",

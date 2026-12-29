@@ -270,7 +270,7 @@ def library(b, p, door, around):
         for g in groups:
             for s, ww in g:
                 for z0, z1 in rows:
-                    ops.append(bronze(b, w, s - ww / 2, s + ww / 2, z0, z1, .13, .17 if z0 < 6 else .26, 2, fill="glass-window"))
+                    ops.append(bronze(b, w, s - ww / 2, s + ww / 2, z0, z1, .13, .19 if z0 < 4 else .24, 2, fill="glass-window"))
                 if piers:
                     for x in (s - ww / 2 - .2, s + ww / 2 + .02):
                         b.box("concrete-trim", w, x, x + .18, 0, .2, 0, band[0], "ktb")
