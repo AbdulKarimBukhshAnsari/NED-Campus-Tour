@@ -76,6 +76,9 @@ test('with reduced motion nobody walks and the buses stand still', async ({ page
   await page.waitForTimeout(1500);
   const b = await life(page);
   expect(a.people.length).toBeGreaterThan(5);
-  a.people.forEach((p, i) => expect(Math.hypot(p.x - b.people[i].x, p.y - b.people[i].y)).toBeLessThan(0.25));
+  // Someone may still fade in on a free bench, which shifts the list, so people are matched by place: nobody who was there may have left it.
+  const moved = a.people.map(p => Math.min(...b.people.map(q => Math.hypot(p.x - q.x, p.y - q.y))));
+  console.log(`${a.people.length} people, then ${b.people.length}; largest step ${Math.max(...moved).toFixed(3)} m`);
+  expect(Math.max(...moved)).toBeLessThan(0.25);
   a.buses.forEach((p, i) => expect(Math.hypot(p.x - b.buses[i].x, p.y - b.buses[i].y)).toBeLessThan(0.05));
 });
