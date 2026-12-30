@@ -22,7 +22,8 @@ P.update({k: rgb(v) for k, v in {
     "arrow": "3E6E96", "frame": "E3E1D8", "drum": "D9961F", "drum1": "C08217", "stone0": "A9705F", "stone1": "B98472", "stone2": "96604F", "tilegreen": "3F6B52", "tilegreen1": "4A785D",
     "joint": "A9B3A0", "bench": "2F5148", "plank": "A89880"}.items()})
 detail.GLYPHS.setdefault("P", (.72, detail.GLYPHS["R"][1][:1]))
-WALK, GAP, AVENUE = "osm-996232818", "approx-path-189", "osm-182032320"
+WALK, AVENUE = "osm-996232818", "osm-182032320"
+GAP = ((-11.4, -113.1), (27.9, -88.1))  # ends of the path to the car park; the numbers of added paths change with the layout
 STEPS, ROOF, END = 5.7, 21.0, 61.0  # metres along the walk from the middle of the avenue: first step, begin and end of the roof
 CANTEEN = (11.3, 4.8)  # to the right of the walk, and behind the first step
 
@@ -81,22 +82,40 @@ def canopy_sign():
     return Shape().flat(b, P)
 
 
-def direction_board():
-    """White tube frame with four blue arrow boards. It looks towards +y and the arrows point to the left of the reader."""
-    b, s, c = Builder("board"), Shape(), P["frame"]
-    w = Wall((.6, .0), (-.6, .0))
-    for k, text in enumerate(("MECHANICAL ENGG.DEPTT.", "ELECTRICAL ENGG.DEPTT.", "AUDITORIUM", "STAFF CENTRE")):
+def direction_board(texts=("MECHANICAL ENGG.DEPTT.", "ELECTRICAL ENGG.DEPTT.", "AUDITORIUM", "STAFF CENTRE"), half=.6):
+    """White tube frame with blue arrow boards. It looks towards +y and the arrows point to the left of the reader."""
+    b, s, c, e = Builder("board"), Shape(), P["frame"], half - .16
+    w = Wall((half, .0), (-half, .0))
+    for k, text in enumerate(texts):
         z = 1.83 - .245 * k
         for m, o, g in (("signedge", .028, 0), ("arrow", .034, .012)):
-            b.face(m, *((x, o, z + h) for x, h in ((-.44 + g, -.105 + g), (-.44 + g, .105 - g), (.44, .105 - g), (.55 - g * 1.5, 0), (.44, -.105 + g))))
-        b.face("signedge", *((x, .01, z + h) for x, h in ((-.44, -.105), (-.44, .105), (.44, .105), (.55, 0), (.44, -.105))[::-1]))
-        words(b, w, text, .2, .82, z - .05, .1, .036, .024)
+            b.face(m, *((x, o, z + h) for x, h in ((-e + g, -.105 + g), (-e + g, .105 - g), (e, .105 - g), (e + .11 - g * 1.5, 0), (e, -.105 + g))))
+        b.face("signedge", *((x, .01, z + h) for x, h in ((-e, -.105), (-e, .105), (e, .105), (e + .11, 0), (e, -.105))[::-1]))
+        words(b, w, text, .2, half * 2 - .38, z - .05, .1, .036, .024)
     s.flat(b, P)
-    s.tube([(-.6, 0, 0), (-.6, 0, 2.0), (-.55, 0, 2.08), (.55, 0, 2.08), (.6, 0, 2.0), (.6, 0, 0)], [.026] * 6, 7, c)
-    s.tube([(-.6, 0, .35), (.6, 0, .35)], [.02, .02], 6, c)
-    for x in (-.3, .3):
+    x = half
+    s.tube([(-x, 0, 0), (-x, 0, 2.0), (-x + .05, 0, 2.08), (x - .05, 0, 2.08), (x, 0, 2.0), (x, 0, 0)], [.026] * 6, 7, c)
+    s.tube([(-x, 0, .35), (x, 0, .35)], [.02, .02], 6, c)
+    for x in (-half / 2, half / 2):
         s.tube([(x, -.0, .35), (x, -.0, 2.07)], [.016, .016], 5, c)
     return s
+
+
+def shelter(sc):
+    """Wavy timber shelter between the roundabout and the water tower. It was filmed from a distance: that it looks like the one of the
+    staff canteen is likely, its exact place is a guess."""
+    (x, y), turn = SHELTER, math.radians(-38)
+    co, si = math.cos(turn), math.sin(turn)
+    sc.put("canteen-roof", SHELTER, turn, 1, (.86, .84, .8))
+    sc.put("canteen-floor", SHELTER, turn)
+    sites.paved.append([[round(x + co * a - si * b, 2), round(y + si * a + co * b, 2)] for a, b in ((-3.2, -3.2), (3.2, -3.2), (3.2, 3.2), (-3.2, 3.2))])
+    for k, (a, b) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+        sc.put("canteen-bundle", (x + 2.3 * (co * a - si * b), y + 2.3 * (si * a + co * b)), turn + math.pi / 2 * k)
+
+
+def civil_board(sc):
+    """Direction board at the start of the walk to Civil Engineering; its arrows point along the walk. Two long names are shortened."""
+    sc.put("civil-board", (-154.7, -203.5), sites.face((-.5, .868)))
 
 
 def yellow_drum():
@@ -234,11 +253,15 @@ def mesh_fence():
 KINDS = {  # kind: (function, node name)
     "entry-steps": (steps, "flat-entry-steps"), "canopy-post": (lambda: sites.post(2.95, .08, "post"), "prop-canopy-post"), "canopy-roof": (canopy_roof, "prop-canopy-roof"),
     "canopy-sign": (canopy_sign, "prop-canopy-sign"), "canopy-floor": (sites.paving(3, 2.0, 1), "flat-canopy-floor"), "direction-board": (direction_board, "prop-direction-board"),
+    "civil-board": (lambda: direction_board(("URBAN & INFRASTRUCTURE ENGG.", "CIVIL ENGINEERING DEPARTMENT", "FIN PAKISTAN", "LABORATORIES", "CIVIL ENGG.DEPTT."), .85), "prop-civil-board"),
     "yellow-drum": (yellow_drum, "prop-dustbin-yellow"), "canteen-bundle": (bundle, "prop-canteen-bundle"), "canteen-roof": (canteen_roof, "prop-canteen-roof"),
     "canteen-floor": (canteen_floor, "flat-canteen-floor"), "plastic-bench": (plastic_bench, "prop-bench-plastic"), "plank-board": (plank_board, "prop-plank-board"),
     "yellow-shrub": (yellow_shrub, "shrub-yellow"), "mesh-fence": (mesh_fence, "prop-mesh-fence")}
 FLAT = ("entry-steps", "canopy-floor", "canteen-floor")
 AWAY = {"canteen-roof": 1.6, "canopy-roof": 1.4, "mesh-fence": .8, "canteen-floor": .6}
+
+
+SHELTER = (21.5, -6.5)
 
 
 def line_of(layout, i):
@@ -314,7 +337,7 @@ def canteen(sc, layout, rng):
 def car_park_way(sc, sp, layout, walk):
     """Hedge on the left and steel mesh on the right of the way from the Civil walk to the car park. The mesh stands where the survey
     lab, whose wall is a metre from the path, leaves room for it."""
-    line = line_of(layout, GAP)
+    line = min(([tuple(p) for p in r["points"]] for r in layout["roads"]), key=lambda p: math.dist(p[0], GAP[0]) + math.dist(p[-1], GAP[1]))
     for p, q in zip(line, line[1:]):
         for z, turn, l, u in sites.along(p, q, 1.5):
             sc.put("clipped", (z[0] - u[1] * 2.05, z[1] + u[0] * 2.05), turn, (l / 1.5, 1.15, 1.75), (1.05, 1.08, .95))

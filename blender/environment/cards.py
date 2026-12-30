@@ -34,20 +34,27 @@ def inside(shapes):
 
 
 def compound(r):
-    """Neem: a twig with long feathered leaves, each with 11 to 15 pointed leaflets."""
-    out = [[.5, 0, 0, .6, .007, 0, STALK]]
-    for k in range(13):
-        t = k / 12
-        a = (-1 if k % 2 else 1) * (100 - 88 * t) + r.uniform(-10, 10)
-        u, v = .5, .16 + .4 * t
-        l, n = r.uniform(.36, .43), r.randint(6, 7)
-        out.append([u, v, a, l * .95, .005, 0, STALK])
-        tone = r.uniform(.62, .95)
-        for i in range(n):
-            q = along(u, v, a, l * (.2 + .74 * i / n))
+    """Shade trees: many short sprigs of small leaflets, loose enough that the card has an uneven outline and holes. From afar the small
+    pictures of a card keep only its outline, so a closed shape would look like one big leaf there."""
+    spots = []
+    while len(spots) < 21:
+        q = (r.uniform(.1, .9), r.uniform(.12, .9))
+        room = .15 if len(spots) < 14 else .125
+        if math.hypot((q[0] - .5) / .42, (q[1] - .52) / .42) < 1 and all(math.dist(q, p) > room for p in spots):
+            spots.append(q)
+    out = [[.5, 0, 0, .55, .009, 0, STALK]]
+    for u, v in spots:  # thin twigs from the middle stalk to each sprig
+        low = max(.02, v - .22)
+        out.append([.5, low, math.degrees(math.atan2(u - .5, v - low)), math.hypot(u - .5, v - low), .006, 0, STALK])
+    for u, v in spots:
+        a = math.degrees(math.atan2(u - .5, v + .1)) * 1.5 + r.uniform(-45, 45)
+        l, tone = r.uniform(.13, .19), r.uniform(.72, .92)
+        u, v = along(u, v, a, -l / 2)
+        for i in range(5):
+            q = along(u, v, a, l * i / 5)
             for s in (-1, 1):
-                out.append([*q, a + s * r.uniform(48, 62), r.uniform(.1, .13), r.uniform(.034, .042), s * -.18, min(1, tone * r.uniform(.85, 1.15))])
-        out.append([*along(u, v, a, l * .92), a, .12, .038, 0, min(1, tone * 1.1)])
+                out.append([*q, a + s * r.uniform(38, 66), r.uniform(.068, .092), r.uniform(.03, .038), s * -.15, min(1, tone * r.uniform(.88, 1.12))])
+        out.append([*along(u, v, a, l), a, .085, .036, 0, min(1, tone * 1.06)])
     return out
 
 
@@ -78,12 +85,19 @@ def feather(r):
 
 
 def oval(r):
-    """Garden shrubs and hedges: broad leaves, close together."""
-    out = [[.5, 0, a, .62, .007, 0, STALK] for a in (-42, -20, 0, 20, 42)]
-    for k in range(66):
-        a = -60 + 120 * (k * .618 % 1)
-        d = .1 + .72 * (k / 66) ** .7
-        out.append([*along(.5, .02, a * (1 - .25 * d), d), a + r.uniform(-65, 65), r.uniform(.15, .19), r.uniform(.075, .1), r.uniform(-.2, .2), r.uniform(.5, .8) + .2 * d])
+    """Garden shrubs and hedges: small broad leaves in loose bunches with holes between them."""
+    out = [[.5, 0, a, .6, .007, 0, STALK] for a in (-42, -20, 0, 20, 42)]
+    spots = []
+    while len(spots) < 20:
+        a, d = r.uniform(-52, 52), r.uniform(.14, .84)
+        q = along(.5, .02, a, d)
+        if .08 < q[0] < .92 and q[1] < .9 and all(math.dist(q, p) > (.14 if len(spots) < 15 else .12) for p in spots):
+            spots.append(q)
+    for u, v in spots:
+        tone, a = r.uniform(.68, .92), math.degrees(math.atan2(u - .5, v + .1)) + r.uniform(-30, 30)
+        for i in range(7):
+            q = along(u, v, r.uniform(0, 360), r.uniform(0, .05))
+            out.append([*q, a + (i - 3) * 42 + r.uniform(-14, 14), r.uniform(.088, .115), r.uniform(.05, .062), r.uniform(-.2, .2), min(1, tone * r.uniform(.86, 1.12))])
     return out
 
 

@@ -23,25 +23,24 @@ P = COLOURS | {k: rgb(v) for k, v in {
     "tile0": "B0675F", "tile1": "A85F58", "tile2": "BC766D", "tile3": "9C5750", "grout": "8E7B72", "pool": "5C95A4", "deep": "3F7585", "jet": "D5E6EA",
     "letter": "EFEFEA", "heart": "B3282D", "net": "4B4F4E", "cage": "5A5D5C", "pad": "8D8A84", "beam": "D8C99C", "rib": "A4957A", "post": "CFC4A6",
     "beam36": "C9BDA2", "rib36": "8D8474", "basin": "3F78A8", "basin1": "5B93BD", "rimwhite": "E6E6E0", "pale": "BDB4A2", "slab0": "B5AC9B", "slab1": "ADA493",
-    "brick0": "8A4B3B", "brick1": "7C4234", "brick2": "965746", "kyellow": "A88D42", "kblack": "35342F", "kgreen": "35543F", "kwhite": "CFCDC2",
+    "brick0": "C79A8E", "brick1": "B78A80", "brick2": "D2AC9F", "kyellow": "A88D42", "kblack": "35342F", "kgreen": "35543F", "kwhite": "CFCDC2",
     "maroon": "5A2B2B", "mesh": "6F7471", "kerb": "A9A498", "court": "D9CDAE", "courtdark": "C4B795", "grey": "8F9496", "ch0": "2F3031", "ch1": "D9D6CB",
     "pa0": "C98F93", "pa1": "8FB3A3", "pa2": "D6BF7E", "pa3": "88A3C2", "table": "4A3A2C", "atm": "8E9496", "atmblue": "2F5C94", "panel": "D5D4CD", "buff0": "C9B58E", "buff1": "C2AD86", "buff2": "CFBD98", "sheet0": "A9C0D2", "sheet1": "9DB6CB", "sheet2": "C4D5E0"}.items()}
 FOUNTAIN, FRONT = (-69.5, -104), (.545, -.839)  # middle, and the direction from the auditorium to the plaza
 NETS = [(104, -61), (115, -60), (115, -43), (103, -43)]
-WALK_41 = [(-67.9, -75.4), (7.2, -29.4), (5.5, -26.1), (-69.9, -72.9)]  # moved .8 m, so that the footpath runs under it
-WALK_36 = [(-70.8, -151), (-45.5, -135.2), (-47.3, -132.3), (-72.6, -148.1)]  # old map outline; that it is a walk is likely, not certain
 BED_31 = [(-172, 3), (-166, -3), (-149, 8), (-155, 14)]
 GARDEN_PATH = [(78, 0), (78.5, -6), (77.6, -11), (79.4, -15), (79.6, -20), (76.8, -24), (74.6, -28), (74.8, -34)]  # round the basin
 BASIN = (74.5, -17.8)
 FAN_PALMS = [(73, -3.9), (69.4, -7), (65.4, -13), (64.6, -19), (66.6, -25), (69.6, -31), (75, -40), (78, -46)]  # up to 1.6 m inwards from the notes, off the road
 TABLES = [(89.6, -7.4), (93.0, -4.4), (96.2, -1.6)]
+CIVIL_TREES = ((-41.5, -147), (-16.5, -141))
 ROUND_TABLES = [(-108.1, 206.4), (-103.4, 209.1), (-98.6, 211.8)]  # terrace of the students' cafeteria
 POTS = [(-108.1, 203.9), (-105.2, 205.5), (-102.3, 207.1), (-99.5, 208.7), (-96.6, 210.3)]
 SHIFT = (1.0, -1.6)  # the notes put the boards on the edge of the lane, so both are moved 1.9 m towards the cafeteria
 CHESS, BOARD = ([(x + SHIFT[0], y + SHIFT[1]) for x, y in q] for q in ([(93, 7), (94, 2), (89, 1), (87, 5)], [(83.5, .6), (85.5, -3), (81.5, -5), (79.5, -1.7)]))
 CAR_SHADE = [(30, 200), (12, 228), (7, 225), (25, 197)]  # north-east end of CIS
 COURTS = [("electronic", (17, 152), (.843, .538)), ("textile", (42, 100), (.843, .538))]  # a point inside each court, and the direction of its long side
-TEXTILE_DOOR = (27.45, 90.55)  # seen in the films; the map has its door on another side
+TEXTILE_DOOR = (25.4, 94.7)  # seen in the films; the map has its door on another side
 ISLAND = (47, -24)  # small island in the open asphalt of the roundabout; the app draws its kerb
 LIBRARY_PATH = [(-250, -1), (-246, 10), (-240, 25), (-238, 37)]
 MAST = (128, -36)
@@ -160,19 +159,6 @@ def cage_top():
         b.face("net", (a - .008, -1.5, 4), (a + .008, -1.5, 4), (a + .008, 1.5, 4), (a - .008, 1.5, 4))
         b.face("net", (-1.5, a - .008, 4), (1.5, a - .008, 4), (1.5, a + .008, 4), (-1.5, a + .008, 4))
     return Shape().flat(b, P)
-
-
-def walk_roof(beam, rib):
-    """Four metres of covered walk roof along x, 3.2 m wide: flat slab with ribs underneath."""
-    def make():
-        b = Builder("roof")
-        b.free_box(beam, (0, 0), UNIT, 2.005, 1.6, 2.95, 3.17, "lr")
-        for y in (-1.38, 1.38):
-            b.free_box(rib, (0, y), UNIT, 2.0, .11, 2.75, 2.95, "tlr")
-        for k in range(5):
-            b.free_box(rib, (-1.6 + .8 * k, 0), UNIT, .07, 1.27, 2.82, 2.95, "t")
-        return Shape().flat(b, P)
-    return make
 
 
 def ground_fence():
@@ -336,17 +322,16 @@ def bollard():
 
 
 def brick_edge():
-    """A metre and a half of low stepped brick wall."""
+    """A metre and a half of low stepped wall of pink stone blocks."""
     b = Builder("brick")
-    for i, (y0, y1, h) in enumerate(((-.12, .3, .2), (-.12, .12, .42))):
-        for r in range(int(h / .1 + .5)):
-            for k in range(5):
-                x = -.75 + .3 * k
-                z = .1 * r
-                b.face(f"brick{(k * 2 + r + i) % 3}", (x + .295, y1, z + .005), (x, y1, z + .005), (x, y1, z + .095), (x + .295, y1, z + .095))
+    for i, (y0, y1, h) in enumerate(((-.16, .42, .22), (-.16, .13, .46))):
+        for r in range(2 if i else 1):
+            for k in range(3):
+                x, z = -.75 + .5 * k + (.04 * r), .23 * r
+                b.face(f"brick{(k * 2 + r + i) % 3}", (x + .455, y1 + .006, z + .015), (x, y1 + .006, z + .015), (x, y1 + .006, z + .2), (x + .455, y1 + .006, z + .2))
                 if i:
-                    b.face(f"brick{(k + r * 2) % 3}", (x, y0, z + .005), (x + .295, y0, z + .005), (x + .295, y0, z + .095), (x, y0, z + .095))
-        b.free_box("brick1", (0, (y0 + y1) / 2), UNIT, .75, (y1 - y0) / 2 - .004, 0, h)
+                    b.face(f"brick{(k + r * 2) % 3}", (x, y0 - .006, z + .015), (x + .455, y0 - .006, z + .015), (x + .455, y0 - .006, z + .2), (x, y0 - .006, z + .2))
+        b.free_box("brick1", (0, (y0 + y1) / 2), UNIT, .75, (y1 - y0) / 2, 0, h)
     return Shape().flat(b, P)
 
 
@@ -569,7 +554,6 @@ KINDS = {
     "shade-frame": (shade_frame, "prop-shade-frame"), "shade-roof": (shade_roof, "prop-shade-roof"),  # kind: (function, node name)
     "rim": (rim, "prop-fountain-rim"), "jet": (jet, "prop-fountain-jet"), "letters": (letters, "prop-fountain-letters"),
     "cage-post": (lambda: post(4.05, .045, "cage"), "prop-cage-post"), "cage-net": (cage_net, "prop-cage-net"), "cage-top": (cage_top, "wires-cage-top"),
-    "walk-post": (lambda: post(2.95, .11, "post"), "prop-walk-post"), "walk-roof": (walk_roof("beam", "rib"), "prop-walk-roof"), "walk-roof-36": (walk_roof("beam36", "rib36"), "prop-walk-roof-civil"),
     "ground-fence": (ground_fence, "prop-ground-fence"), "kerb": (kerb("kyellow", "kblack"), "flat-kerb"),
     "footpath": (paving(2.2), "flat-footpath"), "garden-path": (paving(1.9, 1.0, 1), "flat-garden-path"), "pad": (paving(3, 3.0, 2), "flat-pad"),
     "lamp-double": (double_lamp, "prop-light-pole-double"),
@@ -581,8 +565,10 @@ KINDS = {
     "display": (display_panel, "prop-display-panel"), "hoop": (hoop, "prop-hoop"), "bowl": (bowl, "prop-flower-bowl"), "pot": (pot, "prop-flower-pot"), "cart": (cart, "prop-old-cart"),
     "round-table": (round_table, "prop-round-table"), "seat": (curved_seat, "prop-curved-seat"), "stone-wall": (terrace_wall, "prop-stone-wall"), "dms-terrace": (dms_terrace, "flat-dms-terrace")}
 FLAT = ("court-round", "footpath", "garden-path", "pad", "chessboard", "colour-board", "dms-terrace")
-PLANT = {"verge": (.6, .6), "clipped": (.78, .36), "round": (.45, .45), "flower-bed": (.5, .35), "bougainvillea-pink": (.6, .6), "bougainvillea-white": (.6, .6), "fan-palm": (.3, .3), "neem": (.3, .3), "young-tree": (.3, .3), "car-small": (1, 2.1), "car-sedan": (1, 2.2)}
-AWAY = {"walk-roof": 3.4, "walk-roof-36": 3.4, "cage-top": 3.6, "cage-net": 3, "footpath": 1.25, "court-wall": 2}  # room for tree trunks
+PLANT = {"verge": (.6, .6), "clipped": (.78, .36), "round": (.45, .45), "flower-bed": (.5, .35), "bougainvillea-pink": (.6, .6), "bougainvillea-white": (.6, .6), "fan-palm": (.3, .3), "neem": (.3, .3), "young-tree": (.3, .3), "yard-tree": (2, 2), "car-small": (1, 2.1), "car-sedan": (1, 2.2), "motorbike": (.38, 1.0), "planter": (.4, .4)}
+GREEN = ("verge", "clipped", "round", "flower-bed", "bougainvillea-pink", "bougainvillea-white", "clay-pot")
+PAINTS = ((.8, .8, .78), (.8, .8, .79), (.78, .78, .77), (.42, .44, .46), (.5, .51, .52), (.03, .032, .035), (.2, .21, .22), (.075, .012, .012))
+AWAY = {"cage-top": 3.6, "cage-net": 3, "footpath": .62, "court-wall": 2}  # room for tree trunks
 paved = []  # polygons for paving.json
 
 
@@ -678,26 +664,6 @@ def nets(sc, sp):
             sc.put("cage-top", q, 0, (.947, .947, 1))
             sc.put("pad", q, 0, (.947, .947, 1))
             pave(q, 0, 2.84, 2.84)
-
-
-def covered_walk(sc, sp, quad, roof):
-    a, b, c, d = quad
-    p, q = ((a[0] + d[0]) / 2, (a[1] + d[1]) / 2), ((b[0] + c[0]) / 2, (b[1] + c[1]) / 2)
-    pieces = along(p, q, 4)
-    ends = [(z[0] - u[0] * l / 2, z[1] - u[1] * l / 2, u) for z, _, l, u in pieces]
-    z, _, l, u = pieces[-1]
-    ends.append((z[0] + u[0] * l / 2, z[1] + u[1] * l / 2, u))
-    for x, y, u in ends:
-        for s in (-1, 1):  # a post moves in under the roof where a walking line runs along the edge
-            for o in (1.38, 1.48, 1.15):
-                g = (x - u[1] * o * s, y + u[0] * o * s)
-                if sp.way(g, "path") > .72 and sp.way(g, "road") > .2 and sp.building(g) > .2:
-                    sc.put("walk-post", g, math.atan2(u[1], u[0]))
-                    break
-    for z, turn, l, u in pieces:
-        sc.put(roof, z, turn, (l / 4, 1, 1))
-        sc.put("pad", z, turn, (l / 3, 1.05, 1))
-        pave(z, turn, l, 3.2)
 
 
 def bed(sc):
@@ -943,7 +909,7 @@ def courtyards(sc, sp, rng):
             pave(at(2.35 * math.cos(g), 2.35 * math.sin(g)), turn + g + math.pi / 2, 1.35, 1.05)
         for k in range(6):
             sc.put("flower-bed", at(1.0 * math.cos(TAU * k / 6), 1.0 * math.sin(TAU * k / 6)), turn + TAU * k / 6 + math.pi / 2, (.8, .8, .9))
-        sc.put("neem", at(-a + 3.4, b - 4.6), 1, (.8, .8, 1.15), (.55, .6, .6))  # tall dark tree in the west corner, on the left when one looks at the north range
+        sc.put("mango", at(-a + 3.4, b - 4.6), 1, (.62, .62, 1.2), (.75, .8, .8))  # tall dark tree in the west corner, on the left when one looks at the north range
     return outlines
 
 
@@ -970,7 +936,8 @@ def lawns(sc, sp, rng):
     """Administration and STEM lawns, the planted island on the west avenue and the roundabout, as in the notes."""
     for z, turn, l, u in along((-243, -19), (-262, 22), 5.2):  # avenue side of the administration lawn
         o = next(o / 2 for o in range(5, 30) if sp.way((z[0] - u[1] * o / 2, z[1] + u[0] * o / 2), "road") > 1.4)
-        sc.put("eucalyptus", (z[0] - u[1] * o, z[1] + u[0] * o), rng.uniform(0, TAU), rng.uniform(.72, .85), (1.25, 1.2, .8))
+        for t in (-1.3, 1.3):  # low plants only: the front of the building stays in view
+            sc.put("round" if t < 0 else "bougainvillea-pink", (z[0] - u[1] * o + u[0] * t, z[1] + u[0] * o + u[1] * t), rng.uniform(0, TAU), .75)
     for p, q in (((-253, -26), (-267, -6)), ((-267, -6), (-275, 21))):  # its drive side
         for k, (z, turn, l, u) in enumerate(along(p, q, 3.4)):
             g = (z[0] + u[1] * 2.6, z[1] - u[0] * 2.6)
@@ -989,6 +956,109 @@ def lawns(sc, sp, rng):
     sc.put("bowl", ISLAND, high=.09)
     for k in range(8):
         sc.put("pot", (ISLAND[0] + 1.8 * math.cos(TAU * (k + .5) / 8), ISLAND[1] + 1.05 * math.sin(TAU * (k + .5) / 8)), k, .75, high=.09)
+
+
+def parked(sc, rng, q, way, bike=False):
+    """A car or motorbike at q that points along the direction way."""
+    turn = math.atan2(way[1], way[0]) - math.pi / 2 + rng.uniform(-.07, .07)
+    if bike:
+        sc.put("motorbike", q, turn, 1, rng.choice(((1, 1, 1), (1, 1, 1), (.5, .5, .55))))
+    else:
+        sc.put(rng.choice(("car-small", "car-small", "car-sedan")), q, turn, 1, rng.choice(PAINTS))
+
+
+def parking_street(sc, rng):
+    """Cars and motorbikes on both sides of the concrete street from the roundabout to the plaza, as filmed. The middle stays open. The big
+    tree by the girls' common room was filmed; which places are taken is a guess."""
+    a, b = (20.6, -31.0), (-47.9, -73.7)
+    l = math.dist(a, b)
+    u = ((b[0] - a[0]) / l, (b[1] - a[1]) / l)
+    v = (u[1], -u[0])  # towards the workshops
+
+    def at(s, o):
+        return (a[0] + u[0] * s + v[0] * o, a[1] + u[1] * s + v[1] * o)
+    doors = (31, 72)  # metres along the street, on the south side
+    s = 9.0
+    while s < l - 4:  # north: cars and rows of motorbikes in front of the covered walk of the workshop models
+        if int(s // 9) % 2:
+            for k in range(8):
+                if rng.random() < .85:
+                    parked(sc, rng, at(s + k * .8, 5.9), v, True)
+            s += 7.6
+        else:
+            for k in range(3):
+                if rng.random() < .85:
+                    parked(sc, rng, at(s + 1.2 + k * 2.6, 4.75), v if rng.random() < .8 else (-v[0], -v[1]))
+            s += 8.8
+    s = 4.0
+    while s < l - 8:  # south: cars with the nose to the wall, motorbikes between them
+        if all(abs(s - d) > 3.4 for d in doors):
+            if int(s // 11) % 3 == 1:
+                parked(sc, rng, at(s - .5, -8.6), (-v[0], -v[1]), True)
+                parked(sc, rng, at(s + .4, -8.6), (-v[0], -v[1]), True)
+                s += 1.8
+                continue
+            if rng.random() < .85:
+                parked(sc, rng, at(s, -7.6), (-v[0], -v[1]) if rng.random() < .8 else v)
+        s += 2.7
+    sc.put("eucalyptus", (-29.0, -70.2), 2, (1.05, 1.05, 1.1), (1, 1, 1))
+
+
+def labs_court(sc):
+    """White stone benches in the dry court beside the civil labs, as filmed. Their number and places are guesses."""
+    u, n = (-.53, .85), (.85, .53)
+    for s in (1.5, 10, 18.5, 26):
+        for o in (-3.4, 3.4):
+            sc.put("bench-white", (42 + u[0] * s + n[0] * o, -149 + u[1] * s + n[1] * o), math.atan2(u[1], u[0]) + (0 if o < 0 else math.pi))
+
+
+fitted = set()  # plants right beside a model, placed by its real outline
+
+
+def civil(sc, rng):
+    """Planting of the way to Civil Engineering, as filmed: hedges beside the entrance walk with a lawn and round trees behind the right-hand
+    one, loose shrubs between corridor and plaza, and two planted courts. civil-walk.glb is the corridor itself. Single plants are guesses."""
+    def off(p, q, o):
+        l = math.dist(p, q)
+        n = ((q[1] - p[1]) / l * o, -(q[0] - p[0]) / l * o)  # to the right
+        return (p[0] + n[0], p[1] + n[1]), (q[0] + n[0], q[1] + n[1])
+    for p, q in (((-159.4, -202.0), (-135.4, -188.3)), ((-130.6, -185.5), (-102.0, -168.1))):
+        for o in (-3.6, 3.6):
+            for z, turn, l, _ in along(*off(p, q, o), 1.5):
+                if o < 0 or math.dist(z, (-154.7, -203.5)) > 1.9:  # room for the direction board
+                    sc.put("clipped", z, turn, (l / 1.5, 1.6, 1.26 + rng.uniform(-.03, .03)), (.95, .97, .85))
+    for z, _, _, _ in along(*off((-157, -200.6), (-137, -189.2), 7.6), 5.5) + along(*off((-127, -183.4), (-104, -169.4), 7.6), 5.5):
+        k = rng.uniform(.5, .6)
+        sc.put("yard-tree", z, rng.uniform(0, TAU), (k, k, k * 1.05), (1.05, 1.08, .9))
+    for z, _, _, _ in along(*off((-79.5, -155.9), (-22.5, -120.2), -2.85), 1.15):
+        if z[0] > -79 and all(abs(z[0] - x) > 1.8 for x in (-63.6, -46.7, -29.7)):  # open at the steps
+            k = rng.uniform(.8, .95)
+            fitted.add(z)
+            sc.put("verge", z, rng.uniform(0, TAU), (k, k, rng.uniform(1.15, 1.5)), (1.05, 1.06, .95))
+    for court, tree in (([(-55, -146), (-40.5, -161.5), (-34.5, -157), (-27.5, -145), (-30.5, -128.5)], CIVIL_TREES[0]),
+                        ([(-22.5, -151.5), (-13, -166), (-7, -147), (-20.5, -124.5)], CIVIL_TREES[1])):
+        for x, y in geom.grid(court, 2.1):
+            z = (x + rng.uniform(-.5, .5), y + rng.uniform(-.5, .5))
+            if math.dist(z, tree) > 2.2 and rng.random() < .8:
+                k = rng.uniform(.8, 1.1)
+                sc.put(rng.choice(("verge", "round")), z, rng.uniform(0, TAU), (k, k, k * rng.uniform(.65, .9)), (1, 1.02, .95))
+
+
+def yards(sc, rng):
+    """Cars and motorbikes on the sandy yards: in front of the students' facilities centre, and between Economics and Electronic. Rows and
+    sides are from the videos, single places are guesses. Planted beds beside the library ramp."""
+    for p, q, way, step, bike, chance in (
+            ((-159.9, -222.6), (-155.3, -219.9), (.51, -.86), .85, True, .9), ((-142.0, -212.1), (-135.5, -208.3), (.51, -.86), .85, True, .85),
+            ((-164.0, -216.5), (-153.0, -210.0), (.51, -.86), 2.8, False, .85), ((-144.5, -205.0), (-134.0, -199.0), (.51, -.86), 2.7, False, .85),
+            ((-61.0, 139.6), (-45.5, 149.8), (-.55, .84), .85, True, .7), ((-56.5, 122.0), (-45.5, 104.5), (.85, .53), 2.8, False, .85),
+            ((-41.5, 146.5), (-29.5, 127.0), (.85, .53), 2.9, False, .6), ((-49, 121), (-42, 110), (.85, .53), 2.8, False, .5)):
+        for z, _, _, _ in along(p, q, step):
+            if rng.random() < chance:
+                parked(sc, rng, z, way, bike)
+    for p, q in (((-234.2, 43.0), (-229.2, 46.6)), ((-224.0, 41.2), (-209.0, 50.0)), ((-243.2, 53.4), (-238.4, 45.6))):
+        for k, (z, turn, l, u) in enumerate(along(p, q, 1.5)):
+            for o in (0, 1.1):
+                sc.put("flower-bed" if (k + int(o)) % 3 else "round", (z[0] + u[1] * o, z[1] - u[0] * o), turn, .8)
 
 
 def settle(sp, mine, shapes, sc):
@@ -1026,6 +1096,8 @@ def settle(sp, mine, shapes, sc):
                         why = "path"
                     elif kind not in FLAT and any(math.dist(q, e) < 1.7 for e in sp.entrances):
                         why = "door"
+            if not why and kind in GREEN and c[:2] not in fitted and any(sp.porch(q) < .9 for q in grid(low)):
+                why = "porch"
             if why:
                 lost.setdefault((kind, why), []).append((round(c[0], 1), round(c[1], 1)))
                 continue

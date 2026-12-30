@@ -82,27 +82,6 @@ class Shape:
             i = i[::-1]
         self.idx += [i[0], i[1], i[2], i[0], i[2], i[3]]
 
-    def bark(self, pts, radii, n, colour, rng, flare=0, lobes=5, depth=.07):
-        """Trunk or limb with upright ridges: every other corner lies deeper and darker, and they wander a little."""
-        pts = [Vector(p) for p in pts]
-        side, rings = None, []
-        for i, (p, r) in enumerate(zip(pts, radii)):
-            t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
-            side = side or (Vector((1, 0, 0)) if abs(t.x) < .9 else Vector((0, 1, 0)))
-            side = (side - t * side.dot(t)).normalized()
-            up, c, ring = t.cross(side), colour[i] if isinstance(colour, list) else colour, []
-            wide = flare * max(0, 1 - i / 2) ** 2
-            for k in range(n):
-                a = TAU * (k + rng.uniform(-.18, .18)) / n
-                d, groove = side * math.cos(a) + up * math.sin(a), k % 2
-                q = r * (1 + wide * (.5 + .5 * math.cos(lobes * a)) - (depth * rng.uniform(.6, 1.5) if groove else -depth * .3))
-                ring.append(self.vert(p + d * q, d, c * (rng.uniform(.58, .75) if groove else rng.uniform(.95, 1.18))))
-            rings.append(ring)
-        for p, q in zip(rings, rings[1:]):
-            for k in range(n):
-                j = (k + 1) % n
-                self.idx += [p[k], p[j], q[j], p[k], q[j], q[k]]
-
     def tube(self, pts, radii, n, colour, rng=None, flare=0, lobes=5, rough=.12, cap=False, twist=0):
         """Round limb with smooth normals. flare widens the first ring into root lobes. twist turns each ring by that part of a side. colour may be one per ring."""
         pts = [Vector(p) for p in pts]
@@ -202,81 +181,160 @@ def cluster(s, r, c, size, count, card, cols, centre, reach, tile="oval", droop=
             s.card(tile, root, way, square(way, r), (card[0] * k, card[1] * k), normal, tone * .72, tone * 1.12, r, floor)
 
 
-def broadleaf(seed, near, bark, cols, fork, top, spread, forks, size, count, card, tile="compound", trunk=.23, flat=0, bloom=None, share=0, droop=.25, crown=2, wash=False):
-    """Tree with a flared trunk, forked limbs and a ball of leaves at each limb end."""
-    r, q, s = random.Random(seed * 101), random.Random(seed * 7 + 1), Shape()
-    bark = rgb(bark)
-    lean = flat_dir(r.uniform(0, TAU)) * r.uniform(.05, .22)
-    head = lean + UP * fork
-    path = curve((0, 0, 0), head, flat_dir(r.uniform(0, TAU)) * .07, 4)
-    path.insert(1, path[0].lerp(path[1], .45))
-    k = trunk
-    rough, white = random.Random(seed * 5 + 2), rgb("C9C4B4")
-    line = [path[0], *(path[0].lerp(path[1], x) for x in (.35, .8)), path[2], path[2].lerp(path[3], .5), path[2].lerp(path[3], .53), *path[3:]]
-    wide = [k * x for x in (1.45, 1.2, 1.08, 1.02, .97, .97, .92, .86, .8)]
-    tone = [white * x for x in (.5, .8, .95, 1, .95)] + [bark * x for x in (1, 1, .95, .85)] if wash else [bark * x for x in (.6, .78, .9, .97, 1, 1, .97, .92, .8)]
-    if near:
-        s.bark(wander(line, k * .12, rough), wide, 12 if trunk > .1 else 8, tone, q, .55)
-    else:
-        s.tube([line[0], line[3], line[5], line[-1]], [wide[0], wide[3], wide[5], wide[-1]], 5, [tone[0], tone[3], tone[5], tone[5]])
+def grow(s, pts, radii, sides, colour, rng, flare=0.0):
+    """Trunk or limb as one smooth skin. Shallow ridges and streaks run along it without a break, and flare widens the
+    first rings into roots."""
+    pts, side, rings, n = [Vector(p) for p in pts], None, [], sides
+    ridge = [rng.uniform(-.09, .09) for _ in range(n)]
+    streak = [rng.uniform(.8, 1.16) for _ in range(n)]
+    for i, (p, r) in enumerate(zip(pts, radii)):
+        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+        side = side or (Vector((1, 0, 0)) if abs(t.x) < .9 else Vector((0, 1, 0)))
+        side = (side - t * side.dot(t)).normalized()
+        up, wide, ring = t.cross(side), flare * max(0, 1 - i / 3) ** 2, []
+        for k in range(n):
+            a = TAU * k / n + .05 * i
+            d = side * math.cos(a) + up * math.sin(a)
+            q = r * (1 + ridge[k] * (1 + wide * 2) + wide * (.6 + .4 * math.cos(3 * a + 1)))
+            ring.append(s.vert(p + d * q, d, (colour[i] if isinstance(colour, list) else colour) * streak[k] * rng.uniform(.95, 1.05)))
+        rings.append(ring)
+    for p, q in zip(rings, rings[1:]):
+        for k in range(n):
+            j = (k + 1) % n
+            s.idx += [p[k], p[j], q[j], p[k], q[j], q[k]]
 
-    def limb(p, z, bend, r0, r1, n, sides, shade):
-        """Tapering limb with bends; detailed ones get relief."""
-        n = n + 1 if near else 1
-        pts = wander(curve(p, z, bend, n), (z - p).length * .045, rough) if near else [p, z]
-        rad = [r0 + (r1 - r0) * (i / n) ** .8 for i in range(n + 1)]
-        s.tube(pts, rad, sides if near else 3, bark * shade, q if near else None, rough=.07)
-    centre, balls = Vector((lean.x, lean.y, (fork + top) / 2)), []
-    turn = r.uniform(0, TAU)
-    for i in range(forks):
-        a = turn + TAU * i / forks + r.uniform(-.3, .3)
-        rise = r.uniform(.45, .75) * (1 - flat)
-        elbow = head + flat_dir(a) * spread * r.uniform(.46, .6) + UP * (top - fork) * (.3 + .25 * rise)
-        root = head - UP * (.12 + (fork * .2) * (i % 3) / 2)  # forks at different heights
-        limb(root, elbow, UP * -.12 + flat_dir(a + 1.5) * r.uniform(-.15, .15), k * .66, k * .36, 2, 5, .87)
-        for j in (-1, 1):
-            b = a + j * r.uniform(.35, .7)
-            low = j == (1 if i % 2 else -1)  # one of each pair hangs lower and further out
-            tip = head + flat_dir(b) * spread * (r.uniform(.86, 1.02) if low else r.uniform(.58, .74)) + \
-                UP * (top - fork) * ((.34 if low else .62) + r.uniform(-.05, .07) + flat * (.36 if low else .24))
-            if near:
-                limb(elbow, tip, UP * .1, k * .35, k * .1, 1, 3, .75)
-            balls.append((tip, 1))
-    for i in range(crown):  # the leading shoots
-        a = turn + TAU * i / crown + .5
-        tip = head + flat_dir(a) * spread * (.36 if crown > 1 else .1) * r.uniform(.8, 1.2) + UP * (top - fork) * r.uniform(.84, .97)
-        limb(head - UP * .2, tip, flat_dir(a) * .12, k * .62, k * .11, 2, 4, .8)
-        balls.append((tip, 1.08))
-    for tip, big in balls:
-        z = big * r.uniform(.72, 1.2)
-        tip = tip + Vector((r.uniform(-.3, .3), r.uniform(-.3, .3), r.uniform(-.3, .25) * (1 - flat)))
-        sz = (size[0] * z * r.uniform(.9, 1.12), size[0] * z * r.uniform(.9, 1.12), size[1] * z)
-        cluster(s, q, tip, sz, round(count * z * z) if near else max(5, count // 5), card if near else (card[0] * 1.75, card[1] * 1.65), cols, centre,
-                spread + size[0], tile, droop, bloom=bloom, share=share, floor=2.8)
-    # Twigs in the middle, so that the sky does not show between the parts.
-    cluster(s, q, head + UP * (top - fork) * .55, (spread * .62, spread * .62, (top - fork) * .3), count if near else count // 5,
-            card if near else (card[0] * 1.75, card[1] * 1.65), cols, centre, spread + size[0], tile, droop, floor=2.8)
+
+def bow(a, way, b, n):
+    """Curve from a, which it leaves in the direction way, to b: a limb that grows out of its parent without a corner."""
+    a, b = Vector(a), Vector(b)
+    l = (b - a).length
+    p, q = a + way.normalized() * l * .42, b - (b - a).normalized().lerp(UP, .35).normalized() * l * .3
+    return [a * (1 - t) ** 3 + p * (3 * t * (1 - t) ** 2) + q * (3 * t * t * (1 - t)) + b * t ** 3 for t in (k / n for k in range(n + 1))]
+
+
+def shade_tree(seed, near, bark, cols, high, low, wide, stems, trunk, clumps, count, card, tile="compound", fork=1.7, droop=.25, plump=1.0, solid=.56, bloom=None, share=0, waist=.36):
+    """Tree with one dense, uneven crown. Overlapping masses of twigs lie on a dome from the height low to high and up to wide
+    from the trunk; dark cores inside keep the sky out. Every limb leaves the stem in the direction of the stem and thins out
+    towards the mass that it carries. stems > 1: several stems from one foot."""
+    r, q, w, s = random.Random(seed * 101), random.Random(seed * 7 + 1), random.Random(seed * 5 + 2), Shape()
+    bark, inside = rgb(bark), cols[0]
+    middle = flat_dir(r.uniform(0, TAU)) * r.uniform(.15, .45) + UP * (low + (high - low) * waist)
+    turn, sway = r.uniform(0, TAU), (r.uniform(0, TAU), r.uniform(0, TAU))
+    masses = []
+    for i in range(clumps):
+        z = 1 - 1.5 * (i + .5) / clumps
+        a = turn + 2.39996 * i + r.uniform(-.35, .35)
+        size = wide * r.uniform(.36, .5) * plump
+        far = (.96 + .17 * math.sin(2 * a + sway[0]) + .1 * math.sin(3 * a + sway[1])) * r.uniform(.84, 1.06)
+        flat = math.sqrt(1 - z * z)
+        up = (high - middle.z - size * .62) if z > 0 else (middle.z - low - size * .4)
+        c = middle + flat_dir(a) * (wide - size * .8) * far * flat + UP * up * z * r.uniform(.8, 1.04)
+        masses.append((c, size, (flat_dir(a) * flat + UP * z).normalized()))
+    tips = sorted(range(clumps), key=lambda i: -masses[i][0].z)
+    foot = [Vector((0, 0, -.05))] if stems == 1 else [flat_dir(turn + TAU * k / stems) * trunk * .55 - UP * .05 for k in range(stems)]
+    thick = trunk if stems == 1 else trunk * .62
+    parents = []
+    for k, p in enumerate(foot):
+        out = flat_dir(turn + TAU * k / stems + r.uniform(-.3, .3))
+        goal = masses[tips[k]][0] if stems > 1 else middle + UP * (high - low) * .22
+        lean = (UP + out * (r.uniform(.05, .12) if stems == 1 else r.uniform(.2, .36))).normalized()
+        n = 7 if near else 3
+        path = bow(p, lean, goal, n)
+        if near:
+            path = wander(path, thick * .16, w)
+        t = [i / n for i in range(n + 1)]
+        path.insert(1, path[0].lerp(path[1], .3))
+        t.insert(1, .3 / n)
+        grow(s, path, [thick * (1.12 - .82 * x ** .8) for x in t], (10 if stems == 1 else 7) if near else 4, [bark * (.72 + .3 * min(1, x * 5)) for x in t], w, .55)
+        parents.append(path)
+    carried = [i for i in tips if stems == 1 or i not in tips[:stems]]
+    for m, i in enumerate(carried):
+        c, size, d = masses[i]
+        path = min(parents, key=lambda path: (Vector((path[-1].x, path[-1].y, 0)) - Vector((c.x, c.y, 0))).length)
+        l, share_ = len(path) - 1, r.uniform(.5, .66)
+        at = max(1.0, min(l - 1.0, l * (fork / high + .3 * (c.z - low) / (high - low) + .06 * (m % 3))))
+        k = int(at)
+        root, way = path[k].lerp(path[k + 1], at - k), (path[k + 1] - path[k]).normalized()
+        thin = thick * (1.12 - .82 * (at / l) ** .8) * share_
+        if m % 2 if not near else masses[i][2].z > .25:  # the top hides its own limbs
+            continue
+        line = bow(root - way * thin, way + (c - root).normalized() * .45, c, 3 if near else 2)
+        if near:
+            line = wander(line, thin * .3, w)
+        grow(s, line, [thin * (1 - .78 * j / (len(line) - 1)) for j in range(len(line))], 5 if near else 3, bark * .84, w)
+    reach = max(wide, high - middle.z)
+    for c, size, d in masses:
+        s.lump(c - d * size * .22 + UP * size * .1, (size * solid, size * solid, size * solid * .74), inside * 1.15, q, 0, .16, .75)
+    s.lump(middle + UP * (high - low) * .1, (wide * .6, wide * .6, (high - low) * .34), inside, q, 0, .12, .75)
+    for c, size, d in masses:
+        twigs(s, q, c, (size, size, size * .82), count if near else max(7, count // 3), card if near else (card[0] * 1.45, card[1] * 1.4), cols, middle, reach, d, tile, droop, bloom, share, low - .15, wide * 1.13)
     return s
 
 
+def twigs(s, r, c, size, count, card, cols, centre, reach, out, tile, droop, bloom, share, floor, limit):
+    """The leaves of one mass of a crown: twigs all over the side that faces out, bright on top and dark below and within."""
+    inside, outside, fresh = cols
+    hue, mood = r.uniform(-.05, .05), r.uniform(.94, 1.05)
+    for i in range(count):
+        z = 1 - 1.86 * (i + .5) / count
+        d = (flat_dir(2.39996 * i + r.uniform(-.5, .5)) * math.sqrt(max(0, 1 - z * z)) + UP * z + ball(r) * .22).normalized()
+        if d.dot(out) < -.35:  # hidden in the crown: bring it to the outer side
+            d = (d - out * 1.7 * d.dot(out)).normalized()
+        full = Vector((d.x * size[0], d.y * size[1], d.z * size[2]))
+        deep, k = r.uniform(.62, 1.02), r.uniform(.78, 1.2)
+        way = (d * .7 + ball(r) * .5 + UP * (.15 - droop)).normalized()
+        root = c + full * deep - way * card[1] * k * .55
+        for p in (root + way * card[1] * k, root):  # nothing reaches further out than the crown that build.py makes room for
+            over = math.hypot(p.x, p.y) + card[0] * k * .5 - limit
+            if over > 0:
+                root = root - Vector((p.x, p.y, 0)).normalized() * over
+
+        def normal(q, d=d):
+            return ((q - centre).normalized() * .55 + d * .45 + UP * .2).normalized()
+        high = ((c + full).z - centre.z) / reach
+        light = max(.04, min(1, .34 + .34 * d.z + .3 * high + .35 * (deep - .7))) * r.uniform(.93, 1.07) * mood
+        tone = inside.lerp(outside, min(1, light))
+        if r.random() < .4 and d.z > -.15:
+            tone = tone.lerp(fresh, r.uniform(.08, .32) * min(1, light))
+        tone = Vector((tone.x * (1 + hue), tone.y, tone.z * (1 - hue)))
+        if bloom and d.z > .1 and r.random() < share:
+            flower = bloom * r.uniform(.75, 1.1)
+            s.card("bracts", root + way * card[1] * .25, way, square(way, r), (card[0] * .85 * k, card[1] * .85 * k), normal, flower * .8, flower, r, floor)
+        else:
+            s.card(tile, root, way, square(way, r), (card[0] * k, card[1] * k), normal, tone * .86, tone * 1.06, r, floor)
+
+
 def neem(seed, near=True):
-    cols = tuple(map(rgb, ("24381A", "648A3A", "A0B04C")))
-    top = (8.0, 7.3, 8.6)[seed - 1]
-    return broadleaf(seed, near, "6B5D50", cols, (2.5, 2.2, 2.8)[seed - 1], top, 2.5, (4, 4, 3)[seed - 1], (1.5, 1.12), (41, 41, 46)[seed - 1], (1.0, 1.04),
-                     crown=(2, 2, 3)[seed - 1], wash=seed != 2)
+    """The big shade tree of the campus: a wide, dark, closed dome on a short leaning trunk or on several stems."""
+    cols = tuple(map(rgb, ("1B2E14", "4C7A2F", "8FAE45")))
+    i = seed - 1
+    return shade_tree(seed, near, "5E5A53", cols, (8.8, 8.3, 9.7)[i], (3.1, 3.0, 3.3)[i], (4.5, 4.7, 4.3)[i], (1, 3, 1)[i], (.27, .32, .29)[i], (15, 15, 15)[i], 26, (1.58, 1.6), fork=(1.9, 1.3, 2.4)[i])
+
+
+def yard_tree(seed, near=True):
+    """Yellow-green tree of the yards: several thin stems under a round crown."""
+    cols = tuple(map(rgb, ("263A16", "6F9A38", "B4C552")))
+    i = seed - 1
+    return shade_tree(seed + 40, near, "736E67", cols, (6.8, 6.3)[i], (2.95, 2.95)[i], (3.1, 3.3)[i], (3, 4)[i], (.24, .26)[i], 11, 24, (1.2, 1.24), "compound", fork=1.2, droop=.1)
+
+
+def mango(seed, near=True):
+    """Round, very dense, dark tree with long hanging leaves."""
+    cols = tuple(map(rgb, ("182A14", "42702E", "86A244")))
+    return shade_tree(seed + 60, near, "55504A", cols, 7.4, 3.0, 3.5, 1, .24, 13, 28, (1.2, 1.44), "hanging", fork=1.4, droop=.5, plump=1.06, solid=.66)
 
 
 def eucalyptus(seed, near=True):
-    """Tall pale-barked tree with a thin, high crown of hanging grey-green leaves."""
-    cols = tuple(map(rgb, ("2B3D25", "6F8F53", "9DAE68")))
-    return broadleaf(seed + 20, near, "BDB3A2", cols, (4.2, 3.6, 4.8)[seed - 1], (11.5, 10.2, 12.4)[seed - 1], 1.75, 3, (1.15, 1.3), (34, 34, 38)[seed - 1], (.95, 1.35), "hanging",
-                     trunk=.2, droop=.8, crown=3, wash=True)
+    """Tall pale-barked tree; its dark hanging leaves close into a high, uneven crown."""
+    cols = tuple(map(rgb, ("24361E", "5B8142", "93A95A")))
+    i = seed - 1
+    return shade_tree(seed + 20, near, "BDB3A2", cols, (12.0, 10.8, 13.0)[i], (3.9, 3.5, 4.3)[i], (3.1, 3.4, 3.0)[i], (1, 2, 1)[i], (.18, .22, .2)[i], 14, 24, (1.36, 1.92), "hanging", fork=(3.2, 2.2, 3.8)[i], droop=.9, plump=1.05)
 
 
 def young_tree(seed, near=True):
     """Small tree of the planted median: a slim trunk and a compact round crown above the traffic."""
-    cols = tuple(map(rgb, ("223A18", "5C8737", "9AAF48")))
-    return broadleaf(seed + 30, near, "7A6C5C", cols, 2.3, (4.7, 5.1)[seed - 1], .85, 3, (.85, .72), 22, (.76, .8), "oval", trunk=.085, crown=2, wash=seed == 1)
+    cols = tuple(map(rgb, ("223A18", "598935", "A0B64C")))
+    return shade_tree(seed + 30, near, "6B655D", cols, (5.2, 5.6)[seed - 1], 2.75, 1.6, 1, .1, 8, 22, (.86, .92), "compound", fork=1.9, plump=1.12)
 
 
 def verge_shrub(seed, near=True):
@@ -290,10 +348,11 @@ def verge_shrub(seed, near=True):
 
 
 def gulmohar(seed, near=True):
-    """Wide flat crown, feathery, with orange-red flowers on top."""
-    cols = tuple(map(rgb, ("2C4219", "7A9A40", "AEBB55")))
-    return broadleaf(seed + 10, near, "9A8874", cols, (2.3, 2.6, 2.1)[seed - 1], (6.1, 6.6, 5.8)[seed - 1], 3.0, (4, 5, 4)[seed - 1], (1.55, .66), (43, 37, 43)[seed - 1], (1.02, .95), "feather",
-                     trunk=.22, flat=.65, bloom=rgb("C4492A"), share=(.34, .08, .2)[seed - 1], droop=.1)
+    """Wide low umbrella of feathery leaves, with a few late orange-red flowers."""
+    cols = tuple(map(rgb, ("2A4018", "6F9738", "B2C052")))
+    i = seed - 1
+    return shade_tree(seed + 10, near, "7F776C", cols, (6.6, 7.0, 6.2)[i], (3.05, 3.15, 3.0)[i], (4.5, 4.7, 4.3)[i], (1, 1, 2)[i], .26, 13, 27, (1.5, 1.4), "compound", fork=1.7, droop=.1,
+                      bloom=rgb("A8452C"), share=(.07, .02, .04)[i], waist=.5)
 
 
 def champa(seed, near=True):
@@ -391,12 +450,12 @@ def date_palm(seed, near=True):
     bark, dark, green, dry = rgb("6A5A49"), rgb("374A2A"), rgb("7C9754"), rgb("9F8963")
     tip = flat_dir(r.uniform(0, TAU)) * r.uniform(.1, .35) + UP * h
     n = round(h / .38) * 2
-    if near:  # rings in and out, each turned by half a side: the diamond pattern of cut frond bases
-        pts = curve((0, 0, 0), tip, Vector((.1, 0, 0)), n)
-        s.tube(pts, [.3, .22] + [.222 if i % 2 else .202 for i in range(2, n - 1)] + [.24, .26], 9,
-               [bark * .55] + [bark * (r.uniform(1.0, 1.3) if i % 2 else .6) for i in range(1, n + 1)], r, .1, 3, .3, twist=.5)
+    if near:  # worn stubs of old fronds: a quiet diamond pattern on an almost straight trunk
+        n //= 2
+        s.tube(curve((0, 0, 0), tip, Vector((.1, 0, 0)), n), [.33, .27] + [.232 + .035 * (1 - i / n) ** 2 + r.uniform(-.006, .006) for i in range(2, n - 1)] + [.24, .26], 10,
+               [bark * .7] + [bark * r.uniform(.86, 1.12) for i in range(1, n + 1)], r, .12, 3, .16, twist=.5)
     else:
-        s.tube([(0, 0, 0), (0, 0, .4), tip], [.34, .25, .3], 5, [bark * .7, bark * .9, bark])
+        s.tube([(0, 0, 0), (0, 0, .4), tip], [.34, .27, .26], 5, [bark * .7, bark * .9, bark])
     s.lump(tip + UP * .1, (.25, .25, .42), bark * .8, r, int(near), .1)
     count = 34 if near else 15
     for k in range(count):
@@ -496,7 +555,7 @@ def hedge(seed, near=True, length=1.6):
     half, deep, h = length / 2, .27, .78
     ring = [(-deep, .0), (-deep * 1.02, h * .8), (-deep * .7, h), (deep * .7, h), (deep * 1.02, h * .8), (deep, .0)]
     ends = [-half, half]
-    body = dark.lerp(green, .3)
+    body = dark.lerp(green, .42)
     nor = [Vector((0, -1, 0)), Vector((0, -.9, .4)), Vector((0, -.4, .9)), Vector((0, .4, .9)), Vector((0, .9, .4)), Vector((0, 1, 0))]
     v = [[s.vert(Vector((x, y, z)), m, body * (.6 + .5 * z / h)) for (y, z), m in zip(ring, nor)] for x in ends]
     for k in range(5):
@@ -505,21 +564,24 @@ def hedge(seed, near=True, length=1.6):
         e = [s.vert(Vector((ends[sg > 0], y, z)), Vector((sg, 0, 0)), body * .8) for y, z in ring]
         for k in range(1, 5):
             s.idx += [e[0], e[k], e[k + 1]] if sg < 0 else [e[0], e[k + 1], e[k]]
-    count = 60 if near else 12
+    count = 66 if near else 16
     for i in range(count):
-        x, u = r.uniform(-half, half), (i + .5) / count
-        if u < .4:
+        x, u = half * (2 * (i * .7549 % 1) - 1), (i + .5) / count  # spread evenly
+        if near and i < 6:  # the ends, which show where a hedge stops
+            sg = 1 if i % 2 else -1
+            p, d = Vector((sg * half, r.uniform(-.7, .7) * deep, h * (.25 + .27 * (i // 2)))), Vector((sg, 0, .1)).normalized()
+        elif u < .4:
             p, d = Vector((x, r.uniform(-deep, deep) * .9, h)), UP
         else:
             sg = 1 if u < .7 else -1
-            p, d = Vector((x, sg * deep, h * r.uniform(.12, .98))), Vector((0, sg, .1)).normalized()
-        k = r.uniform(.3, .39) * (1 if near else 2.1)
+            p, d = Vector((x, sg * deep, h * (.12 + .86 * (i * .5698 % 1)))), Vector((0, sg, .1)).normalized()
+        k = r.uniform(.36, .46) * (1 if near else 1.4)
         way = (square(d, r) + d * r.uniform(.05, .45)).normalized()  # nearly flat on the clipped face
         across = way.cross(d + ball(r) * .35).normalized()
-        c = dark.lerp(green, r.uniform(.5, 1) * (.65 + .35 * p.z / h))
+        c = dark.lerp(green, r.uniform(.6, .85) * (.7 + .3 * p.z / h))
         if r.random() < .3:
-            c = c.lerp(fresh, .3)
-        s.card("oval", p + d * .02 - way * k * .5, way, across, (k, k), lambda q, d=d: (d + UP * .35).normalized(), c * .85, c * 1.2, r, .0)
+            c = c.lerp(fresh, .15)
+        s.card("oval", p + d * .02 - way * k * .5, way, across, (k, k), lambda q, d=d: (d + UP * .35).normalized(), c * .92, c * 1.1, r, .0)
     return s
 
 
@@ -560,5 +622,5 @@ def litter(seed):
 
 NEAR_FAR = {  # species: (function, number of variants)
     "neem": (neem, 3), "date-palm": (date_palm, 3), "coconut-palm": (coconut_palm, 3), "gulmohar": (gulmohar, 3), "ashoka": (ashoka, 3),
-    "champa": (champa, 2), "eucalyptus": (eucalyptus, 3), "young-tree": (young_tree, 2), "verge": (verge_shrub, 2), "bougainvillea": (bougainvillea, 3), "round": (round_shrub, 2), "clipped": (hedge, 2), "flower-bed": (flower_bed, 3), "fan-palm": (fan_palm, 2),
+    "champa": (champa, 2), "eucalyptus": (eucalyptus, 3), "young-tree": (young_tree, 2), "yard-tree": (yard_tree, 2), "mango": (mango, 1), "verge": (verge_shrub, 2), "bougainvillea": (bougainvillea, 3), "round": (round_shrub, 2), "clipped": (hedge, 2), "flower-bed": (flower_bed, 3), "fan-palm": (fan_palm, 2),
     "bougainvillea-pink": (lambda seed, near=True: bougainvillea(1, near), 1), "bougainvillea-white": (lambda seed, near=True: bougainvillea(3, near), 1)}

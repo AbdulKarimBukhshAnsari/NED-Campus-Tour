@@ -12,11 +12,14 @@ import check
 import geom
 
 
+MORE = ("civil-walk",)  # models that are not buildings of the layout
+
+
 def main():
     with open(os.path.join(check.ROOT, "data", "layout.json"), encoding="utf-8") as f:
         layout = json.load(f)
     out = set()
-    for b in layout["buildings"] + layout["gates"]:
+    for b in layout["buildings"] + layout["gates"] + [{"id": i} for i in MORE]:
         if not os.path.exists(os.path.join(check.ROOT, "web", "public", "models", b["id"] + ".glb")):
             continue
         tris = check.gate(b["id"])[0][1]

@@ -181,19 +181,19 @@ def main():
                 q = w.xy(1.4 + 2.7 * k, -(2.9 + 6 * row))
                 turn = math.atan2(w.n[1], w.n[0]) - math.pi / 2 + (math.pi if rng.random() < .3 else 0) + rng.uniform(-.04, .04)
                 kind = rng.choice(("car-small", "car-small", "car-sedan"))
-                if count("car-small") + count("car-sedan") < 30 and rng.random() < .72 and geom.inside(p, q) and fits(kind, q, turn, gap=.2, wall=1, parking=False):
+                if count("car-small") + count("car-sedan") < 22 and rng.random() < .72 and geom.inside(p, q) and fits(kind, q, turn, gap=.2, wall=1, parking=False):
                     add(kind, q, turn)
     for d in teaching:
         e, n, b, u, a = d
         s = rng.choice((1, -1))
         spots = [(e[0] + u[0] * s * k + n[0] * o, e[1] + u[1] * s * k + n[1] * o) for k in (9, 12, 15, -9, -12) for o in (3.4, 5)]
-        if rng.random() < .45 and count("car-small") + count("car-sedan") < 42:
+        if rng.random() < .45 and count("car-small") + count("car-sedan") < 24:
             kind = rng.choice(("car-small", "car-sedan"))
             turn = a + math.pi / 2 * s + rng.uniform(-.06, .06)
             q = next((q for q in spots if fits(kind, q, turn, gap=.3)), None)
             if q:
                 add(kind, q, turn)
-        if rng.random() < .5 and count("motorbike") < 40:
+        if rng.random() < .5 and count("motorbike") < 12:
             for k in range(rng.randint(2, 5)):
                 q = (e[0] + u[0] * s * (7 + .95 * k) + n[0] * 2.1, e[1] + u[1] * s * (7 + .95 * k) + n[1] * 2.1)
                 turn = a + math.pi + rng.uniform(-.12, .12)
