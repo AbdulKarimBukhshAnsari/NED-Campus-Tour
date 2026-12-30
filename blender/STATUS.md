@@ -21,7 +21,8 @@ automotive-south 1.1, automotive 2.8, bank-nbp 1.2, building-02 1.9, building-03
   and the entrance board on the forecourt in front of the left side room.
 - gate-south has no footprint: posts, open leaves, the board, three flagpoles, and the slate walls. The right wall runs from (3.9, -394.8) to (16.8, -413.5)
   and on to about (38.8, -401.7); the left wall from (-6.8, -401.0) to (-16.4, -410.6). Date palm for the environment: (20.2, -413.2).
-- gate-ku has no footprint either: two posts, two open leaves, and a lamp pole beyond each post.
+- gate-ku has no footprint either: two posts, two open leaves, and a lamp pole beyond each post. It stands at the end of the north-west lane.
+- north-west-lane (`environment/lane.py`): the lane walls, footpath, hump, lamps and trees. Its walls are solid through the outline in `solids.ts`, which the script prints; copy it again when the lane changes, and rebuild the environment, whose boundary wall ends at the lane.
 - The others: porch posts, handrails, stair walls, sloping piers, potted plants, AC units.
 
 ## Outdoor objects for the environment
@@ -71,7 +72,7 @@ Not in the building models any more. Their geometry is in `lib/garden.py`.
 - Civil laboratories and survey-lab (`departments/labs.py`): which filmed laboratory is which building is not proven, so all share the filmed walls, windows and doors. The words on the small blue signs were not readable; they carry a plain line. Benches and trees of the court belong to the environment.
 - csit-labs: only the upper avenue front and the blank south-east end were seen; the ground floor is hidden by trees. The sloping volume at the south-east end is too unclear to model.
 - gate-main is grey after mY6aSNUCQWc@00:02 to 00:11, filmed at dusk; in full sun the real panels may look lighter.
-- gate-ku: follows a gate seen in iXk9HjFT96I@00:07. That it is this gate is inferred; `research/vlogs/south2.md` places it on Abul Hasan Isphahani Road, beyond our point.
+- gate-ku: follows a gate seen in iXk9HjFT96I@00:07. `research/vlogs/south2.md` places it on Abul Hasan Isphahani Road, and 6LDZPm5lzkk shows it at the end of the lane.
 - gate-main: the left end pier now stands further out than before, so the boundary wall of the environment must be rebuilt when the gate plan changes.
 - library-circulation: still no close view.
 - gate-south: `gate_plan` gives `join`, the distance at which the boundary wall takes over. `environment/build.py` must use it (it has 7.5 written in), or the cream wall stands in front of the slate wall.

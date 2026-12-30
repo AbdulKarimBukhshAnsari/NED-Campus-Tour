@@ -1,7 +1,7 @@
 """Campus gates. The main gate follows the videos (looks.json): a very long flat concrete slab about 6 m up, a centre
 pier on a wide block with the gear-shaped crest, a small room with corner windows in each side pier, a foot opening and
-an end pier at both ends, dark steel grid gates with cream frames, and green railings towards the bank. The gate to the
-University of Karachi follows one photo: two square posts, a lettered beam and green leaves. The south gate (visitors'
+an end pier at both ends, dark steel grid gates with cream frames, and green railings towards the bank. The gate on
+Abul Hasan Isphahani Road, at the end of the north-west lane, follows two vlogs: two square posts, a lettered beam and dark bar leaves. The south gate (visitors'
 gate) has bar gates between white posts and no beam; long walls of blue-grey slate stand on both sides, the right one
 with the name and the round crest. Barriers and other security equipment are left out on purpose.
 
@@ -46,8 +46,10 @@ def gate_plan(layout, g):
         for run in (pts, pts[::-1]):
             if r["kind"] == "road" and math.dist(run[0], q) < 14 and geom.seg_dist(run[0], line.a, line.b)[0] < 1.5:
                 ways.append((run[0], unit(run[0], run[1])))
+    if geom.edge_dist(ring, q) > 5:  # at the far end of a lane that leaves the campus
+        ways = [(run[0], unit(run[0], run[1])) for r in layout["roads"] for run in ([tuple(p) for p in r["points"]][::k] for k in (1, -1)) if math.dist(run[0], q) < .1]
     end, d = min(ways, key=lambda w: math.dist(w[0], q))
-    skew = abs(d[0] * line.u[1] - d[1] * line.u[0]) < .64
+    skew = abs(d[0] * line.u[1] - d[1] * line.u[0]) < .64 or geom.edge_dist(ring, q) > 5
     if skew:
         u = (d[1], -d[0])  # across the road; the campus is on the left
         u = (-u[0], -u[1]) if u[0] * -d[1] + u[1] * d[0] > 0 else u
@@ -304,7 +306,7 @@ def solar_lamp(b, w, s, d, out):
 
 
 def karachi_gate(b, plan):
-    """One span: two square posts in cream concrete panels, a lettered beam on top, tall green leaves, solar lamps outside."""
+    """One span: two square posts in cream concrete panels, a lettered beam on top, tall leaves of dark upright bars, solar lamps outside."""
     w, (a, c) = plan["wall"], (plan["lanes"][0], plan["lanes"][-1])
     z0, z1 = 5.6, 6.75
     for s in (a, c):
@@ -318,8 +320,8 @@ def karachi_gate(b, plan):
     b.box("concrete-panel", w, a + .5, c - .5, -.6, .6, z0 - .16, z0, "t")
     letters(b, "metal-cream", w, BEAM, e0 + .25, z0 + .36, .47, .85, .05, fit=e1 - e0 - .5, space=.4)
     width = (c - a) / 2 - .62
-    leaf(b, w, a + .56, 1, width, math.radians(80), 2.7, "metal-green", tips=True, back=.1)
-    leaf(b, w, c - .56, -1, width, math.radians(94), 2.7, "metal-green", tips=True, back=.1)
+    leaf(b, w, a + .56, 1, width, math.radians(84), 2.9, "metal-dark", tips=True, back=.1)
+    leaf(b, w, c - .56, -1, width, math.radians(92), 2.9, "metal-dark", tips=True, back=.1)
     solar_lamp(b, w, a - 1.35, .9, 1.7)
     solar_lamp(b, w, c + 1.35, .9, -1.7)
 

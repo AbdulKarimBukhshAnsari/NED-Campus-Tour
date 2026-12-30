@@ -41,6 +41,7 @@ import campus  # noqa: E402
 import foliage  # noqa: E402
 import geom  # noqa: E402
 import glb  # noqa: E402
+import lane  # noqa: E402
 import plants  # noqa: E402
 import props  # noqa: E402
 import sites  # noqa: E402
@@ -454,8 +455,9 @@ def place_sites(layout, sp, sc):
     return shapes, lost
 
 
-def boundary_wall(layout, sp):
-    """Wall pieces along the boundary, open at the gates and wherever a road, walkway or building is in the way."""
+def boundary_wall(layout, sp, out):
+    """Wall pieces along the boundary, open at the gates and wherever a road, walkway or building is in the way. `out` is the
+    middle of the north-west lane, which has walls of its own until it is clear of the boundary."""
     ring, pieces = sp.ring, []
     marks = []  # (point, unit, length of the sample)
     for w in edges(ring):
@@ -485,10 +487,11 @@ def boundary_wall(layout, sp):
             ok[i % size] = False
             i += ahead
             i %= size
-        while math.dist(marks[back][0], q0) < plan["join"]:
+        beside = g["id"] == "gate-ku"
+        while lane.apart(out, marks[back][0]) < lane.LEFT + 2 * lane.THICK + .3 if beside else math.dist(marks[back][0], q0) < plan["join"]:
             ok[back] = False
             back = (back - ahead) % size
-        for m in (marks[i][0], marks[back][0]):
+        for m in (marks[i][0], marks[back][0])[:1 if beside else 2]:
             s = LANE if side(m) > 0 else -LANE
             p, start = gw.xy(s + math.copysign(POST * .5, s)), None
             for q, _ in list(walk([p, m], .25)) + [(m, 0)]:  # open where a way crosses the short piece
@@ -549,6 +552,7 @@ WALL = {k: foliage.rgb(v) for k, v in {"wall0": "CDBD9F", "wall1": "C7B699", "wa
 def main():
     rng = random.Random(1921)
     layout = campus.load()
+    north_west, layout = lane.lane(layout), lane.without(layout)
     sp, sc = Space(layout), Scene()
     shapes, lost = place_sites(layout, sp, sc)
     print("  left out, and what is in the way:", {" ".join(k): v if len(v) < 8 else len(v) for k, v in lost.items()})
@@ -649,10 +653,16 @@ def main():
             room = min(sp.way(c[:2], "road"), sp.way(c[:2], "path")) - .1
             if room > .75 and rng.random() < .5:
                 sc.put("litter", c, rng.uniform(0, 6.28), min(1.5, room, rng.uniform(1, 1.5)))
-    export(layout, sp, sc, singles, shapes)
+    # The outline and the north-west lane cross at a flat angle, so a few plants of the line along the wall stand in the lane.
+    for kind, copies in sc.copies.items():
+        kept = [c for c in copies if lane.apart(north_west, c[:2]) > lane.LEFT + 1]
+        if len(kept) < len(copies):
+            print(f"  {kind}: {len(copies) - len(kept)} left out for the north-west lane")
+            copies[:] = kept
+    export(layout, sp, sc, singles, shapes, north_west)
 
 
-def export(layout, sp, sc, singles, shapes):
+def export(layout, sp, sc, singles, shapes, out):
     plain = {"lamp": ("prop-light-pole", plants.lamp()), "goal": ("prop-goal", plants.goal())}
     plain |= {k: (name, make()) for k, (make, name, *_) in props.TYPES.items() if k in sc.copies}
     plain |= {k: (sites.KINDS[k][1], shapes[k]) for k in shapes if k in sc.copies}
@@ -698,7 +708,7 @@ def export(layout, sp, sc, singles, shapes):
         print(f"  {kind}: {len(copies)} copies, {total[0]} triangles near, {total[1]} far, {len(areas)} draw calls")
     with open(os.path.join(HERE, "paving.json"), "w", encoding="utf-8") as f:
         f.write("[\n" + ",\n".join(map(json.dumps, sites.paved)) + "\n]\n")
-    pieces, open_part = boundary_wall(layout, sp)
+    pieces, open_part = boundary_wall(layout, sp, out)
     near.append(dict(name="boundary-wall", mesh=glb.arrays(wall_mesh(pieces), WALL)))
     print(f"  boundary wall: {len(pieces)} pieces, {open_part:.1%} of the boundary left open")
     if sp.wires:
