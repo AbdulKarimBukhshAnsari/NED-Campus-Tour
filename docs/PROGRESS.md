@@ -16,9 +16,10 @@
 - 30 December: big full trees, parked cars, concrete parking street, sandy yards, both filmed gates can be walked out of; fronts and labs named in part 3 of `research/check.md`; Civil walk with steps, CSIT name wall, SFC court and stairs, G.C.R canteen; the auditorium front, fountain and steps are solid and stairs can be climbed (`web/src/engine/floors.ts`); all six places to eat are marked on the map
 - A visitor between a person and a bench no longer gets held (`web/tests/steps.spec.ts`), and collision checks cost less
 - Riding: quicker start, kerbs and people cost little speed; the picture gets lighter within about a second when frames are slow (`quality.ts`)
-- All 77 tests, the layout check and the placement check passed on 30 December
+- Main avenue: no corner shading and slightly less sharp there only (`web/src/engine/avenue.ts`). That pass cost a fifth of each frame; lighter trees and simpler shadows gained nothing
+- All 78 tests, the layout check and the placement check passed on 30 December
 ## Next
-1. Main avenue: 27 to 35 FPS at 1440 x 790 on a double-density screen in Low Power Mode with other apps open. Measure again on mains power, then find what is heavy there
+1. Main avenue: 53 to 56 FPS at 1440 x 790 on a double-density screen in Low Power Mode, with a few late frames. Measure again on mains power
 2. More video research: J1 to J4, the north-west gate, NED LAB, the wording on the blue lab signs
 3. Polymer entrance: a tight fit by bike
 4. Low cream building near (182, -258) if its size can be seen
