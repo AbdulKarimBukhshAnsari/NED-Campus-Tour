@@ -237,7 +237,9 @@ EXTRA_AREAS = [('dms-garden', 'grass', [(80, 2), (70, -5), (64, -13), (63, -21),
 # Main doors seen in videos: (point near the door, where it is seen).
 VIDEO_DOORS = {'sports-cafeteria': ((83, -31), 'https://www.youtube.com/watch?v=eAmoM-ba8C4&t=5s'), 'library': ((-242, 52), 'https://www.youtube.com/watch?v=tzpDhLtVKkI&t=388s'), 'auditorium': ((-78.2, -88), 'https://www.youtube.com/watch?v=6c4yF5992KE&t=73s'),
                'chemical': ((-249.2, 276.5), 'https://www.youtube.com/watch?v=tEjBowjRrPo&t=18s'), 'building-02': ((-304.3, 258.7), 'https://www.youtube.com/watch?v=_EkB0lgH8Lg&t=14s'),
-               'petroleum-3': ((66.8, 74.6), 'https://www.youtube.com/watch?v=GtykR6xqPTk&t=22s')}
+               'petroleum-3': ((66.8, 74.6), 'https://www.youtube.com/watch?v=GtykR6xqPTk&t=22s'),
+               'textile': ((25.4, 94.7), 'https://www.youtube.com/watch?v=iaAcPn-oGZE&t=552s'),
+               'food-centre': ((-131, -246), 'https://www.youtube.com/watch?v=tzpDhLtVKkI&t=504s')}
 # The yard road is mapped through the Automotive south wing, but the aerials show no gap there, so it ends on both sides of it.
 STOPS_AT = {1342260051: 'automotive-south'}
 # Mapped as a road, but filmed as wide low steps under a covered walk: the signed Mechanical entrance on the west avenue (tzpDhLtVKkI, 460 s).
