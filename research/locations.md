@@ -60,9 +60,14 @@
 
 First letter is the use: C classroom, L laboratory, O faculty office, W washroom. Second letter is the floor: G ground, F first, S second. Examples: C-F2 is on the first floor; C-S3 is Classroom 7 and C-S4 is Classroom 8, both on the second floor; the Seminar Hall is by the ground-floor stairs (tzpDhLtVKkI@01:20 to 03:46).
 
+## North-west gate
+
+Found on 30 December, likely. OpenStreetMap way 182032352 runs on from our point `gate-ku` as one lane and passes a gate, node 1923767984, about 414 m farther at (-727, 132), beside Abul Hasan Isphahani Road. 6LDZPm5lzkk shows the same order: Chemical (01:40), a straight lane between two white walls with wire on top, a double yellow line and striped kerbs (02:00 to 02:46), then the gate with a flat beam and bar leaves (02:50 to 02:57). So `gate-ku` is the campus end of the lane, not the gate itself.
+
 ## Still open
 
-- **J1 to J4:** the video in iaAcPn-oGZE shows a large raked hall with a coffered concrete ceiling and a Mechanical lectern (00:24 to 01:24), but we saw no sign that ties a J number to a building. Its audio was not used.
+- **J1 to J4: old hostels, not lecture halls (likely).** The uploader of iaAcPn-oGZE writes that J1 to J4 were converted to various departments, and as a former resident says the same on the way past Telecommunications Engineering (sign, 09:01), Textile and Physics (automatic captions, 04:59 to 05:15 and 08:50 to 09:58). Which number was which building is not known.
+- The same video shows a large raked hall with a coffered concrete ceiling and a Mechanical lectern (00:24 to 01:24). It belongs to Mechanical, not to J1 to J4. Its audio was not used.
 - Software: no sign seen on a building we can place. The two department films show only indoor scenes.
 - **Physics:** sign seen, place not settled. Three storeys, cream-yellow, DEPARTMENT OF PHYSICS in black capitals on a low front block, balconies above, and a wing on the right with paired windows under sloping hoods (FyBMeqitaD0@00:18 to 00:28). It belongs to the same family as Economics and the Naseem-ul-Haque block. A street runs in front.
 - **Chemistry:** entrance shared with Mathematics (see the table), reached by a long covered walk (jlGOeVr5eSk@00:05, 02:05). Its lecture rooms seem to be in the Capt. Naseem-ul-Haque block, `petroleum-2` (jlGOeVr5eSk@02:33 to 02:50). Likely.

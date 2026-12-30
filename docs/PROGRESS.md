@@ -20,17 +20,18 @@
 - All 78 tests, the layout check and the placement check passed on 30 December
 ## Next
 1. Main avenue: 53 to 56 FPS at 1440 x 790 on a double-density screen in Low Power Mode, with a few late frames. Measure again on mains power
-2. More video research: J1 to J4, the north-west gate, NED LAB, the wording on the blue lab signs
-3. Polymer entrance: a tight fit by bike
-4. Low cream building near (182, -258) if its size can be seen
+2. Build the walled lane to the Abul Hasan Isphahani Road gate (414 m, see `research/locations.md`) and move the gate model to its end
+3. More video research: NED LAB, the wording on the blue lab signs, which old hostel was J1, J2, J3 and J4
+4. Polymer entrance: a tight fit by bike
+5. Low cream building near (182, -258) if its size can be seen
 ## Direction from the owner
 - Photorealistic, true to the real NED, including small details. Not cartoon-like.
 - YouTube only through Claude in Chrome, only to watch, always muted.
 ## Blocked
 - youtube.com and campus.mohdabd.dev in the built-in browser. Do not work around this.
 ## Known problems
-- The exact place of the north-west gate is not known
-- Lecture halls J1 to J4 have no known building; Physics and Software are likely, not confirmed
+- The north-west gate model stands at the campus end of its lane; the real gate is about 414 m farther out
+- J1 to J4 were hostels, now departments; which is which is not known. Physics and Software are likely, not confirmed
 - The mosque's two-part block may be on the wrong side, and its heights are by eye
 - The G.C.R canteen's door, the timber shelter's place and the plain lab signs are assumed
 - On battery and overloaded, the Mac slows everything; keep one Blender and one test browser at a time

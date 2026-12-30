@@ -28,7 +28,7 @@ Numbers come from `data/layout.json`, `data/places.json` and `research/looks.jso
 1. South gate and Karachi University side gate
 2. Main Auditorium from two sides, for its true outline
 3. Any sign for Software, English, Physics, Chemistry, Mathematics, and Economics and Management
-4. The doors of J1 to J4, with something nearby in view
+4. Any old J1, J2, J3 or J4 sign on the former hostels, with something nearby in view
 5. The Students' Affairs office door
 6. Civil, Textile, Petroleum and Electrical blocks: one clear front view each
 7. The campus map board, straight on

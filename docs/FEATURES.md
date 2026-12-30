@@ -100,7 +100,7 @@ Tests read expected values from `data/*.json`. If the data has no case for a che
 3. A code absent from the data says "We don't know this code yet" and suggests no building.
 4. Selecting a code opens its building's card, including floor when known.
 
-Codes are `classroom` places, with spellings as aliases. J1 to J4, MBQ1 and MBQ2 are known only from a video title, so their buildings need checking first.
+Codes are `classroom` places, with spellings as aliases. J1 to J4 are old hostels that became departments, and MBQ-I and MBQ-II are hostels, so none of them is a classroom.
 
 **U3 First-day route**
 1. `first-day-start` begins at the main gate and shows the stops in `firstDay` order, with step number and total.
