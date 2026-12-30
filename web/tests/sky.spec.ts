@@ -1,6 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { EngineStats } from '../src/engine';
 import { Atmosphere, KARACHI, moonAt, PRESETS, presetTime, sunAt, VIEW } from '../src/engine/atmosphere';
+import { avenue } from '../src/engine/avenue';
+import { layout } from './data';
 import { Quality } from '../src/engine/quality';
 
 const RAD = Math.PI / 180, DAY = Date.UTC(2026, 11, 26, 9);
@@ -100,6 +102,18 @@ test('quality steps down when frames are slow, and back up when that does not he
   const edge = new Quality([step('a')]);
   run(edge, () => edge.level ? 16.7 : 30, 600); // fast enough only when lowered: tried again more and more rarely
   expect(log.filter(l => l === 'a up').length).toBeLessThan(5);
+});
+
+test('only the main avenue is drawn lighter, and its edge does not flicker', () => {
+  const on = avenue(layout), lane = layout.roads.find(r => r.id === 'osm-1042968598');
+  test.skip(!lane, 'The sample campus has no main avenue');
+  for (const r of layout.roads.filter(r => /^osm-104296859[89]$/.test(r.id))) for (const [x, y] of r.points) expect(on(x, y)).toBe(true);
+  for (const [x, y] of [[-50, -130], [-168, -128], [-240, 60], [-20, 118], [-30, -62]]) expect(on(x, y)).toBe(false); // plaza, west avenue, library, departments, parking street
+  // Walking away sideways, step by step, switches once.
+  const [a, b] = lane!.points, l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let was = on(m[0], m[1]), changes = 0;
+  for (let i = 0; i < 400; i++) { const d = i * 0.15 + Math.sin(i) * 1.5, now = on(m[0] - nx * d, m[1] - ny * d); if (now !== was) changes++; was = now; }
+  expect(changes).toBe(1);
 });
 
 for (const query of ['', '?renderer=webgl']) {

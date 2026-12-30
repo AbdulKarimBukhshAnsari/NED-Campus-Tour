@@ -14,6 +14,7 @@ export class View {
   private size = new Vector2();
   private plain;
   private shaded;
+  private shading = true;
 
   constructor(private renderer: WebGPURenderer, private scene: Scene, private camera: PerspectiveCamera) {
     this.world = pass(scene, camera, { samples: 4 });
@@ -49,6 +50,8 @@ export class View {
 
   /** Ambient occlusion on or off. */
   set occlusion(on: boolean) {
+    if (on === this.shading) return;
+    this.shading = on;
     this.pipeline.outputNode = (on ? this.shaded : this.plain) as never;
     this.pipeline.needsUpdate = true;
   }

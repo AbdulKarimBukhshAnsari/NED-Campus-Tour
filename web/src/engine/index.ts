@@ -17,6 +17,7 @@ import { Plants } from './plants';
 import { Player } from './player';
 import { Props, standing } from './props';
 import { CLIMB, CLOSED, sticksOut } from './floors';
+import { avenue } from './avenue';
 import { Quality } from './quality';
 import { Sky, type SkyState } from './sky';
 import { useFilm } from './tone';
@@ -26,7 +27,7 @@ import { buildBlocks, buildGate, buildWorld } from './world';
 
 const MAX_RATIO = 1.25;
 
-export interface EngineStats { backend: 'webgpu' | 'webgl2'; fps: number; worst: number; ratio: number; calls: number; triangles: number; modelsLeft: number; sky: SkyState; quality: number; lamps: number }
+export interface EngineStats { backend: 'webgpu' | 'webgl2'; fps: number; worst: number; ratio: number; calls: number; triangles: number; modelsLeft: number; sky: SkyState; quality: number; eased: boolean; lamps: number }
 export interface Engine {
   teleport(x: number, y: number): void;
   /** Sends a pointer event to the building, turning the camera to it if needed. False if it cannot be seen from here. */
@@ -146,11 +147,20 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
   const picture = new View(renderer, scene, view.camera);
   const times: number[] = [];
   let last = 0, hoverTick = 0;
-  const sharpness = (by: number) => { ratio = Math.min(devicePixelRatio, Math.max(0.6, ratio * by)); renderer.setPixelRatio(ratio); };
+  // On the main avenue the corners are not shaded and the picture is slightly less sharp. Slow machines get less everywhere.
+  const onAvenue = avenue(layout);
+  let eased = false, corners = true, sharp = 1;
+  const draw = () => {
+    const full = Math.min(devicePixelRatio, Math.max(0.6, Math.min(devicePixelRatio, MAX_RATIO) * sharp)), next = eased ? Math.max(Math.min(full, 1), full * 0.88) : full;
+    if (next !== ratio) renderer.setPixelRatio(ratio = next);
+    picture.occlusion = corners && !eased;
+  };
+  const ease = () => { const on = onAvenue(player.x, player.y); if (on !== eased) { eased = on; draw(); } };
+  const sharpness = (by: number) => { sharp *= by; draw(); };
   const quality = new Quality([
     { down: () => sharpness(0.8), up: () => sharpness(1 / 0.8) },
     { down: () => plants.simplify(true), up: () => plants.simplify(false) },
-    { down: () => { picture.occlusion = false; }, up: () => { picture.occlusion = true; } },
+    { down: () => { corners = false; draw(); }, up: () => { corners = true; draw(); } },
     { down: () => sky.shadow.simplify(true), up: () => sky.shadow.simplify(false) },
     { down: () => sharpness(0.8), up: () => sharpness(1 / 0.8) },
   ]);
@@ -182,10 +192,12 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
     const due = owed * EVEN;
     owed -= due;
     step(Math.min(0.1, Math.max(0.001, due / 1000)));
+    if (hoverTick % 6 === 3) ease();
     if (++hoverTick % 6 === 0) canvas.style.cursor = input.dragging ? 'grabbing' : input.hover && pick(input.hover) ? 'pointer' : '';
     picture.render();
   };
   step(0.016);
+  ease();
   options.progress(0.8, 'Preparing the view');
   await picture.compile();
 
@@ -303,7 +315,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
         backend: 'isWebGPUBackend' in renderer.backend ? 'webgpu' : 'webgl2',
         fps: total ? (1000 * times.length) / total : 0, worst: sorted[Math.floor(sorted.length * 0.99)] ?? 0,
         ratio, calls: renderer.info.render.drawCalls, triangles: renderer.info.render.triangles, modelsLeft,
-        sky: sky.state(), quality: quality.level, lamps: night.count,
+        sky: sky.state(), quality: quality.level, eased, lamps: night.count,
       };
     },
     dispose() {
