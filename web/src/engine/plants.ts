@@ -1,6 +1,6 @@
 import { type Group, InstancedMesh } from 'three/webgpu';
 
-const DETAIL = 55, STEP = 5;
+const DETAIL = 48, LIGHT = 26, STEP = 5;
 
 /**
  * Shows trees and shrubs in full detail near the player and as light copies farther away.
@@ -10,6 +10,7 @@ export class Plants {
   private near = new Map<string, InstancedMesh>();
   private pairs: { near: InstancedMesh; far: InstancedMesh; all: Float32Array; tints: Float32Array | null }[] = [];
   private x = NaN;
+  private detail = DETAIL;
   private y = NaN;
 
   add(model: Group) {
@@ -26,6 +27,12 @@ export class Plants {
     this.x = NaN;
   }
 
+  /** Uses the light copies from closer by, for slow machines. */
+  simplify(on: boolean) {
+    this.detail = on ? LIGHT : DETAIL;
+    this.x = NaN;
+  }
+
   update(x: number, y: number) {
     if (!this.pairs.length || Math.hypot(x - this.x, y - this.y) < STEP) return;
     this.x = x;
@@ -33,7 +40,7 @@ export class Plants {
     for (const { near, far, all, tints } of this.pairs) {
       let n = 0, f = 0;
       for (let i = 0; i < all.length; i += 16) {
-        const close = Math.hypot(all[i + 12] - x, -all[i + 14] - y) < DETAIL, one = all.subarray(i, i + 16);
+        const close = Math.hypot(all[i + 12] - x, -all[i + 14] - y) < this.detail, one = all.subarray(i, i + 16);
         const mesh = close ? near : far, to = close ? n++ : f++;
         mesh.instanceMatrix.array.set(one, to * 16);
         // Each plant keeps its own tint when it changes places in the list.

@@ -75,7 +75,7 @@ export class NearFarShadow {
       return;
     }
     this.at.set(x, 0, -y).addScaledVector(look, 7);
-    if (!this.stale && frame - this.drawn < this.rhythm * 5 && this.at.distanceTo(this.last) < 12) return;
+    if (!this.stale && frame - this.drawn < this.rhythm * 10 && this.at.distanceTo(this.last) < 12) return;
     this.stale = false;
     this.drawn = frame;
     this.last.copy(this.at);

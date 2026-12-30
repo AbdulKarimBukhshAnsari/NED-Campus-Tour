@@ -10,20 +10,21 @@ import { Input } from './input';
 import { Interact } from './interact';
 import { Life } from './life';
 import { paint } from './mesher';
-import { corners, createModelLoader, disposeTree } from './models';
+import { createModelLoader, disposeTree, type Faces } from './models';
 import { NightLights } from './night';
 import { Guides, Signs } from './overlays';
 import { Plants } from './plants';
 import { Player } from './player';
 import { Props, standing } from './props';
+import { CLIMB, CLOSED, sticksOut } from './floors';
 import { Quality } from './quality';
 import { Sky, type SkyState } from './sky';
 import { useFilm } from './tone';
 import { View } from './view';
-import { Solids } from './solids';
+import { counterClockwise, Solids } from './solids';
 import { buildBlocks, buildGate, buildWorld } from './world';
 
-const MAX_RATIO = 1.5;
+const MAX_RATIO = 1.25;
 
 export interface EngineStats { backend: 'webgpu' | 'webgl2'; fps: number; worst: number; ratio: number; calls: number; triangles: number; modelsLeft: number; sky: SkyState; quality: number; lamps: number }
 export interface Engine {
@@ -87,7 +88,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
     if (has.has(g.id)) waiting.set(g.id, { x: g.x, y: g.y, stand });
   }
 
-  const solids = new Solids(layout.buildings.map(b => ({ id: b.id, footprint: b.footprint, height: Math.max(2.5, b.height) })), layout.boundary);
+  const prisms = layout.buildings.map(b => ({ id: b.id, footprint: b.footprint, height: Math.max(2.5, b.height) })), solids = new Solids(prisms, layout.boundary);
   const graph = buildGraph(layout.graph);
   const guides = new Guides(store, graph, layout.buildings), signs = new Signs(layout, solids);
   scene.add(guides.group, signs.group);
@@ -102,7 +103,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
   player.heading = Math.atan2(ahead.x - player.x, ahead.y - player.y) || 0;
   player.place(player.x, player.y);
   scene.add(player.group);
-  const view = new FollowCamera(solids);
+  const view = new FollowCamera(props);
   view.yaw = player.heading;
 
   /** What a ray through a canvas point hits. No point means the middle. */
@@ -147,9 +148,10 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
   let last = 0, hoverTick = 0;
   const sharpness = (by: number) => { ratio = Math.min(devicePixelRatio, Math.max(0.6, ratio * by)); renderer.setPixelRatio(ratio); };
   const quality = new Quality([
-    { down: () => sky.shadow.simplify(true), up: () => sky.shadow.simplify(false) },
     { down: () => sharpness(0.8), up: () => sharpness(1 / 0.8) },
+    { down: () => plants.simplify(true), up: () => plants.simplify(false) },
     { down: () => { picture.occlusion = false; }, up: () => { picture.occlusion = true; } },
+    { down: () => sky.shadow.simplify(true), up: () => sky.shadow.simplify(false) },
     { down: () => sharpness(0.8), up: () => sharpness(1 / 0.8) },
   ]);
   const life = new Life(layout, graph, solids, props), plants = new Plants();
@@ -200,12 +202,24 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
     options.lost(info.message ?? '');
   };
 
+  // Once a model is there, its own faces are solid instead of its outline.
+  const known = new Set<string>();
+  const settle = (name: string, model: Group) => {
+    const { hard, leaves } = model.userData.faces as Faces, b = layout.buildings.find(b => b.id === name), shut = !!b && CLOSED.has(name);
+    const ring = b && counterClockwise(b.footprint);
+    props.put(name, [...props.floors.add(name, hard, shut ? (x0, y0, x1, y1) => sticksOut(ring!, x0, y0, x1, y1) : undefined, CLIMB[name]), ...standing(leaves)]);
+    delete model.userData.faces;
+    if (!b || shut) return;
+    known.add(name);
+    props.outlines = new Solids(prisms.filter(p => !known.has(p.id)), layout.boundary);
+  };
+
   const loader = createModelLoader(), loaded: Group[] = [];
   let modelsLeft = 0;
   const loadModels = async () => {
     const swap = async (name: string, done: (model: Group) => void) => {
       try {
-        const model = await loader.load(name, waiting.has(name));
+        const model = await loader.load(name, waiting.has(name) || name === 'civil-walk');
         // Compile first, otherwise the first frame with a new material freezes the picture.
         if (!disposed) await picture.compile(model);
         if (disposed) return disposeTree(model);
@@ -217,12 +231,13 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
       modelsLeft--;
     };
     const near = [...waiting].sort(([, a], [, b]) => Math.hypot(a.x - player.x, a.y - player.y) - Math.hypot(b.x - player.x, b.y - player.y));
-    const extra = ['environment', 'environment-far', 'bike'].filter(m => has.has(m));
+    const extra = ['environment', 'civil-walk', 'environment-far', 'bike'].filter(m => has.has(m));
     modelsLeft = near.length + extra.length;
     for (const name of extra) await swap(name, model => {
       if (name === 'environment') life.learn(model);
       if (name.startsWith('environment')) plants.add(model);
       if (name === 'environment-far') { scene.add(model); return; }
+      if (name === 'civil-walk') { scene.add(model); settle(name, model); return; }
       if (name === 'environment') { night.add(model); scene.add(model); disposeKeepingPaint(world.campus); return; }
       for (const o of [...player.bike.root.children]) { o.removeFromParent(); if (o instanceof Mesh) o.geometry.dispose(); }
       model.matrixAutoUpdate = true;
@@ -234,7 +249,7 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
     // One at a time: decoding many models at once makes the first minute stutter.
     for (const [name, { stand }] of near) await swap(name, model => {
       scene.add(model);
-      if (layout.gates.some(g => g.id === name)) props.put(name, standing(corners(model)));
+      settle(name, model);
       if (stand) { stand.removeFromParent(); stand.geometry.dispose(); }
     });
   };

@@ -83,12 +83,23 @@ test('quality steps down when frames are slow, and back up when that does not he
   run(fast, () => 17, 60);
   expect(log).toEqual([]);
   const slow = new Quality([step('a'), step('b')]);
-  run(slow, () => 34 - slow.level * 8, 60); // each step helps, and two are enough
+  run(slow, () => 34 - slow.level * 8, 30); // each step helps, and two are enough
   expect(log).toEqual(['a down', 'b down']);
   log.length = 0;
   const capped = new Quality([step('a'), step('b')]);
   run(capped, () => 33.3, 25); // a power-saving mode holds the rate at 30
+  expect(log).toEqual(['a down', 'b down', 'b up', 'a up']);
+  log.length = 0;
+  let busy = true;
+  const spell = new Quality([step('a')]);
+  run(spell, () => busy && !spell.level ? 30 : 16.7, 5); // something else kept the machine busy for a while
+  busy = false;
+  run(spell, () => 16.7, 60);
   expect(log).toEqual(['a down', 'a up']);
+  log.length = 0;
+  const edge = new Quality([step('a')]);
+  run(edge, () => edge.level ? 16.7 : 30, 600); // fast enough only when lowered: tried again more and more rarely
+  expect(log.filter(l => l === 'a up').length).toBeLessThan(5);
 });
 
 for (const query of ['', '?renderer=webgl']) {

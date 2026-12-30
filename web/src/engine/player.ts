@@ -5,9 +5,11 @@ import type { Input } from './input';
 import { buildBody, JOINT, WEARS } from './body';
 import { type Look, makePeople, type Pose } from './figures';
 import { plainPaint as paint } from './mesher';
-import { box, detour, gap, type Mover, type Props, round, type Shape } from './props';
+import { box, detour, gap, type Mover, mover, type Props, round, type Shape } from './props';
 
 const WALK = 3, RUN = 6.6, RIDE = 7.5, SPRINT = 11;
+/** The highest step for a wheel, and how fast one rides over steps. */
+const WHEEL = 0.23, BUMPY = 2.4;
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
 // Everything here is modelled facing -Z, which is north when the heading is 0.
@@ -71,7 +73,10 @@ export class Player implements Mover {
   private lean = 0;
   /** How fast the body really moves, which is slower than `speed` when something is in the way. */
   private going = 0;
-  readonly shape = round(0, 0, 0.4);
+  readonly shape: Shape = { ...round(0, 0, 0.4), z: 0, free: true };
+  /** Height of the floor under the visitor, evened out on steps. */
+  z = 0;
+  private tilt = 0;
   touch: Shape | null = null;
   direct = 0;
   private sinceBump = 9;
@@ -93,6 +98,7 @@ export class Player implements Mover {
   place(x: number, y: number) {
     this.shape.r = this.radius;
     [this.x, this.y] = this.props.freeSpot(x, y, this.radius, this.shape);
+    this.z = this.shape.z = this.props.floors.stand(this.x, this.y);
     this.speed = this.going = this.stuck = 0;
     this.touch = null;
     this.pose(0);
@@ -104,15 +110,21 @@ export class Player implements Mover {
     this.mode = riding ? 'walk' : 'bike';
     this.speed = Math.min(this.speed, riding ? WALK : RIDE);
     this.shape.r = this.radius;
+    this.shape.step = riding ? undefined : WHEEL;
     this.props.put('bike', []);
-    if (riding) this.parkBike();
+    if (riding) return this.parkBike();
+    const here = this.props.resolve(this.x, this.y, this.radius, this.shape);
+    if (here && Math.hypot(here[0] - this.x, here[1] - this.y) < 0.5) [this.x, this.y] = here;
     else this.place(this.x, this.y);
   }
 
   private parkBike() {
     const side = this.heading + Math.PI / 2;
-    const [x, y] = this.props.walls.move(this.x, this.y, Math.sin(side) * 0.85, Math.cos(side) * 0.85, 0.3);
-    this.bike.root.position.set(x, 0, -y);
+    const m = mover(this.x, this.y, 0.3);
+    Object.assign(m.shape, { z: this.shape.z, free: true });
+    this.props.slide(m, Math.sin(side) * 0.85, Math.cos(side) * 0.85, 1);
+    const { x, y } = m;
+    this.bike.root.position.set(x, m.shape.z!, -y);
     this.bike.root.rotation.set(0, -this.heading, 0.12);
     const bike = box(x, y, -this.heading, 0.28, 0.88);
     // Between a wall and the rider there may be no room for it.
@@ -127,7 +139,7 @@ export class Player implements Mover {
     let direction = this.heading;
     if (this.mode === 'bike') {
       const top = run ? SPRINT : RIDE;
-      if (forward > 0) this.speed += (this.speed < top ? 4.5 : -3) * dt;
+      if (forward > 0) this.speed += (this.speed < top ? 6.5 : -3) * dt;
       else if (forward < 0) this.speed = Math.max(-1.6, this.speed - (this.speed > 0 ? 11 : 2.5) * dt);
       else this.speed -= Math.sign(this.speed) * Math.min(Math.abs(this.speed), 1.3 * dt);
       const grip = Math.min(1, Math.abs(this.speed) / 2) / (1 + Math.abs(this.speed) * 0.07);
@@ -146,13 +158,18 @@ export class Player implements Mover {
       this.mode = moving && run ? 'run' : 'walk';
       this.lean = 0;
     }
-    const { x, y } = this, step = this.speed * dt;
+    const { x, y } = this, step = this.speed * dt, floor = this.shape.z!;
     this.props.slide(this, Math.sin(direction) * step, Math.cos(direction) * step, dt);
     const went = Math.hypot(this.x - x, this.y - y) / dt;
     this.going += (Math.min(this.speed, went) - this.going) * Math.min(1, dt * 14);
+    const up = Math.abs(this.shape.z! - floor);
+    this.z += (this.shape.z! - this.z) * Math.min(1, dt * (this.speed > 4 ? 16 : 11));
     if (this.mode === 'bike') {
+      // Steps are ridden slowly, but a single kerb is hardly felt.
+      if (up > 0.17 && Math.abs(this.speed) > BUMPY) this.speed -= Math.sign(this.speed) * Math.min(Math.abs(this.speed) - BUMPY, up * 12);
+      else if (up > 0.08) this.speed *= 0.93;
       // Riding straight into something costs most of the speed, once. Brushing past it costs little, and a wall stops the bike.
-      if (this.direct > 0.8 && this.sinceBump > 0.6) this.speed *= 0.45;
+      if (this.direct > 0.8 && this.sinceBump > 0.6) this.speed *= this.touch && this.props.movers.includes(this.touch) ? 0.75 : 0.45;
       this.sinceBump = this.direct > 0.8 ? 0 : this.sinceBump + dt;
       const lost = Math.abs(this.speed) - went;
       if (lost > 0.2) this.speed -= Math.sign(this.speed) * Math.min(lost, (lost > Math.abs(this.speed) * 0.6 ? 22 : 3) * dt);
@@ -164,8 +181,10 @@ export class Player implements Mover {
     this.shape.x = this.x;
     this.shape.y = this.y;
     const root = this.person.mesh, riding = this.mode === 'bike', pose: Pose = { x: 0, y: 0, heading: 0, height: 1.01, phase: this.phase, pace: 0, sit: 0, fade: 1 };
-    root.position.set(this.x, 0, -this.y);
-    root.rotation.set(0, -this.heading, riding ? this.lean : 0, 'YXZ');
+    root.position.set(this.x, this.z, -this.y);
+    const { floors } = this.props, z = this.shape.z!, ahead = (d: number) => floors.at(this.x + Math.sin(this.heading) * d, this.y + Math.cos(this.heading) * d, z, WHEEL);
+    this.tilt += ((riding ? Math.max(-0.35, Math.min(0.35, (ahead(0.5) - ahead(-0.5)) / 1.07)) : 0) - this.tilt) * Math.min(1, dt * 9);
+    root.rotation.set(riding ? this.tilt : 0, -this.heading, riding ? this.lean : 0, 'YXZ');
     if (riding) {
       this.bike.root.position.copy(root.position);
       this.bike.root.rotation.copy(root.rotation);
