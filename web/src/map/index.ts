@@ -5,7 +5,7 @@ import type { Building, CampusData, Confidence, Task } from '../types';
 import { h, isTyping } from './dom';
 import { Guide } from './guide';
 import { Minimap } from './minimap';
-import { centre, isUnnamed, placeConfidence, shortName } from './names';
+import { canteens, centre, EAT, isUnnamed, placeConfidence, shortName } from './names';
 import { Nav } from './nav';
 import { icon, searchBox } from './searchbox';
 import { MapView, type Point } from './view';
@@ -37,7 +37,8 @@ export function mountMap(container: HTMLElement, store: Store, { layout, places 
   let copied: 'no' | 'yes' | 'failed' = 'no', copyTimer = 0, sourcesOpen = false;
 
   const nav = new Nav(store, layout, graph, !flat, () => render());
-  const view = new MapView(layout, { weight: id => places.places.filter(p => p.buildingId === id).length, pick: buildingId => { store.select({ buildingId }); refresh(); } });
+  const eat = canteens(layout.buildings, places.places);
+  const view = new MapView(layout, { eat, weight: id => places.places.filter(p => p.buildingId === id).length, pick: buildingId => { store.select({ buildingId }); refresh(); } });
   const mini = flat ? null : new Minimap(layout);
   const box = searchBox(places, id => buildings.get(id)?.name ?? '', r => {
     store.select({ placeId: r.placeId });
@@ -115,6 +116,7 @@ export function mountMap(container: HTMLElement, store: Store, { layout, places 
     const name = place?.name ?? building!.name, level = place ? placeConfidence(place, building) : building!.confidence.position;
     const inside = building ? places.places.filter(p => p.buildingId === building.id) : [];
     const here = place ? places.tasks.filter(t => t.placeId === place.id) : [];
+    const food = place ? place.type === 'food' : eat.has(building!.id);
     const unsure = place && (place.floor === null || place.room === null);
     const missing = place && [place.floor === null && 'floor', place.room === null && 'room'].filter(Boolean).join(' and ');
     const insideText = place ? (unsure ? `The ${missing} ${missing!.includes(' ') ? 'are' : 'is'} not confirmed. Ask at the entrance.` : `${floorText(place.floor!)}, room ${place.room}.`) : 'Ask at the entrance for the room you need.';
@@ -122,7 +124,7 @@ export function mountMap(container: HTMLElement, store: Store, { layout, places 
     const urls = [...(place?.sources ?? building!.sources), ...(task?.sources ?? [])];
 
     card.replaceChildren(h('div', { 'data-testid': 'place-card', 'data-place-id': place?.id, class: 'tour-card-body' }, ...[
-      h('header', {}, h('h2', { tabindex: -1 }, name), h('button', { type: 'button', class: 'tour-icon', 'aria-label': 'Close', 'data-key': 'close', click: () => { store.select(null); refresh(); } }, icon(CLOSE))),
+      h('header', {}, h('div', {}, food && h('p', { class: 'tour-food', 'data-testid': 'food' }, icon(EAT, '-10 -10 20 20'), 'Place to eat'), h('h2', { tabindex: -1 }, name)), h('button', { type: 'button', class: 'tour-icon', 'aria-label': 'Close', 'data-key': 'close', click: () => { store.select(null); refresh(); } }, icon(CLOSE))),
       task && h('p', { class: 'tour-task' }, h('span', { class: 'tour-kind' }, 'Task'), task.title),
       h('p', { class: `tour-accuracy tour-${level}`, 'data-testid': 'accuracy', 'data-accuracy': level }, h('span', {}, h('span', { class: 'tour-dots', 'aria-hidden': 'true' }), `${building ? 'Location' : 'Details'}: `, h('b', {}, word.toLowerCase())), building ? ` (${meaning})` : ''),
       !building && h('p', { class: 'tour-unknown' }, h('b', {}, 'Location not confirmed'), ' on this map, so we cannot show a route.'),

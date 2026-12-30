@@ -1,16 +1,27 @@
 /** The 2D map as SVG: drawing, labels, pan, zoom and pinch. It knows nothing about the store. */
 import type { Building, Layout, Vec2 } from '../types';
 import { svg } from './dom';
-import { centre, distanceTo, isUnnamed, shortName } from './names';
+import { centre, distanceTo, EAT, isUnnamed, shortName } from './names';
 
 export interface Point { x: number; y: number }
-interface Label { x: number; y: number; lines: string[]; width: number; from: number; id: string; gap: number; gate: boolean }
+interface Label { x: number; y: number; lines: string[]; width: number; from: number; id: string; gap: number; gate: boolean; eat: boolean }
 
 const FONT = 12.5, LINE = 15, MAX_ZOOM = 7;
 /** Pixels per metre from which each kind of building may show its label. */
-const LABEL_FROM: Record<string, number> = { landmark: 0, mosque: 0, food: 0.7, service: 0.8, department: 1, lecture: 1.4, hostel: 0.8, other: 1.6 };
+const LABEL_FROM: Record<string, number> = { landmark: 0, mosque: 0, food: 0.55, service: 0.8, department: 1, lecture: 1.4, hostel: 0.8, other: 1.6 };
+
+/** Buildings round an open court that the outline in the layout does not show: which edge is open, and the radius of the court. */
+const COURTS: Record<string, { edge: number; radius: number }> = { 'food-centre': { edge: 0, radius: 9.6 } };
 
 const path = (points: Vec2[], closed: boolean) => 'M' + points.map(p => p.join(' ')).join('L') + (closed ? 'Z' : '');
+function outline(b: Building): string {
+  const court = COURTS[b.id], p = b.footprint;
+  if (!court || p.length <= court.edge) return path(p, true);
+  const a = p[court.edge], c = p[(court.edge + 1) % p.length], l = Math.hypot(c[0] - a[0], c[1] - a[1]), ux = (c[0] - a[0]) / l, uy = (c[1] - a[1]) / l;
+  const at = (s: number) => `${(a[0] + ux * s).toFixed(2)} ${(a[1] + uy * s).toFixed(2)}`, r = Math.min(court.radius, l / 2 - 2.6);
+  const rest = p.map((_, i) => p[(court.edge + 1 + i) % p.length]).map(q => q.join(' ')).join('L');
+  return `M${at(l / 2 - r)}A${r} ${r} 0 0 0 ${at(l / 2 + r)}L${rest}Z`;
+}
 const typeset = document.createElement('canvas').getContext('2d')!;
 typeset.font = `600 ${FONT}px system-ui, sans-serif`;
 
@@ -49,7 +60,7 @@ export class MapView {
   private box: { x0: number; y0: number; x1: number; y1: number };
   private wanted: { points: Point[]; most: number } | null = null;
 
-  constructor(private layout: Layout, private events: { pick(buildingId: string): void; /** Used places come first when labels compete. */ weight(buildingId: string): number }) {
+  constructor(private layout: Layout, private events: { pick(buildingId: string): void; /** Used places come first when labels compete. */ weight(buildingId: string): number; /** Buildings with a canteen. */ eat: Set<string> }) {
     const every = [...layout.boundary, ...layout.buildings.flatMap(b => b.footprint)];
     const xs = every.map(p => p[0]), ys = every.map(p => p[1]);
     this.box = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
@@ -57,7 +68,7 @@ export class MapView {
     for (const a of layout.areas) this.world.append(svg('path', { class: `tour-area tour-${a.kind}`, d: path(a.polygon, true) }));
     this.drawRoads();
     for (const b of layout.buildings) {
-      const plain = isUnnamed(b), node = svg('path', { class: `tour-building${plain ? ' tour-plain' : ''}`, 'data-building-id': b.id, d: path(b.footprint, true) }, svg('title', {}, b.name));
+      const plain = isUnnamed(b), node = svg('path', { class: `tour-building${plain ? ' tour-plain' : ''}${events.eat.has(b.id) ? ' tour-canteen' : ''}`, 'data-building-id': b.id, d: outline(b) }, svg('title', {}, b.name));
       this.shapes.set(b.id, node);
       this.world.append(node);
     }
@@ -86,15 +97,15 @@ export class MapView {
   }
 
   private makeLabels() {
-    const add = (at: Vec2, text: string, from: number, id: string, gate: boolean) => {
+    const add = (at: Vec2, text: string, from: number, id: string, gate: boolean, eat = false) => {
       const lines = wrap(text);
-      this.labels.push({ x: at[0], y: at[1], lines, width: Math.max(...lines.map(l => typeset.measureText(l).width)) + 6, from, id, gap: 0, gate });
+      this.labels.push({ x: at[0], y: at[1], lines, width: Math.max(...lines.map(l => typeset.measureText(l).width)) + 6, from, id, gap: 0, gate, eat });
     };
     for (const g of this.layout.gates) add([g.x, g.y], shortName(g.name), 0, g.id, true);
     const size = (b: Building) => { const c = centre(b.footprint); return Math.max(...b.footprint.map(p => Math.hypot(p[0] - c[0], p[1] - c[1]))); };
-    const list = this.layout.buildings.filter(b => !isUnnamed(b)).map(b => ({ b, from: LABEL_FROM[b.kind] ?? 1.6, size: size(b) }));
+    const list = this.layout.buildings.filter(b => !isUnnamed(b)).map(b => ({ b, from: /canteen|cafeteria/i.test(shortName(b.name)) ? LABEL_FROM.food : LABEL_FROM[b.kind] ?? 1.6, size: size(b) }));
     list.sort((a, b) => a.from - b.from || this.events.weight(b.b.id) - this.events.weight(a.b.id) || b.size - a.size);
-    for (const { b, from } of list) add(centre(b.footprint), shortName(b.name), from, b.id, false);
+    for (const { b, from } of list) add(centre(b.footprint), shortName(b.name), from, b.id, false, this.events.eat.has(b.id));
   }
 
   /** Places labels from most to least important and leaves out any that would touch another. */
@@ -103,17 +114,31 @@ export class MapView {
     this.names.replaceChildren();
     const taken: number[][] = [], s = this.s;
     const order = this.selected ? [...this.labels].sort((a, b) => Number(b.id === this.selected) - Number(a.id === this.selected)) : this.labels;
+    const free = (r: number[]) => !taken.some(t => r[0] < t[2] + 5 && r[2] > t[0] - 5 && r[1] < t[3] + 4 && r[3] > t[1] - 4);
+    const plate = (id: string, x: number, y: number) => this.names.append(svg('g', { class: 'tour-eat', 'data-eat': id, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, svg('circle', { r: 9.5 }), svg('path', { d: EAT })));
+    const unnamed: Label[] = [];
     for (const l of order) {
-      const chosen = l.id === this.selected;
-      if (!chosen && s < l.from) continue;
-      const x = l.x * s, height = l.lines.length * LINE, y = -l.y * s + (l.gate ? 11 : chosen ? 6 : -height / 2);
-      const r = [x - l.width / 2, y, x + l.width / 2, y + height];
-      if (!chosen && taken.some(t => r[0] < t[2] + 5 && r[2] > t[0] - 5 && r[1] < t[3] + 4 && r[3] > t[1] - 4)) continue;
-      taken.push(r);
+      const chosen = l.id === this.selected, x = l.x * s, sign = l.eat ? 19 : 0, height = l.lines.length * LINE + sign, middle = -l.y * s + (l.gate ? 11 : chosen ? 6 : -height / 2);
+      const at = (y: number) => [x - l.width / 2, y, x + l.width / 2, y + height];
+      // A canteen may move a little to find room for its name.
+      const y = chosen ? middle : s < l.from ? undefined : (l.eat ? [0, 7, -7, 14] : [0]).map(d => middle + d).find(v => free(at(v)));
+      if (y === undefined) {
+        if (l.eat) unnamed.push(l);
+        continue;
+      }
+      taken.push(at(y));
       if (l.gate) this.names.append(svg('rect', { class: 'tour-gate', x: x - 5, y: -l.y * s - 5, width: 10, height: 10 }));
       const text = svg('text', { class: chosen ? 'tour-chosen' : l.gate ? 'tour-gate-name' : null, 'data-label': l.id });
-      l.lines.forEach((line, i) => text.append(svg('tspan', { x, y: y + 12 + i * LINE }, line)));
+      l.lines.forEach((line, i) => text.append(svg('tspan', { x, y: y + sign + 12 + i * LINE }, line)));
+      if (l.eat) plate(l.id, x, y + 8);
       this.names.append(text);
+    }
+    // No room for the name yet: the sign alone still shows where to eat.
+    for (const l of unnamed) {
+      const x = l.x * s, y = -l.y * s, r = [x - 8, y - 8, x + 8, y + 8];
+      if (!free(r)) continue;
+      taken.push(r);
+      plate(l.id, x, y);
     }
   }
 
@@ -184,7 +209,7 @@ export class MapView {
     if (!this.w) return;
     const xs = points.map(p => p.x), ys = points.map(p => p.y), left = this.inset(), right = most === MAX_ZOOM ? 0 : 60;
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const s = Math.min(most, Math.max(60, this.w - left - right - 64) / Math.max(1, x1 - x0), Math.max(60, this.hgt - 110) / Math.max(1, y1 - y0));
+    const s = Math.min(most, Math.max(60, this.w - left - right - (most === MAX_ZOOM ? 64 : 108)) / Math.max(1, x1 - x0), Math.max(60, this.hgt - 110) / Math.max(1, y1 - y0));
     this.go((x0 + x1) / 2 - (left - right) / 2 / s, (y0 + y1) / 2, s, smooth);
   }
   whole(smooth = true) {

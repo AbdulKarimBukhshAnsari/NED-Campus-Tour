@@ -51,7 +51,7 @@ export function searchBox(data: Places, buildingName: (id: string) => string, ch
       const where = r.place.buildingId ? shortName(buildingName(r.place.buildingId)) : 'Location not confirmed';
       const detail = r.kind === 'task' ? `${r.place.name}${r.place.buildingId ? '' : `, ${where.toLowerCase()}`}` : where === r.title ? '' : where;
       const option = h('li', { id: `tour-option-${i}`, role: 'option', 'aria-selected': 'false', 'data-testid': 'search-result', 'data-kind': r.kind, 'data-place-id': r.placeId, 'data-task-id': r.task?.id },
-        h('span', { class: 'tour-kind' }, LABEL[r.kind]), h('span', { class: 'tour-title' }, r.title), detail && h('span', { class: 'tour-detail' }, detail));
+        h('span', { class: 'tour-kind' }, r.kind === 'place' && r.place.type === 'food' ? 'Food' : LABEL[r.kind]), h('span', { class: 'tour-title' }, r.title), detail && h('span', { class: 'tour-detail' }, detail));
       option.addEventListener('click', () => pick(r));
       return option;
     }));
@@ -92,9 +92,9 @@ export function searchBox(data: Places, buildingName: (id: string) => string, ch
   return { element, close };
 }
 
-export function icon(d: string) {
+export function icon(d: string, box = '0 0 24 24') {
   const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
-  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('viewBox', box);
   s.setAttribute('aria-hidden', 'true');
   s.setAttribute('class', 'tour-glyph');
   p.setAttribute('d', d);

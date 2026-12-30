@@ -26,6 +26,10 @@
 .tour-path { stroke: var(--walk); }
 .tour-building { fill: var(--building); stroke: #927f5f; stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; cursor: pointer; }
 .tour-building:hover { fill: #b5a383; }
+.tour-canteen { fill: #e3a45c; stroke: #a2632a; }
+.tour-canteen:hover { fill: #d8954a; }
+.tour-eat circle { fill: #a34a1c; stroke: #fff; stroke-width: 1.5; }
+.tour-eat path { fill: #fff; }
 .tour-plain { fill: var(--plain); stroke: #cbbfa8; }
 .tour-plain:hover { fill: #d6cbb4; }
 .tour-building[aria-current='true'] { fill: var(--accent); stroke: #6f2a1a; stroke-width: 1.5; }
@@ -79,6 +83,8 @@
 .tour-card-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 16px 16px; overflow-wrap: anywhere; }
 .tour-card header { display: flex; justify-content: space-between; gap: 8px; }
 .tour-card header .tour-icon { margin: -8px -10px -8px 0; }
+.tour-food { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; font-size: 14px; font-weight: 650; color: #a34a1c; }
+.tour-food .tour-glyph { width: 20px; height: 20px; padding: 2px; box-sizing: border-box; border-radius: 50%; background: #a34a1c; fill: #fff; stroke: none; }
 .tour-card h2 { font-size: 20px; line-height: 1.25; }
 .tour-card h3 { font-size: 15px; }
 .tour-task { font-weight: 600; }

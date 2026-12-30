@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { buildGraph, routeLength, shortestPath } from '../src/graph';
-import { centre } from '../src/map/names';
+import { canteens, centre } from '../src/map/names';
 import { buildIndex, search, words } from '../src/map/search';
 import { mainGate, type Store, type TourState } from '../src/state';
 import type { Place } from '../src/types';
@@ -89,6 +89,15 @@ test.describe('search.ts', () => {
     const first = (q: string) => search(index, q).results[0]?.placeId;
     for (const [q, id] of [['libary', 'library'], ['cafetaria', 'cafeteria-students'], ['registar', 'registrar-office'], ['transcirpt', 'examinations'], ['scolarship', 'student-affairs'],
       ['bus ka pass kahan milega', 'student-affairs'], ['where is the mosque', 'mosque'], ['mujhe library card banwana hai', 'library-circulation']]) expect(first(q), q).toBe(id);
+  });
+  test('the canteens are found by the names students use', () => {
+    const first = (q: string) => search(index, q).results[0]?.placeId, all = (q: string) => search(index, q).results.map(r => r.placeId);
+    for (const q of ['SFC', 'sfc canteen', 'Students Facilities Centre']) expect(first(q), q).toBe('food-centre');
+    for (const q of ['GCR canteen', 'G.C.R canteen', 'Girls Common Room canteen']) expect(first(q), q).toBe('canteen-gcr');
+    expect(first('mech corner')).toBe('canteen-mech-corner');
+    expect(all('GCR').sort()).toEqual(['canteen-gcr', 'girls-common-room']);
+    const food = places.places.filter(p => p.type === 'food').map(p => p.id);
+    for (const q of ['canteen', 'food', 'khana', 'cafeteria', 'lunch']) expect(all(q), q).toEqual(expect.arrayContaining(food));
   });
   test('it is quick', () => {
     const start = performance.now();
@@ -230,6 +239,39 @@ test('M5 the phone app: light, whole journey, no sideways scrolling, big targets
   expect(await small()).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   expect(await page.locator('.tour-sheet').evaluate(e => e.scrollWidth - e.clientWidth)).toBe(0);
+  expect(problems).toEqual([]);
+  await context.close();
+});
+
+test('the canteens on the map: sign, name, card and route', async ({ browser, baseURL }) => {
+  const { page, context, problems } = await phone(browser, baseURL), eat = [...canteens(layout.buildings, places.places)];
+  expect(eat).toEqual(expect.arrayContaining(['food-centre', 'girls-common-room-2', 'students-cafeteria', 'sports-cafeteria']));
+  await expect(page.locator('.tour-canteen')).toHaveCount(eat.length);
+  for (const [query, id, label] of [['SFC', 'food-centre', 'SFC & Canteen'], ['GCR canteen', 'girls-common-room-2', 'GCR Canteen']]) {
+    await page.getByLabel('Show the whole campus').tap();
+    await page.waitForTimeout(350);
+    await page.getByLabel('Zoom in').tap();
+    await page.waitForTimeout(350);
+    // Seen without choosing it first.
+    await expect(page.locator(`[data-label="${id}"]`)).toHaveText(label);
+    await expect(page.locator(`[data-eat="${id}"]`)).toHaveCount(1);
+    await page.getByTestId('search-input').fill(query);
+    await expect(page.getByTestId('search-result').first()).toContainText('Food');
+    await page.getByTestId('search-result').first().tap();
+    await expect(page.getByTestId('food')).toHaveText('Place to eat');
+    await page.waitForTimeout(400);
+    await expect(page.locator(`[data-eat="${id}"]`)).toHaveCount(1);
+    await page.locator(`[data-building-id="${id}"]`).tap();
+    expect(await state(page)).toMatchObject({ selectedBuildingId: id, selectedPlaceId: id === 'food-centre' ? null : 'canteen-gcr' });
+    await expect(page.getByTestId('food')).toBeVisible();
+    await page.getByTestId('route-button').tap();
+    const { route } = await state(page);
+    validRoute(route, id);
+    near(routeLength(graph, route), best(gate.node, id).length, 1);
+    await page.waitForTimeout(400);
+    await shot(page, `phone-${id}`);
+    await page.keyboard.press('Escape');
+  }
   expect(problems).toEqual([]);
   await context.close();
 });

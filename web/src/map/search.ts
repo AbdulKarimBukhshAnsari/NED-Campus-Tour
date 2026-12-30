@@ -28,6 +28,8 @@ export function words(text: string): string[] {
 const FILLER = new Set(('a an and the of for to in at on is are do does i my me we how where what which can get need want find go please '
   + 'ka ki ke ko se mein main hai hain ho hota hoti kahan kidhar kaise kya mera meri mujhe chahiye milega milta milti karna karni hoga par').split(' '));
 
+const EAT_WORDS = 'food canteen cafeteria khana lunch';
+
 export function buildIndex({ places, tasks }: Places): SearchIndex {
   const byId = new Map(places.map(p => [p.id, p]));
   const entry = (result: Omit<Result, 'score'>, title: string, others: string[], order: number): Entry => {
@@ -44,7 +46,9 @@ export function buildIndex({ places, tasks }: Places): SearchIndex {
   });
   places.forEach((place, i) => {
     const kind = place.type === 'classroom' ? 'class' : 'place';
-    entries.push(entry({ kind, id: place.id, placeId: place.id, title: place.name, place }, place.name, place.aliases, i));
+    // Every place to eat is found by the usual words, also when nobody wrote them as an alias.
+    const others = place.type === 'food' ? [...place.aliases, EAT_WORDS] : place.aliases;
+    entries.push(entry({ kind, id: place.id, placeId: place.id, title: place.name, place }, place.name, others, i));
   });
   return { entries, tasks: suggestions };
 }

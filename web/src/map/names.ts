@@ -3,8 +3,15 @@ import type { Building, Confidence, Place, Vec2 } from '../types';
 /** Buildings nobody has matched to a name yet. They are drawn quietly and get no label. */
 export const isUnnamed = (b: Building) => /name not confirmed/i.test(b.name);
 
+/** Places to eat: they get their own colour and a sign on the map. */
+export const canteens = (buildings: Building[], places: Place[]) => new Set([
+  ...buildings.filter(b => b.kind === 'food' && !isUnnamed(b)).map(b => b.id), ...places.filter(p => p.type === 'food' && p.buildingId).map(p => p.buildingId!)]);
+/** Fork and knife, about 12 units wide and high, round (0, 0). */
+export const EAT = 'M-4.5-6v4a2 2 0 0 0 1.2 1.8V6h1.6V-.2A2 2 0 0 0-.5-2v-4h-1.1v3.6h-.8V-6h-1v3.6h-.8V-6ZM4.6-6C2.6-5.4 1.8-3 1.8.4h1.3V6h1.5Z';
+
 /** A name short enough for the map. The card always shows the full one. */
 export const shortName = (name: string) => name
+  .replace(/^Students Facilities Centre$/, 'SFC & Canteen').replace(/^Girls Common Room and Canteen$/, 'Girls Common Room').replace(/^Girls Common Room Canteen$/, 'GCR Canteen')
   .replace(/\s*\([^)]*\)/g, '').replace(/^Department of /, '').replace(/^Engr\. /, '').replace(/ and Audio Visual$/, '')
   .replace(/, University Road$/, '').replace(/Computer and Information Systems/, 'CIS').replace(/ Engineering(?= (Lab|Lecture|Class))/, '')
   .replace(/, NED Branch$/, '').replace(/ Department$/, '');

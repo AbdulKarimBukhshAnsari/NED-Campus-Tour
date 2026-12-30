@@ -1227,6 +1227,7 @@
         "Girls canteen",
         "Industrial Liaison",
         "Khana",
+        "SFC Canteen",
         "SFC"
       ],
       "type": "food",
@@ -1242,6 +1243,48 @@
       ],
       "checked": "2026-12-26",
       "note": "Has a canteen, a stationery shop and the Industrial Liaison office."
+    },
+    {
+      "id": "canteen-gcr",
+      "name": "Girls Common Room Canteen (GCR)",
+      "aliases": [
+        "GCR",
+        "GCR Canteen",
+        "G.C.R Canteen",
+        "Girls canteen",
+        "Canteen"
+      ],
+      "type": "food",
+      "buildingId": "girls-common-room-2",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.youtube.com/watch?v=O-ei8xGKzY0&t=11s",
+        "https://www.neduet.edu.pk/campus-map"
+      ],
+      "checked": "2026-12-29",
+      "note": "A blue G.C.R CANTEEN board hangs on its wall, by the Civil department. The door is not shown in the video."
+    },
+    {
+      "id": "canteen-mech-corner",
+      "name": "Mech Corner (canteen)",
+      "aliases": [
+        "Mech Corner",
+        "Mechanical canteen",
+        "Mech canteen"
+      ],
+      "type": "food",
+      "buildingId": "building-42",
+      "floor": null,
+      "room": null,
+      "confidence": "likely",
+      "sources": [
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=448s",
+        "https://www.youtube.com/watch?v=tzpDhLtVKkI&t=451s"
+      ],
+      "checked": "2026-12-29",
+      "note": "Open-air canteen near the Mechanical department."
     },
     {
       "id": "cafeteria-students",
@@ -1324,7 +1367,7 @@
         "https://www.youtube.com/watch?v=GVx59qI3cH4&t=50s"
       ],
       "checked": "2026-12-29",
-      "note": "Named by the letters on its wall, between the auditorium and the Civil labs."
+      "note": "Named by the letters on its wall, between the auditorium and the Civil labs. The canteen board is on the next block, see GCR Canteen."
     },
     {
       "id": "boys-common-room",
