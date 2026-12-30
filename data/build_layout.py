@@ -523,7 +523,7 @@ def build(rawdir):
     for gid, name, conf, spots in (
             ('gate-main', 'Main entrance, University Road', 'likely', ((220, -301), (233, -300))),
             ('gate-south', 'South entrance, University Road', 'likely', ((0, -397),)),
-            ('gate-ku', 'Lane to the Abul Hasan Isphahani Road gate, about 400 m', 'likely', ((-337, 289),))):
+            ('gate-ku', 'North-west gate, Abul Hasan Isphahani Road', 'likely', ((-337, 289),))):  # add_lane moves it to the road
         ends = [i for i in range(len(G.pts)) if min(pt_seg(G.pts[i], a, b)[0] for a, b in edges(ring)) < .5]
         i = min(ends, key=lambda i: dist(G.pts[i], spots[0]))
         gates.append({'id': gid, 'name': name, 'x': G.pts[i][0], 'y': G.pts[i][1], 'node': i, 'confidence': conf})
@@ -645,16 +645,41 @@ def build(rawdir):
         for e in o.get('entrances', []): e['node'] = nid[e['node']]
     for g in gates: g['node'] = nid[g['node']]
     for r in roads: r['points'] = [list(p) for p in r['points']]
-    return {'meta': {'origin': {'lat': LAT0, 'lon': LON0}, 'attribution': ATTRIBUTION,
+    return add_lane({'meta': {'origin': {'lat': LAT0, 'lon': LON0}, 'attribution': ATTRIBUTION,
                      'updated': datetime.date.today().isoformat()},
             'boundary': [list(rnd(p)) for p in ring], 'buildings': blds, 'roads': roads, 'gates': gates, 'areas': areas,
             'graph': {'nodes': [{'id': nid[i], 'x': G.pts[i][0], 'y': G.pts[i][1]} for i in sorted(used)],
-                      'edges': [[nid[a], nid[b]] for a, b in sorted(G.edges)]}}
+                      'edges': [[nid[a], nid[b]] for a, b in sorted(G.edges)]}}, line(way[LANE]))
+
+
+LANE, LANE_GATE = 182032352, (-727, 132)  # OpenStreetMap: the road that leaves the campus at the north-west, and about where node 1923767984 (barrier=gate) lies on it
+
+
+def add_lane(d, pts):
+    """The walled lane from the campus outline to the gate on Abul Hasan Isphahani Road. It lies outside the outline, which stays
+    as it is: lawns, walls and scenery follow the outline, and the lane is a road with an id of its own."""
+    gate, road = next(g for g in d['gates'] if g['id'] == 'gate-ku'), next(r for r in d['roads'] if r['id'] == 'osm-%d' % LANE)
+    mouth = (gate['x'], gate['y'])
+    end = min(range(len(pts)), key=lambda i: dist(pts[i], LANE_GATE))
+    assert dist(pts[end], LANE_GATE) < 2 and dist(road['points'][0], mouth) < .02
+    k = min(range(len(pts) - 1), key=lambda i: pt_seg(mouth, pts[i], pts[i + 1])[0])
+    out = pts[end:k + 1][::-1] if end < k else pts[k + 1:end + 1]
+    out = [mouth] + [rnd(p) for p in out if dist(p, mouth) > 1]
+    n = max(int(o['id'][1:]) for o in d['graph']['nodes'])
+    ids = [gate['node']] + ['n%d' % (n + 1 + i) for i in range(len(out) - 1)]
+    d['graph']['nodes'] += [{'id': i, 'x': p[0], 'y': p[1]} for i, p in zip(ids[1:], out[1:])]
+    d['graph']['edges'] += [list(e) for e in zip(ids, ids[1:])]
+    d['roads'].append({'id': 'osm-%d-lane' % LANE, 'kind': 'road', 'width': 7, 'points': [list(p) for p in out]})
+    # The public road outside, for context like University Road: only drawn, not on the walking graph.
+    d['roads'].append({'id': 'isphahani-road', 'kind': 'road', 'width': 12, 'points': [[-670, -32], [-752, 132], [-818, 265]]})
+    gate.update(x=out[-1][0], y=out[-1][1], node=ids[-1])
+    return d
 
 
 # ---------- picture ----------
 def svg(d):
     B = d['boundary']
+    B, ring = B + [[g['x'], g['y']] for g in d['gates']], B
     x0, y1 = min(p[0] for p in B) - 30, max(p[1] for p in B) + 30
     W, H = max(p[0] for p in B) + 30 - x0, y1 - min(p[1] for p in B) + 30
     P = lambda ps: ' '.join('%.1f,%.1f' % (p[0] - x0, y1 - p[1]) for p in ps)
@@ -663,7 +688,7 @@ def svg(d):
     acol = {'grass': '#cfe5bd', 'sports': '#b5d99c', 'parking': '#dcdce6', 'plaza': '#eee'}
     o = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %.0f %.0f" width="%.0f" height="%.0f" font-family="sans-serif">'
          % (W, H, W * 2, H * 2), '<rect width="100%" height="100%" fill="#f6f4ee"/>',
-         '<polygon points="%s" fill="#fffdf6" stroke="#555" stroke-width="1.2" stroke-dasharray="5 3"/>' % P(B)]
+         '<polygon points="%s" fill="#fffdf6" stroke="#555" stroke-width="1.2" stroke-dasharray="5 3"/>' % P(ring)]
     for a in d['areas']: o.append('<polygon points="%s" fill="%s"/>' % (P(a['polygon']), acol[a['kind']]))
     for r in d['roads']:
         o.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linejoin="round"/>'

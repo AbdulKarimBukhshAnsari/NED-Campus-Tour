@@ -25,7 +25,7 @@ export class Minimap {
   }
 
   private paint(): HTMLCanvasElement {
-    const { layout } = this, every = [...layout.boundary, ...layout.buildings.flatMap(b => b.footprint)], k = SCALE * SHARP;
+    const { layout } = this, every = [...layout.boundary, ...layout.buildings.flatMap(b => b.footprint), ...layout.gates.map((g): Vec2 => [g.x, g.y])], k = SCALE * SHARP;
     const xs = every.map(p => p[0]), ys = every.map(p => p[1]);
     this.left = Math.min(...xs) - 20;
     this.top = Math.max(...ys) + 20;

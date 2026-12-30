@@ -21,7 +21,7 @@ Everything (Blender, 3D world, 2D map, search, routes, tests) reads these files.
       "areas": [{"id":"ground","kind":"grass|sports|parking|plaza","polygon":[[x,y],...]}],
       "graph": {"nodes":[{"id":"n1","x":0,"y":0}], "edges":[["n1","n2"]]}
     }
-Footprints are counter-clockwise and not repeated at the end. Buildings must not overlap each other or roads. Graph edges must not cross buildings. Every entrance and gate has a graph node.
+Footprints are counter-clockwise and not repeated at the end. Buildings must not overlap each other or roads. Graph edges must not cross buildings. Every entrance and gate has a graph node. `gate-ku` is the one gate outside `boundary`: a road whose id ends in `-lane` leads to it. `isphahani-road` is only there to be seen and is not on the graph.
 `confidence.position` is about the name and place. `confidence.look` is about the 3D model: `confirmed` or `likely` when it follows video of that building (`research/looks.json`), `approximate` when it is a typical campus building.
 
 ## data/places.json

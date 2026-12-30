@@ -58,12 +58,16 @@ export class MapView {
   private animation = 0;
   private observer: ResizeObserver;
   private box: { x0: number; y0: number; x1: number; y1: number };
+  private reach: { x0: number; y0: number; x1: number; y1: number };
   private wanted: { points: Point[]; most: number } | null = null;
 
   constructor(private layout: Layout, private events: { pick(buildingId: string): void; /** Used places come first when labels compete. */ weight(buildingId: string): number; /** Buildings with a canteen. */ eat: Set<string> }) {
     const every = [...layout.boundary, ...layout.buildings.flatMap(b => b.footprint)];
     const xs = every.map(p => p[0]), ys = every.map(p => p[1]);
     this.box = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+    // The whole map shows the campus; one can also move to the gate at the end of the north-west lane.
+    const gx = layout.gates.map(g => g.x), gy = layout.gates.map(g => g.y);
+    this.reach = { x0: Math.min(this.box.x0, ...gx), x1: Math.max(this.box.x1, ...gx), y0: Math.min(this.box.y0, ...gy), y1: Math.max(this.box.y1, ...gy) };
     if (layout.boundary.length > 2) this.world.append(svg('path', { class: 'tour-land', d: path(layout.boundary, true) }));
     for (const a of layout.areas) this.world.append(svg('path', { class: `tour-area tour-${a.kind}`, d: path(a.polygon, true) }));
     this.drawRoads();
@@ -182,7 +186,7 @@ export class MapView {
 
   private go(x: number, y: number, s: number, smooth: boolean) {
     cancelAnimationFrame(this.animation);
-    const { x0, x1, y0, y1 } = this.box, pad = this.inset() / s;
+    const { x0, x1, y0, y1 } = this.reach, pad = this.inset() / s;
     s = Math.min(MAX_ZOOM, Math.max(this.least * 0.8, s));
     x = Math.min(x1, Math.max(x0 - pad, x));
     y = Math.min(y1, Math.max(y0, y));
