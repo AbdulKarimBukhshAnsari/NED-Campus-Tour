@@ -523,7 +523,7 @@ def build(rawdir):
     for gid, name, conf, spots in (
             ('gate-main', 'Main entrance, University Road', 'likely', ((220, -301), (233, -300))),
             ('gate-south', 'South entrance, University Road', 'likely', ((0, -397),)),
-            ('gate-ku', 'North-west entrance (exact place not confirmed)', 'approximate', ((-337, 289),))):
+            ('gate-ku', 'Lane to the Abul Hasan Isphahani Road gate, about 400 m', 'likely', ((-337, 289),))):
         ends = [i for i in range(len(G.pts)) if min(pt_seg(G.pts[i], a, b)[0] for a, b in edges(ring)) < .5]
         i = min(ends, key=lambda i: dist(G.pts[i], spots[0]))
         gates.append({'id': gid, 'name': name, 'x': G.pts[i][0], 'y': G.pts[i][1], 'node': i, 'confidence': conf})

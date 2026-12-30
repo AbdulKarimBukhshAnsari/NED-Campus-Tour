@@ -1187,7 +1187,7 @@
   },
   {
    "id": "hostel-mbq",
-   "name": "M.B.Q. Hostel",
+   "name": "MBQ-II Hostel",
    "kind": "hostel",
    "records": [
     "7JP9W4P7+45CJ"
@@ -1202,7 +1202,7 @@
   },
   {
    "id": "boys-hostel-1",
-   "name": "Boys Hostel, part 1",
+   "name": "MBQ-I Hostel, part 1",
    "kind": "hostel",
    "records": [
     "7JP9W4P6+6QRR"
@@ -1217,7 +1217,7 @@
   },
   {
    "id": "boys-hostel-2",
-   "name": "Boys Hostel, part 2",
+   "name": "MBQ-I Hostel, part 2",
    "kind": "hostel",
    "records": [
     "7JP9W4P6+5P7R"
@@ -1232,7 +1232,7 @@
   },
   {
    "id": "boys-hostel-3",
-   "name": "Boys Hostel, part 3",
+   "name": "MBQ-I Hostel, part 3",
    "kind": "hostel",
    "records": [
     "7JP9W4P6+3QRX"
@@ -1247,7 +1247,7 @@
   },
   {
    "id": "boys-hostel-4",
-   "name": "Boys Hostel, part 4",
+   "name": "MBQ-I Hostel, part 4",
    "kind": "hostel",
    "records": [
     "7JP9W4P6+7M65"
@@ -1262,7 +1262,7 @@
   },
   {
    "id": "boys-hostel-5",
-   "name": "Boys Hostel, part 5",
+   "name": "MBQ-I Hostel, part 5",
    "kind": "hostel",
    "records": [
     "7JP9W4P6+8JPC"

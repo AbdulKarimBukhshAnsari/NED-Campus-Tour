@@ -1555,7 +1555,31 @@
         "https://www.neduet.edu.pk/campus-map"
       ],
       "checked": "2026-12-26",
-      "note": "MBQ is a hostel, not a class block. It has two blocks, MBQ-I and MBQ-II; which map building is which is not confirmed."
+      "note": "MBQ is a hostel, not a class block. It has two blocks. By the campus board, this one is MBQ-II; MBQ-I is the brick block to the north-west."
+    },
+    {
+      "id": "old-hostels-j",
+      "name": "J1 to J4 (old hostels, now departments)",
+      "aliases": [
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "J-1",
+        "J-2",
+        "J-3",
+        "J-4"
+      ],
+      "type": "other",
+      "buildingId": null,
+      "floor": null,
+      "room": null,
+      "confidence": "approximate",
+      "sources": [
+        "https://www.youtube.com/watch?v=iaAcPn-oGZE"
+      ],
+      "checked": "2026-12-30",
+      "note": "Former student hostels, not lecture halls. A former resident shows them as department buildings on the Telecommunications, Textile and Physics side. Which number was which building is not confirmed."
     },
     {
       "id": "hostel-girls",

@@ -4,7 +4,7 @@ import { canteens, centre } from '../src/map/names';
 import { buildIndex, search, words } from '../src/map/search';
 import { mainGate, type Store, type TourState } from '../src/state';
 import type { Place } from '../src/types';
-import { fixturePlaces, layout, places } from './data';
+import { fixturePlaces, layout, places, usingFixture } from './data';
 
 type Tour = { state(): TourState; store: Store; teleport(x: number, y: number): void; clickBuilding(id: string): boolean; stats(): unknown };
 
@@ -128,9 +128,15 @@ test('M1 the search box: keyboard, mouse, nothing found, unknown code', async ({
   await expect(page.getByTestId('search-message')).toContainText('Nothing found');
   expect(await page.locator('[data-testid=search-result][data-kind=task]').count()).toBeGreaterThanOrEqual(3);
   await shot(page, 'phone-nothing');
-  await input.fill('J1');
+  await input.fill('J9');
   await expect(page.getByTestId('search-message')).toContainText("We don't know this code yet");
   await expect(results).toHaveCount(0);
+  // The old hostels are not class rooms: the entry says what became of them.
+  if (!usingFixture) {
+    await input.fill('J-1');
+    await expect(results.first()).toHaveAttribute('data-place-id', 'old-hostels-j');
+    await expect(results.first()).not.toHaveAttribute('data-kind', 'class');
+  }
   await input.fill('documents');
   await shot(page, 'phone-documents');
   await input.press('Enter');
