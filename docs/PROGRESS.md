@@ -13,17 +13,15 @@
 - 29 December: layout corrected from about 125 more videos and an independent check (`research/check.md`); 25 department buildings, both filmed gates and the Mechanical entrance rebuilt
 - Walking and riding no longer stick: light touches cost little speed, one can always walk away from others, uneven frames are smoothed
 - Cleaner walls, leafy clipped shrubs, softer lamps
-## In progress (29 December): paused by the usage limit, unreviewed edits in the working tree
-- Ground (`web/src/engine/world.ts`): sand where people park, concrete parking street; the agent's draft was in its own copy, not in the working tree
-- `blender/environment`: bigger, denser trees (only started)
-- `blender/departments`: fronts named in part 3 of `research/check.md` (only started)
+- 30 December: big full trees, parked cars, concrete parking street, sandy yards, both filmed gates can be walked out of; fronts and labs named in part 3 of `research/check.md`; Civil walk with steps, CSIT name wall, SFC court and stairs, G.C.R canteen; the auditorium front, fountain and steps are solid and stairs can be climbed (`web/src/engine/floors.ts`); all six places to eat are marked on the map
+- A visitor between a person and a bench no longer gets held (`web/tests/steps.spec.ts`), and collision checks cost less
+- Riding: quicker start, kerbs and people cost little speed; the picture gets lighter within about a second when frames are slow (`quality.ts`)
+- All 77 tests, the layout check and the placement check passed on 30 December
 ## Next
-1. Read `git diff`, keep what is sound, and finish the parts above, one Blender at a time
-2. Findings E1 to E6 and the place table in part 3 of `research/check.md`; lawns, gardens and avenues stay green
-3. Textile door in the left recess (`VIDEO_DOORS`), low cream building near (182, -258) if its size can be seen
-4. Let the player step a few metres outside the gates, so that their outer faces can be seen
-5. `python3 -I data/check_layout.py`, `/usr/bin/python3 blender/environment/check.py`, type check and all tests on a frozen copy, then small commits, push, refresh `.tmp/live`
-6. Update `docs/ACCURACY.md` and `docs/MORNING-REPORT.md`
+1. Main avenue: 27 to 35 FPS at 1440 x 790 on a double-density screen in Low Power Mode with other apps open. Measure again on mains power, then find what is heavy there
+2. More video research: J1 to J4, the north-west gate, NED LAB, the wording on the blue lab signs
+3. Polymer entrance: a tight fit by bike
+4. Low cream building near (182, -258) if its size can be seen
 ## Direction from the owner
 - Photorealistic, true to the real NED, including small details. Not cartoon-like.
 - YouTube only through Claude in Chrome, only to watch, always muted.
@@ -32,5 +30,6 @@
 ## Known problems
 - The exact place of the north-west gate is not known
 - Lecture halls J1 to J4 have no known building; Physics and Software are likely, not confirmed
-- The mosque's two-part block may be on the wrong side
+- The mosque's two-part block may be on the wrong side, and its heights are by eye
+- The G.C.R canteen's door, the timber shelter's place and the plain lab signs are assumed
 - On battery and overloaded, the Mac slows everything; keep one Blender and one test browser at a time

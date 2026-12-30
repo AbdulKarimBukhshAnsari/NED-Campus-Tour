@@ -32,3 +32,7 @@ Numbers come from `data/layout.json`, `data/places.json` and `research/looks.jso
 5. The Students' Affairs office door
 6. Civil, Textile, Petroleum and Electrical blocks: one clear front view each
 7. The campus map board, straight on
+
+## Added on 30 December
+- Seen in videos: CSIT name wall, Civil steps and corridor, auditorium columns, SFC court with its canteen, G.C.R CANTEEN board, concrete parking street.
+- Assumed: the G.C.R canteen's door, the mosque's exact heights, the place of the timber shelter, and the sign text of labs whose words could not be read (left as a plain line).

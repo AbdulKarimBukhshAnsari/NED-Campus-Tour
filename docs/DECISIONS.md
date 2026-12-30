@@ -14,3 +14,8 @@
 - Food Engineering and Industrial Liaison are placed as "likely" because their signs are visible in videos. The stationery shop is "approximate": a shop was seen, but not its name.
 - Cards show the accuracy of the location and of the exterior separately, since a building can be in the right place and still look typical.
 - The placement check ignores gate parts under 8 cm, because the gate stops lie flat in the road on purpose. It now needs numpy.
+- Where people park, footage shows sand and concrete, so those places are sandy or concrete. Lawns, gardens and avenues stay green, as the owner asked.
+- The mosque was made lower after comparing it with footage: hall 7 m, dome about 12 m, minarets 15.5 m. The older, taller model is in the git history.
+- Models themselves decide what is solid and what can be climbed, so steps, porches and corridors need no rules per building.
+- The CSIT name is on the south-east end wall, because the film shows the corridors at the viewer's left. An earlier note said north-east.
+- The food sign is only on the block with the G.C.R CANTEEN board, although the common room's wall also mentions a canteen.
