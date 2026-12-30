@@ -38,6 +38,8 @@ After new evidence, compare the building with its entry, rebuild it, look at an 
 - `departments/vlogs.py`: buildings identified by the newer vlogs (`research/vlogs/`), with their colours.
 - `departments/wings.py`: the Electronic, Textile, Petroleum and Environmental groups and the last buildings from `research/vlogs/departments.json`.
 - `departments/closer.py`: buildings redone from the closer views in `research/vlogs/north2.json` and `south2.json`.
+- `departments/names.py`: raised letters for names that were read in a video (strokes from `landmarks/detail.py`). The app must not draw those names again.
+- `departments/labs.py`: the civil laboratories, survey-lab and csit-labs; merged after `feedback.py`.
 - `departments/joined.py`: wings that belong to one block: shared walls without windows, roofs without a parapet between them, bridges over gaps.
 - `departments/typical.py`: buildings nobody has filmed, in ten kinds of construction seen elsewhere on campus. Neighbours never share a kind if another one fits.
 

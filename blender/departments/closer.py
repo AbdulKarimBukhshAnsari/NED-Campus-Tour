@@ -7,6 +7,7 @@ import parts
 from block import PLINTH, shell
 from builder import Wall, edges
 from filmed import door_leaves, glazed
+from names import sign
 from specs import spec
 from wings import DARK, bands, facing
 
@@ -23,7 +24,7 @@ def chemical(t):
     t.reshape([*p[:k + 1], f.xy(0, -far), f.xy(L, -far), *p[k + 1:]])
     t.levels = 2
     b = t.start(("#cfc6ae", "#a79c88", "#a79c88", "#1f5a3e"), 8.0)
-    b.colours |= {"plaster-cream": "#e6dfbb", "glass-green-tall": "#1f5a3e", "tile-pink": "#dccbc2", "metal-frame": "#4d5a50", "roof-flat": "#cbc6bc"}
+    b.colours |= {"plaster-porch": "#d9c2a0", "plaster-cream": "#e6dfbb", "glass-green-tall": "#1f5a3e", "tile-pink": "#dccbc2", "metal-frame": "#4d5a50", "roof-flat": "#cbc6bc"}
 
     def court(t, w, i, doors):
         """Walls beside the court; the part behind the entrance bay stays plain."""
@@ -57,7 +58,8 @@ def chemical(t):
         b.slope_rail(g, s, deck, z0, out, 0)
     for s in (1.0, L * .36, L * .64, L - 1.0):
         b.cylinder("plaster-round", g.xy(s, deck - .5), .2, z0, 4.1, 14, top=False)
-    b.box("plaster-white", g, .2, L - .2, 0, deck, 4.1, 4.75, "k")  # white edge; the app writes the name here
+    b.box("plaster-porch", g, .2, L - .2, 0, deck, 4.1, 4.85, "k")
+    sign(b, "paint-letters", g, "CHEMICAL ENGINEERING DEPARTMENT", 1.6, 4.27, .42, L - 2.3, d=deck)
     yard = [f.xy(0, -near), f.xy(L, -near), f.xy(L, -far), f.xy(0, -far)]
     yard = yard if geom.area(yard) > 0 else yard[::-1]
     b.polygon("paving-pavers", yard, .04)
@@ -74,8 +76,8 @@ def food_engineering(t):
     """building-02: white tiled front to the garden with a tall grey top band, three rows of small square windows, four on each
     side of a deep glazed stair bay, and grey end slabs that stand a little forward."""
     t.levels = 3
-    b = t.start(("#e9ede6", "#a3a9a8", "#a3a9a8", "#3f3d3b"), 11.4, 1.8)
-    b.colours |= FRAMES | {"tile-white": "#e9ede6", "tile-grey": "#d9d6d0", "concrete-joint": "#c3c9c4"}
+    b = t.start(("#ebe5cb", "#84827e", "#84827e", "#3f3d3b"), 11.4, 1.8)
+    b.colours |= FRAMES | {"tile-white": "#ebe5cb", "tile-grey": "#d9d6d0", "concrete-joint": "#d2ccb4"}
     i = facing(t, 33, 20)[0]
 
     def front(t, w, j, doors):
@@ -96,8 +98,8 @@ def food_engineering(t):
         for z in t.floors[1:]:
             b.box("concrete-trim", w, c - half, c + half, -1.5, .1, z - .2, z, "klr")
             b.rail(w, c - half + .03, c + half - .03, -.05, z, .95, "metal-dark", bars=3)
-        for q in range(5):  # wide marble step block
-            b.box("tile-grey", w, c - half - 1.2, c + half + 1.2, -.02 if q < 4 else -1.45, 2.0 - .36 * q, (PLINTH + .8) * q / 5, (PLINTH + .8) * (q + 1) / 5, "kb")
+        for q in range(7):  # wide marble step block
+            b.box("tile-grey", w, c - half - 1.2, c + half + 1.2, -.02 if q < 6 else -1.45, 2.6 - .36 * q, (PLINTH + .8) * q / 7, (PLINTH + .8) * (q + 1) / 7, "kb")
         for s in (0, w.L - slab):
             b.box("concrete-trim", w, s, s + slab, 0, .4, 0, t.H + .1, "kb")
         b.box("concrete-trim", w, slab, w.L - slab, 0, .12, t.roof - .1, t.H - .14, "ktb")  # tall top band
@@ -269,7 +271,7 @@ def canteen_room(t):
     """girls-common-room-2: low cream-yellow block with a plain flat roof edge. On the yard side a blank wall with a blue board
     and a round vent stands over a platform with two steps; a white part with large brown-framed windows joins it on the right."""
     b = t.start(("#e3d7ac", "#cbbf98", "#cbbf98", "#4b4240"), 4.3)
-    b.colours |= FRAMES | {"plaster-white": "#e6e7e4", "paint-blue": "#3f5fae"}
+    b.colours |= FRAMES | {"plaster-white": "#e6e7e4", "paint-blue": "#3f5fae", "plaster-side": "#ece6d2"}
     i = t.front
 
     def yard(t, w, j, doors):
@@ -288,7 +290,11 @@ def canteen_room(t):
                 b.box("plaster-white", w, x - 1.1, x + 1.1, 0, .03, .35, 1.0, "k")
                 b.box("plaster-white", w, x - 1.1, x + 1.1, 0, .03, 2.8, t.H - .16, "k")
         s = max(1.9, min(m - 2.2, (d["s0"] - 2.6) if d and d["s0"] < m else m / 2))
-        b.box("paint-blue", w, s - 1.4, s + 1.4, 0, .07, 2.75, 3.3, "k")  # the app writes the name
+        b.box("plaster-side", w, s - 1.15, s + 1.15, 0, .03, .36, 2.62, "kb")  # closed pale leaf under the board
+        b.box("paint-blue", w, s - .95, s + .95, 0, .07, 2.74, 3.6, "k")
+        for text, z, big in (("G.C.R", 3.21, .28), ("CANTEEN", 2.82, .28)):
+            wide = 1.1 if text == "G.C.R" else 1.5
+            sign(b, "paint-white", w, text, s - wide / 2, z, big, fit=wide, d=.07, out=.015, stroke=.055)
         for k in range(2):
             b.box("concrete-raw", w, s - 1.7, s + 1.7, 0, 1.0 - .4 * k, .18 * k, .18 * (k + 1), "kb")
         x = s + 1.75

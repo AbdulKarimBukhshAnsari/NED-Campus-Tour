@@ -154,6 +154,7 @@ def windows(t, w, i, spec, doors):
     clear = [s for s in joints if not (doors and t.cut[0] < s < t.cut[1])]
     if spec.get("piers"):
         wide, out = spec["piers"]
+        wide = wide if wide > 0 else step + wide  # negative: what the pair of windows takes away from the bay
         for s in joints:
             b.box(spec.get("pier", "concrete-trim"), w, s - wide / 2, s + wide / 2, 0, out, 0 if s in clear else PLINTH + 3.3, t.roof + .1, "kb")
     if spec.get("strips"):  # flat painted strips between the bays
@@ -272,7 +273,7 @@ def shell(t, spec, roof=True):
             windows(t, w, i, spec, doors)
         if spec.get("band"):
             for z in t.floors[1:]:
-                b.box(spec.get("band_mat", "concrete-trim"), w, 0, w.L, 0, .13, z - .36, z - .04, "k")
+                b.box(spec.get("band_mat", "concrete-trim"), w, 0, w.L, 0, spec.get("band_out", .13), z - spec.get("band_h", .32) - .04, z - .04, "k")
             if spec["band"] == "roof":
                 b.box("concrete-trim", w, 0, w.L, 0, .13, t.roof - .15, t.H - .14, "ktb")
         if spec.get("corners") and w.L > 3.5:  # painted upright edges

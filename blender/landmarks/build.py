@@ -176,7 +176,7 @@ def admin_block(b, p, door, around):
     b.ring("concrete-dark", body, 0, .05, 0, .2, "kb")
     facade.flat_roof(b, wall, body, roof, top)
     # Stair towers: panel joints, one small window on top, two tall dark ones, the door below; tall green glass on the inner side.
-    h, fwd = top + 1.0, 1.9
+    h, fwd = top + 2.0, 1.9
     for n, t0 in enumerate((T, L - T - tw)):
         q = pl.rect(t0, t0 + tw, F - fwd, F - fwd + tw)
         inner = 1 if n == 0 else 3
@@ -483,8 +483,8 @@ def auditorium(b, p, door, around):
     """Plain many-sided mass that leans out over a set-back glass ground floor. The front towards the plaza is a shallow bow
     of three facets: cream, a narrow grey one between cream ribs, cream. Behind it: a deep sloping soffit with lamps, two
     slab columns, a tiled terrace with steps and planting beds, and a white-framed glass front in bays between pilasters."""
-    b.colours |= {"plaster-cream": "#dacda0", "concrete-panel": "#aca28d", "paint-column": "#b4a27e", "plaster-side": "#dfe0dc",
-                  "plaster-wall": "#d3c6a0", "concrete-soffit": "#d9d6cf", "paving-steps": "#c4bcae"}
+    b.colours |= {"plaster-cream": "#dacda0", "concrete-panel": "#aca28d", "paint-column": "#b9c7d1", "plaster-side": "#c3cdd6",
+                  "plaster-wall": "#d3c6a0", "concrete-soffit": "#aeaab0", "paving-steps": "#c4bcae"}
     fan = hall_outline(p)
     m = len(fan)
     low, knee, top, base = 3.95, 6.0, 10.9, .42
@@ -621,16 +621,19 @@ def auditorium(b, p, door, around):
 
 
 # --- Mosque ----------------------------------------------------------------------------------------
-def minaret(b, c, z0, top, turn):
+def minaret(b, c, z0, top, turn, k=.62):
     """Slim white shaft in steps, with two small galleries and a pointed cap."""
     m, h = "plaster-white", top - z0
-    b.lathe(m, c, [(.82, 0), (.82, z0 + .5), (.62, z0 + .8), (.6, z0 + h * .42)], 8, turn)
+
+    def turned(mat, prof, n):
+        b.lathe(mat, c, [(r * k, z) for r, z in prof], n, turn)
+    turned(m, [(.82, 0), (.82, z0 + .5), (.62, z0 + .8), (.6, z0 + h * .42)], 8)
     for z, r in ((z0 + h * .42, .6), (z0 + h * .68, .48)):
-        b.lathe(m, c, [(r, z), (r + .32, z + .28), (r + .32, z + .72), (r + .26, z + .72), (r + .26, z + .34), (0, z + .34)], 8, turn)
-    b.lathe(m, c, [(.48, z0 + h * .42 + .34), (.46, z0 + h * .68)], 8, turn)
-    b.lathe(m, c, [(.36, z0 + h * .68 + .34), (.34, z0 + h * .82), (.5, z0 + h * .84), (.5, z0 + h * .86), (.3, z0 + h * .88),
-                   (.05, top - .5), (0, top - .5)], 8, turn)
-    b.lathe("metal-frame", c, [(.03, top - .6), (.11, top - .4), (.03, top - .25), (0, top + .3)], 6)
+        turned(m, [(r, z), (r + .32, z + .2), (r + .32, z + .5), (r + .26, z + .5), (r + .26, z + .24), (0, z + .24)], 8)
+    turned(m, [(.48, z0 + h * .42 + .34), (.46, z0 + h * .68)], 8)
+    turned(m, [(.36, z0 + h * .68 + .34), (.34, z0 + h * .82), (.5, z0 + h * .84), (.5, z0 + h * .86), (.3, z0 + h * .88),
+                   (.05, top - .5), (0, top - .5)], 8)
+    turned("metal-frame", [(.03, top - .6), (.11, top - .4), (.03, top - .25), (0, top + .3)], 6)
 
 
 def pyramid(b, w, s, d, z, h=.62):
@@ -645,11 +648,12 @@ def pyramid(b, w, s, d, z, h=.62):
 
 
 def mosque(b, p, door, around):
-    """Jama Masjid Bait al Ma'moor: flat square hall with one ribbed white dome and four slim minarets, a wide low
-    cream arcade with pointed arches, a separate square ribbed tower, and a link roof with two rows of blue skylights."""
+    """Jama Masjid Bait al Ma'moor: flat square hall with one ribbed white dome and four thin minarets, all lower
+    than they look in close views. Along the road a long solid cream front with separate narrow pointed arches and a brown door
+    in the middle, a steel canopy with a row of pale panels at its top, a crenellated parapet behind; a separate square ribbed tower, and a link roof with two rows of blue skylights."""
     i, s0 = geom.nearest_edge(p, door)
     pl = Plan(p[i], p[(i + 1) % len(p)])
-    f, L, base, H = pl.w, pl.L, .45, 9.0
+    f, L, base, H = pl.w, pl.L, .45, 7.0
     y0, y1, low = 2.3, 5.4, 4.7  # arcade front, hall front, arcade height
     hall = pl.rect(.95, 23.6, y1, 22.7)
     turn = math.atan2(f.u[1], f.u[0]) + math.pi / 8
@@ -664,54 +668,61 @@ def mosque(b, p, door, around):
                 ops.append(dict(s0=s - (.95 if door_here else .75), s1=s + (.95 if door_here else .75), z0=base if door_here else 1.3, z1=3.7,
                                 arch=1.15 if door_here else .95, fill="wood-door" if door_here else "glass-window", depth=.35, cols=2, reveal="plaster-white"))
             else:
-                ops.append(dict(s0=s - .8, s1=s + .8, z0=1.3, z1=5.3, arch=1.15, depth=.35, cols=2, rows=4, reveal="plaster-white"))
+                ops.append(dict(s0=s - .8, s1=s + .8, z0=1.3, z1=3.7, arch=1.0, depth=.35, cols=2, rows=3, reveal="plaster-white"))
                 b.sill(w, s - .8, s + .8, 1.3)
-            ops.append(dict(s0=s - .42, s1=s + .42, z0=6.3, z1=7.6, arch=.6, depth=.28, reveal="plaster-white"))
+            ops.append(dict(s0=s - .42, s1=s + .42, z0=4.65, z1=5.75, arch=.5, depth=.28, reveal="plaster-white"))
         b.wall("plaster-white", w, 0, H, ops)
         for j in range(n + 1):
             s = 1 + j * bay
-            b.box("plaster-white", w, s - .2, s + .2, 0, .14, base, 8.0, "kb")
-        b.box("concrete-trim", w, 0, w.L, 0, .2, 8.0, 8.2, "k")
+            b.box("plaster-white", w, s - .2, s + .2, 0, .14, base, 6.1, "kb")
+        b.box("concrete-trim", w, 0, w.L, 0, .2, 6.1, 6.25, "k")
+        if k in (0, 1, 3):  # battlements
+            m = round(w.L / 1.15)
+            for j in range(m):
+                s = w.L * (j + .5) / m
+                b.box("plaster-white", w, s - .3, s + .3, -.18, .07, H, H + .45, "b")
         b.box("concrete-trim", w, 0, w.L, 0, .12, 0, base, "kb")
         if k == 2:
             facade.drains(b, w, [1.9], H - .7)
-            b.ac(w, 3.0, 5.6)
+            b.ac(w, 3.0, 4.1)
     facade.flat_roof(b, "plaster-white", hall, H - .7, H)
     for q in ((1.05, y1 + .1), (23.5, y1 + .1), (23.5, 22.6), (1.05, 22.6)):
-        minaret(b, pl.pt(*q), H, 24.0, turn)
+        minaret(b, pl.pt(*q), H, 15.5, turn)
     # Dome: a low drum with small openings, then a ribbed white shell and a finial.
-    m, r, n = pl.pt(10.9, 13.4), 6.3, 20
+    m, r, n = pl.pt(10.9, 13.4), 4.75, 20
     ring = [(m[0] + r * math.cos(2 * math.pi * k / n), m[1] + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
     b.prism("plaster-white", geom.offset(ring, .45), H - .7, H + .35)
     for w in edges(ring):
         h = w.L / 2
-        b.wall("plaster-white", w, H + .35, H + 2.0, [dict(s0=h - .36, s1=h + .36, z0=H + .6, z1=H + 1.7, arch=.45, depth=.25, reveal="plaster-white")])
-    b.ring("concrete-trim", ring, -.3, .22, H + 2.0, H + 2.22, "")
-    z, R = H + 2.2, 6.25
-    shell = [(R * k, z + h) for k, h in ((.985, 0), (1.01, .7), (1.0, 1.6), (.96, 2.6), (.885, 3.6), (.775, 4.55), (.63, 5.4), (.46, 6.05),
+        b.wall("plaster-white", w, H + .35, H + 1.15, [dict(s0=h - .27, s1=h + .27, z0=H + .48, z1=H + 1.0, arch=.25, depth=.25, reveal="plaster-white")])
+    b.ring("concrete-trim", ring, -.25, .16, H + 1.15, H + 1.27, "")
+    z, R, low_ = H + 1.25, 4.7, .5
+    shell = [(R * k, z + h * low_) for k, h in ((.985, 0), (1.01, .7), (1.0, 1.6), (.96, 2.6), (.885, 3.6), (.775, 4.55), (.63, 5.4), (.46, 6.05),
                                          (.29, 6.5), (.14, 6.8), (.04, 7.05), (0, 7.1))]
     b.lathe("plaster-dome", m, shell, 40)
     for k in range(20):  # ribs
         a = 2 * math.pi * k / 20
         ca, sa = math.cos(a), math.sin(a)
         for (r0, h0), (r1, h1) in zip(shell[:9], shell[1:10]):
-            t0, t1 = .1 * min(1, r0 / 3), .1 * min(1, r1 / 3)
+            t0, t1 = .05 * min(1, r0 / 3), .05 * min(1, r1 / 3)
 
             def pt(rr, h, side, out):
-                return (m[0] + ca * (rr + out) - sa * side, m[1] + sa * (rr + out) + ca * side, h + out * .5)
-            b.face("plaster-white", pt(r0, h0, -t0, .09), pt(r0, h0, t0, .09), pt(r1, h1, t1, .09), pt(r1, h1, -t1, .09))
-            b.face("plaster-white", pt(r0, h0, t0, .09), pt(r0, h0, t0, -.05), pt(r1, h1, t1, -.05), pt(r1, h1, t1, .09))
-            b.face("plaster-white", pt(r0, h0, -t0, -.05), pt(r0, h0, -t0, .09), pt(r1, h1, -t1, .09), pt(r1, h1, -t1, -.05))
-    b.lathe("metal-frame", m, [(.16, z + 7.0), (.12, z + 7.5), (.34, z + 7.8), (.1, z + 8.1), (.22, z + 8.35), (.05, z + 8.6), (0, z + 9.6)], 10)
+                return (m[0] + ca * (rr + out) - sa * side, m[1] + sa * (rr + out) + ca * side, h + out * .3)
+            b.face("plaster-white", pt(r0, h0, -t0, .04), pt(r0, h0, t0, .04), pt(r1, h1, t1, .04), pt(r1, h1, -t1, .04))
+            b.face("plaster-white", pt(r0, h0, t0, .04), pt(r0, h0, t0, -.05), pt(r1, h1, t1, -.05), pt(r1, h1, t1, .04))
+            b.face("plaster-white", pt(r0, h0, -t0, -.05), pt(r0, h0, -t0, .04), pt(r1, h1, -t1, .04), pt(r1, h1, -t1, -.05))
+    b.lathe("metal-frame", m, [(r_, z + 3.5 + h_ * .5) for r_, h_ in ((.12, 0), (.1, .5), (.24, .8), (.08, 1.1), (.16, 1.35), (.04, 1.6), (0, 2.4))], 10)
     # Wide low arcade along the road: cream walls, pointed arches, dark depth behind them.
     front = Plan(pl.pt(.35, y0), pl.pt(L - .35, y0)).w
     bays = 9
     bw = (front.L - 1.2) / bays
     for k in range(bays):
         x0 = .6 + k * bw
-        b.arch_panel("plaster-cream", front, x0, x0 + bw, 0, low, x0 + .42, x0 + bw - .42, 1.95, 1.85, -.45, 0, 7, back=True, sill=False)
-        for x in (x0, x0 + bw):
-            b.box("concrete-trim", front, x - .3, x + .3, 0, .08, 0, .35, "kb")
+        b.arch_panel("plaster-cream", front, x0, x0 + bw, 0, low, x0 + bw / 2 - .8, x0 + bw / 2 + .8, 1.75, 1.0, -.45, 0, 7, back=True, sill=False)
+        if k == bays // 2:  # brown double door
+            for x in (-.78, .02):
+                b.box("wood-door", front, x0 + bw / 2 + x, x0 + bw / 2 + x + .76, -.4, -.34, base, 2.2, "k")
+    b.box("concrete-trim", front, 0, front.L, 0, .05, 0, .3, "kb")
     for x0, x1 in ((0, .6), (front.L - .6, front.L)):
         b.box("plaster-cream", front, x0, x1, y0 - y1, 0, 0, low, "tb")
     b.box("roof-flat", front, 0, front.L, y0 - y1, -.2, low - .55, low - .5, "fklr")
@@ -719,17 +730,24 @@ def mosque(b, p, door, around):
     b.box("plaster-cream", front, 0, front.L, -.2, -.199, low - .5, low, "ftblr")
     b.box("concrete-trim", front, -.05, front.L + .05, -.26, .1, low, low + .14, "")
     b.box("paving-steps", front, .6, front.L - .6, y0 - y1, -.5, 0, base, "kb")
-    b.box("paving-steps", front, .6, front.L - .6, -.5, -.05, 0, base / 2, "kb")
-    # Dark steel pergola in front of the arcade.
-    q = Plan(pl.pt(3, .25), pl.pt(L - 3, .25)).w
-    for k in range(8):
-        s = q.L * k / 7
-        b.box("metal-dark", q, s - .05, s + .05, -.15, -.05, 0, 3.1, "tb")
-        b.box("metal-dark", q, s - .04, s + .04, -2.05, .3, 3.1, 3.24, "k")
-    for d in (-.1, -1.0, -1.85):
-        b.box("metal-dark", q, -.3, q.L + .3, d - .03, d + .03, 3.24, 3.34, "")
-    for k in range(int(q.L / .55)):
-        b.box("metal-dark", q, k * .55, k * .55 + .05, -2.0, .3, 3.34, 3.39, "kb")
+    for j in range(2):  # treads of 15 cm in the depth of the wall
+        b.box("paving-steps", front, .6, front.L - .6, -.5, -.05 - .22 * j, base * j / 3, base * (j + 1) / 3, "kb")
+    # Steel canopy on lattice posts, with a row of pale panels along its edge.
+    q = Plan(pl.pt(1.2, .25), pl.pt(L - 1.2, .25)).w
+    n, zc = 8, 3.85
+    for k in range(n + 1):
+        s = q.L * k / n
+        for x in (-.11, .11):
+            b.box("metal-dark", q, s + x - .022, s + x + .022, -.13, -.085, 0, zc, "tb")
+        for j in range(9):
+            z0 = zc * j / 9
+            b.beam("metal-dark", q.p(s - .11 * (-1) ** j, -.107, z0 + .04), q.p(s + .11 * (-1) ** j, -.107, z0 + zc / 9), .012)
+        b.box("metal-dark", q, s - .03, s + .03, -2.0, .1, zc, zc + .1, "k")
+        if k < n:
+            b.box("plaster-panel", q, s + .06, s + q.L / n - .06, .06, .12, zc - .02, zc + .68, "")
+    for d in (.03, -1.0, -1.9):
+        b.box("metal-dark", q, -.1, q.L + .1, d - .025, d + .025, zc + .1, zc + .16, "")
+    b.box("roof-sheet-pale", q, -.1, q.L + .1, -2.05, .05, zc + .16, zc + .2, "")
     # Road side wing with the link roof and its skylights.
     wing = pl.rect(23.6, 31.2, y1, 22.2)
     for k, w in enumerate(edges(wing)):
@@ -745,19 +763,19 @@ def mosque(b, p, door, around):
         for s in (25.8, 28.9):
             pyramid(b, f, s, -(y1 + 2.1 + k * 3.1), low - .5)
     # Separate square tower with vertical ribs and a flat cap.
-    tower, th = pl.rect(32.2, 35.5, 6.2, 9.5), 17.5
+    tower, th = pl.rect(32.2, 35.5, 6.2, 9.5), 10.3
     for k, w in enumerate(edges(tower)):
-        ops = [dict(s0=w.L / 2 - .28, s1=w.L / 2 + .28, z0=z, z1=z + 1.5, depth=.3, fill="glass-window", cols=1, reveal="plaster-cream") for z in (5.2, 8.6, 12.0)]
+        ops = [dict(s0=w.L / 2 - .28, s1=w.L / 2 + .28, z0=z, z1=z + 1.5, depth=.3, fill="glass-window", cols=1, reveal="plaster-cream") for z in (3.4, 5.7)]
         if k == 1:
             ops.append(dict(s0=w.L / 2 - .5, s1=w.L / 2 + .5, z0=.15, z1=2.35, kind="door", fill="wood-door", cols=1, reveal="plaster-cream"))
-        ops += [dict(s0=w.L / 2 - 1.05 + .75 * j, s1=w.L / 2 - .45 + .75 * j, z0=th - 2.6, z1=th - .9, kind="plain", fill="metal-dark", depth=.4, reveal="plaster-cream") for j in range(3)]
+        ops += [dict(s0=w.L / 2 - 1.05 + .75 * j, s1=w.L / 2 - .45 + .75 * j, z0=th - 1.75, z1=th - .55, kind="plain", fill="metal-dark", depth=.4, reveal="plaster-cream") for j in range(3)]
         b.wall("plaster-cream", w, 0, th, ops)
         for j in range(6):
             s = .18 + (w.L - .36) * j / 5
             lowest = 2.6 if k == 1 and 1 < j < 4 else 0
             if abs(s - w.L / 2) > .32:
-                b.box("plaster-cream", w, s - .1, s + .1, 0, .16, lowest, th - 3.0, "kb")
-        b.box("concrete-trim", w, -.05, w.L + .05, 0, .12, th - 3.0, th - 2.8, "k")
+                b.box("plaster-cream", w, s - .1, s + .1, 0, .16, lowest, th - 2.1, "kb")
+        b.box("concrete-trim", w, -.05, w.L + .05, 0, .12, th - 2.1, th - 1.95, "k")
     b.prism("concrete-trim", geom.offset(tower, .55), th, th + .3, bottom=True)
     b.prism("plaster-cream", geom.offset(tower, -.6), th + .3, th + .75)
     # Small two-part flat block at the back.
@@ -778,7 +796,7 @@ def mosque(b, p, door, around):
 
 MAKE = {"admin-block": admin_block, "library": library, "library-circulation": library_circulation,
         "auditorium": auditorium, "mosque": mosque}
-EXTRA = {"library": {"paint-screen": "accent"}, "mosque": {"glass-sky": "accent"}, "auditorium": {"concrete-soffit": "trim"},
+EXTRA = {"library": {"paint-screen": "accent"}, "mosque": {"glass-sky": "accent"}, "auditorium": {},
          "admin-block": {}}
 
 

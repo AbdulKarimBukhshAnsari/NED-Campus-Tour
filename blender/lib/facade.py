@@ -14,10 +14,25 @@ def cut(a, c, cuts, least=.05):
     return r
 
 
+def deep_hood(b, w, s0, s1, a, c, out=.8, mat="concrete-trim", t=.07):
+    """Concrete box round one window (a to c high): side plates that are shallow at the foot and deepest at the top, and a sloping top."""
+    P, low = w.p, .16
+    za, z0, z1 = a - .1, c + .12, c + .38
+    for s, e in ((s0, s0 + t), (s1 - t, s1)):
+        q = [(0, za), (low, za), (out, z0), (0, z1)]
+        b.face(mat, *(P(s, *k) for k in q[::-1]))
+        b.face(mat, *(P(e, *k) for k in q))
+        b.face(mat, P(s, low, za), P(e, low, za), P(e, out, z0), P(s, out, z0))
+    b.face(mat, P(s0, out, z0), P(s1, out, z0), P(s1, 0, z1), P(s0, 0, z1))
+    b.face(mat, P(s0 + t, 0, z1 - t * 1.6), P(s1 - t, 0, z1 - t * 1.6), P(s1 - t, out, z0 - t), P(s0 + t, out, z0 - t))
+    b.face(mat, P(s0, out, z0 - t), P(s1, out, z0 - t), P(s1, out, z0), P(s0, out, z0))
+    b.box(mat, w, s0 + t, s1 - t, 0, low, za, a, "klr")
+
+
 def window_wall(b, w, mat, z0, top, floors, at, ww, sill, wh, doors=(), hood="slope", sills=True, trim="concrete-trim",
                 ac=0.0, ajar=.08, grille=(), skip=None, depth=.18, reveal=None, glass="glass-window", hood_out=.6,
                 heads=None, cols=None, fronts=()):
-    """Wall with one window at each s in at on each floor. hood: slope, cheeks, flat, box or None.
+    """Wall with one window at each s in at on each floor. hood: slope, cheeks, deep, flat, box or None.
     grille: kind of grille by floor. skip(s, k) leaves a window out. fronts: more openings, used as they are."""
     ops = [*doors, *fronts]
     for s in at:
@@ -33,11 +48,13 @@ def window_wall(b, w, mat, z0, top, floors, at, ww, sill, wh, doors=(), hood="sl
                 b.hood(w, s0 - .22, s1 + .22, c + .22, hood_out, hood_out * .5, mat=trim)
             elif hood == "cheeks":
                 b.hood(w, s0 - .22, s1 + .22, c + .24, hood_out, hood_out * .5, mat=trim, cheeks=wh * .55)
+            elif hood == "deep":
+                deep_hood(b, w, s0 - .09, s1 + .09, a, c, hood_out, trim)
             elif hood == "flat":
                 parts.shade(b, trim, w, s0 - .2, s1 + .2, c + .16, hood_out, .1)
             elif hood == "box":
                 parts.surround(b, trim, w, s0, s1, a, c, hood_out, .11)
-            if sills and hood != "box":
+            if sills and hood not in ("box", "deep"):
                 b.sill(w, s0, s1, a, trim)
             if b.rng.random() < ac:
                 b.ac(w, s + b.rng.uniform(-.25, .25) * ww, z + max(.1, sill - .8), .45)

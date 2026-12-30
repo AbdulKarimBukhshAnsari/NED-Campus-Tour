@@ -18,7 +18,7 @@
    "mY6aSNUCQWc@00:03",
    "mY6aSNUCQWc@00:12"
   ],
-  "shown": "Very long hollow slab about 6 m up in pale panels with open joints, cross beams and small lamps under the front edge; raised metal letters; wide centre block with the gear outline and two posts above it; on each side a small room with windows round the corners, pale hoods and sills and a flush door, a dark panel above it, a foot opening and an end pier; dark steel grid gates with cream frames; green railings on a low wall; blue entrance board on a white tube frame.",
+  "shown": "Very long hollow slab about 6 m up in grey panels with open joints, cross beams and small lamps under the front edge; raised metal letters; wide centre block with the gear outline and two posts above it; on each side a small room with windows round the corners, pale hoods and sills and a flush door, a dark panel above it, a foot opening and an end pier; dark steel grid gates with cream frames; green railings on a low wall; blue entrance board on a white tube frame.",
   "assumed": "Exact sizes, the length of the railing, the back of the side rooms. The crest is only its gear outline. Barriers and other security equipment are left out on purpose. The left lane's gate is opened wider than a right angle to keep the road clear.",
   "signs": [
    "NED University of Engineering & Technology",
@@ -139,14 +139,15 @@
   "look": "seen",
   "confidence": "confirmed",
   "evidence": [
+   "tzpDhLtVKkI@05:59",
    "tzpDhLtVKkI@06:01",
    "tzpDhLtVKkI@06:10",
    "fB3mJHh6Yk4@02:50",
    "iaAcPn-oGZE@04:04",
    "iaAcPn-oGZE@04:40"
   ],
-  "shown": "White ribbed dome with small openings at its base, four slim stepped minarets, separate square ribbed tower with a flat cap, low arcade with pointed arches, dark steel pergola, blue pyramid skylights in two rows, small two-part block.",
-  "assumed": "Heights, window pattern, number of arches and ribs. The two-part block stands at the back because the footprint has room only there."
+  "shown": "Low white dome with small openings at its base, four thin stepped minarets, crenellated parapet, long solid cream front with narrow pointed arches and a brown door, steel canopy with a row of pale panels, separate square ribbed tower with a flat cap, blue pyramid skylights in two rows, small two-part block.",
+  "assumed": "Heights (proportions by eye), window pattern, number of arches and ribs. The two-part block stands at the back because the footprint has room only there."
  },
  "environment": {
   "look": "assumed",

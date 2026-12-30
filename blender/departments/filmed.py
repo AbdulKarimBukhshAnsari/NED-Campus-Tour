@@ -133,42 +133,80 @@ def chemical(t):
 
 # --- Materials: piers with tall narrow openings on the road side ----------------------------------------------
 def materials(t):
-    b = t.start(t.seen_colours())
-    i = t.front
+    """Two storeys with tall openings between piers on the road side. The centre bay is one floor higher: green-blue windows in
+    three columns, two white folding gates with a window between them, a pale slab on round white columns. At both ends of the
+    front the walls fold round a thick square corner pier with tall green glass on each side of it."""
+    t.levels = 2
+    b = t.start(t.seen_colours(), 8.0)
+    b.colours |= {"glass-green-tall": "#3f6f66", "metal-frame": "#d8d8d0"}
+    i, p, n = t.front, t.poly, len(t.poly)
+    high = 11.4
 
     def front(t, w, j, doors):
-        c, half = max(6, min(w.L - 6, t.doors[i][0])), 4.2
-        ops = [dict(s0=c - 1.6, s1=c + 1.6, z0=PLINTH, z1=3.0, kind="plain", fill="metal-dark", depth=.35)]
-        for k, z in enumerate(t.floors):
-            for x in (-2.9, 0, 2.9):
-                if k or x:
-                    ops.append(glazed(b, w, c + x - 1.15, c + x + 1.15, z + .85, z + 2.5, 3, 2, "glass-window", frame="metal-white"))
+        c, half = max(6, min(w.L - 6, t.doors[i][0])), 4.6
         gap = 2.15 * t.scale
         at = [s for s in parts.bays(w, .9, .9, gap) if abs(s - c) > half + 1.1]
-        ops += [dict(s0=s - .42, s1=s + .42, z0=1.1, z1=t.roof - .5, depth=.4, cols=1, rows=9, reveal="plaster-wall") for s in at]
-        b.wall("plaster-wall", w, 0, t.H, ops)
+        ops = [dict(s0=s - .42, s1=s + .42, z0=1.1, z1=t.roof - .5, depth=.4, cols=1, rows=6, reveal="plaster-wall") for s in at]
+        for x in (-2.7, 2.7):
+            ops.append(dict(s0=c + x - 1.05, s1=c + x + 1.05, z0=PLINTH, z1=3.0, kind="plain", fill="metal-dark", depth=.5))
+        ops.append(glazed(b, w, c - .95, c + .95, PLINTH + .8, 2.9, 2, 3, "glass-green-tall"))
+        b.wall("plaster-wall", w, 0, t.H, [*ops, *(glazed(b, w, c + x - .95, c + x + .95, t.floors[1] + .75, t.floors[1] + 2.75, 2, 3, "glass-green-tall") for x in (-2.9, 0, 2.9))])
+        # The higher bay: a block over the roof with one more row of windows.
+        block = [w.xy(c - half), w.xy(c + half), w.xy(c + half, -7), w.xy(c - half, -7)]
+        for k, f in enumerate(edges(block)):
+            z = t.floors[1] + t.fh
+            b.wall("plaster-wall", f, t.H if k == 0 else t.roof, high,
+                   [glazed(b, f, half + x - .95, half + x + .95, z + .85, z + 2.65, 2, 3, "glass-green-tall") for x in (-2.9, 0, 2.9)] if k == 0 else [])
+        facade.flat_roof(b, "plaster-wall", block, high - .6, high)
+        t.taken.append((w.xy(c, -3.5), 6))
         for s in [at[0] - gap / 2] + [s + gap / 2 for s in at]:
             if .2 < s < w.L - .2 and abs(s - c) > half + .1:
                 b.box("concrete-trim", w, s - .16, s + .16, 0, .42, 0, t.roof + .15, "kb")
         for x in (c - half, c + half - .3):
-            b.box("concrete-trim", w, x, x + .3, 0, .45, 0, t.H + .1, "kb")
-        for z in t.floors[1:]:
+            b.box("concrete-trim", w, x, x + .3, 0, .45, 0, high + .1, "kb")
+        for z in (t.floors[1], t.floors[1] + t.fh):
             b.box("concrete-trim", w, c - half + .3, c + half - .3, 0, .2, z - .15, z + .1, "klr")
-        for k in range(14):  # folding steel grille, one leaf pushed open
-            s = c - 1.6 + 3.2 * k / 14 if k < 9 else c + 1.15 + .09 * (k - 9)
-            b.box("metal-white", w, s - .015, s + .015, -.12, -.09, PLINTH, 3.0, "ktb")
-        for z in (1.0, 1.9, 2.8):
-            b.box("metal-white", w, c - 1.6, c + .4, -.12, -.1, z, z + .03, "klr")
-        out = t.limit_out(w, c, 2.6)
-        b.box("plaster-white", w, c - 3.1, c + 3.1, 0, out, 3.15, 3.7, "k")
-        for x in (-2.8, 2.8):
-            b.box("concrete-trim", w, c + x - .15, c + x + .15, out - .45, out - .15, 0, 3.15, "tb")
-        parts.steps(b, "paving-steps", w, c - 2.6, c + 2.6, out - .5, PLINTH, 3)
+        for x in (-2.7, 2.7):  # white folding gates of diagonal bars, one half open
+            a, e = c + x - 1.05, c + x + (1.05 if x < 0 else .2)
+            b.lattice(w, a, e, PLINTH, 3.0, -.1, .26, "metal-white", .016)
+            for s in (a, (a + e) / 2, e):
+                b.box("metal-white", w, s - .025, s + .025, -.14, -.07, PLINTH, 3.0, "ktb")
+        out = t.limit_out(w, c, 2.8)
+        b.box("plaster-white", w, c - half + .1, c + half - .1, 0, out, 3.2, 3.75, "k")
+        for x in (-4.1, -1.35, 1.35, 4.1):
+            b.cylinder("plaster-round", w.xy(c + x, out - .35), .17, PLINTH, 3.2, 12, top=False)
+        parts.steps(b, "paving-steps", w, c - half + .1, c + half - .1, out, PLINTH, 3, .32)
+        b.slope_rail(w, c + half - .2, out - .1, PLINTH, out + .9, 0)
         facade.drains(b, w, [.4, w.L - .4], t.roof)
 
+    def corner(after):
+        """One of the two short walls that meet at the corner pier; after: the corner is at its start."""
+        def fn(t, w, j, doors):
+            at = (lambda a, c: (a, c)) if after else (lambda a, c: (w.L - c, w.L - a))
+            s0, s1 = at(1.0, min(3.4, w.L - .5))
+            top = t.roof - .1
+            b.wall("plaster-wall", w, 0, t.H, [dict(s0=s0, s1=s1, z0=PLINTH, z1=top, kind="plain", depth=.7, fill="glass-green-tall", reveal="plaster-wall")])
+            g, z = w.out(-.7), t.floors[1]
+            b.box("plaster-wall", g, s0, s1, 0, .12, z - .55, z + .55, "klr")  # solid part between the two rows of glass
+            for k in range(4):
+                s = s0 + (s1 - s0) * k / 3
+                b.box("metal-frame", g, max(s0, s - .03), min(s1, s + .03), 0, .07, PLINTH, top, "ktb")
+            for zz in (2.2, z + 1.7):
+                b.box("metal-frame", g, s0, s1, 0, .06, zz - .03, zz + .03, "klr")
+            b.lattice(g, s0, s1, PLINTH, z - .55, .16, .3, "metal-dark", .012)
+            a, c = at(0, .95)
+            b.box("plaster-wall", w, a, c, 0, .12, 0, t.H + .02, "kb")
+            parts.steps(b, "paving-steps", w, s0, s1, .35, PLINTH, 3, .3)
+        return fn
+
+    walls = {i: front}
+    for v in range(n):  # outward corners between two walls of 4.5 to 6 m, beside the front
+        if v not in (i, (i + 1) % n) and geom.interior_angle(p, v) < 2 and all(4.4 < math.dist(p[k], p[(k + 1) % n]) < 6 for k in ((v - 1) % n, v)) \
+                and min((v - i) % n, (i - v) % n) <= 3:
+            walls |= {(v - 1) % n: corner(False), v: corner(True)}
     shell(t, spec(bay=3.8, ww=2.0, wh=1.5, hood="flat", band=True, porch="slab", gallery=1, vents=16, stairs=2, tanks=("lying", "lying", "box"), roof_ac=5, ac=.18,
-                  walls={i: front}, no_porch=(i,)))
-    return "piers with tall openings round a planted court"
+                  walls=walls, no_porch=(i,)))
+    return "two storeys with a higher centre bay and folded glass corners"
 
 
 # --- Metallurgy: folded corner entrance -----------------------------------------------------------------------

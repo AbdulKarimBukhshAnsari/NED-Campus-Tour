@@ -154,7 +154,10 @@ def bridges(t, wall, mat="roof-flat", trim="concrete-trim"):
     """Upper floors over the gap to the next wing; the ground stays open, so nobody walks into an unmapped wall."""
     b = t.b
     z0 = t.floors[1] - .38
-    for q in t.bridges:
+    for k, q in enumerate(t.bridges):
+        if k in getattr(t, "own_bridge", {}):
+            t.own_bridge[k](t, q)
+            continue
         b.polygon("concrete-soffit", q, z0, up=False)
         b.polygon(mat, q, t.roof)
         e = edges(q)

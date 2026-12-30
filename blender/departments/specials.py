@@ -7,6 +7,7 @@ import parts
 from block import PLINTH, shell
 from builder import Wall, edges
 from facade import cut
+from names import sign
 from specs import spec
 
 
@@ -33,6 +34,58 @@ def edge_plan(t, i):
 
 
 # --- laboratories under barrel vaults ---------------------------------------------------------------
+# The parking street sees three of the vaulted blocks end on: name, and how far the covered walk runs on to the next block.
+STREET = {
+    "mechanical-labs-1": ("MECHANICAL ENGINEERING DEPARTMENT <[WORKSHOPS]>", 11.0),
+    "mechanical-labs-2": ("MECHANICAL ENGINEERING DEPARTMENT <[LABORATORIES]>", 9.8),
+    "electrical-labs": ("ELECTRICAL ENGINEERING DEPARTMENT", 0),
+}
+
+
+def street_front(t, pl, D, text, link):
+    """Tall flat cream wall that hides the vaults: a framed panel with the raised name, a rougher strip under it, and the long
+    plain beam of a covered walk on slim square posts. The walk runs on over the gap to the next block on the left."""
+    b, z0, z1, z2, top, deep = t.b, 2.9, 3.55, 4.45, 6.15, 3.0
+    b.colours |= {"plaster-front": "#d9c89c", "paint-dado": "#8f7f66", "paint-letters": "#5f5638", "plaster-beam": "#d2c096", "wood-door": "#6b4a33"}
+    w = Wall(pl.pt(.05, D), pl.pt(.05, 0))
+    L, P = w.L, w.p
+    r = b.rng
+    # Wall behind the walk: no windows, a darker dado, a brown door near the right end, a map board.
+    s0 = L - 4.6
+    b.wall("plaster-front", w.out(-deep), 0, z0, [dict(s0=s0, s1=s0 + 1.1, z0=.15, z1=2.4, kind="door", fill="wood-door", cols=1, depth=.12)])
+    g = w.out(-deep)
+    for a, c in ((0, s0), (s0 + 1.1, L)):
+        b.box("paint-dado", g, a, c, 0, .02, .15, 1.45, "kb")
+    b.box("metal-frame", g, L * .3, L * .3 + 1.5, .02, .07, 1.2, 2.2, "k")
+    b.box("paint-white", g, L * .3 + .06, L * .3 + 1.44, .07, .075, 1.26, 2.14, "k")
+    # The walk itself, also over the gap.
+    b.box("paving-steps", w, -link, L, -deep, .12, 0, .15, "b")
+    m = round((L + link) / 3.7)
+    for k in range(m + 1):
+        s = -link + .2 + (L + link - .4) * k / m
+        b.box("plaster-beam", w, s - .13, s + .13, -.32, -.06, .15, z0, "tb")
+        if s < -.2:
+            b.box("plaster-beam", w, s - .13, s + .13, -deep + .1, -deep + .36, .15, z0, "tb")
+    b.box("plaster-inside", w, -link, L, -deep, 0, z0 - .02, z0, "tfklr")
+    b.box("plaster-beam", w, -link, L, -.3, .1, z0, z1, "")
+    b.box("roof-old", w, -link, L, -deep, -.3, z1 - .25, z1 - .15, "fbl")
+    if link:
+        b.box("plaster-beam", w, -link, 0, -deep, -deep + .2, z0, z1 - .1, "")
+    # Rough strip over the full width; the panel stands on it, a little shorter at the left end.
+    x0, x1 = 1.9, L
+    b.box("plaster-old", w, 0, L, -.35, .02, z1, z2, "b")
+    b.box("plaster-front", w, x0, x1, -.35, -.04, z2, top, "b")
+    for a, c, e, h in ((x0, x1, top - .16, top), (x0, x1, z2, z2 + .1), (x0, x0 + .16, z2 + .1, top - .16), (x1 - .16, x1, z2 + .1, top - .16)):
+        b.box("plaster-beam", w, a, c, -.04, .04, e, h, "k")
+    b.box("concrete-trim", w, x0 - .04, x1 + .04, -.4, .08, top, top + .07, "")
+    for s, side in ((0, -1), (L, 1)):  # side cheeks of the walk
+        b.box("plaster-front", w, min(s, s - side * .2), max(s, s - side * .2), -deep, -deep + .35, .15, z0, "tb")
+    fit = (x1 - x0) * (.86 if "[" in text else .74)
+    sign(b, "paint-letters", w, text, x0 + (x1 - x0 - fit) * .5, z2 + .52, .6, fit, d=-.04, stroke=.15, sides=t.lod < 2)
+    b.beam("metal-dark", P(L * .55, .02, z1 + .3), P(L * .55, .5, z1 + .45), .03)  # floodlight on a bracket
+    b.box("metal-white", w, L * .55 - .2, L * .55 + .2, .45, .62, z1 + .38, z1 + .62, "")
+
+
 def vault_labs(t):
     """A row of low concrete barrel vaults, each with a curved white end gable; a long flat eave; a covered walk on
     slim square posts at the end that faces the plaza or the parking street."""
@@ -110,6 +163,9 @@ def vault_labs(t):
     b.wall(wall, far, 0, spring + .26, [dict(s0=s - .9, s1=s + .9, z0=1.2, z1=2.6, depth=.2, grille="bars") for s in parts.bays(far, 1, 1, 4.2)]
            if not t.blocked(far, 1, far.L - 1, 1) else [])
     b.box(trim, far, 0, far.L, -.4, .02, spring - .1, spring + .36, "")
+    if t.id in STREET:
+        street_front(t, pl, D, *STREET[t.id])
+        return "barrel vaults behind a flat named front"
     # Covered walk.
     f = Wall(pl.pt(.45, D - .3), pl.pt(.45, .3))
     inner = Wall(pl.pt(walk, D - e), pl.pt(walk, e))
@@ -177,44 +233,68 @@ def cis_labs(t):
     H, z1 = 9.2, 3.75
     roof = H - .7
     f = pl.w
-    door = L / 2
-    b.wall("paint-green", f, z1, H)
-    n = round((L - .5) / .62)
-    for k in range(n + 1):  # tall white fins over the whole upper part
-        s = .25 + (L - .5) * k / n
-        b.box("plaster-white", f, s - .05, s + .05, 0, .5, z1 + .1, H - .25, "kb")
-    b.box("plaster-white", f, 0, L, 0, .55, H - .25, H + .02, "k")
-    b.box("plaster-white", f, -.02, L + .02, 0, .6, z1 - .42, z1 + .1, "k")
-    r = -2.7  # white-framed recess with dark glass, white panels, and a ramp inside it
-    for s0, s1 in ((0, .45), (L - .45, L)):
-        b.box("plaster-white", f, s0, s1, r, .3, 0, z1 - .42, "ktb")
-    b.box("plaster-inside", f, .45, L - .45, r, 0, z1 - .45, z1 - .42, "tfklr")
-    g = Wall(f.xy(.45, r), f.xy(L - .45, r))
-    ops, d0 = [], door - .45
-    ops.append(dict(s0=d0 - 1.5, s1=d0 + 1.5, z0=PLINTH, z1=3.1, kind="door", fill="glass-window", cols=3, depth=.12, reveal="plaster-white"))
-    for a, c in cut(.3, g.L - .3, [(d0 - 1.8, d0 + 1.8)]):
-        k = round((c - a) / 2.6)
-        for j in range(k):
-            x0, x1 = a + (c - a) * j / k + .3, a + (c - a) * (j + 1) / k - .3
-            ops.append(dict(s0=x0, s1=x1, z0=PLINTH + .25, z1=3.1, depth=.12, reveal="plaster-white"))
-    b.wall("plaster-white", g, 0, z1 - .42, ops)
-    b.box("paving-steps", f, 6.6, L - .45, r, -.25, 0, PLINTH, "kbr")
+    # Green wall from pale on the left to dark on the right, white fins in front of it. The first fifth reaches the ground; beside it
+    # a white frame stands forward: slatted dark door, five white panels in dark frames, an open dark double door.
+    shades = ("paint-green-pale", "paint-green", "paint-green-mid", "paint-green-deep")
+    b.colours |= dict(zip(shades, ("#8fb648", "#7ba53a", "#6a9433", "#587f2c")))
+    back_, x0, x1 = f.out(-.45), L * .19, L - .35
+    n = 28
+    at = [.2 + (L - .4) * k / n for k in range(n + 1)]
+    for k in range(n):
+        lo, hi = (0 if k == 0 else at[k]), (L if k == n - 1 else at[k + 1])
+        low = 0 if hi < x0 + .4 else z1 - .3
+        tone = min(3, max(0, round(k / n * 3 + (.5 if k % 5 == 2 else -.3 if k % 7 == 4 else 0))))
+        b.box(shades[tone], back_, lo, hi, -.1, 0, low, H - 1.5, "ktblr")
+        b.box(shades[max(0, tone - 1)], back_, lo, hi, -.1, .1, H - 1.5, H, "klrt")  # paler strip along the top
+    for s in at:
+        low = .3 if s < x0 + .1 else z1 + .1
+        b.box("plaster-white", f, s - .06, s + .06, -.45, .1, low, H + .12, "k")
+    for s in (0, L):
+        b.box("plaster-white", f, s - .001, s + .001, -.45, 0, 0, H, "fktb" + ("r" if s == 0 else "l"))
+    r, out, fl = -1.6, .5, .4
+    b.box("plaster-white", f, x0, x1, r, out, z1 - .25, z1 + .1, "k")
+    for a_, c_ in ((x0, x0 + .3), (x1 - .3, x1)):
+        b.box("plaster-white", f, a_, c_, r, out, 0, z1 - .25, "ktb")
+    b.box("paving-steps", f, x0 + .3, x1 - .3, r, out, 0, fl, "kblr")
+    g, top = f.out(r), z1 - .25
+    d0, d1, e0 = x0 + .3, x0 + 2.0, x1 - 3.0
+    b.box("glass-window", g, d0, x1 - .3, 0, .02, fl, top, "kblrt")
+    for k in range(5):
+        a_, c_ = d1 + (e0 - d1) * k / 5, d1 + (e0 - d1) * (k + 1) / 5
+        b.box("paint-white", g, a_ + .06, c_ - .06, .02, .06, fl + .1, top - .08, "k")
+        b.box("metal-dark", g, a_ - .04, a_ + .04, 0, .1, fl, top, "ktb")
+    b.box("metal-dark", g, e0 - .04, e0 + .04, 0, .1, fl, top, "ktb")
+    for a_, c_ in ((d0, d0 + .08), (d1 - .12, d1 - .04)):
+        b.box("metal-dark", g, a_, c_, .02, .1, fl, top, "ktb")
+    for k in range(9):  # slatted door
+        zz = fl + .1 + k * (top - fl - .2) / 9
+        b.box("metal-dark", g, d0 + .08, d1 - .12, .02, .07, zz, zz + .2, "klr")
+    b.box("concrete-dark", g, e0 + .04, e0 + 1.3, .02, .03, fl, 2.6, "kb")  # standing open
+    b.box("metal-dark", g, e0 + 1.3, x1 - .3, .02, .08, fl, 2.55, "kb")
+    for zz in (.55, 1.25, 1.85):
+        b.box("glass-window", g, e0 + 1.42, x1 - .42, .08, .09, fl + zz, fl + zz + .45, "k")
+    b.box("metal-dark", g, e0, x1 - .3, .02, .1, 2.6, 2.7, "klr")
+    # Two broad treads at the open door, a ramp with a dark rail at the left end, stepped white benches with square holes beside it.
     for k in range(2):
-        b.box("paving-steps", f, door - 2, door + 2, -.25, .1 + .3 * (1 - k), PLINTH * k / 2, PLINTH * (k + 1) / 2 - (.001 if k else 0), "kb")
-    P = f.p  # ramp along the front, rising to the right
-    b.face("paving-steps", P(.6, -.3, .02), P(6.6, -.3, PLINTH), P(6.6, -1.7, PLINTH), P(.6, -1.7, .02))
-    b.face("paving-steps", P(.6, -.3, 0), P(6.6, -.3, 0), P(6.6, -.3, PLINTH), P(.6, -.3, .02))
-    for d in (-.35, -1.65):
-        b.beam("metal-dark", P(.6, d, .95), P(6.6, d, PLINTH + .95), .025)
-        b.beam("metal-dark", P(.6, d, .5), P(6.6, d, PLINTH + .5), .016)
-        for k in range(5):
-            b.box("metal-dark", f, .6 + 1.5 * k - .02, .6 + 1.5 * k + .02, d - .02, d + .02, 0, PLINTH * k / 4 + .95, "tb")
-    b.rail(f, 6.6, door - 2.2, -.3, PLINTH, .95, "metal-dark")
-    b.rail(f, door + 2.2, L - .6, -.3, PLINTH, .95, "metal-dark")
-    for s in (door + 4.2, door + 7.4):  # white benches
-        b.box("plaster-white", f, s - .85, s + .85, -1.5, -1.05, PLINTH + .38, PLINTH + .46, "")
-        for x in (s - .7, s + .6):
-            b.box("plaster-white", f, x, x + .1, -1.45, -1.1, PLINTH, PLINTH + .38, "tb")
+        b.box("paving-steps", f, e0 - .2, x1 - .3, out, out + .7 - .35 * k, fl * k / 2, fl * (k + 1) / 2, "kb")
+    q0, q1 = x0 + .35, x0 + 1.95
+    b.ramp(f, q0, q1, out, 4.6, fl)
+    P = f.p
+    for s in (q0, q1):
+        b.beam("metal-dark", P(s, out, fl + .95), P(s, 4.5, .97), .025)
+        b.beam("metal-dark", P(s, out, fl + .12), P(s, 4.5, .14), .015)
+        for k in range(15):
+            d = out + .05 + (4.4 - out) * k / 14
+            zz = fl * (4.6 - d) / (4.6 - out)
+            b.beam("metal-dark", P(s, d, zz + .02), P(s, d + (.14 if k % 2 else -.0), zz + .94), .012)
+        b.box("paint-orange", f, s - .03, s + .03, 4.47, 4.53, 0, 1.0, "b")
+    for k in range(2):
+        a_, d_, zt = q1 + .15, out + .2 + 1.75 * k, .8 - .3 * k
+        b.box("plaster-white", f, a_, a_ + .45, d_, d_ + 1.7, 0, zt, "b")
+        for j in range(4):
+            for row in range(2 - k):
+                h0, m_ = .15 + .32 * row, d_ + .22 + .4 * j
+                b.box("concrete-dark", f, a_ + .45, a_ + .455, m_, m_ + .24, h0, h0 + .2, "kftb")
     # Pale green side walls with green doors along the lane.
     for k, w in ((0, Wall(cut4, p[5])), (2, Wall(p[0], cut0))):
         ds = [w.L * .3, w.L * .72] if k == 0 else [w.L * .5]
@@ -222,7 +302,9 @@ def cis_labs(t):
         facade.window_wall(b, w, "paint-pale-green", 0, H, [.4, 4.3], parts.bays(w, 1, 1, 3.0), 1.4, 1.1, 1.3, drs, "flat", hood_out=.45, ac=.3,
                            skip=lambda s, k, ds=ds: k == 0 and any(abs(s - x) < 1.5 for x in ds))
         b.box("concrete-dark", w, 0, w.L, 0, .05, 0, .3, "kb")
-        b.downpipe(w, .35 if k else w.L - .35, roof)
+        if k == 0:  # bright green wedge at the corner, wider at the top
+            b.face("paint-green", w.p(w.L - .5, .012, .3), w.p(w.L - .02, .012, .3), w.p(w.L - .02, .012, 3.9), w.p(w.L - 1.1, .012, 3.9))
+        b.downpipe(w, .35 if k else w.L - 1.6, roof)
     w = Wall(cut0, cut4)
     b.wall("plaster-back", w, t.roof, H)
     facade.flat_roof(b, "plaster-back", stem, roof, H, "plaster-white")

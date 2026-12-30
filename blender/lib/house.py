@@ -219,8 +219,8 @@ class House(Builder):
         q = [(r * math.cos(2 * math.pi * k / n), r * math.sin(2 * math.pi * k / n)) for k in range(n)]
         for (d0, h0), (d1, h1) in zip(q, q[1:] + q[:1]):
             self.face(mat, w.p(2 * half, d0, zc + h0), w.p(2 * half, d1, zc + h1), w.p(0, d1, zc + h1), w.p(0, d0, zc + h0))
-        self.face(mat, *(w.p(0, d, zc + h) for d, h in q[::-1]))
-        self.face(mat, *(w.p(2 * half, d, zc + h) for d, h in q))
+        self.face(mat, *(w.p(0, d, zc + h) for d, h in q))
+        self.face(mat, *(w.p(2 * half, d, zc + h) for d, h in q[::-1]))
         self.cylinder(mat, w.xy(half), .2, zc + r - .03, zc + r + .1, 8)
 
     def standing_tank(self, c, z, r=.6, h=1.35, mat="tank-white"):
@@ -316,7 +316,7 @@ class House(Builder):
 
     def flight(self, w, s0, s1, d0, d1, z0, z1, mat="concrete-raw", rail=True, n=None):
         """Straight stair along the wall from (s0, z0) up to (s1, z1), between depths d0 and d1, with a slab below."""
-        n = n or max(3, round(abs(z1 - z0) / .17))
+        n = max(n or 0, 3, round(abs(z1 - z0) / .17) if not n else math.ceil(abs(z1 - z0) / .19))  # no riser over 19 cm
         P = w.p
         run, going = (s1 - s0) / n, 1 if s1 > s0 else -1
         for k in range(n):

@@ -17,6 +17,7 @@ materials.PALETTE.update({
     "paint-sign-blue": ("1F3F73", .6, 0),
     "leaf-lime": ("8C9A3C", 1, 0), "leaf-dark": ("35552B", 1, 0), "roof-bed": ("6E5B45", 1, 0),
     "glass-dark": ("1E2424", .15, .1), "concrete-seam": ("6F6A60", .95, 0), "concrete-booth": ("948D83", .95, 0),
+    "plaster-panel": ("E3E0D4", .8, 0), "roof-sheet-pale": ("CFCDC4", .7, 0),
     "metal-louvre": ("9A978E", .6, .2), "wood-plain": ("B48A58", .7, 0),
 })
 

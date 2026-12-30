@@ -23,8 +23,10 @@ from typical import typical  # noqa: E402
 from vlogs import VLOGS, evidence  # noqa: E402
 from wings import WINGS  # noqa: E402
 from closer import CLOSER  # noqa: E402
+from feedback import FEEDBACK  # noqa: E402
+from labs import LABS  # noqa: E402
 
-SPECIAL |= FILMED | VLOGS | WINGS | CLOSER
+SPECIAL |= FILMED | VLOGS | WINGS | CLOSER | FEEDBACK | LABS
 LOOKS = os.path.join(HERE, "looks.json")
 SEEN_LIMIT, WING_LIMIT, OTHER_LIMIT = 12000, 7000, 4000
 

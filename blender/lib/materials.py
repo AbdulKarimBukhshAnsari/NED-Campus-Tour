@@ -36,6 +36,8 @@ PALETTE = {  # name: (sRGB hex, roughness, metallic)
     "paint-white": ("E4E4DE", .7, 0), "metal-post": ("45525E", .5, .3), "roof-net": ("4D7A55", 1, 0), "roof-sheet-blue": ("2F8FA8", .7, 0),
     "concrete-column": ("8F8C86", .95, 0), "concrete-screen": ("CDBB93", .95, 0), "paint-column": ("A9BCC6", .7, 0), "plaster-side": ("AAB4BB", .9, 0), "plaster-tower": ("CDD8DE", .9, 0), "tile-pink": ("D98A93", .5, 0),
     "paving-pavers": ("B5ACA0", 1, 0), "brick-wall": ("B0563F", .95, 0), "tile-white": ("E3DFD6", .5, 0),
+    "paint-green-pale": ("8FB648", .8, 0), "paint-green-mid": ("6A9433", .8, 0), "paint-green-deep": ("587F2C", .8, 0),
+    "paint-kerb": ("C9A84A", .9, 0), "plaster-porch": ("D9C2A0", .9, 0), "plaster-front": ("D9C89C", .9, 0), "plaster-old": ("CDBD98", .95, 0), "paint-dado": ("8F7F66", .9, 0), "paint-letters": ("3F3B33", .7, 0),
 }
 
 

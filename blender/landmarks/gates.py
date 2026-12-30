@@ -24,8 +24,8 @@ POST = .55
 ROOM, STRIP, FOOT, END, RAIL = 2.9, .6, 1.7, .85, 20.6  # main gate, from a lane outward: strip, room, strip, foot opening, end pier; then a railing on the right
 SIDE = 3.4  # half the clear width of a lane
 BEAM = "NED University <of> Engineering <&> Technology"
-COLOURS = {"concrete-gate": "#c6bda9", "plaster-post": "#cfc6b0", "concrete-panel": "#8f8a80", "concrete-booth": "#a39c90", "metal-letter": "#8b9092",
-           "metal-crest": "#737c84", "glass-green-tall": "#23493f", "concrete-seam": "#8a8375"}
+COLOURS = {"concrete-gate": "#8f8a81", "plaster-post": "#b5ac9a", "concrete-panel": "#747068", "concrete-booth": "#7b7770", "metal-letter": "#cfd1ce", "metal-letter-gold": "#96602a",
+           "metal-crest": "#737c84", "glass-green-tall": "#23493f", "concrete-seam": "#5d5a54"}
 
 
 def unit(a, b):
@@ -237,10 +237,10 @@ def main_gate(b, plan):
     side_pier(b, w, r0, 1, z0, d0, d1)
     # Centre pier: wide block with a hollow top, crest on its front; two posts with a recessed web up to the slab.
     h, half = 3.35, .95
-    clad(b, w, centre - half, centre + half, -1.9, 1.95, 0, h, "plaster-post", (.95, 1.9), (centre - .32, centre + .32), (.33, .66))
+    clad(b, w, centre - half, centre + half, -1.9, 1.95, 0, h, "concrete-gate", (.95, 1.9), (centre - .32, centre + .32), (.33, .66))
     b.box("concrete-dark", w, centre - half + .16, centre + half - .16, -1.7, 1.75, h, h + .012, "fklrb")
     for q in ((centre - half, centre + half, 1.79, 1.95), (centre - half, centre + half, -1.9, -1.74), (centre - half, centre - half + .16, -1.74, 1.79), (centre + half - .16, centre + half, -1.74, 1.79)):
-        b.box("plaster-post", w, *q, h, h + .14, "b")
+        b.box("concrete-gate", w, *q, h, h + .14, "b")
     for s in (-1, 1):
         a, c = sorted((centre + s * .28, centre + s * .82))
         clad(b, w, a, c, -.7, .7, h, z0 + .02, "concrete-gate", (4.7,))
@@ -394,8 +394,14 @@ def visitor_gate(b, plan):
     b.face("tile-slate", P(0, -.27, 0), P(-.5, -.27, 0), P(0, -.27, h))
     b.face("tile-slate-dark", P(-.5, -.27, 0), P(-.5, 0, 0), P(0, 0, h), P(0, -.27, h))
     f = Wall(w.xy(*road(0)), w.xy(*road(end)))
-    for text, z, big, wide in (("NED UNIVERSITY", 1.34, .27, 2.5), ("OF", 1.0, .23, .36), ("ENGINEERING & TECHNOLOGY", .63, .25, 4.4), ("KARACHI", .28, .24, 1.25)):
-        letters(b, "metal-letter-gold", f, text, 7.4 - wide / 2, z, big * .86, .012, .04, fit=wide, gap=.24, space=.6)
+    for text, z, wide in (("NED UNIVERSITY", 1.42, 2.65), ("OF", 1.03, .4), ("ENGINEERING & TECHNOLOGY", .63, 4.75), ("KARACHI", .25, 1.35)):
+        x = 7.4 - wide / 2 - .1  # pale cement smears round the letters: they make the words readable from the road
+        while x < 7.4 + wide / 2:
+            run = b.rng.uniform(.35, .8)
+            e = min(x + run, 7.4 + wide / 2 + .1)
+            b.box("tile-slate-pale", f, x, e, 0, .02, z - b.rng.uniform(.02, .08), z + .31 + b.rng.uniform(.02, .07), "k")
+            x = e
+        letters(b, "metal-letter-gold", f, text, 7.4 - wide / 2, z, .31, .02, .06, fit=wide, gap=.2, space=.6, stroke=.17)
     gear(b, f, end - 2.6, 1.3, .62, .012)
     # Lawn strip with a painted kerb in front of the wall on the road side.
     lawn = [road(.6), road(1.2, 3.4), road(end, 3.4), road(end)]
