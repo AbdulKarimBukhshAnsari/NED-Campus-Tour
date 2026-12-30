@@ -257,7 +257,8 @@ function makeFacade(moving: boolean) {
 /**
  * Ground, roads and paths, with a shader for each kind. `below` is the number of layers above this one: all layers are at
  * the same height, so lower ones are pushed back a little in the depth buffer and only what is visible gets shaded.
- * `lane` holds metres along the road, metres from its middle, half its width, and how visible its paint is. */
+ * `lane` holds metres along the road, metres from its middle, half its width, and how visible its paint is: 0 to 1 for white
+ * dashes in the middle, 2 for the double yellow line of the north-west lane. */
 export function makeGround(kind: Kind, below: number) {
   const m = new MeshStandardNodeMaterial({ polygonOffset: below > 0, polygonOffsetFactor: below, polygonOffsetUnits: below * 24 });
   const paint = attribute<'vec4'>('color', 'vec4'), lane = attribute<'vec4'>('lane', 'vec4');
@@ -325,10 +326,12 @@ export function makeGround(kind: Kind, below: number) {
       const sand = smoothstep(tongue, tongue.mul(0.2), edge.add(grain.g.sub(0.5).mul(0.35))).mul(isRoad);
       a.assign(mix(a, DUST.mul(speck.mul(0.5).add(1)), sand.mul(0.8)));
       // Paint, half worn away by tyres.
-      const worn = smoothstep(0.68, 0.4, grain.g.mul(0.55).add(blotch.r.mul(0.55)).add(track.mul(0.1)).add(age.mul(0.14))).mul(lane.w).mul(sand.oneMinus()).mul(smoothstep(0, soften, box).mul(repair).add(repair.oneMinus()));
+      const marked = min(lane.w, 1), twin = step(1.5, lane.w);
+      const worn = smoothstep(0.68, 0.4, grain.g.mul(0.55).add(blotch.r.mul(0.55)).add(track.mul(0.1)).add(age.mul(0.14))).mul(marked).mul(sand.oneMinus()).mul(smoothstep(0, soften, box).mul(repair).add(repair.oneMinus()));
       const dash = smoothstep(0, 0.06, fract(along.div(7.5)).mul(7.5)).mul(smoothstep(3.06, 3, fract(along.div(7.5)).mul(7.5)));
-      a.assign(mix(a, vec3(0.58, 0.56, 0.5), rim(across.abs(), 0.065).mul(dash).mul(worn).mul(0.85).mul(step(2.9, half))));
-      a.assign(mix(a, vec3(0.5, 0.39, 0.17), rim(edge.sub(0.5).abs(), 0.06).mul(smoothstep(0.86, 0.5, grain.g.mul(0.55).add(blotch.r.mul(0.55)))).mul(lane.w).mul(sand.mul(-0.4).add(1)).mul(0.9).mul(step(2.9, half))));
+      a.assign(mix(a, vec3(0.58, 0.56, 0.5), rim(across.abs(), 0.065).mul(dash).mul(worn).mul(0.85).mul(step(2.9, half)).mul(twin.oneMinus())));
+      a.assign(mix(a, vec3(0.52, 0.36, 0.08), rim(across.abs().sub(0.13).abs(), 0.055).mul(worn).mul(0.9).mul(twin)));
+      a.assign(mix(a, vec3(0.5, 0.39, 0.17), rim(edge.sub(0.5).abs(), 0.06).mul(smoothstep(0.86, 0.5, grain.g.mul(0.55).add(blotch.r.mul(0.55)))).mul(marked).mul(sand.mul(-0.4).add(1)).mul(0.9).mul(step(2.9, half)).mul(twin.oneMinus())));
       c.assign(a);
     }
 

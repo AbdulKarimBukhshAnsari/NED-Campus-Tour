@@ -265,7 +265,19 @@ export class Life {
 
   /** Trees, lamps and benches come with a model, which must still have all its copies. From then on they are solid, and people sit on the benches. */
   learn(root: Object3D) {
-    const m = new Matrix4(), at = new Vector3(), ahead = new Vector3(), benches: Spot[] = [], random = dice(5), solid = trunks.map(t => round(t.x, t.y, t.r));
+    const benches: Spot[] = [], solid = [...trunks.map(t => round(t.x, t.y, t.r)), ...this.scenery(root, benches)];
+    this.props.put('campus', solid);
+    this.park();
+    this.findSpots();
+    this.spots.push(...benches.filter(b => this.clearance(b.x, b.y, 1) > 0.3));
+    for (const s of this.seats) s.spot = null;
+    this.settle = true;
+    this.since = this.tick;
+  }
+
+  /** What is solid in a file of scenery. Footpaths and steps in it can be walked on from then on; places to sit are added to `benches`. */
+  scenery(root: Object3D, benches: Spot[] = []): Shape[] {
+    const m = new Matrix4(), at = new Vector3(), ahead = new Vector3(), random = dice(5), solid: Shape[] = [];
     root.updateMatrixWorld(true);
     root.traverse(o => {
       if (!(o instanceof InstancedMesh)) return;
@@ -294,13 +306,7 @@ export class Life {
         for (const s of both ? [-0.4, 0.4] : [random() - 0.5]) benches.push({ x: at.x + Math.cos(heading) * s, y: -at.z - Math.sin(heading) * s, heading: heading - s * 0.4, sit: 1, seed: random() * 40 });
       }
     });
-    this.props.put('campus', solid);
-    this.park();
-    this.findSpots();
-    this.spots.push(...benches.filter(b => this.clearance(b.x, b.y, 1) > 0.3));
-    for (const s of this.seats) s.spot = null;
-    this.settle = true;
-    this.since = this.tick;
+    return solid;
   }
 
   // ---- Movement ------------------------------------------------------------------------------------------------------

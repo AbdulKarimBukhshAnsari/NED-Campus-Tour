@@ -61,14 +61,20 @@ export function campus(only?: string[]): Props {
   }
   props.outlines = new Solids(prisms.filter(p => !known.has(p.id)), layout.boundary);
   if (only && !only.includes('environment')) return props;
+  const scenery = (name: string) => {
+    const solid: Shape[] = [];
+    for (const m of read(name)) {
+      if (m.copies.length === 1 && /^(boundary|wires$|cricket|lane-)/.test(m.name)) continue;
+      const open = detailed(m.name, m.points);
+      if (open || /^flat-/.test(m.name)) { const all = placed(m), up = props.floors.add(m.name, all); if (open) solid.push(...up, ...basin(m.name, all)); }
+      if (!open) { const s = shapesOf(m.name, m.points); for (const c of m.copies) solid.push(...s(c.elements)); }
+    }
+    return solid;
+  };
   const trunks = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../blender/environment/trunks.json'), 'utf8')) as { x: number; y: number; r: number }[], solid: Shape[] = trunks.map(t => round(t.x, t.y, t.r));
-  for (const m of read('environment')) {
-    if (m.copies.length === 1 && /^(boundary|wires$|cricket)/.test(m.name)) continue;
-    const open = detailed(m.name, m.points);
-    if (open || /^flat-/.test(m.name)) { const all = placed(m), up = props.floors.add(m.name, all); if (open) solid.push(...up, ...basin(m.name, all)); }
-    if (!open) { const s = shapesOf(m.name, m.points); for (const c of m.copies) solid.push(...s(c.elements)); }
-  }
+  solid.push(...scenery('environment'));
   props.put('campus', solid);
+  if (existsSync(resolve(DIR, 'north-west-lane.glb'))) props.put('north-west-lane', scenery('north-west-lane'));
   return props;
 }
 export const ready = MeshoptDecoder.ready;

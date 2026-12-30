@@ -38,6 +38,8 @@ const APRON: { road: string; outline: Vec2[] } = {
 };
 /** The walk to the Civil entrance: pale concrete without kerbs, on the first part of a road that is asphalt further on. */
 const FOOTWALK: { road: string; half: number; line: Vec2[] } = { road: 'osm-272741267', half: 2.8, line: [[-96.3, -164.7], [-133.3, -187.1], [-160, -202.3]] };
+/** The walled lane to the north-west gate. Its kerb and footpath come with north-west-lane.glb. */
+const LANE = 'osm-182032352-lane';
 /** The roads as they are drawn: without the pieces that are concrete. Collisions, routes and the map keep them all. */
 const asphalt = (roads: Road[]): Road[] => roads.filter(r => r.id !== APRON.road).map(r => {
   if (r.id !== FOOTWALK.road) return r;
@@ -233,7 +235,7 @@ function buildGround({ boundary, areas, roads, buildings, gates }: Layout, yards
   // Ways of one kind cross each other. A tenth of a millimetre between them keeps the crossing from flickering.
   const lift = (i: number) => (i % 25) * 0.0001, height = (below: number) => (below < 4 ? below * -0.003 : -0.007 - below * 0.001);
   // Lane paint stops before junctions.
-  for (const [i, r] of streets.entries()) on(0, KIND.asphalt).strip(r.points, r.width, lift(i), '#5c5c5b', (x, y) => Math.min(1, Math.max(0, (near(x, y, 8, r) - 2) / 4)));
+  for (const [i, r] of streets.entries()) on(0, KIND.asphalt).strip(r.points, r.width, lift(i), '#5c5c5b', r.id === LANE ? () => 2 : (x, y) => Math.min(1, Math.max(0, (near(x, y, 8, r) - 2) / 4)));
   for (const [i, r] of paths.entries()) on(2, KIND.path).strip(r.points, Math.max(1.5, r.width), height(2) + lift(i), '#9f978a');
   for (const [i, r] of streets.entries()) on(3, KIND.soil).strip(r.points, r.width + 1.9, height(3) + lift(i), '#8d7d62');
   for (const j of JUNCTIONS.filter(j => near(j.x, j.y, 9) < 9)) {
@@ -294,7 +296,7 @@ function buildKerbs({ roads, areas, buildings, gates }: Layout): BufferGeometry 
     });
   }
   for (const r of drawn) {
-    if (r.kind === 'path' || r.width < 3.9) continue;
+    if (r.kind === 'path' || r.width < 3.9 || r.id === LANE) continue;
     let count = 0;
     r.points.slice(1).forEach(([bx, by], i) => {
       const [ax, ay] = r.points[i], length = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.round(length)), step = length / n;

@@ -38,9 +38,11 @@ export function closestEdge(p: Vec2[], x: number, y: number) {
  * A few metres of public ground before a gate, so that its outer face can be seen. `walk` takes the place of the campus
  * outline between its two ends, from one side of the gate to the other, counter-clockwise: round the pier, along the
  * outside of the wall, along an invisible stop at the edge of the public road, and back. `sight` is the same for the
- * camera, which needs more room behind a visitor who looks at the gate. `floor` is the forecourt in world.ts.
+ * camera, which needs more room behind a visitor who looks at the gate. `floor` is the forecourt in world.ts. The north-west
+ * gate is at the end of a long walled lane, which is then part of `walk`; `mouth` is where the lane meets the outline. Its
+ * numbers come from blender/environment/lane.py.
  */
-export const PORCHES: { gate: string; at: Vec2; walk: Vec2[]; sight: Vec2[]; floor: Vec2[] }[] = [
+export const PORCHES: { gate: string; at: Vec2; mouth?: Vec2; walk: Vec2[]; sight: Vec2[]; floor: Vec2[] }[] = [
   {
     gate: 'gate-main', at: [222.54, -303.44],
     walk: [[213.6, -307.4], [214.4, -308.9], [213, -308.6], [207.5, -311.5], [207.5, -326.4], [232, -313.4], [250, -303.8], [250, -292.4], [242.5, -295.6], [241.6, -297.2], [240.7, -295.55]],
@@ -53,6 +55,12 @@ export const PORCHES: { gate: string; at: Vec2; walk: Vec2[]; sight: Vec2[]; flo
     sight: [[-13.5, -383.1], [-4.7, -399.2], [-7, -401.1], [-9.2, -404.2], [-12.3, -407.4], [-16.6, -411], [-28, -421], [-20, -436], [8, -444], [34, -437], [56, -424], [56, -392.8], [39.2, -402.1], [17.2, -413.7], [16, -413], [3.2, -394.7], [4.2, -393.7], [17.9, -412.3]],
     floor: [[-4.5, -399.4], [-7, -401], [-9.2, -404], [-14.8, -410], [-13, -418], [-2, -428], [4, -437], [22, -428], [40, -418.5], [41, -404.4], [19.7, -415.3], [16.6, -413.2], [3.4, -394.6]],
   },
+  {
+    gate: 'gate-ku', at: [-727.32, 132.4], mouth: [-343.08, 287.55],
+    walk: [[-325.6, 296.4], [-344.3, 292.1], [-355.8, 289], [-375.9, 281.9], [-431.3, 258], [-507.3, 226.5], [-729.1, 136.8], [-729.5, 136.6], [-732.4, 136.4], [-735.3, 136.6], [-738.2, 138.3], [-740.4, 141.6], [-744.4, 151.4], [-748.8, 149.6], [-730.8, 105.1], [-726.4, 106.9], [-730.4, 116.7], [-731, 120.5], [-730.1, 123.8], [-728.2, 126], [-725.8, 127.4], [-725.4, 127.6], [-503.6, 217.3], [-427.4, 248.9], [-372.3, 272.7], [-352.9, 279.6], [-341.7, 282.5], [-341.6, 282], [-352.7, 279.1], [-372.1, 272.2], [-373.2, 271.7]],
+    sight: [[-325.6, 296.4], [-344.3, 292.1], [-355.8, 289], [-375.9, 281.9], [-431.3, 258], [-507.3, 226.5], [-729.1, 136.8], [-729.5, 136.6], [-732.4, 136.4], [-735.3, 136.6], [-738.2, 138.3], [-740.4, 141.6], [-746.3, 156], [-757.7, 151.4], [-735.9, 97.6], [-724.5, 102.3], [-730.4, 116.7], [-731, 120.5], [-730.1, 123.8], [-728.2, 126], [-725.8, 127.4], [-725.4, 127.6], [-503.6, 217.3], [-427.4, 248.9], [-372.3, 272.7], [-352.9, 279.6], [-341.7, 282.5], [-341.6, 282], [-352.7, 279.1], [-372.1, 272.2], [-373.2, 271.7]],
+    floor: [[-728.7, 137.4], [-729.7, 137], [-732.4, 136.4], [-735.3, 136.6], [-738.2, 138.3], [-740.4, 141.6], [-746.6, 156.9], [-754.3, 153.8], [-731.8, 98.2], [-724.1, 101.3], [-730.4, 116.7], [-731, 120.5], [-730.1, 123.8], [-728.2, 126], [-725.8, 127.4], [-724.8, 127.8]],
+  },
 ];
 /** The campus outline with the ground before the gates. A gate that is not where it is expected stays closed. */
 function opened(boundary: Vec2[], which: 'walk' | 'sight'): Vec2[] {
@@ -60,7 +68,7 @@ function opened(boundary: Vec2[], which: 'walk' | 'sight'): Vec2[] {
     const way = porch[which], n = boundary.length;
     if (n < 3) return boundary;
     const a = closestEdge(boundary, ...way[0]), b = closestEdge(boundary, ...way.at(-1)!);
-    if (a.distance > 1.2 || b.distance > 1.2 || closestEdge(boundary, ...porch.at).distance > 1.2) continue;
+    if (a.distance > 1.2 || b.distance > 1.2 || closestEdge(boundary, ...(porch.mouth ?? porch.at)).distance > 1.2) continue;
     const kept: Vec2[] = [];
     for (let k = (b.edge + 1) % n; ; k = (k + 1) % n) { kept.push(boundary[k]); if (k === a.edge) break; }
     boundary = [...kept, ...way];

@@ -150,11 +150,13 @@ test('one can step out of a gate and back, but no further, and not round the wal
   test.skip(!gates.length, 'the fixture campus has no such gates');
   let seed = 9;
   const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  for (const { gate, at } of gates) {
+  // The north-west lane is looked at from both ends. It leaves the campus at a flat angle, so its mouth is long.
+  const ends = gates.flatMap(({ gate, at, mouth }) => (mouth ? [{ gate, at, far: 58, mouth: 0 }, { gate: `${gate}, mouth`, at: mouth, far: 58, mouth: 48 }] : [{ gate, at, far: 45, mouth: 24 }]));
+  for (const { gate, at, far, mouth } of ends) {
     // From each spot outside, straight back to the gate line without help from a route.
     const out = Array.from({ length: 4000 }, (_, i): [number, number] => [at[0] + ((i % 80) - 40), at[1] + (Math.floor(i / 80) - 40)]).filter(([x, y]) => inside(solids.ground, x, y) && !inside(layout.boundary, x, y) && closestEdge(layout.boundary, x, y).distance > 1);
     expect(out.length, gate).toBeGreaterThan(150);
-    expect(Math.max(...out.map(([x, y]) => Math.hypot(x - at[0], y - at[1])))).toBeLessThan(45);
+    expect(Math.max(...out.map(([x, y]) => Math.hypot(x - at[0], y - at[1])))).toBeLessThan(far);
     const wrong: string[] = [];
     for (let k = 0; k < 400; k++) {
       let [x, y] = out[Math.floor(random() * out.length)], a = random() * 7;
@@ -163,7 +165,7 @@ test('one can step out of a gate and back, but no further, and not round the wal
         const [u, v] = solids.move(x, y, Math.sin(a) * 0.9, Math.cos(a) * 0.9, 0.4);
         if (Math.hypot(u - x, v - y) > 1.6) wrong.push(`thrown from ${x}, ${y}`);
         // The only way between inside and outside is through the gate.
-        if (inside(layout.boundary, u, v) !== inside(layout.boundary, x, y) && Math.hypot(u - at[0], v - at[1]) > 24) wrong.push(`crossed at ${u}, ${v}`);
+        if (inside(layout.boundary, u, v) !== inside(layout.boundary, x, y) && Math.hypot(u - at[0], v - at[1]) > mouth) wrong.push(`crossed at ${u}, ${v}`);
         if (!inside(solids.ground, u, v)) wrong.push(`got out at ${u}, ${v}`);
         [x, y] = [u, v];
       }

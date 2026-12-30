@@ -243,10 +243,11 @@ export async function startEngine(container: HTMLElement, store: Store, data: Ca
       modelsLeft--;
     };
     const near = [...waiting].sort(([, a], [, b]) => Math.hypot(a.x - player.x, a.y - player.y) - Math.hypot(b.x - player.x, b.y - player.y));
-    const extra = ['environment', 'civil-walk', 'environment-far', 'bike'].filter(m => has.has(m));
+    const extra = ['environment', 'civil-walk', 'environment-far', 'north-west-lane', 'bike'].filter(m => has.has(m));
     modelsLeft = near.length + extra.length;
     for (const name of extra) await swap(name, model => {
       if (name === 'environment') life.learn(model);
+      if (name === 'north-west-lane') { props.put(name, life.scenery(model)); plants.add(model); night.add(model); scene.add(model); return; }
       if (name.startsWith('environment')) plants.add(model);
       if (name === 'environment-far') { scene.add(model); return; }
       if (name === 'civil-walk') { scene.add(model); settle(name, model); return; }
