@@ -17,13 +17,13 @@
 - A visitor between a person and a bench no longer gets held (`web/tests/steps.spec.ts`), and collision checks cost less
 - Riding: quicker start, kerbs and people cost little speed; the picture gets lighter within about a second when frames are slow (`quality.ts`)
 - Main avenue: no corner shading and slightly less sharp there only (`web/src/engine/avenue.ts`). That pass cost a fifth of each frame; lighter trees and simpler shadows gained nothing
+- North-west lane: 414 m between two walls to the gate on Abul Hasan Isphahani Road, which can be ridden out of (`blender/environment/lane.py`)
 - All 78 tests, the layout check and the placement check passed on 30 December
 ## Next
 1. Main avenue: 53 to 56 FPS at 1440 x 790 on a double-density screen in Low Power Mode, with a few late frames. Measure again on mains power
-2. Build the walled lane to the Abul Hasan Isphahani Road gate (414 m, see `research/locations.md`) and move the gate model to its end
-3. More video research: NED LAB, the wording on the blue lab signs, which old hostel was J1, J2, J3 and J4
-4. Polymer entrance: a tight fit by bike
-5. Low cream building near (182, -258) if its size can be seen
+2. More video research: NED LAB, the wording on the blue lab signs, which old hostel was J1, J2, J3 and J4
+3. Polymer entrance: a tight fit by bike
+4. Low cream building near (182, -258) if its size can be seen
 ## Direction from the owner
 - Photorealistic, true to the real NED, including small details. Not cartoon-like.
 - YouTube only through Claude in Chrome, only to watch, always muted.

@@ -62,7 +62,7 @@ First letter is the use: C classroom, L laboratory, O faculty office, W washroom
 
 ## North-west gate
 
-Found on 30 December, likely. OpenStreetMap way 182032352 runs on from our point `gate-ku` as one lane and passes a gate, node 1923767984, about 414 m farther at (-727, 132), beside Abul Hasan Isphahani Road. 6LDZPm5lzkk shows the same order: Chemical (01:40), a straight lane between two white walls with wire on top, a double yellow line and striped kerbs (02:00 to 02:46), then the gate with a flat beam and bar leaves (02:50 to 02:57). So `gate-ku` is the campus end of the lane, not the gate itself.
+Found on 30 December, likely. OpenStreetMap way 182032352 runs on from our point `gate-ku` as one lane and passes a gate, node 1923767984, about 414 m farther at (-727, 132), beside Abul Hasan Isphahani Road. 6LDZPm5lzkk shows the same order: Chemical (01:40), a straight lane between two white walls with wire on top, a double yellow line and striped kerbs (02:00 to 02:46), then the gate with a flat beam and bar leaves (02:50 to 02:57). The app now has the lane as `osm-182032352-lane` and `gate-ku` at its far end. Seen in the video: the order of things, the two walls with wire on top, the footpath and striped kerb on the left on the way out, the double yellow line, lamps and trees on the right, the painted hump, the brown door and the gate. Estimated: all widths and heights, the number and places of trees and lamps, and the curve of the walls outside the gate.
 
 ## Still open
 

@@ -22,10 +22,10 @@ Numbers come from `data/layout.json`, `data/places.json` and `research/looks.jso
 ## Scenery
 - Roads, lawns and sports areas are from open data. Walkways between buildings are routed through open ground.
 - Trees, benches, bins, poles, parked cars and litter are typical, not surveyed. Lawns are greener than in some videos, by choice.
-- The south and Karachi University gates have not been seen in any video. Both models are plain guesses.
+- North-west gate: OpenStreetMap places it on Abul Hasan Isphahani Road, 414 m beyond the campus outline, at the end of a walled lane. The lane and the gate follow two vlogs; widths, heights, trees and lamps are estimates.
 
 ## Photos that would help most
-1. South gate and Karachi University side gate
+1. South gate, and the north-west gate on Abul Hasan Isphahani Road, each from inside and outside
 2. Main Auditorium from two sides, for its true outline
 3. Any sign for Software, English, Physics, Chemistry, Mathematics, and Economics and Management
 4. Any old J1, J2, J3 or J4 sign on the former hostels, with something nearby in view
