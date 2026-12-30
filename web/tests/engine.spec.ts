@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import type { EngineStats } from '../src/engine';
-import { inside, Solids } from '../src/engine/solids';
+import { closestEdge, inside, PORCHES, Solids } from '../src/engine/solids';
 import { buildGraph, distanceToRoute, nearestNode, routeLength, shortestPath } from '../src/graph';
 import { createStore, mainGate, type Store, type TourState } from '../src/state';
 import type { Vec2 } from '../src/types';
@@ -140,8 +140,35 @@ test('collisions keep a circle outside every building and inside the campus', ()
       a += random() - 0.5;
       [x, y] = solids.move(x, y, Math.sin(a) * 0.9, Math.cos(a) * 0.9, 0.4);
       for (const o of layout.buildings) if (inside(o.footprint, x, y)) throw new Error(`Inside ${o.id} at ${x}, ${y}`);
-      if (layout.boundary.length > 2) expect(inside(layout.boundary, x, y)).toBe(true);
+      if (layout.boundary.length > 2 && !inside(solids.ground, x, y)) throw new Error(`Left the campus at ${x}, ${y}`);
     }
+  }
+});
+
+test('one can step out of a gate and back, but no further, and not round the wall', () => {
+  const gates = PORCHES.filter(p => layout.gates.some(g => g.id === p.gate));
+  test.skip(!gates.length, 'the fixture campus has no such gates');
+  let seed = 9;
+  const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (const { gate, at } of gates) {
+    // From each spot outside, straight back to the gate line without help from a route.
+    const out = Array.from({ length: 4000 }, (_, i): [number, number] => [at[0] + ((i % 80) - 40), at[1] + (Math.floor(i / 80) - 40)]).filter(([x, y]) => inside(solids.ground, x, y) && !inside(layout.boundary, x, y) && closestEdge(layout.boundary, x, y).distance > 1);
+    expect(out.length, gate).toBeGreaterThan(150);
+    expect(Math.max(...out.map(([x, y]) => Math.hypot(x - at[0], y - at[1])))).toBeLessThan(45);
+    const wrong: string[] = [];
+    for (let k = 0; k < 400; k++) {
+      let [x, y] = out[Math.floor(random() * out.length)], a = random() * 7;
+      for (let i = 0; i < 60; i++) {
+        a += random() - 0.5;
+        const [u, v] = solids.move(x, y, Math.sin(a) * 0.9, Math.cos(a) * 0.9, 0.4);
+        if (Math.hypot(u - x, v - y) > 1.6) wrong.push(`thrown from ${x}, ${y}`);
+        // The only way between inside and outside is through the gate.
+        if (inside(layout.boundary, u, v) !== inside(layout.boundary, x, y) && Math.hypot(u - at[0], v - at[1]) > 24) wrong.push(`crossed at ${u}, ${v}`);
+        if (!inside(solids.ground, u, v)) wrong.push(`got out at ${u}, ${v}`);
+        [x, y] = [u, v];
+      }
+    }
+    expect(wrong, gate).toEqual([]);
   }
 });
 
@@ -197,7 +224,8 @@ test('M8: a building stops the player on foot and on the bike', async ({ page })
     const trail = await page.evaluate(() => (window as unknown as { trail: Vec2[] }).trail);
     expect((await state(page)).mode).toBe(mode);
     expect(trail.length).toBeGreaterThan(20);
-    expect(trail.filter(([x, y]) => layout.buildings.some(b => inside(b.footprint, x, y)))).toEqual([]);
+    // The faces of the model are solid, not the outline: one may get onto a porch or into a corridor, but not into the rooms.
+    expect(trail.filter(([x, y]) => layout.buildings.some(b => inside(b.footprint, x, y) && closestEdge(b.footprint, x, y).distance > 3.2))).toEqual([]);
     const end = (await state(page)).player;
     expect(far(end, spot)).toBeGreaterThan(3.5);
     await shot(page, `wall-${mode}`);

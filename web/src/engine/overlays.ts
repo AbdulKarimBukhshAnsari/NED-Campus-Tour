@@ -103,8 +103,9 @@ interface Sign { id: string; name: string; anchors: Anchor[]; sprite?: Sprite; a
 const NEAR = 75, SHOWN = 6, KEPT = 20;
 
 /** Names on the buildings around the player. Each sits on the wall that faces the player. */
-/** Gates whose models carry their name in real letters. */
-const LETTERED = new Set(['gate-main', 'gate-south', 'gate-ku']);
+/** Gates and buildings whose models carry their name in real letters. */
+const LETTERED = new Set(['gate-main', 'gate-south', 'gate-ku', 'mechanical-labs-1', 'mechanical-labs-2', 'electrical-labs', 'environmental-1', 'chemical', 'petroleum-3', 'textile',
+  'csit', 'urban', 'food-centre', 'girls-common-room-1', 'girls-common-room-2', 'civil-classrooms']);
 
 export class Signs {
   readonly group = new Group();
@@ -112,7 +113,7 @@ export class Signs {
   private tick = 0;
 
   constructor(layout: Layout, private solids: Solids) {
-    this.signs = layout.buildings.filter(b => b.footprint.length > 2 && !/name not confirmed/i.test(b.name)).map(b => {
+    this.signs = layout.buildings.filter(b => b.footprint.length > 2 && !LETTERED.has(b.id) && !/name not confirmed/i.test(b.name)).map(b => {
       const p = counterClockwise(b.footprint), z = Math.min(4.3, Math.max(3.4, b.height * 0.8));
       const at = (e: { x: number; y: number; nx: number; ny: number }): Anchor => ({ x: e.x + e.nx * 0.9, y: e.y + e.ny * 0.9, z, nx: e.nx, ny: e.ny });
       const walls = p.flatMap(([ax, ay], i) => {

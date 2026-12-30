@@ -3,12 +3,12 @@ import {
   MeshStandardNodeMaterial, type Node, RedFormat, ShapeUtils, Vector2,
 } from 'three/webgpu';
 import {
-  attribute, cameraViewMatrix, cos, float, floor, Fn, normalize, positionGeometry, sin, smoothstep, texture, time, uniform, varying, vec3, vec4,
+  attribute, cameraViewMatrix, cos, float, floor, Fn, fract, fwidth, hash, max, mix, normalize, positionGeometry, positionWorld, sin, smoothstep, step, texture, time, uniform, varying, vec2, vec3, vec4,
 } from 'three/tsl';
 import type { Area, Building, Gate, Layout, Road, Vec2 } from '../types';
 import { Mesher, paint, type P3, type P4 } from './mesher';
-import { closestEdge, counterClockwise, inside } from './solids';
-import { KIND, type Kind, makeGround, noiseMap, turf } from './surfaces';
+import { closestEdge, counterClockwise, inside, PORCHES } from './solids';
+import { KIND, type Kind, makeGround, noise, noiseMap, turf } from './surfaces';
 import paving from '../../../blender/environment/paving.json';
 
 const WALLS: Record<string, string[]> = {
@@ -28,6 +28,46 @@ const KNOWN: Record<string, [string, Kind]> = {
 const FOUNTAIN: Vec2 = [-69.5, -104];
 /** Open asphalt where roads meet, with a small kerbed island (half sizes) in the middle. */
 const JUNCTIONS: { x: number; y: number; r: number; island: Vec2 }[] = [{ x: 47, y: -24, r: 11, island: [2.3, 1.5] }];
+/**
+ * The parking street from the roundabout to the plaza: one floor of pale concrete from the workshops to the new block.
+ * It takes the place of the lane with the same number. The environment model keeps lawn plants and palms out of it.
+ */
+const APRON: { road: string; outline: Vec2[] } = {
+  road: 'osm-1293261453',
+  outline: [[-54.6, -73.2], [-50.4, -63.4], [-41.2, -54.9], [-23.3, -43.5], [-13.6, -37.8], [2.8, -27.3], [9.5, -17.5], [18, -22.6], [30, -26.4], [36.6, -27.5], [35.6, -31], [30.6, -35.6], [21.5, -46.5], [14.7, -47.7], [-23.1, -71], [-37, -74], [-48, -81]],
+};
+/** The walk to the Civil entrance: pale concrete without kerbs, on the first part of a road that is asphalt further on. */
+const FOOTWALK: { road: string; half: number; line: Vec2[] } = { road: 'osm-272741267', half: 2.8, line: [[-96.3, -164.7], [-133.3, -187.1], [-160, -202.3]] };
+/** The roads as they are drawn: without the pieces that are concrete. Collisions, routes and the map keep them all. */
+const asphalt = (roads: Road[]): Road[] => roads.filter(r => r.id !== APRON.road).map(r => {
+  if (r.id !== FOOTWALK.road) return r;
+  const end = FOOTWALK.line.at(-1)!, from = r.points.findIndex(p => Math.hypot(p[0] - end[0], p[1] - end[1]) < 12);
+  return from < 1 ? r : { ...r, points: [end, ...r.points.slice(from)] };
+});
+/** The outline of a band along a line that hardly bends. */
+const band = (line: Vec2[], half: number): Vec2[] => {
+  const [a, b] = [line[0], line.at(-1)!], l = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = (-(b[1] - a[1]) / l) * half, ny = ((b[0] - a[0]) / l) * half;
+  return counterClockwise([...line.map(([x, y]): Vec2 => [x + nx, y + ny]), ...[...line].reverse().map(([x, y]): Vec2 => [x - nx, y - ny])]);
+};
+/** All concrete: the parking street, the walk to Civil, and the forecourts between the gates and the public road. */
+const aprons = ({ roads, gates }: Pick<Layout, 'roads' | 'gates'>): Vec2[][] => [
+  ...(roads.some(r => r.id === APRON.road) ? [APRON.outline] : []),
+  ...(roads.some(r => r.id === FOOTWALK.road) ? [band(FOOTWALK.line, FOOTWALK.half)] : []),
+  ...PORCHES.filter(p => gates.some(g => g.id === p.gate && Math.hypot(g.x - p.at[0], g.y - p.at[1]) < 3)).map(p => p.floor),
+];
+/** Bare, pale soil in the films: yards where people park and walk. Each belongs to a building, so that it goes when the building does. Everything else stays green. */
+const YARDS: [string, Vec2[]][] = [
+  ['food-centre', [[-150, -252], [-122, -234], [-129, -223], [-122, -214], [-106, -240], [-94, -259], [-102, -267], [-112, -256], [-128, -262], [-140, -258]]], // SFC and stationery shop
+  ['environmental-1', [[-64, 139], [-43, 152], [-36, 148], [-33, 139], [-18, 112], [-22, 104], [-36, 92], [-44, 90], [-60, 116]]], // car yard before Economics
+  ['environmental-1', [[-43, 152], [-35, 161], [-61, 204], [-49, 194], [-40, 175], [-28, 165], [-36, 148]]], // behind it, towards CIS
+  ['building-04', [[-60, 206], [-49, 194], [-28, 208], [-5, 221], [4, 214], [10, 214], [-5, 235], [-37, 213]]], // CIS lane
+  ['automotive', [[-24, 66], [-13, 73], [-7, 63], [5, 67], [17, 64], [26, 70], [30, 64], [16, 57], [-16, 39], [-28, 58]]],
+  ['textile', [[31, 69], [40, 75], [51, 83], [60, 80], [65, 73], [56, 62], [45, 62], [37, 61]]],
+  ['csit', [[98, -192.5], [106, -207], [31, -256], [21.2, -241.8]]], // the edge of the field across the road from CSIT
+  ['csit', [[52, -212], [68, -202], [86, -190], [100, -180], [104, -181], [62, -208.5], [54, -214]]],
+  ['library-circulation', [[-228, 116], [-213, 97], [-205, 94], [-202, 100], [-205, 112], [-212, 122]]],
+  ['bus-shed', [[-347, 170], [-334, 180], [-376, 226], [-360, 232], [-332, 206], [-326, 186], [-332, 172]]],
+];
 const circle = (x: number, y: number, a: number, b: number, n: number): Vec2[] => Array.from({ length: n }, (_, i) => [x + a * Math.cos((i / n) * 2 * Math.PI), y + b * Math.sin((i / n) * 2 * Math.PI)]);
 
 const pick = (list: string[], id: string) => list[[...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % list.length];
@@ -180,15 +220,16 @@ function local(kind: Kind, p: Vec2[], buildings: Building[]): ((v: Vec2) => P4) 
   return ([x, y]) => [((x - door.x) * dy - (y - door.y) * dx) / l, ((x - door.x) * dx + (y - door.y) * dy) / l, l, 0];
 }
 
+interface Layer { kind: Kind; below: number; look?: 'apron' | 'yard' }
 /** The visible ground from top to bottom. Pieces of one entry never cover each other. */
-function buildGround({ boundary, areas, roads, buildings }: Layout): { kind: Kind; below: number; geometry: BufferGeometry }[] {
-  const layers: { kind: Kind; below: number; mesher: Mesher }[] = [];
-  const on = (below: number, kind: Kind) => {
-    let l = layers.find(l => l.below === below && l.kind === kind);
-    if (!l) { l = { kind, below, mesher: new Mesher() }; l.mesher.kind = kind; layers.push(l); }
+function buildGround({ boundary, areas, roads, buildings, gates }: Layout, yards: Yards): (Layer & { geometry: BufferGeometry })[] {
+  const layers: (Layer & { mesher: Mesher })[] = [];
+  const on = (below: number, kind: Kind, look?: Layer['look']) => {
+    let l = layers.find(l => l.below === below && l.kind === kind && l.look === look);
+    if (!l) { l = { kind, below, look, mesher: new Mesher() }; l.mesher.kind = kind; layers.push(l); }
     return l.mesher;
   };
-  const paths = roads.filter(r => r.kind === 'path'), streets = roads.filter(r => r.kind !== 'path'), near = ways(streets);
+  const paths = roads.filter(r => r.kind === 'path'), streets = asphalt(roads).filter(r => r.kind !== 'path'), near = ways(streets);
   // Ways of one kind cross each other. A tenth of a millimetre between them keeps the crossing from flickering.
   const lift = (i: number) => (i % 25) * 0.0001, height = (below: number) => (below < 4 ? below * -0.003 : -0.007 - below * 0.001);
   // Lane paint stops before junctions.
@@ -202,6 +243,10 @@ function buildGround({ boundary, areas, roads, buildings }: Layout): { kind: Kin
     on(0, KIND.lawn).polygon(circle(j.x, j.y, j.island[0], j.island[1], 20), 0.09, '#5f7a34');
     on(3, KIND.soil).polygon(circle(j.x, j.y, j.r + 0.95, j.r + 0.95, 40), height(3) + 0.0026, '#8d7d62');
   }
+  // Concrete without joints: `apronLook` draws the big ones. A little higher than the plaza, which it touches.
+  for (const p of aprons({ roads, gates })) on(1, KIND.path, 'apron').face(p.map(([x, y]): P3 => [x, y, height(1) + 0.0005]), '#a6a7a6', ShapeUtils.triangulateShape(p.map(v => new Vector2(...v)), []), p.map((): P4 => [0.25, 0, 50, 0]));
+  // Squares that hold some bare soil. `yardLook` cuts out its ragged outline.
+  yards.squares((x0, y0, x1, y1) => on(3.5, KIND.sand, 'yard').face([[x0, y0, height(3.5)], [x1, y0, height(3.5)], [x1, y1, height(3.5)], [x0, y1, height(3.5)]], '#b9a27c'));
   // An area inside a bigger one, such as a lawn in a plaza, lies on top of it.
   const size = (a: Area) => { const xs = a.polygon.map(p => p[0]), ys = a.polygon.map(p => p[1]); return (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)); };
   const placed: { p: Vec2[]; level: number }[] = [];
@@ -217,7 +262,7 @@ function buildGround({ boundary, areas, roads, buildings }: Layout): { kind: Kin
   }
   if (boundary.length > 2) on(11, KIND.turf).polygon(counterClockwise(boundary), height(11), '#66783a');
   on(12, KIND.soil).polygon([[-2000, -2000], [2000, -2000], [2000, 2000], [-2000, 2000]], height(12), '#958768');
-  return layers.sort((a, b) => a.below - b.below).map(({ kind, below, mesher }) => ({ kind, below, geometry: mesher.build(true) }));
+  return layers.sort((a, b) => a.below - b.below).map(({ mesher, ...l }) => ({ ...l, geometry: mesher.build(true) }));
 }
 
 type Bands = [string, string];
@@ -228,8 +273,9 @@ const PAINTED_KERBS: { kind: Building['kind']; reach: number }[] = [{ kind: 'mos
 const PAINTED_ROADS: Record<string, Bands> = { 'osm-1042968598': YELLOW, 'osm-1042968599': YELLOW, 'osm-182032320': YELLOW, 'osm-272741287': GREEN };
 
 /** Raised kerb stones along the roads, with gaps where another road or a path joins. */
-function buildKerbs({ roads, areas, buildings }: Layout): BufferGeometry {
-  const m = new Mesher(), near = ways(roads), parking = areas.filter(a => a.kind === 'parking' && a.polygon.length > 2);
+function buildKerbs({ roads, areas, buildings, gates }: Layout): BufferGeometry {
+  const concrete = aprons({ roads, gates }), paved = (x: number, y: number) => concrete.some(p => inside(p, x, y) || closestEdge(p, x, y).distance < 0.3);
+  const m = new Mesher(), drawn = asphalt(roads), near = ways(drawn), parking = areas.filter(a => a.kind === 'parking' && a.polygon.length > 2);
   const painted = PAINTED_KERBS.flatMap(({ kind, reach }) => buildings.filter(b => b.kind === kind && b.footprint.length > 2).map(b => ({ x: b.footprint.reduce((s, p) => s + p[0], 0) / b.footprint.length, y: b.footprint.reduce((s, p) => s + p[1], 0) / b.footprint.length, reach })));
   /** One kerb stone, `a` is half its length. */
   const stone = (x: number, y: number, ux: number, uy: number, a: number, hex: string, kind: Kind) => {
@@ -244,10 +290,10 @@ function buildKerbs({ roads, areas, buildings }: Layout): BufferGeometry {
     const n = Math.round((Math.PI * (a + b)) / (gaps ? 1 : 0.6) / 2) * 2, p = circle(j.x, j.y, a, b, n);
     p.forEach(([x0, y0], i) => {
       const [x1, y1] = p[(i + 1) % n], l = Math.hypot(x1 - x0, y1 - y0), x = (x0 + x1) / 2, y = (y0 + y1) / 2;
-      if (!gaps || near(x, y, 0.6) >= 0.45) stone(x, y, (x1 - x0) / l, (y1 - y0) / l, l / 2 + 0.01, YELLOW[i % 2], KIND.kerb);
+      if (!gaps || (near(x, y, 0.6) >= 0.45 && !paved(x, y))) stone(x, y, (x1 - x0) / l, (y1 - y0) / l, l / 2 + 0.01, YELLOW[i % 2], KIND.kerb);
     });
   }
-  for (const r of roads) {
+  for (const r of drawn) {
     if (r.kind === 'path' || r.width < 3.9) continue;
     let count = 0;
     r.points.slice(1).forEach(([bx, by], i) => {
@@ -257,7 +303,7 @@ function buildKerbs({ roads, areas, buildings }: Layout): BufferGeometry {
       for (let k = 0; k < n; k++, count++) for (const s of [-1, 1]) {
         const d = r.width / 2 + 0.13, x = ax + ux * (k + 0.5) * step - uy * s * d, y = ay + uy * (k + 0.5) * step + ux * s * d;
         // The road's own other pieces count too, at bends.
-        if (near(x, y, 0.6, r) < 0.45 || away(r.points, x, y) < d - 0.1 || open.some(j => Math.hypot(x - j.x, y - j.y) < j.r + 0.3) || parking.some(a => closestEdge(a.polygon, x, y).distance < 1)) continue;
+        if (near(x, y, 0.6, r) < 0.45 || away(r.points, x, y) < d - 0.1 || paved(x, y) || open.some(j => Math.hypot(x - j.x, y - j.y) < j.r + 0.3) || parking.some(a => closestEdge(a.polygon, x, y).distance < 1)) continue;
         const bands = PAINTED_ROADS[r.id] ?? (painted.some(o => Math.hypot(o.x - x, o.y - y) < o.reach) ? YELLOW : null);
         stone(x, y, ux, uy, step / 2 + 0.004, bands ? bands[count % 2] : ['#9d998f', '#a5a197', '#938f86', '#a09b8f'][(count * 7 + (s > 0 ? 3 : 0)) % 4], bands ? KIND.kerb : KIND.concrete);
       }
@@ -266,9 +312,97 @@ function buildKerbs({ roads, areas, buildings }: Layout): BufferGeometry {
   return m.build();
 }
 
+const YARD = 1024;
+type Yards = ReturnType<typeof yardMask>;
+/** Where the ground is trodden bare, seen from above: 1 in yards, falling to 0 over about three metres. */
+function yardMask({ boundary, areas, roads, buildings }: Layout) {
+  const far = Math.max(50, ...boundary.flat().map(Math.abs)) + 4, size = far * 2, canvas = document.createElement('canvas');
+  canvas.width = canvas.height = YARD;
+  const g = canvas.getContext('2d', { willReadFrequently: true })!, k = YARD / size;
+  g.fillRect(0, 0, YARD, YARD);
+  g.setTransform(k, 0, 0, -k, YARD / 2, YARD / 2);
+  g.lineJoin = 'round';
+  const fill = (p: Vec2[], c: string, margin = 0) => { g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fillStyle = g.strokeStyle = c; g.fill(); if (margin) { g.lineWidth = margin * 2; g.stroke(); } };
+  for (const [id, p] of YARDS) if (buildings.some(b => b.id === id)) fill(p, '#fff');
+  if (roads.some(r => r.id === APRON.road)) fill(APRON.outline, '#fff', 1.6);
+  for (const a of areas) if (a.kind === 'grass') fill(a.polygon, '#000');
+  const from = g.getImageData(0, 0, YARD, YARD).data, data = new Uint8Array(YARD * YARD), row = new Uint8Array(YARD * YARD);
+  // Two passes of five pixels each, about four metres.
+  for (let y = 0; y < YARD; y++) for (let x = 2; x < YARD - 2; x++) { const i = y * YARD + x; row[i] = (from[i * 4 - 8] + from[i * 4 - 4] + from[i * 4] + from[i * 4 + 4] + from[i * 4 + 8]) / 5; }
+  for (let y = 2; y < YARD - 2; y++) for (let x = 0; x < YARD; x++) { const i = y * YARD + x; data[i] = (row[i - 2 * YARD] + row[i - YARD] + row[i] + row[i + YARD] + row[i + 2 * YARD]) / 5; }
+  const map = new DataTexture(data, YARD, YARD, RedFormat);
+  map.minFilter = map.magFilter = LinearFilter;
+  map.needsUpdate = true;
+  /** Calls back for strips of squares that hold any bare soil. */
+  const squares = (each: (x0: number, y0: number, x1: number, y1: number) => void) => {
+    const n = 8, cells = YARD / n, used = (i: number, j: number) => { for (let y = j * n; y < j * n + n; y++) for (let x = i * n; x < i * n + n; x++) if (data[y * YARD + x] > 8) return true; return false; };
+    // Rows of the picture run from north to south.
+    for (let j = 0; j < cells; j++) for (let i = 0, from = -1; i <= cells; i++) {
+      const on = i < cells && used(i, j);
+      if (on && from < 0) from = i;
+      if (!on && from >= 0) { each((from * n) / k - far, far - ((j + 1) * n) / k, (i * n) / k - far, far - (j * n) / k); from = -1; }
+    }
+  };
+  return { map, size, data, squares };
+}
+
+type N1 = Node<'float'>;
+type N2 = Node<'vec2'>;
+type N3 = Node<'vec3'>;
+/** Cuts the yards out of their squares with a ragged edge, and adds what feet and tyres leave behind. */
+function yardLook(m: MeshStandardNodeMaterial, yards: Yards) {
+  const at = positionWorld.xz as unknown as N2, soft = noise(at.div(6.3) as unknown as N2), grain = noise(at.mul(0.61) as unknown as N2), fine = noise(at.mul(2.3) as unknown as N2);
+  const w = texture(yards.map, at.div(yards.size).add(0.5) as unknown as N2).r;
+  // Above 0 is bare. Clumps of grass get smaller and rarer towards the middle.
+  const bare = w.sub(0.5).add(soft.r.sub(0.5).mul(0.62)).add(grain.g.sub(0.5).mul(0.34)).add(fine.g.sub(0.5).mul(0.22));
+  m.maskNode = bare.greaterThan(0);
+  const base = m.colorNode as unknown as Node<'vec4'>;
+  m.colorNode = Fn(() => {
+    const c = base.rgb.toVar(), near = smoothstep(0.05, 0.012, fwidth(at.x).add(fwidth(at.y)));
+    // Dead stalks and dust between the last grass.
+    c.assign(mix(c, vec3(0.25, 0.215, 0.085), smoothstep(0.2, 0, bare).mul(0.45)));
+    // Pairs of tyre marks in two directions that swerve and fade.
+    const tyres = (u: N1, v: N1, seed: number) => {
+      const swerve = noise(vec2(v.div(71), u.div(190).add(seed)) as unknown as N2).r.sub(0.5).mul(5), lane = u.add(swerve).div(5.2), id = floor(lane), luck = hash(id.add(500 + seed * 100)) as unknown as N1;
+      const d = lane.sub(id).sub(0.5).mul(5.2).abs().sub(0.72).abs(), shown = smoothstep(0.42, 0.62, noise(vec2(v.div(43), luck.mul(7)) as unknown as N2).r);
+      return smoothstep(0.13, 0.08, d).mul(step(luck, 0.75)).mul(shown).mul(mix(float(0.7), step(0.5, fract(v.mul(6).add(d.mul(4)))).mul(0.6).add(0.4), near));
+    };
+    const x = at.x, y = at.y, marks = max(tyres(x.mul(0.85).add(y.mul(0.53)) as unknown as N1, y.mul(0.85).sub(x.mul(0.53)) as unknown as N1, 0), tyres(y.mul(0.85).sub(x.mul(0.53)) as unknown as N1, x.mul(0.85).add(y.mul(0.53)) as unknown as N1, 0.37));
+    c.mulAssign(marks.mul(0.26).oneMinus());
+    // Shoe prints: small dents, turned this way and that.
+    const cell = at.div(vec2(0.62, 0.74)), one = floor(cell), l1 = hash(one.x.add(one.y.mul(311)).add(300000)) as unknown as N1, turn = l1.mul(6.283), q = cell.sub(one).sub(0.5).mul(vec2(0.62, 0.74)).sub(vec2(l1.mul(17).fract().sub(0.5).mul(0.2), l1.mul(29).fract().sub(0.5).mul(0.2)));
+    const print = vec2(q.x.mul(cos(turn)).sub(q.y.mul(sin(turn))).div(0.05), q.x.mul(sin(turn)).add(q.y.mul(cos(turn))).div(0.13)).length();
+    c.mulAssign(smoothstep(1.05, 0.75, print).mul(step(l1, 0.6)).mul(near).mul(0.2).oneMinus());
+    // Paper, cups and wrappers, one every few steps.
+    const place = at.div(2.6), spot = floor(place), l2 = hash(spot.x.add(spot.y.mul(173)).add(40000)) as unknown as N1, o = place.sub(spot).sub(vec2(l2.mul(41).fract().mul(0.7).add(0.15), l2.mul(67).fract().mul(0.7).add(0.15))).mul(2.6), a = l2.mul(97);
+    const scrap = max(o.x.mul(cos(a)).sub(o.y.mul(sin(a))).abs().sub(l2.mul(53).fract().mul(0.045).add(0.025)), o.x.mul(sin(a)).add(o.y.mul(cos(a))).abs().sub(l2.mul(71).fract().mul(0.03).add(0.02)));
+    c.assign(mix(c, mix(vec3(0.6, 0.58, 0.53), vec3(0.42, 0.3, 0.2), step(0.5, l2.mul(131).fract())), smoothstep(0.006, 0, scrap).mul(step(l2, 0.16)).mul(near)));
+    return vec4(c as unknown as N3, 1);
+  })();
+}
+
+/** Big cast squares with tar in the joints, oil where cars stand, and sand blown over it all. */
+function apronLook(m: MeshStandardNodeMaterial) {
+  const at = positionWorld.xz as unknown as N2, soft = noise(at.div(7.1) as unknown as N2), wide = noise(at.yx.div(29) as unknown as N2), grain = noise(at.mul(0.71) as unknown as N2);
+  const base = m.colorNode as unknown as Node<'vec4'>;
+  m.colorNode = Fn(() => {
+    // Along the street and across it.
+    const u = at.x.mul(0.842).sub(at.y.mul(0.539)), v = at.x.mul(0.539).add(at.y.mul(0.842)), size = 4.2;
+    const joint = (t: typeof u) => { const w = max(fwidth(t), 1e-4); return smoothstep(w.add(0.014), 0, fract(t.div(size).add(0.5)).sub(0.5).abs().mul(size)).mul(float(0.03).div(w).clamp(0, 1)); };
+    const tile = hash(floor(u.div(size)).add(floor(v.div(size)).mul(57)).add(3000)) as unknown as N1;
+    const c = base.rgb.mul(tile.sub(0.5).mul(0.13).add(1)).mul(wide.r.mul(0.3).add(0.85)).toVar();
+    c.mulAssign(joint(u).max(joint(v)).mul(0.5).oneMinus());
+    // Oil in the two rows where cars and motorbikes stand.
+    const place = at.div(2.7), id = floor(place), luck = hash(id.x.add(id.y.mul(211)).add(60000)) as unknown as N1, spill = place.sub(id).sub(vec2(luck.mul(37).fract().mul(0.5).add(0.25), luck.mul(91).fract().mul(0.5).add(0.25))).length().mul(2.7).add(grain.g.sub(0.5).mul(0.22));
+    c.mulAssign(smoothstep(luck.mul(53).fract().mul(0.3).add(0.12), 0.03, spill).mul(step(luck, 0.3)).mul(0.42).oneMinus());
+    c.assign(mix(c, vec3(0.4, 0.34, 0.25), smoothstep(0.55, 0.85, soft.r.mul(0.7).add(grain.g.mul(0.4))).mul(0.35)));
+    return vec4(c as unknown as N3, 1);
+  })();
+}
+
 const MASK = 2048;
 /** Where grass can grow, seen from above: white on lawns, grey on other grass, black on roads, paths and buildings. */
-function grassMask({ boundary, areas, roads, buildings }: Layout) {
+function grassMask({ boundary, areas, roads, buildings, gates }: Layout, yards: Yards) {
   const far = Math.max(50, ...boundary.flat().map(Math.abs)) + 4, canvas = document.createElement('canvas');
   canvas.width = canvas.height = MASK;
   const g = canvas.getContext('2d', { willReadFrequently: true })!, k = MASK / (far * 2);
@@ -290,8 +424,10 @@ function grassMask({ boundary, areas, roads, buildings }: Layout) {
   for (const j of JUNCTIONS) if (roads.some(r => r.points.length > 1 && away(r.points, j.x, j.y) < 9)) fill(circle(j.x, j.y, j.r + 0.3, j.r + 0.3, 40), '#000');
   // Footpaths and garden paving that come with the environment model.
   for (const p of paving as Vec2[][]) fill(p, '#000', 0.12);
-  const from = g.getImageData(0, 0, MASK, MASK).data, data = new Uint8Array(MASK * MASK);
-  for (let i = 0; i < data.length; i++) data[i] = from[i * 4];
+  for (const p of aprons({ roads, gates })) fill(p, '#000', 0.1);
+  const from = g.getImageData(0, 0, MASK, MASK).data, data = new Uint8Array(MASK * MASK), step = MASK / YARD;
+  // Blades get short and stop where the soil is bare.
+  for (let i = 0; i < data.length; i++) data[i] = from[i * 4] * Math.min(1, Math.max(0, 1.5 - yards.data[((((i / MASK) | 0) / step) | 0) * YARD + (((i % MASK) / step) | 0)] / 127.5));
   const t = new DataTexture(data, MASK, MASK, RedFormat);
   t.minFilter = t.magFilter = LinearFilter;
   t.needsUpdate = true;
@@ -300,8 +436,8 @@ function grassMask({ boundary, areas, roads, buildings }: Layout) {
 
 const PATCH = 34, TUFTS = 26000;
 /** Short grass around the player only. The tufts stay where they are on the ground: those left behind reappear in front. */
-function buildGrass(layout: Layout) {
-  const mask = grassMask(layout), g = new InstancedBufferGeometry(), position: number[] = [];
+function buildGrass(layout: Layout, yards: Yards) {
+  const mask = grassMask(layout, yards), g = new InstancedBufferGeometry(), position: number[] = [];
   let seed = 5;
   const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   for (let i = 0; i < 4; i++) {
@@ -339,7 +475,7 @@ function buildGrass(layout: Layout) {
 /** `campus` holds what an environment model replaces (the boundary wall); ground, roads and paths always stay. */
 export function buildWorld(layout: Layout) {
   const group = new Group(), campus = new Group();
-  const grass = buildGrass(layout);
+  const yards = yardMask(layout), grass = buildGrass(layout, yards);
   const add = (to: Group, g: BufferGeometry, mat: Mesh['material'], order: number) => {
     const mesh = new Mesh(g, mat);
     mesh.renderOrder = order;
@@ -349,10 +485,15 @@ export function buildWorld(layout: Layout) {
     return mesh;
   };
   // After the buildings, so that ground behind them costs nothing.
-  for (const { kind, below, geometry } of buildGround(layout)) add(group, geometry, makeGround(kind, below), 1 + below);
+  for (const { kind, below, look, geometry } of buildGround(layout, yards)) {
+    const material = makeGround(kind, below);
+    if (look === 'yard') yardLook(material, yards);
+    if (look === 'apron') apronLook(material);
+    add(group, geometry, material, 1 + below);
+  }
   add(group, buildKerbs(layout), paint, 0);
   add(campus, buildWall(layout), paint, 0).castShadow = true;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) grass.still();
   group.add(campus, grass.mesh);
-  return { group, campus, noise: { dispose() { noiseMap.dispose(); grass.mask.dispose(); } }, follow: grass.follow };
+  return { group, campus, noise: { dispose() { noiseMap.dispose(); grass.mask.dispose(); yards.map.dispose(); } }, follow: grass.follow };
 }

@@ -3,13 +3,13 @@
  * Only what is near the player exists. People far behind are used again ahead, so a few dozen fill the whole campus.
  * Everybody is invented: no person, bus or timetable here is real.
  */
-import { Group, InstancedMesh, Matrix4, Mesh, type Object3D, type PerspectiveCamera, Vector3 } from 'three/webgpu';
+import { type BufferGeometry, Group, InstancedMesh, Matrix4, Mesh, type Object3D, type PerspectiveCamera, Vector3 } from 'three/webgpu';
 import type { Graph } from '../graph';
 import type { Building, Layout, Vec2 } from '../types';
 import { buildBody, WEARS } from './body';
 import { bicycle, BUS, type Look, makeBirds, makeBus, makeCats, makePeople, motorbike, parked, type Pose } from './figures';
 import type { Player } from './player';
-import { box, gap, type Props, round, type Shape, shapesOf } from './props';
+import { basin, box, detailed, gap, type Props, round, type Shape, shapesOf } from './props';
 import { closestEdge, counterClockwise, inside, type Solids } from './solids';
 import trunks from '../../../blender/environment/trunks.json';
 
@@ -55,6 +55,13 @@ const turn = (from: number, to: number, share: number) => from + Math.atan2(Math
 
 const nerves = (r: number): Nerves => ({ shape: round(0, 0, r), aside: [0, 0], sway: [0, 0], swing: [0, 0], look: 0, cool: 0, flee: 0 });
 const SAY = { person: ['Careful!', 'Sorry!', 'Oh, excuse me!', 'No problem!', 'After you.'], ride: ['Careful with the bike!', 'Slow down a little, please!'], cat: ['Meow!'] };
+
+/** Corners of all triangles of a mesh. */
+function triangles(g: BufferGeometry): number[] {
+  const p = g.getAttribute('position'), out: number[] = [];
+  for (let i = 0; i < (g.index?.count ?? p.count); i++) { const k = g.index ? g.index.getX(i) : i; out.push(p.getX(k), p.getY(k), p.getZ(k)); }
+  return out;
+}
 
 /** A line that can be followed by distance. */
 class Track {
@@ -264,7 +271,18 @@ export class Life {
       if (!(o instanceof InstancedMesh)) return;
       const name = o.name || o.parent?.name || '', points = o.geometry.getAttribute('position'), low: number[] = [];
       for (let i = 0; i < points.count; i++) low.push(points.getX(i), points.getY(i), points.getZ(i));
-      const shapes = shapesOf(name, low);
+      const open = detailed(name, low), shapes = open ? () => [] : shapesOf(name, low), faces = open || /^flat-/.test(name) ? triangles(o.geometry) : [];
+      if (faces.length) {
+        const all: number[] = [], up = this.props.floors;
+        for (let i = 0; i < o.count; i++) {
+          o.getMatrixAt(i, m);
+          m.premultiply(o.matrixWorld);
+          for (let k = 0; k < faces.length; k += 3) all.push(...at.set(faces[k], faces[k + 1], faces[k + 2]).applyMatrix4(m).toArray());
+        }
+        // Kerbs and slabs carry whoever walks over them; only wide things also stop someone.
+        const upright = up.add(name, all);
+        if (open) solid.push(...upright, ...basin(name, all));
+      }
       for (let i = 0; i < o.count; i++) {
         o.getMatrixAt(i, m);
         m.premultiply(o.matrixWorld);
@@ -304,6 +322,7 @@ export class Life {
       if (!free || Math.hypot(free[0] - px, free[1] - py) > 3) continue;
       Object.assign(w, { segment: s, along, x: free[0], y: free[1], dodge: [0, 0], aside: [0, 0], sway: [0, 0], swing: [0, 0], look: 0, flee: 0, lag: 0, held: 0, gone: false, rest: 0 });
       [w.shape.x, w.shape.y] = free;
+      w.pose.z = w.shape.z = this.props.floors.stand(free[0], free[1]);
       w.pose.heading = Math.atan2(s.ux, s.uy);
       w.pose.fade = 0;
       return;
@@ -334,7 +353,7 @@ export class Life {
     if (now < v.shape.r + shape.r && now < Math.hypot(o.x - v.x, o.y - v.y)) return;
     // Cut short, the step may end in a wall.
     const q = k < 1 ? this.solids.resolve(nx, ny, shape.r) : p;
-    if (q) [o.x, o.y] = [shape.x, shape.y] = q;
+    if (q) { [o.x, o.y] = [shape.x, shape.y] = q; shape.z = this.props.floors.at(q[0], q[1], shape.z ?? 0); }
   }
 
   private walk(w: Walker, dt: number, player: Player, show: boolean) {
@@ -429,6 +448,7 @@ export class Life {
       o.sway[k] = Math.min(0.12, Math.max(-0.12, o.sway[k] + o.swing[k] * Math.min(dt, 0.03)));
     }
     if (o.look <= 0 && Math.hypot(pose.x - player.x, pose.y - player.y) > 1.3) { const k = Math.min(1, dt * 1.5); o.aside[0] -= o.aside[0] * k; o.aside[1] -= o.aside[1] * k; }
+    pose.z = (pose.z ?? 0) + ((o.shape.z ?? 0) - (pose.z ?? 0)) * Math.min(1, dt * 12);
     const off = o.look > 0 ? turn(0, Math.atan2(player.x - pose.x, player.y - pose.y) - pose.heading, 1) : 0, s = Math.sin(pose.heading), c = Math.cos(pose.heading), old = pose.nudge?.[2] ?? 0;
     pose.nudge = [o.sway[0] * c - o.sway[1] * s, -(o.sway[0] * s + o.sway[1] * c), old + (Math.max(-1.15, Math.min(1.15, off)) - old) * Math.min(1, dt * 7)];
   }
@@ -488,6 +508,7 @@ export class Life {
         free.delete(next);
         seat.spot = next;
         Object.assign(seat, nerves(PERSON));
+        seat.pose.z = seat.shape.z = this.props.floors.stand(next.x, next.y);
         Object.assign(seat.pose, { x: next.x, y: next.y, heading: next.heading, sit: next.sit, phase: next.seed });
       }
       // A new place is taken once the person has faded away from the old one.

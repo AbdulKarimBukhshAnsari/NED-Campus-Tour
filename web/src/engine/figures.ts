@@ -43,6 +43,7 @@ export interface Pose {
   x: number; y: number; heading: number; height: number; phase: number; pace: number; sit: number; fade: number;
   /** 0 walking to 1 running. */ run?: number;
   /** Bent legs on a bicycle: left hip, left knee, right hip, right knee. */ ride?: [number, number, number, number];
+  /** Height of the floor. */ z?: number;
   /** For those who do not ride: shoulders pushed to the right and backwards in metres, and the head turned right in radians. */ nudge?: [number, number, number];
 }
 export interface Look { wears: number; top: string; bottom: string; skin: string; scarf: string; bag: string; shoes: string }
@@ -122,7 +123,7 @@ export function makePeople(count: number, body: BufferGeometry) {
       p.mulAssign(worn.mul(step(0.004, fade)).mul(at.w));
     }
     p.assign(face(p as unknown as V3, at.z as F));
-    if (point) p.addAssign(vec3(at.x, 0, at.y));
+    if (point) p.addAssign(vec3(at.x, more.z, at.y));
     return p;
   })() as unknown as V3;
 
@@ -173,7 +174,7 @@ export function makePeople(count: number, body: BufferGeometry) {
   return {
     mesh, colours,
     set(i: number, p: Pose, look: Float32Array) {
-      now.data.set([p.x, -p.y, p.heading, p.height, p.phase, p.pace, p.sit, p.fade, p.run ?? 0, p.ride ? 1 : 0, 0, 0, ...(p.ride ?? p.nudge ?? [0, 0, 0]), 0].slice(0, now.stride), i * now.stride);
+      now.data.set([p.x, -p.y, p.heading, p.height, p.phase, p.pace, p.sit, p.fade, p.run ?? 0, p.ride ? 1 : 0, p.z ?? 0, 0, ...(p.ride ?? p.nudge ?? [0, 0, 0]), 0].slice(0, now.stride), i * now.stride);
       fixed.data.set(look, i * fixed.stride);
     },
     show(n: number) { g.instanceCount = n; mesh.visible = n > 0; now.changed(); fixed.changed(); },

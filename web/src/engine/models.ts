@@ -47,7 +47,8 @@ export function createModelLoader() {
     async load(name: string, merge: boolean): Promise<Group> {
       const { scene } = await gltf.loadAsync(`${import.meta.env.BASE_URL}models/${name}.glb`);
       scene.updateMatrixWorld(true);
-      if (merge) mergePlain(scene);
+      // Before the parts are joined, while their materials are still known.
+      if (merge) { scene.userData.faces = faces(scene); mergePlain(scene); }
       scene.traverse(o => {
         o.matrixAutoUpdate = false;
         if (!(o instanceof Mesh)) return;
@@ -60,16 +61,16 @@ export function createModelLoader() {
   };
 }
 
-/** Corners of all triangles under an object, three numbers each. */
-export function corners(root: Object3D): number[] {
-  const out: number[] = [], v = new Vector3();
-  root.updateMatrixWorld(true);
+/** Corners of all triangles of a model, three numbers each. Leaves are kept apart, since they are too rough to slide along. */
+export interface Faces { hard: number[]; leaves: number[] }
+function faces(root: Object3D): Faces {
+  const hard: number[] = [], leaves: number[] = [], v = new Vector3();
   root.traverse(o => {
     if (!(o instanceof Mesh)) return;
-    const p = o.geometry.getAttribute('position'), index = o.geometry.index;
+    const p = o.geometry.getAttribute('position'), index = o.geometry.index, out = /^leaf/.test((o.material as Material).name ?? '') ? leaves : hard;
     for (let i = 0; i < (index?.count ?? p.count); i++) out.push(...v.fromBufferAttribute(p, index ? index.getX(i) : i).applyMatrix4(o.matrixWorld).toArray());
   });
-  return out;
+  return { hard, leaves };
 }
 
 export function disposeTree(root: Object3D) {

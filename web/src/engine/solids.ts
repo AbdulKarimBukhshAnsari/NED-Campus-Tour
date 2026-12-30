@@ -34,15 +34,53 @@ export function closestEdge(p: Vec2[], x: number, y: number) {
   return best;
 }
 
+/**
+ * A few metres of public ground before a gate, so that its outer face can be seen. `walk` takes the place of the campus
+ * outline between its two ends, from one side of the gate to the other, counter-clockwise: round the pier, along the
+ * outside of the wall, along an invisible stop at the edge of the public road, and back. `sight` is the same for the
+ * camera, which needs more room behind a visitor who looks at the gate. `floor` is the forecourt in world.ts.
+ */
+export const PORCHES: { gate: string; at: Vec2; walk: Vec2[]; sight: Vec2[]; floor: Vec2[] }[] = [
+  {
+    gate: 'gate-main', at: [222.54, -303.44],
+    walk: [[213.6, -307.4], [214.4, -308.9], [213, -308.6], [207.5, -311.5], [207.5, -326.4], [232, -313.4], [250, -303.8], [250, -292.4], [242.5, -295.6], [241.6, -297.2], [240.7, -295.55]],
+    sight: [[213.6, -307.4], [214.4, -308.9], [213, -308.6], [193.5, -319], [193.5, -349], [228, -331], [264, -312], [264, -286.4], [242.5, -295.6], [241.6, -297.2], [240.7, -295.55]],
+    floor: [[213.5, -308.8], [207, -314], [204, -331], [232, -316], [243, -309.8], [251, -305.6], [246, -297], [241, -295.6]],
+  },
+  {
+    gate: 'gate-south', at: [-0.35, -396.39],
+    walk: [[-13.5, -383.1], [-4.7, -399.2], [-7, -401.1], [-9.2, -404.2], [-12.3, -407.4], [-15.5, -410], [-9, -419], [6, -426], [26, -423.2], [40, -415.8], [41.4, -403.4], [39.2, -402.1], [17.2, -413.7], [16, -413], [3.2, -394.7], [4.2, -393.7], [17.9, -412.3]],
+    sight: [[-13.5, -383.1], [-4.7, -399.2], [-7, -401.1], [-9.2, -404.2], [-12.3, -407.4], [-16.6, -411], [-28, -421], [-20, -436], [8, -444], [34, -437], [56, -424], [56, -392.8], [39.2, -402.1], [17.2, -413.7], [16, -413], [3.2, -394.7], [4.2, -393.7], [17.9, -412.3]],
+    floor: [[-4.5, -399.4], [-7, -401], [-9.2, -404], [-14.8, -410], [-13, -418], [-2, -428], [4, -437], [22, -428], [40, -418.5], [41, -404.4], [19.7, -415.3], [16.6, -413.2], [3.4, -394.6]],
+  },
+];
+/** The campus outline with the ground before the gates. A gate that is not where it is expected stays closed. */
+function opened(boundary: Vec2[], which: 'walk' | 'sight'): Vec2[] {
+  for (const porch of PORCHES) {
+    const way = porch[which], n = boundary.length;
+    if (n < 3) return boundary;
+    const a = closestEdge(boundary, ...way[0]), b = closestEdge(boundary, ...way.at(-1)!);
+    if (a.distance > 1.2 || b.distance > 1.2 || closestEdge(boundary, ...porch.at).distance > 1.2) continue;
+    const kept: Vec2[] = [];
+    for (let k = (b.edge + 1) % n; ; k = (k + 1) % n) { kept.push(boundary[k]); if (k === a.edge) break; }
+    boundary = [...kept, ...way];
+  }
+  return boundary;
+}
+
 /** Height of the campus wall in metres. */
 const WALL = 2.6;
 
 export class Solids {
   private solids: Solid[];
-  private boundary: Vec2[];
+  /** Where one can walk, and where the camera can be. */
+  readonly ground: Vec2[];
+  private sight: Vec2[];
 
   constructor(prisms: Prism[], boundary: Vec2[]) {
-    this.boundary = boundary.length > 2 ? counterClockwise(boundary) : [];
+    const outline = boundary.length > 2 ? counterClockwise(boundary) : [];
+    this.ground = opened(outline, 'walk');
+    this.sight = opened(outline, 'sight');
     this.solids = prisms.filter(p => p.footprint.length > 2).map(p => {
       const footprint = counterClockwise(p.footprint);
       const xs = footprint.map(v => v[0]), ys = footprint.map(v => v[1]);
@@ -72,8 +110,8 @@ export class Solids {
         if (p) { [x, y] = p; moved = true; }
       }
       // The campus wall has a thickness, which matters to a camera that slides along it.
-      if (above < WALL && this.boundary.length) {
-        const p = Solids.push(this.boundary, x, y, above ? r + 0.3 : r, -1);
+      if (above < WALL && this.ground.length) {
+        const p = Solids.push(above ? this.sight : this.ground, x, y, above ? r + 0.3 : r, -1);
         if (p) { [x, y] = p; moved = true; }
       }
       if (!moved) return [x, y];
@@ -103,11 +141,11 @@ export class Solids {
     return [x, y];
   }
 
-  /** Metres along a level direction to the campus wall, or `max` if it is further away. */
+  /** Metres that the camera can go along a level direction before the campus wall, or `max` if it is further away. */
   fence(x: number, y: number, dx: number, dy: number, max: number): number {
     let near = max;
-    this.boundary.forEach(([ax, ay], i) => {
-      const [bx, by] = this.boundary[(i + 1) % this.boundary.length], wx = bx - ax, wy = by - ay, det = dx * wy - dy * wx;
+    this.sight.forEach(([ax, ay], i) => {
+      const [bx, by] = this.sight[(i + 1) % this.sight.length], wx = bx - ax, wy = by - ay, det = dx * wy - dy * wx;
       if (Math.abs(det) < 1e-9) return;
       const t = ((ax - x) * wy - (ay - y) * wx) / det, u = ((ax - x) * dy - (ay - y) * dx) / det;
       if (t >= 0 && t < near && u >= 0 && u <= 1) near = t;

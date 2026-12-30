@@ -3,11 +3,12 @@ import type { EngineStats } from '../src/engine';
 import type { Life } from '../src/engine/life';
 import type { Player } from '../src/engine/player';
 import { box, gap, mover, Props, round, type Shape } from '../src/engine/props';
-import { Solids } from '../src/engine/solids';
+import { inside, Solids } from '../src/engine/solids';
 import { buildGraph, shortestPath } from '../src/graph';
 import { mainGate } from '../src/state';
 import type { Vec2 } from '../src/types';
 import { layout, usingFixture } from './data';
+import { campus, ready } from './glb';
 
 test.setTimeout(100_000);
 
@@ -96,7 +97,9 @@ test('nobody stays inside anything: start, teleport and things that appear', asy
   for (const s of list.filter((_, i) => i % 97 === 0)) {
     await go(page, s.x, s.y);
     const p = await player(page);
-    expect(Math.min(...list.map(o => gap(o, p.x, p.y).d))).toBeGreaterThan(0.39);
+    // As the app sees it: a step or a kerb that one can stand beside or on is not in the way.
+    const room = await page.evaluate(() => { const c = (window as unknown as Tested).__crowd, v = c.visitor; let d = 9; c.props.near(v.x, v.y, 1, v.shape, (_, m) => { d = Math.min(d, m); }, false); return d; });
+    expect(room).toBeGreaterThan(0.39);
     expect(inWall(p.x, p.y)).toBe(false);
     expect(Math.hypot(p.x - s.x, p.y - s.y)).toBeLessThan(9);
   }
@@ -239,9 +242,23 @@ test('bumping into a tree slows the bike', async ({ page }) => {
   expect(speeds.after).toBeLessThan(speeds.before * 0.6);
 });
 
+/** As `lead`, but whoever is stopped at the side of a stair or a porch may walk round it, at most 5 m beside the way. */
+function guide(props: Props, [p, q]: { x: number; y: number }[], r: number): Vec2 | null {
+  const at = lead(props, [p, q], r);
+  // Some fronts stand up to 1.5 m in front of the outline on which the door is listed: whoever touches them has arrived.
+  if (!at || (Math.hypot(at[0] - q.x, at[1] - q.y) < 1.8 && layout.buildings.some(b => b.entrances.some(e => graph.get(e.node) === q)))) return null;
+  const l = Math.hypot(q.x - p.x, q.y - p.y), ux = (q.x - p.x) / l, uy = (q.y - p.y) / l, t = (at[0] - p.x) * ux + (at[1] - p.y) * uy;
+  for (const off of [2, -2, 3.5, -3.5, 5, -5]) for (const [back, on] of [[2, 3], [4, 6]]) {
+    const spot = (d: number, o: number) => { const k = Math.max(0, Math.min(l, d)); return { x: p.x + ux * k - uy * o, y: p.y + uy * k + ux * o }; };
+    if (!lead(props, [p, spot(t - back, 0), spot(t - back, off), spot(t + on, off), q], r)) return null;
+  }
+  return at;
+}
+
 /** Leads someone along the graph with the same rules as the visitor. Returns the place where they get stuck. */
 function lead(props: Props, nodes: { x: number; y: number }[], r: number): Vec2 | null {
   const p = props.freeSpot(nodes[0].x, nodes[0].y, r), m = mover(p[0], p[1], r);
+  Object.assign(m.shape, { z: props.floors.stand(p[0], p[1]), free: true, step: r > 0.5 ? 0.23 : undefined });
   for (const [i, to] of nodes.entries()) {
     if (!i) continue;
     const near = i === nodes.length - 1 ? 1 : 1.2;
@@ -250,16 +267,17 @@ function lead(props: Props, nodes: { x: number; y: number }[], r: number): Vec2 
       const l = Math.hypot(to.x - m.x, to.y - m.y);
       if (l < best - 0.02) { best = l; idle = 0; } else if (++idle > 150) return [m.x, m.y];
       props.slide(m, ((to.x - m.x) / l) * 0.08, ((to.y - m.y) / l) * 0.08, 1 / 40);
+      m.shape.x = m.x; m.shape.y = m.y;
     }
   }
   return null;
 }
 
-test('every way of the campus graph and every door can still be reached', async ({ page }) => {
+test('every way of the campus graph and every door can still be reached', async () => {
   test.skip(usingFixture, 'The sample campus has no props');
-  await open(page);
-  await page.waitForFunction(() => (window as unknown as Tested).__tour.stats()?.modelsLeft === 0, null, { timeout: 60_000 }); // gates come last
-  const { list, props } = await still(page), bare = new Props(walls), blocked: string[] = [], tight: string[] = [];
+  test.setTimeout(400_000);
+  await ready;
+  const props = campus(), list = props.all(), bare = new Props(walls), blocked: string[] = [], tight: string[] = [];
   let walled = 0, round = 0;
   // The check itself notices a car across a way.
   const long = layout.graph.edges.map(([a, b]) => [graph.get(a)!, graph.get(b)!]).find(([p, q]) => Math.hypot(p.x - q.x, p.y - q.y) > 20 && !lead(props, [p, q], 0.4))!;
@@ -268,7 +286,7 @@ test('every way of the campus graph and every door can still be reached', async 
   props.put('car', []);
   for (const r of [0.4, 0.6]) for (const [a, b] of layout.graph.edges) {
     const p = graph.get(a)!, q = graph.get(b)!;
-    const [one, two] = [lead(props, [p, q], r), lead(props, [q, p], r)];
+    const [one, two] = [guide(props, [p, q], r), guide(props, [q, p], r)];
     const l = Math.hypot(q.x - p.x, q.y - p.y);
     if (r < 0.5 && Array.from({ length: Math.ceil(l / 0.3) + 1 }, (_, k) => Math.min(1, (k * 0.3) / l)).some(t => !props.clear(p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t, r))) round++;
     if (!one && !two) continue;
@@ -288,6 +306,28 @@ test('every way of the campus graph and every door can still be reached', async 
   // Props are not moved by the app. A new blocked way must be looked at.
   expect(blocked).toEqual([]);
   expect(doors).toEqual([]);
+});
+
+test('the visitor can walk and ride out of a gate, is stopped at the road, and gets back in', async ({ page }) => {
+  test.skip(usingFixture, 'the fixture campus has no such gates');
+  await open(page);
+  await page.waitForFunction(() => (window as unknown as Tested).__tour.stats()?.modelsLeft === 0, null, { timeout: 60_000 }); // gates come last
+  const campus = (p: { x: number; y: number }) => inside(layout.boundary, p.x, p.y);
+  test.setTimeout(150_000);
+  // Both roads run the way the view looks at the start. Backwards leads out. Backwards by bike is slow, so that starts near the gate.
+  for (const [x, y, u, v] of [[214, -290, 220, -299.5], [-10, -381, -2.5, -393]]) for (const bike of [false, true]) {
+    await go(page, bike ? u : x, bike ? v : y);
+    if (bike) await page.keyboard.press('e');
+    expect(campus(await player(page))).toBe(true);
+    await hold(page, 's', bike ? 13_000 : 10_000);
+    const out = await player(page), l = walls.resolve(out.x, out.y, 0.38);
+    expect(campus(out), `outside, ${out.x}, ${out.y}`).toBe(false);
+    expect(l && Math.hypot(l[0] - out.x, l[1] - out.y)).toBeLessThan(0.01);
+    await hold(page, 'w', bike ? 5_000 : 9_000);
+    const back = await player(page);
+    expect(campus(back), `back inside, ${back.x}, ${back.y}`).toBe(true);
+    if (bike) await page.keyboard.press('e');
+  }
 });
 
 test('from the main gate to the library on foot, among people, and at what cost', async ({ page }) => {
